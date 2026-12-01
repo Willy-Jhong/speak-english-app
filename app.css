@@ -88,3 +88,7 @@ details.level summary{padding:14px 16px;font-weight:700;cursor:pointer;display:f
 details.level .stagelist{padding:0 12px 12px}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:50;font-weight:600;max-width:calc(100% - 32px)}
 .result-big{font-family:var(--f-display);font-size:56px;font-weight:800;line-height:1}
+.coach{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:14px}
+.coach.warn{background:var(--bad-soft)}
+.coach .btn{flex:none;min-height:38px;padding:6px 12px;font-size:14px}
+a.card{display:flex}
