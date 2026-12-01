@@ -33,7 +33,7 @@ a little sweeter|甜一點`}],
 rp:{who:"咖啡店店員", sc:"你走進一家咖啡店，排到你了。", t:`Hi! What can I get for you today?|點一杯中杯拿鐵|Can I get a medium latte, please?|medium,latte
 Sure. Hot or iced?|說要冰的|Iced, please.|iced/ice/cold
 For here or to go?|說要外帶|To go, please.|go
-Can I get a name for the order?|說你的名字|It's Willy.|it/name/my/willy
+Can I get a name for the order?|說你的名字|It's {name}.|it/name/my/{name}
 That'll be four fifty. Cash or card?|說刷卡，並問可不可以用手機付款|Card, please. Can I pay with my phone?|card,phone/apple/pay`}},
 {id:3,
 dr:[{f:"I'll have the ___, please.", z:"我要點___。", s:`steak, medium rare|三分熟牛排
@@ -132,7 +132,7 @@ Please put it on the scale. Window or aisle?|說要靠走道|Aisle, please.|aisl
 Here's your boarding pass. Your gate is B12.|問幾點開始登機|What time does boarding start?|time,boarding/board
 Boarding starts at 9:40. Have a nice flight!|說謝謝|Thank you!|thank/thanks`}},
 {id:9,
-dr:[{f:"I have a reservation under ___.", z:"我用___的名字訂了房。", s:`Willy Jhong|Willy Jhong
+dr:[{f:"I have a reservation under ___.", z:"我用___的名字訂了房。", s:`{fullname}|{fullname}
 the name Chen|陳這個姓
 my company's name|我公司的名字
 two names|兩個名字
@@ -177,8 +177,8 @@ next Monday|下星期一`}],
 rp:{who:"餐廳接電話的人", sc:"你打電話到餐廳訂位。", t:`Good afternoon, Bella Pasta. How can I help you?|說你打來訂位|Hi, I'm calling to book a table.|book/reserve/reservation,table
 Sure. For what day and time?|說星期六晚上七點|This Saturday at seven, please.|saturday,seven/7
 And how many people?|說四個人|Four people.|four/4
-Can I have your name and phone number?|說你的名字，並請他再說一次確認|It's Willy. Could you repeat that to check?|willy/name
-Of course. A table for four, Saturday at seven, under Willy.|說謝謝，到時候見|Great, thanks. See you then!|thank/thanks/see`}},
+Can I have your name and phone number?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name
+Of course. A table for four, Saturday at seven, under {name}.|說謝謝，到時候見|Great, thanks. See you then!|thank/thanks/see`}},
 {id:12,
 dr:[{f:"I have ___.", z:"我___。", s:`a headache|頭痛
 a sore throat|喉嚨痛

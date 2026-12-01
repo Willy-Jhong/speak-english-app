@@ -12,20 +12,96 @@ function h(tag, props, ...kids) {
   for (const c of kids.flat(9)) { if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(String(c))); }
   return el;
 }
+/* replace an element's children; like h(), it skips null/false and flattens arrays (the native call would print "null") */
+const fill = (el, ...kids) => { el.replaceChildren(...kids.flat(Infinity).filter(c => c != null && c !== false)); return el; };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const pad = n => String(n).padStart(2, "0");
+const mmss = s => { s = Math.max(0, Math.round(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
 function today(off = 0) { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
 function addDays(ds, n) { const [y, m, d] = ds.split("-").map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate()); }
 function rich(str) { const out = []; str.split(/(\[[^\]]+\])/).forEach(p => { if (!p) return; out.push(p[0] === "[" ? h("span", { class: "hl" }, p.slice(1, -1)) : p); }); return out; }
 const plain = s => s.replace(/[\[\]]/g, "");
 function toast(msg) { const t = h("div", { class: "toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 2600); }
 const LV = { "Pre-A1": "入門", A1: "初級", "A1+": "初級進階", A2: "基礎", "A2+": "基礎進階", B1: "中級", "B1+": "中級進階", B2: "中高級", "B2+": "中高級進階", C1: "高級" };
+const BRAND = { en: "Speak", zh: "英文口說", line: "每天一部真人影片，開口說英文" };
+
+/* ========== icons (24px grid, drawn for this app) ========== */
+const NS = "http://www.w3.org/2000/svg";
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  map: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/>',
+  book: '<path d="M12 6.6C10.4 5.4 8.2 4.8 5 4.8a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1c-3.2 0-5.4.6-7 1.800z"/><path d="M12 6.6v13"/>',
+  film: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 4v16M16.500 4v16M3 9h4.500M3 15h4.500M16.500 9H21M16.500 15H21"/>',
+  chart: '<path d="M3 20.500h18"/><path d="M6.500 16.500v-5M12 16.500v-11M17.500 16.500v-8"/>',
+  sliders: '<path d="M4 7.500h8M17.500 7.500H20M4 16.500h2.500M12 16.500h8"/><circle cx="14.700" cy="7.500" r="2.500"/><circle cx="9.300" cy="16.500" r="2.500"/>',
+  play: '<path class="f" d="M8 5.200v13.600a.6.6 0 0 0 .900.500l11-6.800a.6.6 0 0 0 0-1L8.900 4.700a.6.6 0 0 0-.900.500z"/>',
+  clip: '<rect x="3" y="5" width="18" height="14" rx="3"/><path class="f" d="M10.200 9.100v5.800l5-2.900z"/>',
+  speaker: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18 6.700a7.500 7.500 0 0 1 0 10.600"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0"/><path d="M12 18v3"/>',
+  stop: '<rect class="f" x="6.500" y="6.500" width="11" height="11" rx="2.500"/>',
+  keyboard: '<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M13.500 10h.01M17 10h.01M7.500 14h9"/>',
+  check: '<path d="M5 12.500 9.500 17 19 7.500"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  arrow: '<path d="M4 12h16"/><path d="M13.500 5.500 20 12l-6.500 6.500"/>',
+  lock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+  flame: '<path d="M12 21a6 6 0 0 0 6-6c0-3.600-2.700-5.400-3.600-8.600-.200-.700-.300-1.500-.300-2.400C11.500 5.200 10 7.400 10 10c0 .700.100 1.300.300 1.900-1.400-.400-2.300-1.500-2.600-2.900C6.600 10.600 6 12.400 6 15a6 6 0 0 0 6 6z"/>',
+  alert: '<path d="M12 4 2.800 19.500h18.400z"/><path d="M12 10v4.500M12 17.200h.01"/>',
+  bookmark: '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="f" cx="12" cy="12" r="1.400"/>',
+  star: '<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.600-5.900"/><path d="M20 4v4.500h-4.500"/>',
+  ear: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.500" height="6.500" rx="1.800"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="1.800"/>',
+  bulb: '<path d="M9.500 18.500h5M10.500 21.500h3"/><path d="M12 3a6 6 0 0 0-3.600 10.800c.600.500 1 1.200 1 2V16h5.200v-.200c0-.800.400-1.500 1-2A6 6 0 0 0 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
+  phone: '<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>',
+  trash: '<path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 8h.01"/>',
+  calendar: '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+  bolt: '<path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/>',
+  chat: '<path d="M4 5h16a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1h-8l-4.500 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+  layers: '<path d="M12 3.500 3 8.500l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  pattern: '<path d="M4 6.500h16M4 12h3M17.500 12H20M4 17.500h11"/><rect x="9.500" y="9.800" width="5.500" height="4.400" rx="1.200"/>',
+  quote: '<path d="M10 7.500C6.800 8.600 5 10.800 5 14v3h4.800v-4.600H7.400c.200-1.400 1.100-2.400 2.600-3.100z"/><path d="M19 7.500c-3.200 1.100-5 3.300-5 6.500v3h4.800v-4.600h-2.400c.200-1.400 1.100-2.400 2.600-3.100z"/>',
+  aa: '<path d="M3 18 7.500 6 12 18"/><path d="M4.700 14h5.600"/><circle cx="17.500" cy="14.700" r="3.200"/><path d="M20.700 11.500V18"/>',
+  repeat: '<path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19"/><path d="M16 3l3 3-3 3"/><path d="M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5"/><path d="M8 21l-3-3 3-3"/>',
+  wave: '<path d="M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3"/>',
+  clipboard: '<rect x="5" y="4.500" width="14" height="16.500" rx="2.500"/><path d="M9 4.500V3h6v1.500"/><path d="M8.500 13l2.500 2.500 4.500-5"/>',
+  users: '<circle cx="9" cy="8" r="3.300"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3.300 3.300 0 0 1 0 6"/><path d="M18 14.500a6 6 0 0 1 3 5.500"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>',
+  moon: '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>',
+  school: '<path d="M2.500 9.500 12 5l9.500 4.500L12 14z"/><path d="M6.500 11.500V16c1.500 1.500 3.500 2.200 5.500 2.200s4-.700 5.500-2.200v-4.500"/><path d="M21.500 9.500V15"/>',
+  food: '<path d="M6 3v6a2.500 2.500 0 0 0 5 0V3"/><path d="M8.500 3v18"/><path d="M17.500 3C15.800 4.500 15 7 15 10.500V13h2.500z"/><path d="M17.500 13v8"/>',
+  health: '<path d="M12 20.500S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11.500-8.500 11.500z"/><path d="M7 12h2.500l1.500-3 2 5 1.500-2H17"/>',
+  sofa: '<path d="M5 11V8.500A2.500 2.500 0 0 1 7.500 6h9A2.500 2.500 0 0 1 19 8.500V11"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 18v2M18 18v2"/>',
+  travel: '<rect x="4" y="8" width="16" height="12.500" rx="2.500"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8"/><path d="M9 12v4.500M15 12v4.500"/>',
+  sport: '<circle cx="12" cy="12" r="9"/><path d="M3.500 9.500c5 1 12 1 17 0M3.500 14.500c5-1 12-1 17 0"/><path d="M12 3c-2.500 3-2.500 15 0 18"/>',
+  bag: '<path d="M5 8h14l-1 12.500H6z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/>',
+  work: '<rect x="3" y="7.500" width="18" height="12.500" rx="2.500"/><path d="M9 7.500V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500v2"/><path d="M3 13h18"/>',
+  ticket: '<path d="M3 8.500A1.500 1.500 0 0 1 4.500 7h15A1.500 1.500 0 0 1 21 8.500V10a2 2 0 0 0 0 4v1.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 15.500V14a2 2 0 0 0 0-4z"/><path d="M14.500 7.500v1.500M14.500 11.200v1.600M14.500 15v1.500"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>',
+  news: '<rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h3v9a2 2 0 0 1-2 2H6"/><path d="M6.500 9h8M6.500 12.500h8M6.500 16h5"/>',
+  share: '<path d="M12 15V3.500"/><path d="M8 7l4-3.500L16 7"/><path d="M7 11H5.500a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H17"/>',
+  dots: '<circle class="f" cx="12" cy="5" r="1.600"/><circle class="f" cx="12" cy="12" r="1.600"/><circle class="f" cx="12" cy="19" r="1.600"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>'
+};
+function ic(name, size = 20) {
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", size); s.setAttribute("height", size); s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
+  s.innerHTML = ICONS[name] || ICONS.info; return s;
+}
+function svgEl(tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; }
+const bubIc = (name, kind) => h("span", { class: "bub-ic" + (kind ? " " + kind : "") }, ic(name, 20));
+const note = (text, icon = "info") => h("div", { class: "notice" }, ic(icon, 18), h("div", null, text));
 
 /* ========== state ========== */
 const KEY = "speakapp.v2";
-const DEF = () => ({ v: 3, stage: 1, done: {}, words: {}, mins: {}, prog: {}, log: {}, vt: [], vhist: {}, skill: { vocab: [0, 0], grammar: [0, 0], phrase: [0, 0], listen: [0, 0], speak: [0, 0] }, settings: { rate: 1 }, updated: 0 });
+const DEF = () => ({ v: 3, stage: 1, done: {}, words: {}, mins: {}, prog: {}, log: {}, vt: [], vhist: {}, skill: { vocab: [0, 0], grammar: [0, 0], phrase: [0, 0], listen: [0, 0], speak: [0, 0] }, settings: { rate: 1, theme: "auto" }, updated: 0 });
 let S = DEF();
 try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(DEF(), JSON.parse(raw)); S.skill = Object.assign(DEF().skill, S.skill); S.settings = Object.assign(DEF().settings, S.settings); for (const k in S.prog) S.prog[k] = S.prog[k].filter(x => x !== "pho"); } } catch (e) { }
 function save() { S.updated = Date.now(); S.vhist[today()] = vocabStats().known; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
@@ -41,41 +117,78 @@ function rec(k, ok) { S.skill[k][0] += ok ? 1 : 0; S.skill[k][1]++; }
 function recSpeak(v) { S.skill.speak[0] += v; S.skill.speak[1]++; }
 function pct(k) { const s = S.skill[k]; return s[1] ? Math.round(k === "speak" ? s[0] / s[1] : 100 * s[0] / s[1]) : null; }
 let studying = false;
+/* lessons say "{name}" where the learner introduces themselves; it is filled with the name they gave (Alex Chen until they do) */
+const NAME_RE = /^[A-Za-z][A-Za-z' -]{0,23}$/;
+const fullName = () => S.settings.name || "Alex Chen", firstName = () => fullName().split(" ")[0];
+const personal = str => str.replace(/\{fullname\}/g, fullName()).replace(/\{name\}/g, firstName());
+function setName(v) {
+  v = (v || "").trim().replace(/\s+/g, " ");
+  if (!v) { delete S.settings.name; save(); return true; }
+  if (!NAME_RE.test(v)) return false;
+  S.settings.name = v.replace(/(^|[ '-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); save(); return true;
+}
 setInterval(() => { if (studying && document.visibilityState === "visible") { const k = today(); S.mins[k] = (S.mins[k] || 0) + .25; save(); } }, 15000);
 function streak() { let n = 0, d = today(); if (!(S.mins[d] >= 5)) d = addDays(d, -1); while (S.mins[d] >= 5) { n++; d = addDays(d, -1); } return n; }
+/* theme: auto follows the phone, or the learner picks light / dark */
+function applyTheme() {
+  const t = S.settings.theme, root = document.documentElement;
+  if (t === "light" || t === "dark") root.dataset.theme = t; else delete root.dataset.theme;
+  const dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", dark ? "#0A0F18" : "#F2F4F7"));
+}
 
 /* ========== speech out ========== */
 const Speech = {
   voices: [],
   init() { if ("speechSynthesis" in window) { const l = () => this.voices = speechSynthesis.getVoices(); l(); speechSynthesis.onvoiceschanged = l; } },
+  /* o.onword(i) is called as each word starts, so a line can light up like a subtitle */
   say(text, o = {}) {
     return new Promise(res => {
       if (!("speechSynthesis" in window)) return res();
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(plain(text)); u.lang = "en-US"; u.rate = clamp((o.rate || 1) * S.settings.rate * .95, .5, 1.5);
+      const clean = plain(text), u = new SpeechSynthesisUtterance(clean); u.lang = "en-US"; u.rate = clamp((o.rate || 1) * S.settings.rate * .95, .5, 1.5);
       const prefer = this.voices.filter(v => v.lang === "en-US"); u.voice = prefer.find(v => /Samantha|Google US|Aria|Jenny|Natural/i.test(v.name)) || prefer[0] || null;
-      let done = false; const fin = () => { if (!done) { done = true; res(); } }; u.onend = fin; u.onerror = fin;
+      let done = false, timer = null; const fin = () => { if (!done) { done = true; clearInterval(timer); o.onend && o.onend(); res(); } };
+      if (o.onword) {
+        const starts = []; clean.replace(/\S+/g, (m, off) => { starts.push(off); return m; });
+        let exact = false, k = 0;
+        u.onboundary = e => { if (e.name && e.name !== "word") return; exact = true; clearInterval(timer); let i = 0; while (i < starts.length - 1 && starts[i + 1] <= e.charIndex) i++; o.onword(i); };
+        /* some voices send no word events: estimate the pace instead */
+        u.onstart = () => { o.onword(0); k = 1; timer = setInterval(() => { if (exact || k >= starts.length) return clearInterval(timer); o.onword(k++); }, 60000 / (170 * u.rate)); };
+      }
+      u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u); setTimeout(fin, 2000 + text.length * 150);
     });
   },
   stop() { try { speechSynthesis.cancel(); } catch (e) { } }
 };
-const sayBtn = (text, o, label = "🔊") => h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => Speech.say(text, o) }, label);
+const sayBtn = (text, o) => h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => Speech.say(text, o) }, ic("speaker", 20));
+const slowBtn = text => h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => Speech.say(text, { rate: .7 }) }, "0.7×");
+/* a sentence whose words light up while the model voice reads it, like a subtitle */
+function kLine(en) {
+  const spans = plain(en).split(/\s+/).map(w => h("span", { class: "kw" }, w));
+  const el = h("div", { class: "kline" }, spans.flatMap(s => [s, " "]));
+  const clear = () => spans.forEach(s => s.classList.remove("on"));
+  el.play = rate => { clear(); return Speech.say(en, { rate, onword: i => spans.forEach((s, k) => s.classList.toggle("on", k <= i)), onend: () => setTimeout(clear, 450) }); };
+  return el;
+}
+const kBtns = line => [h("button", { class: "icon-btn", type: "button", "aria-label": "播放示範", onclick: () => line.play(1) }, ic("speaker", 20)), h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => line.play(.7) }, "0.7×")];
 
 /* ========== speech in ========== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function recorder(onResult, opts = {}) {
+  const label = opts.label || "開始說";
   const live = h("div", { class: "live", "aria-live": "polite" });
-  const input = h("input", { type: "text", placeholder: "或打字輸入你說的英文" });
+  const input = h("input", { type: "text", placeholder: "打字輸入你說的英文", enterkeyhint: "send", autocapitalize: "off", autocomplete: "off", "aria-label": "打字輸入你說的英文" });
   const send = h("button", { class: "btn", type: "button", onclick: () => { const t = input.value.trim(); if (t) { onResult(t); input.value = ""; } } }, "送出");
   input.addEventListener("keydown", e => { if (e.key === "Enter") send.click(); });
-  const typeRow = h("div", { class: "row", style: "flex-wrap:nowrap" }, input, send);
-  const box = h("div", { class: "col", style: "gap:6px" });
+  const typeRow = h("div", { class: "typerow" }, input, send);
+  const box = h("div", { class: "rec" });
   if (SR) {
-    let r = null;
-    const btn = h("button", { class: "btn", type: "button" }, "🎤 " + (opts.label || "開始說"));
-    const idle = () => { btn.className = "btn"; btn.textContent = "🎤 " + (opts.label || "開始說"); r = null; };
-    btn.onclick = () => {
+    let r = null, t0 = 0, tick = null;
+    const cap = h("div", { class: "rec-cap" }, label), mic = h("button", { class: "mic", type: "button", "aria-label": label }, ic("mic", 24));
+    const idle = () => { clearInterval(tick); mic.classList.remove("on"); fill(mic, ic("mic", 24)); cap.className = "rec-cap"; cap.textContent = label; r = null; };
+    mic.onclick = () => {
       if (r) { r.stop(); return; }
       Speech.stop();
       r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
@@ -83,12 +196,15 @@ function recorder(onResult, opts = {}) {
       r.onresult = e => { let interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript + " "; else interim += e.results[i][0].transcript; } live.textContent = (final + interim).trim(); };
       r.onerror = e => { live.textContent = e.error === "not-allowed" ? "麥克風沒有被允許。請到瀏覽器設定允許麥克風，或改用打字。" : e.error === "no-speech" ? "沒聽到聲音，再試一次。" : "語音辨識失敗，再試一次或改用打字。"; };
       r.onend = () => { idle(); const t = final.trim(); if (t) { live.textContent = "你說：" + t; onResult(t); } };
-      try { r.start(); btn.className = "btn rec"; btn.textContent = "■ 說完了"; live.textContent = "聆聽中…請說英文"; } catch (e) { idle(); }
+      try {
+        r.start(); t0 = Date.now(); mic.classList.add("on"); fill(mic, ic("stop", 22)); cap.className = "rec-cap on";
+        const paintT = () => cap.textContent = "REC " + mmss((Date.now() - t0) / 1000); paintT(); tick = setInterval(paintT, 500);
+        live.textContent = "聆聽中，請說英文。說完再按一次。";
+      } catch (e) { idle(); }
     };
-    box.append(h("div", { class: "row" }, btn, h("button", { class: "btn", type: "button", onclick: () => typeRow.hidden = !typeRow.hidden }, "⌨")));
+    box.append(h("div", { class: "rec-row" }, mic, h("div", { class: "rec-meta" }, cap, live), h("button", { class: "icon-btn", type: "button", "aria-label": "改用打字", onclick: () => { typeRow.hidden = !typeRow.hidden; if (!typeRow.hidden) input.focus(); } }, ic("keyboard", 20))), typeRow);
     typeRow.hidden = true;
-  }
-  box.append(typeRow, live);
+  } else box.append(h("div", { class: "rec-cap" }, label), typeRow, live);
   return box;
 }
 const CONTR = { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "isn't": "is not", "aren't": "are not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "i'll": "i will", "i'd": "i would", "i've": "i have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is" };
@@ -104,22 +220,37 @@ function scoreSpeech(target, heard) {
 function scoreView(target, heard) {
   const r = scoreSpeech(target, heard), lab = r.score >= 85 ? ["good", "很棒！"] : r.score >= 60 ? ["", "不錯，再一次會更好"] : ["bad", "先聽示範再說一次"];
   recSpeak(r.score); dayLog().sp++; save();
-  return h("div", { class: "scorebox col", style: "gap:4px" }, h("div", { class: "row" }, h("span", { class: "pill " + lab[0] }, r.score + " 分"), h("span", { class: "small muted" }, lab[1])),
+  return h("div", { class: "scorebox" }, h("div", { class: "row" }, h("span", { class: "score " + lab[0] }, r.score, h("small", null, "分")), h("span", { class: "small muted" }, lab[1])),
     h("div", null, r.T.map((w, k) => [h("span", { class: r.hit[k] ? "w-ok" : "w-miss" }, w), " "])));
 }
 
 /* ========== data ========== */
-const APP_VER = 8;
+const APP_VER = 9;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
   const meta = INDEX.stages.find(s => s.id === id); if (!meta || !meta.file) return null;
   if (!BATCH[meta.file]) BATCH[meta.file] = await (await fetch("data/" + meta.file + "?a=" + (INDEX.app || 0), { cache: "no-cache" })).json();
-  return BATCH[meta.file].find(s => s.id === id);
+  const raw = BATCH[meta.file].find(s => s.id === id);
+  return raw ? JSON.parse(personal(JSON.stringify(raw))) : null;
 }
 const released = () => INDEX.stages.filter(s => s.file).length;
+const lessonNo = id => "LESSON " + String(id).padStart(3, "0");
+const ACC = { US: "美式", UK: "英式", AU: "澳洲", NZ: "紐西蘭", CA: "加拿大", IE: "愛爾蘭", SC: "蘇格蘭", IN: "印度", MIX: "多種口音" };
+const CAT = { movie: "電影", tv: "影集", talk: "訪談", street: "街訪", accent: "口音課", lesson: "真人教學", vlog: "生活紀錄" };
+const LVL = { A1: "入門・初級", A2: "基礎", B1: "中級", B2: "中高級", C1: "高級" };
+const accPill = a => a ? h("span", { class: "pill" }, h("span", { class: "mono" }, a === "MIX" ? "MIX" : a), ACC[a] || "") : null;
 
-/* ========== YouTube ========== */
+/* ========== video stills & player ========== */
+/* a still from the video: try the wide HD frame first, fall back to the small one, vanish if neither loads */
+function thumb(yt, big) {
+  const img = h("img", { alt: "", loading: "lazy", decoding: "async" }), small = `https://i.ytimg.com/vi/${yt}/mqdefault.jpg`;
+  img.onerror = () => { if (img.dataset.fb) { img.remove(); return; } img.dataset.fb = 1; img.src = small; };
+  if (big) img.onload = () => { if (!img.dataset.fb && img.naturalWidth < 200) { img.dataset.fb = 1; img.src = small; } };
+  img.src = big ? `https://i.ytimg.com/vi/${yt}/hq720.jpg` : small;
+  return img;
+}
+const still = (yt, tag) => h("div", { class: "lthumb" }, yt ? thumb(yt) : null, tag ? h("span", { class: "n" }, tag) : null);
 let ytReady = null;
 function loadYT() {
   if (ytReady) return ytReady;
@@ -129,14 +260,19 @@ function loadYT() {
 function clipPlayer(clips, onWatched, need = 3) {
   const holder = h("div", { id: "yt-" + Math.random().toString(36).slice(2) });
   const frame = h("div", { class: "video" }, holder);
-  const info = h("div", { class: "col", style: "gap:6px" });
+  const info = h("div", { class: "col", style: "gap:8px" });
   const list = h("div", { class: "cliplist", hidden: clips.length < 2 || null });
   let player = null, cur = 0; const watched = new Set();
-  const rates = h("div", { class: "row" }, ...[.75, 1].map(r => h("button", { class: "btn", type: "button", onclick: () => player && player.setPlaybackRate(r) }, r === 1 ? "正常速度" : "慢速 0.75x")),
-    h("button", { class: "btn", type: "button", onclick: () => { if (player) { player.seekTo(clips[cur].start || 0, true); player.playVideo(); } } }, "↺ 重看片段"));
-  const paintList = () => list.replaceChildren(...clips.map((c, i) => h("button", { class: "clipitem" + (i === cur ? " on" : ""), type: "button", onclick: () => select(i) },
-    h("img", { src: `https://i.ytimg.com/vi/${c.yt}/mqdefault.jpg`, alt: "", loading: "lazy" }), h("div", { style: "min-width:0" }, h("div", { class: "t" }, `${i + 1}. ${c.title}`), h("div", { class: "c" }, c.ch)), h("span", null, watched.has(i) ? "✅" : "▶"))));
-  const paintInfo = () => { const c = clips[cur]; info.replaceChildren(h("div", { class: "row", style: "gap:6px" }, h("span", { class: "eyebrow" }, `片段 ${cur + 1} / ${clips.length}・${c.ch}`), c.acc ? h("span", { class: "pill lv" }, ACC[c.acc] || c.acc) : null), h("div", { style: "font-weight:700" }, c.title), c.focus ? h("div", { class: "notice" }, "👂 看點：" + c.focus) : null, h("div", { class: "small muted" }, "字幕會自動開啟英文。看第一次先享受劇情，第二次專心聽關鍵句，第三次用慢速跟著說。")); };
+  const rateBtns = [[.75, "慢速 0.75×"], [1, "正常 1×"]].map(([r, t]) => h("button", { type: "button", class: r === 1 ? "on" : "", onclick: e => { if (player && player.setPlaybackRate) player.setPlaybackRate(r); rateBtns.forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, t));
+  const ctl = h("div", { class: "row", style: "justify-content:space-between" }, h("div", { class: "seg-ctl", role: "group", "aria-label": "播放速度" }, rateBtns),
+    h("button", { class: "btn sm", type: "button", onclick: () => { if (player && player.seekTo) { player.seekTo(clips[cur].start || 0, true); player.playVideo(); } } }, ic("refresh", 16), "重看片段"));
+  const paintList = () => fill(list, ...clips.map((c, i) => h("button", { class: "clipitem" + (i === cur ? " on" : ""), type: "button", onclick: () => select(i) },
+    still(c.yt, c.end ? mmss(c.end - (c.start || 0)) : null), h("div", { style: "min-width:0" }, h("div", { class: "t" }, c.title), h("div", { class: "c" }, c.ch)), h("span", { class: "state" + (watched.has(i) ? " done" : "") }, ic(watched.has(i) ? "check" : "play", 16)))));
+  const paintInfo = () => {
+    const c = clips[cur];
+    fill(info, h("div", { class: "row", style: "gap:8px" }, h("span", { class: "eyebrow" }, (clips.length > 1 ? `CLIP ${cur + 1}/${clips.length} · ` : "") + c.ch), accPill(c.acc)), h("div", { class: "ptitle" }, c.title),
+      c.focus ? h("div", { class: "focus-note" }, ic("ear", 18), h("div", null, h("strong", null, "看點　"), c.focus)) : null);
+  };
   function select(i) {
     cur = i; paintList(); paintInfo(); const c = clips[i];
     if (player && player.loadVideoById) player.loadVideoById({ videoId: c.yt, startSeconds: c.start || 0, endSeconds: c.end || undefined });
@@ -148,119 +284,203 @@ function clipPlayer(clips, onWatched, need = 3) {
       playerVars: { start: c.start || 0, end: c.end || undefined, cc_load_policy: 1, cc_lang_pref: "en", hl: "zh-TW", playsinline: 1, rel: 0, modestbranding: 1 },
       events: { onStateChange: e => { if (e.data === 0 || e.data === 1) { if (e.data === 0) { watched.add(cur); paintList(); if (watched.size >= Math.min(need, clips.length)) onWatched(); } studying = true; } } }
     });
-  }).catch(() => frame.replaceChildren(h("div", { class: "notice" }, "影片載入失敗，請確認網路連線。")));
+  }).catch(() => fill(frame, note("影片載入失敗，請確認網路連線。", "alert")));
   paintList(); paintInfo();
-  const root = h("div", { class: "col" }, frame, rates, info, list);
+  const root = h("div", { class: "col", style: "gap:12px" }, frame, ctl, info, list);
   root.stop = () => { try { player && player.pauseVideo(); } catch (e) { } };
   return root;
 }
 
 /* ========== router ========== */
-const TABS = [["home", "🏠", "今日"], ["map", "🗺", "課程"], ["words", "📚", "單字"], ["lib", "🎬", "影片庫"], ["report", "📈", "紀錄"], ["me", "⚙️", "我的"]];
+const TABS = [["home", "home", "今日"], ["map", "map", "課程"], ["words", "book", "單字"], ["lib", "film", "影片庫"], ["report", "chart", "紀錄"]];
 let leave = [];
+const firstRun = () => !S.ob && !S.placed && S.stage === 1 && !Object.keys(S.done).length && !Object.keys(S.prog).length && !Object.keys(S.words).length;
+function paintChrome() {
+  const n = streak(), el = $("#streak"); if (!el) return;
+  el.className = "chip" + (n ? " hot" : ""); fill(el, ic("flame", 16), String(n)); el.setAttribute("aria-label", `連續學習 ${n} 天`);
+}
 function route() {
   leave.forEach(f => { try { f(); } catch (e) { } }); leave = []; Speech.stop(); studying = false;
-  const v = (location.hash || "#home").slice(1), app = $("#app"); app.replaceChildren();
+  let v = (location.hash || "#home").slice(1); const app = $("#app"); app.replaceChildren();
+  if (v === "home" && firstRun()) v = "welcome";
   const m = v.match(/^stage-(\d+)$/);
-  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home" }[v] || v);
-  $("#nav").replaceChildren(...TABS.map(([k, ic, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, h("span", { class: "ic" }, ic), t)));
+  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "" }[v] ?? v);
+  document.body.classList.toggle("focus", !!m || v === "placement" || v === "welcome");
+  fill($("#nav"), ...TABS.map(([k, icn, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, ic(icn, 22), h("span", null, t))));
+  paintChrome();
   if (m) return lessonView(app, +m[1]);
-  ({ home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, placement: placementView }[v] || homeView)(app);
+  ({ home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
+const secH = (title, href, label) => h("div", { class: "sec-h" }, h("h2", null, title), href ? h("a", { class: "small muted", href, style: "font-weight:700;text-decoration:none" }, label) : null);
+const backLink = (href, label) => h("a", { class: "back", href }, ic("left", 16), label);
+
+/* ========== welcome (first run) ========== */
+/* the mark: your speech bubble (signal orange, squared corner like the chat bubbles) holding a play triangle, over two subtitle lines */
+function brandMark() {
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 64 64"); s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<rect width="64" height="64" rx="15" fill="#0D1420"/><path d="M17.5 13h29a6.5 6.5 0 0 1 6.5 6.5v18a1.5 1.5 0 0 1-1.5 1.5h-34a6.5 6.5 0 0 1-6.5-6.5v-13a6.5 6.5 0 0 1 6.5-6.5z" fill="#FF6A1F"/><path d="M27.5 19.8v12.400l11-6.200z" fill="#0D1420"/><rect x="11" y="45" width="27" height="5.500" rx="2.750" fill="#F4F6F9"/><rect x="42" y="45" width="11" height="5.500" rx="2.750" fill="#FFD84A"/>';
+  return s;
+}
+/* a field for the learner's English name; onChange fires with every valid edit */
+function nameField(onChange) {
+  const input = h("input", { type: "text", placeholder: "例如 Alex", maxlength: 24, autocapitalize: "words", autocomplete: "given-name", spellcheck: "false", "aria-label": "你的英文名字", value: S.settings.name || "" });
+  const msg = h("div", { class: "small muted" }, "自我介紹和訂位的句子會用你的名字，之後可以改。");
+  input.oninput = () => { const good = setName(input.value); input.classList.toggle("bad", !good); msg.textContent = good ? "自我介紹和訂位的句子會用你的名字，之後可以改。" : "請用英文字母，例如 Alex 或 Mei Lin。"; if (good && onChange) onChange(); };
+  return { input, msg };
+}
+function welcomeView(app) {
+  const go = hash => { S.ob = 1; S.settings.nameAsked = 1; save(); if (location.hash === "#" + hash) route(); else location.hash = hash; };
+  const feat = (icn, t, s) => h("div", { class: "feat" }, bubIc(icn), h("div", null, h("div", { class: "li-t" }, t), h("div", { class: "li-s" }, s)));
+  const m = INDEX.stages[0] || {}, en = h("div", { class: "sub-en" }), zh = h("div", { class: "sub-zh" });
+  const paintSub = () => { if (m.k) { en.textContent = personal(m.k[0]); zh.textContent = personal(m.k[1]); } };
+  const nf = nameField(paintSub); paintSub();
+  app.append(h("div", { class: "welcome view" },
+    h("div", { class: "col", style: "gap:16px" },
+      h("div", { class: "brand" }, brandMark(), h("b", null, BRAND.en), BRAND.zh),
+      h("div", { class: "frame solo" }, m.v ? thumb(m.v, true) : null,
+        h("div", { class: "frame-top" }, h("span", { class: "tag mono" }, "LESSON 001"), m.vd ? h("span", { class: "tag mono" }, ic("play", 11), mmss(m.vd)) : null),
+        m.k ? h("div", { class: "subs" }, en, zh) : null),
+      h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, `${INDEX.stages.length} LESSONS · A1 TO C1`), h("h1", null, "每天一部真人影片，", h("br"), "把英文說出口")),
+      h("label", { class: "col", style: "gap:6px" }, h("span", { class: "li-t" }, "你的英文名字"), nf.input, nf.msg),
+      h("div", { class: "col", style: "gap:12px" },
+        feat("clip", "只有真人，沒有動畫", "電影、影集和街頭訪問的真實對話。"),
+        feat("mic", "每課都要開口", "說完馬上看到哪個字沒說清楚。"),
+        feat("layers", "學過的字不會忘", "答錯的字自動排回複習。"))),
+    h("div", { class: "col" },
+      h("button", { class: "btn primary big", type: "button", onclick: () => go("placement") }, "先測我的程度", h("span", { class: "mono", style: "opacity:.7" }, "5 MIN")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => go("home") }, "直接從第 1 課開始"))));
+}
 
 /* ========== coach: what needs attention ========== */
 function coach() {
   const out = [], t = today(), due = dueWords().length, weak = weakWords(), mins = Math.floor(S.mins[t] || 0);
   const open = Object.keys(S.prog).map(Number).filter(id => S.prog[id].length && (!S.done[id] || S.prog[id].length < (S.done[id].of || 0))).sort((a, b) => a - b);
-  if (due) out.push(["warn", `有 ${due} 個單字到了複習時間，不複習就會開始忘記。先花 ${Math.max(3, Math.ceil(due / 4))} 分鐘複習。`, "#review", "去複習"]);
-  if (weak.length) out.push(["warn", `你有 ${weak.length} 個常錯的單字：${weak.slice(0, 4).map(k => S.words[k].w).join("、")}${weak.length > 4 ? "…" : ""}。這些需要再多花一點時間。`, "#weak", "加強練習"]);
-  open.slice(0, 2).forEach(id => { const st = INDEX.stages[id - 1]; out.push(["warn", S.done[id] ? `第 ${id} 課「${st.t}」有跳過的步驟還沒補（完成 ${S.prog[id].length}/${S.done[id].of} 步）。` : `第 ${id} 課「${st.t}」還沒上完（已完成 ${S.prog[id].length} 步）。`, "#stage-" + id, "去補完"]); });
+  if (due) out.push(["warn", "clock", `${due} 個單字到了複習時間`, `不複習就會開始忘記。先花 ${Math.max(3, Math.ceil(due / 4))} 分鐘複習。`, "#review", "去複習"]);
+  if (weak.length) out.push(["warn", "alert", `${weak.length} 個單字常常答錯`, `${weak.slice(0, 4).map(k => S.words[k].w).join("、")}${weak.length > 4 ? "…" : ""}。這些需要再多花一點時間。`, "#weak", "加強"]);
+  open.slice(0, 2).forEach(id => { const st = INDEX.stages[id - 1]; out.push(["warn", "bookmark", `第 ${id} 課「${st.t}」`, S.done[id] ? `有跳過的步驟還沒補（完成 ${S.prog[id].length}/${S.done[id].of} 步）。` : `還沒上完，已完成 ${S.prog[id].length} 步。`, "#stage-" + id, "去補完"]); });
   const hasHistory = Object.keys(S.mins).some(d => d < t && S.mins[d] >= 5);
-  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "昨天沒有學習。今天把進度補回來，連續天數才不會中斷。", null]);
+  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "calendar", "昨天沒有學習", "今天把進度補回來，連續天數才不會中斷。", null]);
   const skills = [["vocab", "單字"], ["listen", "聽力"], ["grammar", "文法"], ["phrase", "片語"]].map(([k, n]) => [n, pct(k), S.skill[k][1]]).filter(x => x[2] >= 10 && x[1] < 70).sort((a, b) => a[1] - b[1]);
-  if (skills.length) out.push(["info", `${skills[0][0]}正確率只有 ${skills[0][1]}%，是目前最弱的一項。做題目時放慢，答錯的題目看完說明再往下。`, null]);
-  const sp = S.skill.speak; if (sp[1] >= 8 && sp[0] / sp[1] < 65) out.push(["info", `跟讀平均 ${Math.round(sp[0] / sp[1])} 分。先按 🐢 慢速聽，再一句一句跟著說。`, null]);
+  if (skills.length) out.push(["", "target", `${skills[0][0]}正確率 ${skills[0][1]}%，目前最弱`, "做題目時放慢，答錯的題目看完說明再往下。", null]);
+  const sp = S.skill.speak; if (sp[1] >= 8 && sp[0] / sp[1] < 65) out.push(["", "mic", `跟讀平均 ${Math.round(sp[0] / sp[1])} 分`, "先按 0.7× 慢速聽，再一句一句跟著說。", null]);
   const lastVt = S.vt[S.vt.length - 1];
-  if (Object.keys(S.done).length >= 3 && (!lastVt || lastVt.d <= addDays(t, -30))) out.push(["info", lastVt ? "距離上次單字量測驗已經一個月，再測一次看看進步多少。" : "做一次單字量測驗（約 8 分鐘），了解你大約認識多少英文單字。", "#vtest", "去測驗"]);
-  if (mins > 0 && mins < 60) out.push(["info", `今天已學 ${mins} 分鐘，離 1 小時還差 ${60 - mins} 分鐘。`, null]);
+  if (Object.keys(S.done).length >= 3 && (!lastVt || lastVt.d <= addDays(t, -30))) out.push(["", "aa", lastVt ? "該再測一次單字量了" : "測一次單字量", lastVt ? "距離上次測驗已經一個月，看看進步多少。" : "約 8 分鐘，了解你大約認識多少英文單字。", "#vtest", "去測驗"]);
+  if (mins > 0 && mins < 60) out.push(["", "clock", `今天已學 ${mins} 分鐘`, `離 1 小時還差 ${60 - mins} 分鐘。`, null]);
   return out;
 }
 function coachCard(items) {
-  if (!items.length) return h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "教練提醒"), h("div", null, "目前沒有落後的地方，照今天的課程走就好 👍"));
-  return h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "教練提醒・先處理這些"), ...items.map(([k, t, href, label]) => h("div", { class: "coach " + k }, h("div", null, t), href ? h("a", { class: "btn", href }, label) : null)));
+  if (!items.length) return h("section", { class: "sec" }, secH("教練提醒"), h("div", { class: "list" }, h("div", null, bubIc("check", "good"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "目前沒有落後的地方"), h("div", { class: "li-s" }, "照今天的課程走就好。")))));
+  return h("section", { class: "sec" }, secH("教練提醒"), h("div", { class: "list" }, ...items.map(([k, icn, t, s, href, label]) => h(href ? "a" : "div", { href, class: "coach " + k }, bubIc(icn, k), h("div", { class: "grow" }, h("div", { class: "li-t" }, t), h("div", { class: "li-s" }, s)), href ? h("span", { class: "pill sig" }, label) : null))));
 }
 
 /* ========== home ========== */
-const THEME_IC = { 社交: "👋", 日常: "☀️", 家庭: "🏠", 學校: "🏫", 美食: "🍜", 健康: "🩺", 居家: "🛋", 旅遊: "✈️", 運動: "⚽", 購物: "🛍", 職場: "💼", 娛樂: "🎬", 科技: "📱", 文化: "🌏", 時事: "📰", 檢核: "📝" };
-const themePill = t => t ? h("span", { class: "pill" }, (THEME_IC[t] || "") + " " + t) : null;
+const THEME_IC = { 社交: "users", 日常: "sun", 家庭: "home", 學校: "school", 美食: "food", 健康: "health", 居家: "sofa", 旅遊: "travel", 運動: "sport", 購物: "bag", 職場: "work", 娛樂: "ticket", 科技: "phone", 文化: "globe", 時事: "news", 檢核: "clipboard" };
+const themePill = t => t ? h("span", { class: "pill" }, ic(THEME_IC[t] || "bookmark", 14), t) : null;
+const stat = (v, t, icn, kind) => h("div", { class: "stat" }, bubIc(icn, kind), h("div", null, h("span", { class: "num" }, v), h("span", { class: "small" }, t)));
+const isDone = id => !!S.done[id];
+const vhist30 = () => { const days = Array.from({ length: 30 }, (_, i) => addDays(today(), i - 29)); let prev = 0; return { days, vals: days.map(d => (prev = S.vhist[d] != null ? S.vhist[d] : prev)) }; };
+/* sparkline of learned words: area + line + emphasised endpoint, one shared scale */
+function spark(vals, label) {
+  const W = 240, H = 56, max = Math.max(4, ...vals), x = i => 3 + i * (W - 6) / (vals.length - 1), y = v => H - 5 - v / max * (H - 12);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "spark", role: "img", "aria-label": label, preserveAspectRatio: "none" });
+  const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  svg.append(svgEl("path", { d: `${line} L${x(vals.length - 1)} ${H} L${x(0)} ${H} Z`, fill: "var(--good-soft)", stroke: "none" }), svgEl("path", { d: line, fill: "none", stroke: "var(--good)", "stroke-width": 2, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }));
+  return svg;
+}
 function homeView(app) {
   const meta = INDEX.stages.find(s => s.id === S.stage) || INDEX.stages[INDEX.stages.length - 1];
   const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = VTARGET[meta.lv] || 1000;
-  const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, steps = (S.prog[meta.id] || []).length;
+  const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
+  const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0;
+  const hero = h("section", { class: "hero" },
+    h("div", { class: "frame" }, meta.v ? thumb(meta.v, true) : null,
+      h("div", { class: "frame-top" }, meta.vc ? h("span", { class: "tag" }, meta.vc) : h("span"), meta.vd ? h("span", { class: "tag mono" }, ic("play", 11), mmss(meta.vd)) : null),
+      meta.k ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, personal(meta.k[0])), h("div", { class: "sub-zh" }, personal(meta.k[1]))) : null),
+    h("div", { class: "hero-body" },
+      h("div", { class: "slate" }, h("span", null, lessonNo(meta.id)), h("span", null, meta.lv + " " + (LV[meta.lv] || "")), meta.theme ? h("span", null, meta.theme) : null),
+      h("h1", null, meta.t), h("div", { class: "hero-en" }, meta.te),
+      ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : doneToday ? "先看下一課" : "開始今天的課"),
+        h("div", { class: "col", style: "gap:6px" }, h("div", { class: "cue" }, Array.from({ length: planN }, (_, i) => h("i", { class: i < steps ? "ok" : "" }))), h("div", { class: "cue-cap" }, h("span", null, `${steps} / ${planN} 步`), h("span", null, "約 60 分鐘")))]
+        : [note(`第 ${meta.id} 課還在製作中。目前已開放第 1 到 ${released()} 課，都已為你解鎖，先挑需要的情境練習。`), h("a", { class: "btn primary big", href: "#map" }, "看已開放的課")]));
   app.append(h("div", { class: "view" },
-    h("div", { class: "card col" },
-      h("div", { class: "row" }, h("span", { class: "pill lv" }, meta.lv + " " + (LV[meta.lv] || "")), themePill(meta.theme), h("span", { class: "pill" }, `第 ${meta.id} 課 / ${INDEX.stages.length}`)),
-      h("h1", { style: "font-size:26px" }, meta.t), h("div", { class: "muted" }, meta.te),
-      meta.v ? h("img", { src: `https://i.ytimg.com/vi/${meta.v}/mqdefault.jpg`, alt: "", style: "width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface-2)" }) : null,
-      ready ? h("a", { class: "btn primary big", href: "#stage-" + meta.id }, isDone(meta.id) ? "再練一次" : steps ? `繼續今天的課（已完成 ${steps} 步）` : "開始今天的課（約 60 分鐘）")
-        : h("div", { class: "col" }, h("div", { class: "notice" }, `第 ${meta.id} 課還在製作中。目前已開放 1–${released()} 課，都已為你解鎖，先挑需要的情境練習。`), h("a", { class: "btn primary big", href: "#map" }, "看已開放的課")),
-      h("div", { class: "rings" },
-        h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(mins / 60, mins, "/ 60 分"), h("span", { class: "small muted" }, "今日時間")),
-        h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(steps / STEPS.length, steps, "/ " + STEPS.length + " 步", "var(--sun)"), h("span", { class: "small muted" }, "今天這課")),
-        h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(vs.known / target, vs.known, "熟記字", "var(--good)"), h("span", { class: "small muted" }, "單字目標 " + target)))),
-    !S.placed && !Object.keys(S.done).length ? h("a", { class: "card col placecard", href: "#placement", style: "text-decoration:none;color:inherit" }, h("div", { class: "row", style: "flex-wrap:nowrap" }, h("div", { style: "font-size:34px" }, "🧭"), h("div", null, h("div", { style: "font-weight:700;font-size:18px" }, "先做程度測驗"), h("div", { class: "small muted" }, "5–8 分鐘，依你的程度直接跳到合適的課，不用從最簡單的開始。"))), h("span", { class: "btn primary" }, "開始測驗")) : null,
+    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, done || (doneToday && !steps) ? "今天的課完成了" : steps ? "接著上今天的課" : "今天看這一部"))),
+    hero,
+    h("div", { class: "card rings" },
+      h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(mins / 60, mins, "/ 60 分"), h("span", { class: "ring-cap" }, "今日時間")),
+      h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(steps / planN, steps, "/ " + planN + " 步", "var(--fg)"), h("span", { class: "ring-cap" }, "今天這課")),
+      h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(vs.known / target, vs.known, "/ " + target + " 字", "var(--good)"), h("span", { class: "ring-cap" }, "熟記單字"))),
+    !S.placed && !Object.keys(S.done).length ? h("a", { class: "callout", href: "#placement" }, bubIc("compass"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "先做程度測驗"), h("div", { class: "li-s", style: "color:inherit;opacity:.75" }, "5 到 8 分鐘，依你的程度直接跳到合適的課。")), ic("right", 18)) : null,
+    !S.settings.name && !S.settings.nameAsked ? (() => {
+      const nf = nameField(), done = () => { S.settings.nameAsked = 1; save(); route(); };
+      return h("div", { class: "card col" }, h("div", { class: "row nw" }, bubIc("users", "mark"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "課程裡怎麼稱呼你？"), h("div", { class: "li-s" }, "填你的英文名字，自我介紹和訂位的句子就會用它。"))),
+        h("div", { class: "typerow" }, nf.input, h("button", { class: "btn ink", type: "button", onclick: () => { if (nf.input.classList.contains("bad")) return; if (S.settings.name) toast(`之後課程會叫你 ${firstName()}`); done(); } }, "儲存")),
+        h("button", { class: "btn ghost sm", type: "button", style: "align-self:flex-start", onclick: done }, "先不用，用 Alex 就好"));
+    })() : null,
     coachCard(coach()),
-    h("a", { class: "card col", href: "#words", style: "text-decoration:none;color:inherit" },
-      h("div", { class: "eyebrow" }, "我的單字量"),
-      h("div", { class: "row", style: "align-items:flex-end;gap:14px" }, h("div", { class: "result-big" }, vs.known), h("div", { class: "muted small" }, `個已熟記・${vs.learning} 個學習中`, h("br"), est ? `單字量測驗估計：約 ${est.toLocaleString()} 字` : "還沒做單字量測驗")),
-      h("div", null, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標`), h("span", null, `${vs.known} / ${target}`)), h("div", { class: "bar" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%;background:var(--good)` })))),
-    h("div", { class: "stats" }, stat(streak(), "連續天數"), stat(Object.keys(S.done).length, "完成課數"), stat(dueWords().length, "待複習"), stat(vs.weak, "常錯字"))));
+    h("section", { class: "sec" }, secH("我的單字量", "#words", "單字本"),
+      h("a", { class: "card col", href: "#words" },
+        h("div", { class: "vocab" }, h("div", { class: "big-num" }, vs.known), spark(hist.vals, "最近 30 天熟記單字數")),
+        h("div", { class: "small muted" }, `個已熟記・${vs.learning} 個學習中・` + (est ? `測驗估計約 ${est.toLocaleString()} 字` : "還沒做單字量測驗")),
+        h("div", { class: "col", style: "gap:5px" }, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標`), h("span", { class: "mono" }, `${vs.known} / ${target}`)), h("div", { class: "bar good" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%` }))))),
+    h("div", { class: "stats" }, stat(streak(), "連續天數", "flame", "warn"), stat(Object.keys(S.done).length, "完成課數", "check", "good"), stat(dueWords().length, "待複習單字", "clock"), stat(vs.weak, "常錯字", "alert"))));
 }
-const stat = (v, t) => h("div", { class: "stat" }, h("span", { class: "num" }, v), h("span", { class: "small muted" }, t));
-const isDone = id => !!S.done[id];
 
 /* ========== map ========== */
 function mapView(app) {
-  const view = h("div", { class: "view" }, h("h2", null, `${INDEX.stages.length} 課學習地圖`), h("div", { class: "small muted" }, `每天一課，每課一部主影片。已開放 1–${released()} 課，其餘製作中。完成一課就會解鎖下一課。`));
+  const total = INDEX.stages.length, doneAll = Object.keys(S.done).length;
+  const view = h("div", { class: "view" },
+    h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, `${total} LESSONS · A1 TO C1`), h("h1", null, "課程地圖"),
+      h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `已完成 ${doneAll} 課`), h("span", { class: "mono" }, `${doneAll} / ${total}`)), h("div", { class: "bar good" }, h("i", { style: `width:${doneAll / total * 100}%` })),
+      h("div", { class: "small muted" }, `每天一課，每課一部真人主影片。目前開放第 1 到 ${released()} 課，其餘製作中。完成一課就會解鎖下一課。`)));
   INDEX.levels.forEach(L => {
     const ss = INDEX.stages.filter(s => s.id >= L.from && s.id <= L.to), doneN = ss.filter(s => isDone(s.id)).length;
-    const d = h("details", { class: "level", open: (S.stage >= L.from && S.stage <= L.to) || null },
-      h("summary", null, h("span", null, `${L.lv}・${L.name}（${L.from}–${L.to}）`), h("span", { class: "muted small" }, `${doneN}/${ss.length}`)),
-      h("div", { class: "stagelist" }, ss.map(s => {
-        const lock = s.id > S.stage || !s.file, part = !isDone(s.id) && (S.prog[s.id] || []).length;
-        return h(lock ? "div" : "a", { class: "stg" + (lock ? " lock" : "") + (s.id === S.stage ? " cur" : "") + (isDone(s.id) ? " done" : ""), href: lock ? null : "#stage-" + s.id },
-          h("span", { class: "n" }, s.id), h("div", { style: "min-width:0" }, h("div", { style: "font-weight:600" }, s.t), h("div", { class: "small muted" }, (s.theme ? (THEME_IC[s.theme] || "") + " " + s.theme + "・" : "") + s.te)),
-          h("span", { class: "small" }, isDone(s.id) ? "✅" : !s.file ? "製作中" : lock ? "🔒" : part ? "◐" : "▶"));
-      })));
-    view.append(d);
+    const row = s => {
+      const soon = !s.file, lock = s.id > S.stage || soon, part = !isDone(s.id) && (S.prog[s.id] || []).length;
+      const state = isDone(s.id) ? h("span", { class: "state done" }, ic("check", 16)) : soon ? h("span", { class: "pill" }, "製作中") : lock ? h("span", { class: "state" }, ic("lock", 16)) : h("span", { class: "state go" }, ic("play", 14));
+      const text = h("div", { style: "min-width:0" }, h("div", { class: "lt" }, s.t), h("div", { class: "ls" }, s.theme ? [ic(THEME_IC[s.theme] || "bookmark", 13), h("b", null, s.theme)] : null, h("span", null, part ? `已完成 ${part} 步` : s.te)));
+      if (soon) return h("div", { class: "lrow soon" }, h("span", { class: "lnum" }, String(s.id).padStart(3, "0")), text, state);
+      return h(lock ? "div" : "a", { class: "lrow" + (lock ? " lock" : "") + (s.id === S.stage ? " cur" : ""), href: lock ? null : "#stage-" + s.id }, still(s.v, String(s.id).padStart(3, "0")), text, state);
+    };
+    view.append(h("details", { class: "level", open: (S.stage >= L.from && S.stage <= L.to) || null },
+      h("summary", null, h("span", { class: "lvcode" }, L.lv), h("div", { style: "min-width:0" }, h("div", { class: "lt" }, L.name), h("div", { class: "ls" }, `第 ${L.from} 到 ${L.to} 課`)), h("span", { class: "mono muted" }, `${doneN}/${ss.length}`), h("span", { class: "chev" }, ic("right", 18))),
+      h("div", { class: "lrows" }, ss.map(row))));
   });
   app.append(view);
 }
 
 /* ========== quiz ========== */
 function quizCard(q, onAnswer) {
-  let done = false; const exp = h("div", { class: "explain", hidden: true }), opts = h("div", { class: "opts" });
-  q.opts.forEach(v => opts.append(h("button", { class: "opt", type: "button", "data-v": v, onclick: e => {
+  let done = false; const exp = h("div", { hidden: true }), opts = h("div", { class: "opts" });
+  q.opts.forEach((v, k) => opts.append(h("button", { class: "opt", type: "button", "data-v": v, onclick: e => {
     if (done) return; done = true; const ok = v === q.ans;
     [...opts.children].forEach(b => { b.disabled = true; if (b.dataset.v === q.ans) b.classList.add("right"); }); if (!ok) e.currentTarget.classList.add("wrong");
-    exp.hidden = false; exp.replaceChildren(h("strong", null, ok ? "✅ 答對了" : "❌ 正確答案：" + q.ans), q.explain ? h("div", null, q.explain) : null);
+    exp.hidden = false; exp.className = "fb " + (ok ? "good" : "bad"); fill(exp, ic(ok ? "check" : "x", 20), h("div", null, h("strong", null, ok ? "答對了" : "正確答案：" + q.ans), q.explain ? h("div", null, q.explain) : null));
     if (ok) { FX.good(); anim(e.currentTarget, "pop"); } else { FX.bad(); anim(e.currentTarget, "shake"); }
     rec(q.skill, ok); if (q.wkey) wordHit(q.wkey, ok); const L = dayLog(); L.q[1]++; if (ok) L.q[0]++; save(); onAnswer(ok);
-  } }, v)));
+  } }, h("span", { class: "k" }, "ABCDEF"[k]), h("span", null, v))));
   if (q.audio) setTimeout(() => Speech.say(q.audio), 200);
-  return h("div", { class: "q" }, h("div", { class: "row", style: "flex-wrap:nowrap" }, q.audio ? sayBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
+  return h("div", { class: "q" }, h("div", { class: "row nw" }, q.audio ? sayBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
 }
-function quizRun(qs, onDone) {
-  let i = 0, c = 0, combo = 0; const root = h("div", { class: "col" });
+function quizRun(qs, onDone, dock) {
+  let i = 0, c = 0, combo = 0; const root = h("div", { class: "col", style: "gap:12px" });
+  const comboEl = () => combo >= 2 ? [ic("flame", 14), `連對 ${combo}`] : [];
   const show = () => {
-    const next = h("button", { class: "btn primary", disabled: true, onclick: () => { i++; i < qs.length ? show() : end(); } }, i === qs.length - 1 ? "看結果" : "下一題");
-    const cb = h("span", { class: "combo" }, combo >= 2 ? `🔥 連對 ${combo}` : "");
-    root.replaceChildren(h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `第 ${i + 1} / ${qs.length} 題`), cb, h("span", null, `答對 ${c}`)), h("div", { class: "bar" }, h("i", { style: `width:${i / qs.length * 100}%` })),
-      quizCard(qs[i], ok => { if (ok) { c++; combo++; } else combo = 0; cb.textContent = combo >= 2 ? `🔥 連對 ${combo}` : ""; if (combo >= 2) anim(cb, "pop"); next.disabled = false; }), h("div", { class: "navbar" }, h("span"), next));
+    const label = i === qs.length - 1 ? "看結果" : "下一題", step = () => { i++; i < qs.length ? show() : end(); };
+    const next = dock ? null : h("button", { class: "btn primary", disabled: true, onclick: step }, label, ic("arrow", 18));
+    const ready = off => dock ? dock.set({ label, off, next: step }) : (next.disabled = off);
+    const cb = h("span", { class: "combo" }, comboEl());
+    fill(root, h("div", { class: "qhead" }, h("span", null, `Q ${pad(i + 1)} / ${pad(qs.length)}`), cb, h("span", null, `答對 ${c}`)), h("div", { class: "bar" }, h("i", { style: `width:${i / qs.length * 100}%` })),
+      h("div", { class: "card" }, quizCard(qs[i], ok => { if (ok) { c++; combo++; } else combo = 0; fill(cb, ...comboEl()); if (combo >= 2) anim(cb, "pop"); ready(false); })), next ? h("div", { class: "navbar" }, h("span"), next) : null);
+    ready(true); if (dock && i) dock.top(root);
   };
-  const end = () => { const p = Math.round(100 * c / qs.length); root.replaceChildren(h("div", { class: "card col pop", style: "align-items:center;text-align:center" }, ring(c / qs.length, p, "分", p >= 80 ? "var(--good)" : p >= 60 ? "var(--sun)" : "var(--bad)", 120), h("div", { class: "muted" }, `答對 ${c} / ${qs.length}`), h("div", { style: "font-weight:700" }, p >= 90 ? "太強了！" : p >= 80 ? "很棒！" : p >= 60 ? "不錯，答錯的再看一次說明" : "多練幾次就會進步"))); if (p >= 80) { FX.win(); confetti(); } onDone(c, qs.length); };
+  const end = () => {
+    const p = Math.round(100 * c / qs.length);
+    fill(root, h("div", { class: "card result pop" }, ring(c / qs.length, p, "分", p >= 80 ? "var(--good)" : p >= 60 ? "var(--signal)" : "var(--bad)", 128), h("div", { class: "muted" }, `答對 ${c} / ${qs.length}`), h("div", { class: "li-t" }, p >= 90 ? "太強了！" : p >= 80 ? "很棒！" : p >= 60 ? "不錯，答錯的再看一次說明" : "多練幾次就會進步")));
+    if (dock) { dock.set(null); dock.top(root); }
+    if (p >= 80) { FX.win(); confetti(); } onDone(c, qs.length);
+  };
   show(); return root;
 }
 const wq = (s, w, pool, wkey) => ({ wkey, skill: "vocab", stem: `「${w[0]}」是什麼意思？`, audio: w[0], ans: w[2], opts: shuffle([w[2], ...pick(pool.filter(x => x[2] !== w[2]), 3).map(x => x[2])]) });
@@ -269,35 +489,75 @@ const wql = (s, w, pool, wkey) => ({ wkey, skill: "listen", stem: "聽聽看，�
 const gq = q => ({ skill: "grammar", stem: q[0], ans: q[1], opts: shuffle([q[1], q[2], q[3]]), explain: q[4] });
 const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文怎麼說？`, ans: p[0], opts: shuffle([p[0], ...pick(pool.filter(x => x[0] !== p[0]), 3).map(x => x[0])]) });
 
-/* ========== lesson ========== */
-const STEPS = [["words", "單字預習"], ["video", "看影片"], ["phrases", "片語"], ["grammar", "句型"], ["drill", "句型快練"], ["shadow", "跟讀"], ["talk", "情境對話"], ["speak", "口說任務"], ["srs", "複習舊單字"]];
+/* ========== lesson (focus mode: one step on screen at a time) ========== */
+/* [key, name, icon, minutes] : the minutes add up to the 60-minute daily plan */
+const STEPS = [["words", "單字預習", "aa", 10], ["video", "看影片", "clip", 12], ["phrases", "片語", "quote", 5], ["grammar", "句型", "pattern", 6], ["drill", "句型快練", "bolt", 6], ["shadow", "跟讀", "repeat", 6], ["talk", "情境對話", "chat", 6], ["speak", "口說任務", "wave", 5], ["srs", "複習舊單字", "layers", 4]];
+const starRow = n => h("div", { class: "stars", role: "img", "aria-label": `${n} 顆星` }, [0, 1, 2].map(k => h("span", { class: k < n ? "on" : "" }, ic("star", 38))));
 async function lessonView(app, id) {
   const meta = INDEX.stages.find(s => s.id === id);
-  if (!meta || !meta.file || id > S.stage) { app.append(h("div", { class: "card col" }, h("h2", null, "這一課還不能上"), h("div", { class: "muted" }, !meta || !meta.file ? "還在製作中。" : "請先完成前面的課。"), h("a", { class: "btn primary", href: "#home" }, "回到今日"))); return; }
-  app.append(h("div", { class: "card" }, "載入中…"));
+  if (!meta || !meta.file || id > S.stage) {
+    document.body.classList.remove("focus");
+    app.append(h("div", { class: "view" }, h("div", { class: "card col" }, h("h2", null, "這一課還不能上"), h("div", { class: "muted" }, !meta || !meta.file ? "還在製作中。" : "請先完成前面的課。"), h("a", { class: "btn primary", href: "#home" }, "回到今日")))); return;
+  }
+  app.append(h("div", { class: "card", style: "margin-top:16px" }, "載入中…"));
   const s = await stageData(id); app.replaceChildren(); studying = true;
-  const plan = STEPS.filter(([k]) => (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(["test", "檢核測驗"]);
-  const saved = new Set(S.prog[id] || []);
-  const ok = new Set(plan.map(([k], i) => saved.has(k) ? i : -1).filter(i => i >= 0)), stepsBar = h("div", { class: "steps", role: "tablist" }), body = h("div", { class: "col" });
-  let cur = 0, stopper = null;
+  const plan = STEPS.filter(([k]) => (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(["test", "檢核測驗", "clipboard", 10]);
+  const saved = new Set(S.prog[id] || []), mins = plan.reduce((a, p) => a + p[3], 0);
+  const ok = new Set(plan.map(([k], i) => saved.has(k) ? i : -1).filter(i => i >= 0));
+  const segs = h("div", { class: "segs" }), count = h("button", { class: "lcount", type: "button", "aria-label": "看這一課的流程", onclick: () => cover() }, ic("list", 16), h("span")), body = h("div", { class: "lbody" }), nav = h("div", { class: "stepnav" });
+  let cur = -1, stopper = null, inner = null, over = false;   // cur -1 = the cover page
   leave.push(() => stopper && stopper());
-  const tips = s.tips || [];
-  app.append(h("div", { class: "view" },
-    h("div", { class: "card col", style: "gap:6px" }, h("div", { class: "row" }, h("span", { class: "pill lv" }, s.lv), themePill(s.theme), h("span", { class: "pill" }, "第 " + s.id + " 課")), h("h2", null, s.t), h("div", { class: "muted small" }, s.te + "・" + s.goal),
-      tips.length ? h("div", { class: "notice col", style: "gap:2px" }, h("strong", null, "今天要注意"), ...tips.map(t => h("div", null, "・" + t))) : null),
-    stepsBar, body));
-  const paint = () => stepsBar.replaceChildren(...plan.map(([k, t], i) => h("button", { type: "button", class: (i === cur ? "on " : "") + (ok.has(i) ? "ok" : ""), onclick: () => go(i) }, (ok.has(i) ? "✓ " : `${i + 1}. `) + t)));
+  app.append(h("div", { class: "lesson" },
+    h("div", { class: "lbar" }, h("div", { class: "lbar-row" }, h("a", { class: "icon-btn plain", href: "#home", "aria-label": "離開這一課" }, ic("x", 22)), h("div", { class: "lbar-t" }, h("div", { class: "eyebrow" }, `${lessonNo(s.id)} · ${s.lv}`), h("div", { class: "lbar-title" }, s.t)), count), segs),
+    body, nav));
+  const paint = () => {
+    fill(segs, ...plan.map((_, i) => h("i", { class: ok.has(i) ? "ok" : i === cur ? "on" : "" })));
+    count.lastChild.textContent = `${ok.size}/${plan.length}`;
+  };
+  const firstOpen = () => { const f = plan.findIndex((p, i) => !ok.has(i)); return f < 0 ? 0 : f; };
+  /* The dock is the only place a "next" button lives. A step with several items (words, questions, lines)
+     borrows the main button for its own next item through dock.set(); dock.set(null) hands it back. */
+  const paintNav = () => {
+    if (over) return nav.replaceChildren();
+    if (cur < 0) return fill(nav, h("button", { class: "btn primary", type: "button", "data-start": "", onclick: () => go(firstOpen()) }, ic("play", 16), !ok.size ? "開始上課" : ok.size >= plan.length ? "從頭再練一次" : "繼續：" + plan[firstOpen()][1]));
+    const i = cur, last = i === plan.length - 1, isOk = ok.has(i), stepNext = () => last ? finish() : go(i + 1);
+    const prev = inner && inner.prev || (i > 0 ? () => go(i - 1) : cover);
+    const back = h("button", { class: "btn back-btn", type: "button", "aria-label": inner && inner.prev ? "上一個" : i > 0 ? "上一步" : "回到流程", onclick: prev }, ic("left", 18));
+    let main, side = null;
+    if (inner && inner.next) {
+      main = h("button", { class: "btn primary", type: "button", "data-inner": "", disabled: inner.off || null, onclick: inner.next }, inner.label, ic("arrow", 18));
+      side = last ? (isOk ? h("button", { class: "btn ghost", type: "button", onclick: stepNext }, "完成這一課") : null) : h("button", { class: "btn ghost", type: "button", "data-skip": "", onclick: stepNext }, isOk ? "下一步" : "先跳過");
+    } else {
+      main = h("button", { class: "btn primary", type: "button", "data-next": "", disabled: !isOk || null, onclick: stepNext }, last ? "完成這一課" : "下一步", ic(last ? "check" : "arrow", 18));
+      side = !last && !isOk ? h("button", { class: "btn ghost", type: "button", "data-skip": "", onclick: stepNext }, "先跳過") : null;
+    }
+    fill(nav, ...[back, side, main].filter(Boolean));
+  };
+  const dock = { set(o) { inner = o || null; paintNav(); }, top(el) { const bar = $(".lbar"), y = el.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 10; if (y < 0) window.scrollBy(0, y); } };
   const mark = i => {
     if (!ok.has(i)) { ok.add(i); S.prog[id] = [...new Set([...(S.prog[id] || []), plan[i][0]])]; save(); }
-    paint(); if (i === cur) { const n = body.querySelector("[data-next]"); if (n) n.disabled = false; }
+    paint(); paintNav();
+  };
+  const leaveStep = () => { stopper && stopper(); stopper = null; Speech.stop(); inner = null; };
+  /* cover: the film frame, what this lesson is for, and the cue sheet of steps */
+  const cover = () => {
+    leaveStep(); cur = -1; over = false; paint();
+    const c = s.clips && s.clips[s.main || 0], line = s.sh && s.sh[0];
+    fill(body, 
+      h("div", { class: "frame solo" }, c ? thumb(c.yt, true) : null,
+        h("div", { class: "frame-top" }, c ? h("span", { class: "tag" }, c.ch) : h("span"), c && c.end ? h("span", { class: "tag mono" }, ic("play", 11), mmss(c.end - (c.start || 0))) : null),
+        line ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, line[0]), h("div", { class: "sub-zh" }, line[1])) : null),
+      h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map(t => h("div", { class: "tip" }, ic("check", 15), h("div", null, t)))),
+      h("section", { class: "sec" }, h("div", { class: "sec-h" }, h("h2", null, "今天的流程"), h("span", { class: "mono muted" }, `${plan.length} 步 · 約 ${mins} 分鐘`)),
+        h("div", { class: "list cues" }, plan.map(([k, t, icn, min], i) => h("button", { type: "button", class: ok.has(i) ? "ok" : "", onclick: () => go(i) }, h("span", { class: "cue-n" }, ok.has(i) ? ic("check", 14) : pad(i + 1)), ic(icn, 20), h("span", { class: "grow li-t" }, t), h("span", { class: "mono muted" }, min + " 分"), h("span", { class: "chev" }, ic("right", 16)))))));
+    paintNav(); window.scrollTo(0, 0);
   };
   const go = i => {
-    stopper && stopper(); stopper = null; Speech.stop(); cur = i; paint();
-    const last = i === plan.length - 1, inner = h("div", { class: "col" });
-    const next = h("button", { class: "btn primary", "data-next": "", disabled: !ok.has(i) || null, onclick: () => last ? finish() : go(i + 1) }, last ? "完成這一課 ✓" : "下一步 →");
-    body.replaceChildren(h("h3", null, plan[i][1]), inner, h("div", { class: "navbar" }, i > 0 ? h("button", { class: "btn", onclick: () => go(i - 1) }, "← 上一步") : h("span"), h("div", { class: "row" }, !last ? h("button", { class: "btn", onclick: () => go(i + 1) }, "先跳過") : null, next)));
-    STEP[plan[i][0]](inner, s, () => mark(i), fn => stopper = fn);
-    stepsBar.children[i] && stepsBar.children[i].scrollIntoView({ inline: "center", block: "nearest" });
+    leaveStep(); cur = i; over = false; paint();
+    const box = h("div", { class: "col", style: "gap:14px" }), [k, title, , min] = plan[i];
+    fill(body, h("div", { class: "step-h" }, h("div", { class: "eyebrow" }, `STEP ${pad(i + 1)} / ${pad(plan.length)} · 約 ${min} 分鐘`), h("h2", null, title)), box);
+    paintNav();
+    STEP[k](box, s, () => mark(i), fn => stopper = fn, dock);
     window.scrollTo(0, 0);
   };
   const finish = () => {
@@ -307,58 +567,65 @@ async function lessonView(app, id) {
     const L = dayLog(); if (!L.st.includes(id)) L.st.push(id);
     if (S.stage === id) S.stage = id + 1; save();
     const stars = ok.size >= plan.length ? 3 : ok.size >= plan.length - 2 ? 2 : 1; confetti(); FX.win();
-    body.replaceChildren(h("div", { class: "card col pop", style: "align-items:flex-start" }, h("div", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)), h("h2", null, `第 ${id} 課完成！`),
+    leaveStep(); over = true; cur = -1; paint(); paintNav();
+    const nextMeta = INDEX.stages.find(x => x.id === id + 1);
+    fill(body, h("div", { class: "card result pop" }, starRow(stars), h("div", { class: "eyebrow" }, lessonNo(id) + " · COMPLETE"), h("h2", null, `第 ${id} 課完成！`),
       h("div", { class: "muted" }, `今天學了 ${Math.floor(S.mins[today()] || 0)} 分鐘，新增 ${L.nw} 個單字。`),
-      missing.length ? h("div", { class: "notice" }, `你跳過了：${missing.join("、")}。有空回來補，教練提醒會一直記著。`) : null,
-      h("div", { class: "row" }, h("a", { class: "btn primary", href: "#home" }, "回首頁"), h("a", { class: "btn", href: "#review" }, "去複習單字"))));
+      missing.length ? note(`你跳過了：${missing.join("、")}。有空回來補，教練提醒會一直記著。`, "bookmark") : null,
+      h("div", { class: "col", style: "width:100%" }, h("a", { class: "btn primary big", href: "#home" }, "回首頁"), h("a", { class: "btn big", href: "#review" }, "去複習單字"))),
+      nextMeta && nextMeta.file ? h("a", { class: "upnext", href: "#stage-" + nextMeta.id }, still(nextMeta.v, String(nextMeta.id).padStart(3, "0")), h("div", { style: "min-width:0" }, h("div", { class: "eyebrow" }, "UP NEXT · 下一課"), h("div", { class: "lt" }, nextMeta.t), h("div", { class: "ls" }, h("span", null, nextMeta.te))), h("span", { class: "chev" }, ic("right", 18))) : null);
     if (missing.length) S.prog[id] = S.prog[id] || [];
-    paint();
+    window.scrollTo(0, 0);
   };
-  const first = plan.findIndex((p, i) => !ok.has(i));
-  paint(); go(first < 0 ? 0 : first);
+  /* a learner who is part-way through goes straight back to where they stopped; a new or finished lesson opens on its cover */
+  paint(); if (ok.size && ok.size < plan.length) go(firstOpen()); else cover();
 }
 const STEP = {
   video(b, s, ok, reg) {
-    if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { style: "font-weight:700" }, "這一課的真人影片正在更換中"), h("div", { class: "muted" }, "動畫影片已經全部拿掉。新的電影、影集片段確認過畫面後會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
+    if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { class: "li-t" }, "這一課的真人影片正在更換中"), h("div", { class: "muted" }, "動畫影片已經全部拿掉。新的電影、影集片段確認過畫面後會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
     const main = s.clips[s.main || 0], more = s.clips.filter((c, i) => i !== (s.main || 0));
     const done = new Set(S.vtask && S.vtask[s.id] || []), need = ["w1", "w2"];
     const check = () => { S.vtask = S.vtask || {}; S.vtask[s.id] = [...done]; save(); paintTasks(); if (need.every(k => done.has(k))) ok(); };
     const cp = clipPlayer([main], () => { done.add("w1"); check(); }, 1); reg(cp.stop);
-    const tasks = h("div", { class: "col", style: "gap:8px" });
-    const mine = Object.values(S.words).filter(v => v.src === "video:" + s.id);
-    const en = h("input", { type: "text", placeholder: "英文單字，例如 delicious" }), zh = h("input", { type: "text", placeholder: "中文意思（不確定可以先空著）" });
+    const tasks = h("div", { class: "tasks" });
+    const en = h("input", { type: "text", placeholder: "英文單字，例如 delicious", autocapitalize: "off", autocomplete: "off", "aria-label": "英文單字" }), zh = h("input", { type: "text", placeholder: "中文意思（不確定可以先空著）", "aria-label": "中文意思" });
     const added = h("div", { class: "small muted" });
     const paintAdded = () => { const m = Object.values(S.words).filter(v => v.src === "video:" + s.id); added.textContent = m.length ? "已加入：" + m.map(v => v.w).join("、") : ""; if (m.length >= 3) { done.add("w3"); } };
-    const addBtn = h("button", { class: "btn", type: "button", onclick: () => {
+    const addBtn = h("button", { class: "btn sm", type: "button", onclick: () => {
       const w = en.value.trim().toLowerCase(); if (!/^[a-z][a-z' -]{0,40}$/.test(w)) { toast("請輸入英文單字"); return; }
       if (addWord("mine:" + w, w, zh.value.trim() || "（自己記下的字，複習時想想意思）", "", "video:" + s.id)) { toast("已加入單字本"); en.value = ""; zh.value = ""; } else toast("這個字已經在單字本裡");
       paintAdded(); check();
-    } }, "加入單字本");
-    const task = (k, t, btn) => h("div", { class: "row", style: "flex-wrap:nowrap;align-items:flex-start" }, h("span", { style: "font-size:20px" }, done.has(k) ? "✅" : "⬜"), h("div", { class: "col", style: "gap:6px;flex:1" }, h("div", null, t), btn || null));
+    } }, ic("plus", 16), "加入單字本");
+    const task = (k, t, extra) => h("div", { class: "task" }, h("span", { class: "tick" + (done.has(k) ? " ok" : "") }, ic("check", 15)), h("div", { class: "col grow", style: "gap:8px" }, h("div", null, t), extra || null));
     function paintTasks() {
-      tasks.replaceChildren(
-        task("w1", "第一次：開著英文字幕看完，先抓大意。", done.has("w1") ? null : h("button", { class: "btn", style: "align-self:flex-start", onclick: () => { done.add("w1"); check(); } }, "我看完了")),
-        task("w2", "第二次：按「慢速 0.75x」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
-        task("w3", "記下 3 個影片裡聽到、但還不熟的單字（會排進你的複習）。", h("div", { class: "col", style: "gap:6px" }, en, zh, h("div", { class: "row" }, addBtn), added)));
       paintAdded();
+      fill(tasks, 
+        task("w1", "第一次：開著英文字幕看完，先抓大意。", done.has("w1") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w1"); check(); } }, "我看完了")),
+        task("w2", "第二次：按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
+        task("w3", "記下 3 個影片裡聽到、但還不熟的單字，會排進你的複習。", h("div", { class: "col", style: "gap:8px" }, en, zh, h("div", { class: "row" }, addBtn), added)));
     }
     paintTasks();
-    b.append(h("div", { class: "card col" }, cp), h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
+    b.append(cp, h("div", { class: "small muted" }, "字幕會自動開啟英文。第一次先享受劇情，第二次專心聽關鍵句，第三次用慢速跟著說。"), h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
     if (more.length) {
-      const holder = h("div");
-      b.append(h("details", { class: "level" }, h("summary", null, h("span", null, `🎬 延伸影片（選看，${more.length} 部）`), h("span", { class: "small muted" }, "有時間再看")), h("div", { style: "padding:0 12px 12px" }, holder)));
+      const holder = h("div", { class: "brief-in" });
+      b.append(h("details", { class: "brief" }, h("summary", null, bubIc("film"), h("span", null, `延伸影片（選看，${more.length} 部）`), h("span", { class: "chev" }, ic("right", 18))), holder));
       holder.append((() => { const p = clipPlayer(more, () => { }, 99); reg(() => { cp.stop(); p.stop(); }); return p; })());
     }
   },
-  words(b, s, ok) {
-    let i = 0; const ws = s.w, area = h("div", { class: "col" }); b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字和影片主題有關。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
+  words(b, s, ok, reg, dock) {
+    let i = 0; const ws = s.w, area = h("div", { class: "col", style: "gap:14px" });
+    b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字和影片主題有關。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
     const card = () => {
-      const w = ws[i], back = h("div", { class: "col", hidden: true, style: "gap:4px" }, h("div", { style: "font-size:22px;font-weight:700" }, w[2]), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(w[3]), h("div", { class: "ex" }, w[3])), h("div", { class: "muted" }, w[4]));
-      const res = h("div");
-      area.replaceChildren(h("div", { class: "card col" }, h("div", { class: "small muted" }, `${i + 1} / ${ws.length}`), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(w[0]), h("div", null, h("div", { class: "word" }, w[0]), h("div", { class: "muted" }, w[1]))),
-        h("button", { class: "btn", onclick: e => { back.hidden = false; e.currentTarget.remove(); } }, "看意思"), back),
-        h("div", { class: "card col" }, h("div", { class: "small", style: "font-weight:600" }, "🎤 跟讀例句"), recorder(t => res.replaceChildren(scoreView(w[3], t)), { label: "跟讀" }), res),
-        h("div", { class: "navbar" }, h("button", { class: "btn", disabled: i === 0 || null, onclick: () => { i--; card(); } }, "← 上一個"), h("button", { class: "btn primary", onclick: () => { i++; i < ws.length ? card() : quiz(); } }, i < ws.length - 1 ? "下一個 →" : "小測驗 →")));
+      const w = ws[i], res = h("div"), ex = kLine(w[3]);
+      const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: "zh reveal", hidden: true }, w[4]);
+      fill(area, 
+        h("div", { class: "card flash" },
+          h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `WORD ${pad(i + 1)} / ${pad(ws.length)}`), h("span", { class: "pos" }, w[1])),
+          h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, w[0]), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0]))),
+          h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思"), mean),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh,
+          recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" }), res));
+      dock.set({ label: i < ws.length - 1 ? "下一個單字" : "做小測驗", next: () => { i++; i < ws.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
       setTimeout(() => Speech.say(w[0]), 150);
     };
     const quiz = () => {
@@ -366,47 +633,74 @@ const STEP = {
       const kq = (f, w) => f(s, w, ws, s.id + ":" + w[0]);
       const n = ws.length, a = Math.ceil(n / 3), c = Math.ceil(2 * n / 3);
       const qs = shuffle([...ws.slice(0, a).map(w => kq(wq, w)), ...ws.slice(a, c).map(w => kq(wqr, w)), ...ws.slice(c).map(w => kq(wql, w))]);
-      area.replaceChildren(h("div", { class: "notice" }, "單字已加入你的單字本，會依記憶曲線提醒你複習。"), quizRun(qs, (r, t) => { ok(); if (r < t) area.append(h("div", { class: "notice" }, `答錯的 ${t - r} 個字已標記，今天的「複習」會再出現。`)); }));
+      toast(`${ws.length} 個單字已加入單字本`);
+      fill(area, quizRun(qs, (r, t) => { ok(); if (r < t) area.append(note(`答錯的 ${t - r} 個字已標記，今天的「複習」會再出現。`, "bookmark")); }, dock));
     };
     card();
   },
-  phrases(b, s, ok) {
-    s.ph.forEach(p => { const res = h("div"); b.append(h("div", { class: "card col" }, h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(p[0]), h("div", null, h("div", { style: "font-size:21px;font-weight:700" }, p[0]), h("div", { class: "muted" }, p[1]))), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(p[2]), h("div", { class: "ex" }, "例：" + p[2])), recorder(t => res.replaceChildren(scoreView(p[2], t)), { label: "跟讀例句" }), res)); });
-    b.append(h("h3", null, "小測驗"), quizRun(s.ph.map(p => pq(p, s.ph.length >= 4 ? s.ph : s.ph.concat(INDEX.fillerPhrases || []))), () => ok()));
+  phrases(b, s, ok, reg, dock) {
+    let i = 0; const ps = s.ph, area = h("div", { class: "col", style: "gap:14px" }); b.append(area);
+    const card = () => {
+      const p = ps[i], res = h("div"), ex = kLine(p[2]);
+      fill(area, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, `PHRASE ${pad(i + 1)} / ${pad(ps.length)}`),
+        h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", null, h("div", { class: "phrase" }, p[0]), h("div", { class: "muted" }, p[1])), sayBtn(p[0])),
+        h("div", { class: "exbox" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))),
+        recorder(t => fill(res, scoreView(p[2], t)), { label: "跟讀例句" }), res));
+      dock.set({ label: i < ps.length - 1 ? "下一個片語" : "做小測驗", next: () => { i++; i < ps.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
+      setTimeout(() => Speech.say(p[0]), 150);
+    };
+    const quiz = () => fill(area, quizRun(ps.map(p => pq(p, ps.length >= 4 ? ps : ps.concat(INDEX.fillerPhrases || []))), () => ok(), dock));
+    card();
   },
-  grammar(b, s, ok) {
-    const g = s.g;
-    b.append(h("div", { class: "card col" }, h("div", { style: "font-weight:700;font-size:19px" }, g.t), h("div", { class: "row" }, g.p.split("｜").map(x => h("span", { class: "pill", style: "font-size:13px" }, x))), h("div", null, g.e),
-      g.x.map(x => h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(plain(x[0])), h("div", null, h("div", null, rich(x[0])), h("div", { class: "small muted" }, x[1]))))));
-    b.append(h("h3", null, "練習題"), quizRun(shuffle(g.q.map(gq)), () => ok()));
+  grammar(b, s, ok, reg, dock) {
+    const g = s.g, formula = () => h("div", { class: "formula" }, g.p.split("｜").map(x => h("span", null, x)));
+    const explain = () => {
+      fill(b, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "今天的句型"), h("div", { class: "pattern" }, g.t), formula(), h("div", null, g.e),
+        g.x.map(x => h("div", { class: "exbox" }, sayBtn(plain(x[0])), h("div", null, h("div", { class: "ex" }, rich(x[0])), h("div", { class: "zh" }, x[1]))))));
+      dock.set({ label: "做練習題", next: quiz });
+    };
+    const quiz = () => {
+      fill(b, h("details", { class: "brief" }, h("summary", null, bubIc("pattern", "mark"), h("span", null, g.t), h("span", { class: "chev" }, ic("right", 18))), h("div", { class: "brief-in" }, formula(), h("div", null, g.e))),
+        quizRun(shuffle(g.q.map(gq)), () => ok(), dock));
+      dock.top(b);
+    };
+    explain();
   },
-  shadow(b, s, ok) {
-    let n = 0;
-    b.append(h("div", { class: "small muted" }, "先聽，再按「跟讀」說出來。綠色是說對的字，紅色波浪線是漏掉或說錯的字。練習 4 句以上即可完成。"));
-    s.sh.forEach(l => { const res = h("div"); b.append(h("div", { class: "line" }, h("div", { class: "col", style: "gap:4px" }, h("div", { class: "en" }, l[0]), h("div", { class: "zh" }, l[1]), recorder(t => { res.replaceChildren(scoreView(l[0], t)); if (++n >= 4) ok(); }, { label: "跟讀" }), res), h("div", { class: "col", style: "gap:6px" }, sayBtn(l[0]), sayBtn(l[0], { rate: .7 }, "🐢")))); });
-    if (!SR) { b.prepend(h("div", { class: "notice" }, "這個瀏覽器不支援語音辨識。iPhone 請用 Safari 14.5 以上，Android 請用 Chrome。你仍然可以聽示範並大聲跟讀。")); ok(); }
+  shadow(b, s, ok, reg, dock) {
+    let i = 0; const ls = s.sh, said = new Set(), need = Math.min(4, ls.length), area = h("div", { class: "col", style: "gap:14px" });
+    b.append(h("div", { class: "small muted" }, "先聽示範，字會跟著聲音亮起來。再按麥克風說出來：綠色是說對的字，紅色波浪線是漏掉或說錯的字。"), area);
+    if (!SR) { b.prepend(note("這個瀏覽器不支援語音辨識。iPhone 請用 Safari 14.5 以上，Android 請用 Chrome。你仍然可以聽示範並大聲跟讀。", "mic")); ok(); }
+    const card = () => {
+      const l = ls[i], res = h("div"), line = kLine(l[0]), cnt = h("span", { class: "eyebrow" }, `已跟讀 ${said.size} / ${need}`);
+      fill(area, h("div", { class: "dots" }, ls.map((_, k) => h("i", { class: said.has(k) ? "ok" : k === i ? "on" : "" }))),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `LINE ${pad(i + 1)} / ${pad(ls.length)}`), cnt),
+          line, h("div", { class: "zh" }, l[1]), h("div", { class: "row", style: "gap:8px" }, kBtns(line)),
+          recorder(t => { fill(res, scoreView(l[0], t)); said.add(i); cnt.textContent = `已跟讀 ${said.size} / ${need}`; if (said.size >= need) ok(); }, { label: "跟讀" }), res));
+      dock.set({ label: "下一句", next: i < ls.length - 1 ? () => { i++; card(); dock.top(area); } : null, prev: i ? () => { i--; card(); dock.top(area); } : null });
+      setTimeout(() => line.play(1), 250);
+    };
+    card();
   },
   speak(b, s, ok) {
-    s.sp.forEach(sp => {
-      const out = h("div", { class: "col" }), model = h("div", { class: "card col", hidden: true, style: "background:var(--surface-2);border:0" }, h("div", { class: "eyebrow" }, "參考答案"), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(sp[1]), h("div", { class: "ex" }, sp[1])));
-      b.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "口說任務"), h("div", { style: "font-size:18px;font-weight:600" }, sp[0]),
-        recorder(t => { out.replaceChildren(h("div", { class: "card", style: "background:var(--surface-2);border:0" }, "你說：" + t), h("div", { class: "small muted" }, "和參考答案比一比：有沒有用到今天的單字、片語和文法？再用更完整的句子說一次。"), scoreView(sp[1], t)); model.hidden = false; ok(); }, { label: "開始回答" }),
-        h("button", { class: "btn", style: "align-self:flex-start", onclick: () => { model.hidden = !model.hidden; ok(); } }, "看參考答案"), out), model);
+    s.sp.forEach((sp, k) => {
+      const out = h("div", { class: "col" }), model = h("div", { class: "exbox", hidden: true }, sayBtn(sp[1]), h("div", null, h("div", { class: "eyebrow" }, "參考答案"), h("div", { class: "ex" }, sp[1])));
+      b.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `TASK ${pad(k + 1)} / ${pad(s.sp.length)}`), h("div", { class: "pattern" }, sp[0]),
+        recorder(t => { fill(out, h("div", { class: "exbox" }, h("div", null, h("div", { class: "eyebrow" }, "你說的"), h("div", { class: "ex" }, t))), scoreView(sp[1], t), h("div", { class: "small muted" }, "和參考答案比一比：有沒有用到今天的單字、片語和句型？再用更完整的句子說一次。")); model.hidden = false; ok(); }, { label: "開始回答" }),
+        h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { model.hidden = !model.hidden; ok(); } }, "看參考答案"), out, model));
     });
   },
   srs(b, s, ok) {
     let due = dueWords().filter(k => !k.startsWith(s.id + ":")).slice(0, 10);
-    if (!due.length) { b.append(h("div", { class: "card" }, "目前沒有到期要複習的舊單字，做得好！")); ok(); return; }
+    if (!due.length) { b.append(h("div", { class: "card row nw" }, bubIc("check", "good"), h("div", null, h("div", { class: "li-t" }, "沒有到期的舊單字"), h("div", { class: "li-s" }, "之前學的字都還在記憶期內，做得好。")))); ok(); return; }
     b.append(srsDeck(due, ok));
   },
-  async test(b, s, ok) {
+  async test(b, s, ok, reg, dock) {
     const ids = s.test; const pool = { w: [], g: [], ph: [] };
     for (const id of ids) { const x = await stageData(id); if (!x) continue; pool.w.push(...x.w); pool.g.push(...x.g.q); pool.ph.push(...x.ph); }
     const qs = [...pick(pool.w, 6).map(w => wq(s, w, pool.w)), ...pick(pool.w, 4).map(w => wql(s, w, pool.w)), ...pick(pool.g, 6).map(gq), ...pick(pool.ph, 4).map(p => pq(p, pool.ph))];
-    b.append(h("div", { class: "notice" }, `涵蓋階段 ${ids[0]}–${ids[ids.length - 1]}，共 20 題，70 分以上過關。`), quizRun(qs, (c, n) => { const sc = Math.round(100 * c / n); S.testScore = S.testScore || {}; S.testScore[s.id] = Math.max(sc, S.testScore[s.id] || 0); save(); if (sc >= 70) ok(); else b.append(h("div", { class: "notice" }, "還差一點，回去複習前面幾個階段再試一次。")); }));
+    b.append(note(`涵蓋第 ${ids[0]} 到 ${ids[ids.length - 1]} 課，共 20 題，70 分以上過關。`, "clipboard"), quizRun(qs, (c, n) => { const sc = Math.round(100 * c / n); S.testScore = S.testScore || {}; S.testScore[s.id] = Math.max(sc, S.testScore[s.id] || 0); save(); if (sc >= 70) ok(); else b.append(note("還差一點，回去複習前面幾課再試一次。", "refresh"), h("button", { class: "btn", type: "button", style: "align-self:flex-start", onclick: () => { b.replaceChildren(); STEP.test(b, s, ok, reg, dock); } }, ic("refresh", 16), "再測一次")); }, dock));
   }
 };
-
 
 /* ========== feedback: sound, haptics, motion ========== */
 const FX = {
@@ -424,32 +718,32 @@ const FX = {
 function anim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const layer = h("div", { class: "confetti", "aria-hidden": "true" }), cols = ["var(--accent)", "var(--sun)", "var(--good)", "var(--bad)"];
+  const layer = h("div", { class: "confetti", "aria-hidden": "true" }), cols = ["var(--signal)", "var(--mark)", "var(--good)", "var(--fg)"];
   for (let i = 0; i < 46; i++) layer.append(h("i", { style: `left:${Math.random() * 100}%;background:${cols[i % 4]};animation-delay:${Math.random() * .35}s;animation-duration:${1.1 + Math.random() * .9}s;transform:rotate(${Math.random() * 360}deg)` }));
   document.body.append(layer); setTimeout(() => layer.remove(), 2400);
 }
 /* progress ring (SVG) */
-function ring(p, big, small, color = "var(--accent)", size = 96) {
-  const r = 40, C = 2 * Math.PI * r, v = clamp(p, 0, 1);
-  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("width", size); svg.setAttribute("height", size); svg.setAttribute("aria-hidden", "true");
-  const c1 = document.createElementNS(NS, "circle"), c2 = document.createElementNS(NS, "circle");
-  [c1, c2].forEach(c => { c.setAttribute("cx", 50); c.setAttribute("cy", 50); c.setAttribute("r", r); c.setAttribute("fill", "none"); c.setAttribute("stroke-width", 10); });
-  c1.setAttribute("stroke", "var(--surface-2)"); c2.setAttribute("stroke", color); c2.setAttribute("stroke-linecap", "round"); c2.setAttribute("transform", "rotate(-90 50 50)");
-  c2.setAttribute("stroke-dasharray", C); c2.setAttribute("stroke-dashoffset", C); c2.style.transition = "stroke-dashoffset .9s ease";
+function ring(p, big, small, color = "var(--signal)", size = 96) {
+  const r = 42, C = 2 * Math.PI * r, v = clamp(p || 0, 0, 1);
+  const svg = svgEl("svg", { viewBox: "0 0 100 100", width: size, height: size, "aria-hidden": "true" });
+  const c1 = svgEl("circle", { cx: 50, cy: 50, r, fill: "none", "stroke-width": 8, stroke: "var(--surface-2)" });
+  const c2 = svgEl("circle", { cx: 50, cy: 50, r, fill: "none", "stroke-width": 8, stroke: color, "stroke-linecap": "round", transform: "rotate(-90 50 50)", "stroke-dasharray": C, "stroke-dashoffset": C });
+  c2.style.transition = "stroke-dashoffset .9s ease";
   requestAnimationFrame(() => requestAnimationFrame(() => c2.setAttribute("stroke-dashoffset", C * (1 - v))));
   svg.append(c1, c2);
-  return h("div", { class: "ring", style: `width:${size}px;height:${size}px` }, svg, h("div", { class: "ring-in" }, h("span", { class: "num" }, big), small ? h("span", { class: "small muted" }, small) : null));
+  return h("div", { class: "ring", style: `width:${size}px;height:${size}px` }, svg, h("div", { class: "ring-in" }, h("span", { class: "num" }, big), small ? h("span", { class: "small" }, small) : null));
 }
-/* skills radar (SVG) */
+/* skills radar (SVG): every axis shares the 0-100 scale */
 function radar(items) {
-  const NS = "http://www.w3.org/2000/svg", n = items.length, R = 80, cx = 120, cy = 108;
+  const n = items.length, R = 78, cx = 130, cy = 112;
   const pt = (i, f) => [cx + R * f * Math.sin(2 * Math.PI * i / n), cy - R * f * Math.cos(2 * Math.PI * i / n)];
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 240 216"); svg.setAttribute("class", "radar"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", items.map(([t, v]) => `${t} ${v == null ? "未測" : v + "%"}`).join("、"));
-  const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+  const svg = svgEl("svg", { viewBox: "0 0 260 208", class: "radar", role: "img", "aria-label": items.map(([t, v]) => `${t} ${v == null ? "未測" : v + "%"}`).join("、") });
+  const el = (tag, at) => { const e = svgEl(tag, at); svg.append(e); return e; };
   [.25, .5, .75, 1].forEach(f => el("polygon", { points: items.map((_, i) => pt(i, f).join(",")).join(" "), fill: "none", stroke: "var(--line)", "stroke-width": 1 }));
   items.forEach((_, i) => { const [x, y] = pt(i, 1); el("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "var(--line)", "stroke-width": 1 }); });
-  el("polygon", { points: items.map(([, v], i) => pt(i, Math.max(.04, (v || 0) / 100)).join(",")).join(" "), fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 2, "fill-opacity": .85 });
-  items.forEach(([t, v], i) => { const [x, y] = pt(i, 1.2); const tx = el("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 12, fill: v != null && v < 70 ? "var(--bad)" : "var(--fg)", "font-weight": 700 }); tx.textContent = `${t} ${v == null ? "—" : v}`; });
+  el("polygon", { points: items.map(([, v], i) => pt(i, Math.max(.04, (v || 0) / 100)).join(",")).join(" "), fill: "var(--signal-soft)", stroke: "var(--signal)", "stroke-width": 2, "stroke-linejoin": "round", "fill-opacity": .8 });
+  items.forEach(([, v], i) => { if (v == null) return; const [x, y] = pt(i, Math.max(.04, v / 100)); el("circle", { cx: x, cy: y, r: 3.5, fill: "var(--signal)" }); });
+  items.forEach(([t, v], i) => { const [x, y] = pt(i, 1.24); const tx = el("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 12.5, fill: v != null && v < 70 ? "var(--bad)" : "var(--fg)", "font-weight": 700 }); tx.textContent = `${t} ${v == null ? "—" : v}`; });
   return svg;
 }
 
@@ -460,32 +754,34 @@ function kwCheck(heard, kw) {
 }
 
 /* ========== STEP: sentence drill (tap tiles, then say it) ========== */
-STEP.drill = function (b, s, ok) {
+STEP.drill = function (b, s, ok, reg, dock) {
   const items = s.dr.flatMap((d, di) => d.s.map(([fill, zh]) => ({ d, di, fill, zh, full: d.f.replace("___", fill), zfull: d.z.replace("___", zh) })));
-  let i = 0, passed = 0; const need = Math.min(6, items.length), area = h("div", { class: "col" });
-  b.append(h("div", { class: "small muted" }, `一個句型換不同的字，練到脫口而出。先點字塊排好句子，再大聲說出來。完成 ${need} 句即可過關，全部做完更好。`),
-    h("div", { class: "card col", style: "gap:6px" }, h("div", { class: "eyebrow" }, "今天的句型"), ...s.dr.map(d => h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(d.f.replace("___", "...")), h("div", null, h("div", { style: "font-weight:700;font-size:18px" }, rich(d.f.replace("___", "[___]"))), h("div", { class: "small muted" }, d.z))))), area);
+  let i = 0, passed = 0; const need = Math.min(6, items.length), area = h("div", { class: "col", style: "gap:12px" });
+  b.append(h("div", { class: "small muted" }, `一個句型換不同的字，練到脫口而出。先點字塊排好句子，再大聲說出來。說對 ${need} 句就過關，全部做完更好。`),
+    h("details", { class: "brief" }, h("summary", null, bubIc("pattern", "mark"), h("span", null, "今天的句型"), h("span", { class: "chev" }, ic("right", 18))),
+      h("div", { class: "brief-in" }, s.dr.map(d => h("div", { class: "row nw" }, sayBtn(d.f.replace("___", "...")), h("div", null, h("div", { class: "li-t", style: "font-size:17px" }, rich(d.f.replace("___", "[___]"))), h("div", { class: "li-s" }, d.z)))))), area);
   const dots = () => h("div", { class: "dots" }, items.map((_, k) => h("i", { class: k < i ? "ok" : k === i ? "on" : "" })));
   const show = () => {
-    if (i >= items.length) { area.replaceChildren(h("div", { class: "card col pop", style: "align-items:center;text-align:center" }, h("div", { class: "result-big" }, "💪"), h("div", null, `句型快練完成！說了 ${passed} 句。`))); FX.win(); ok(); return; }
+    if (i >= items.length) { fill(area, h("div", { class: "card result pop" }, bubIc("bolt", "good"), h("div", { class: "li-t" }, "句型快練完成！"), h("div", { class: "muted" }, `你開口說了 ${passed} 句。`))); FX.win(); ok(); dock.set(null); return; }
     const it = items[i], words = it.fill.split(" "), picked = [], tiles = h("div", { class: "tiles" }), slot = h("div", { class: "slot" }), tileEl = {};
-    const [pre, post] = it.d.f.split("___");
-    const sentence = h("div", { class: "build" }, pre ? h("span", null, pre) : null, slot, post ? h("span", null, post) : null);
-    const speakBox = h("div", { class: "col", hidden: true }), res = h("div");
-    const paintSlot = () => slot.replaceChildren(...(picked.length ? picked.map(k => h("button", { class: "tile in", type: "button", onclick: () => { picked.splice(picked.indexOf(k), 1); tileEl[k].disabled = false; paintSlot(); } }, words[k])) : [h("span", { class: "muted small" }, "點下面的字")]));
+    const [pre, post] = it.d.f.split("___"), punct = (post.match(/^[.,!?;:]+/) || [""])[0], rest = post.slice(punct.length).trim();
+    const sentence = h("div", { class: "build" }, pre.trim() ? h("span", null, pre.trim()) : null, h("span", { class: "nob" }, slot, punct), rest ? h("span", null, rest) : null);
+    const speakBox = h("div", { class: "col", hidden: true, style: "gap:12px" }), res = h("div");
+    const setDock = off => dock.set({ label: i < items.length - 1 ? "下一句" : "完成快練", off, next: () => { i++; show(); dock.top(area); }, prev: i ? () => { i--; show(); dock.top(area); } : null });
+    const paintSlot = () => fill(slot, ...(picked.length ? picked.map(k => h("button", { class: "tile in", type: "button", onclick: () => { if (sentence.classList.contains("done")) return; picked.splice(picked.indexOf(k), 1); tileEl[k].disabled = false; paintSlot(); } }, words[k])) : [h("span", { class: "muted small" }, "點下面的字")]));
     shuffle(words.map((w, k) => k)).forEach(k => tiles.append(tileEl[k] = h("button", { class: "tile", type: "button", "data-k": k, onclick: e => {
       picked.push(k); e.currentTarget.disabled = true; paintSlot();
       if (picked.length === words.length) {
-        if (picked.map(x => words[x]).join(" ") === it.fill) { FX.good(); anim(sentence, "pop"); sentence.classList.add("done"); tiles.hidden = true; speakBox.hidden = false; Speech.say(it.full); }
+        if (picked.map(x => words[x]).join(" ") === it.fill) { FX.good(); anim(sentence, "pop"); sentence.classList.add("done"); tiles.hidden = true; speakBox.hidden = false; Speech.say(it.full); setDock(false); }
         else { FX.bad(); anim(sentence, "shake"); setTimeout(() => { picked.length = 0; Object.values(tileEl).forEach(t => t.disabled = false); paintSlot(); }, 500); }
       }
     } }, words[k])));
     paintSlot();
-    const nextBtn = h("button", { class: "btn primary", onclick: () => { i++; show(); } }, i < items.length - 1 ? "下一句 →" : "完成");
-    speakBox.append(h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(it.full), sayBtn(it.full, { rate: .7 }, "🐢"), h("div", { class: "ex", style: "font-weight:600" }, it.full)),
-      recorder(t => { const sv = scoreView(it.full, t); res.replaceChildren(sv); const sc = scoreSpeech(it.full, t).score; if (sc >= 60) { passed++; FX.good(); anim(sv, "pop"); if (passed >= need) ok(); } else FX.bad(); }, { label: "大聲說出來" }), res);
-    area.replaceChildren(dots(), h("div", { class: "card col" }, h("div", { class: "small muted" }, `${i + 1} / ${items.length}`), h("div", { style: "font-size:19px;font-weight:600" }, it.zfull), sentence, tiles, speakBox), h("div", { class: "navbar" }, h("button", { class: "btn", disabled: i === 0 || null, onclick: () => { i--; show(); } }, "← 上一句"), nextBtn));
-    if (!SR) { speakBox.prepend(h("div", { class: "small muted" }, "這個瀏覽器不支援語音辨識，請跟著示範大聲說，然後按下一句。")); }
+    speakBox.append(h("div", { class: "row", style: "gap:8px" }, sayBtn(it.full), slowBtn(it.full), h("span", { class: "small muted" }, "聽一次，再自己說")),
+      recorder(t => { const sv = scoreView(it.full, t); fill(res, sv); const sc = scoreSpeech(it.full, t).score; if (sc >= 60) { passed++; FX.good(); anim(sv, "pop"); if (passed >= need) ok(); } else FX.bad(); }, { label: "大聲說出來" }), res);
+    if (!SR) speakBox.append(h("div", { class: "small muted" }, "這個瀏覽器不支援語音辨識，請跟著示範大聲說，再按下一句。"));
+    fill(area, dots(), h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `SENTENCE ${pad(i + 1)} / ${pad(items.length)}`), h("span", { class: "eyebrow" }, `說對 ${passed} / ${need}`)), h("div", { class: "prompt pattern" }, it.zfull), sentence, tiles, speakBox));
+    setDock(true);
   };
   show();
 };
@@ -493,28 +789,29 @@ STEP.drill = function (b, s, ok) {
 /* ========== STEP: role-play conversation ========== */
 STEP.talk = function (b, s, ok) {
   const rp = s.rp; let i = 0, first = 0; const chat = h("div", { class: "chat" }), panel = h("div", { class: "col" });
-  b.append(h("div", { class: "card col", style: "gap:4px" }, h("div", { class: "eyebrow" }, "情境對話"), h("div", { style: "font-weight:700" }, "🎭 對方：" + rp.who), h("div", { class: "muted" }, rp.sc), h("div", { class: "small muted" }, "對方說完後，照著中文提示用英文回答。說到重點字就算過關，不用跟示範一模一樣。")), chat, panel);
-  const bubble = (who, text, extra) => { const el = h("div", { class: "bub " + who }, h("div", null, text), extra || null); chat.append(el); requestAnimationFrame(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" })); return el; };
+  b.append(h("div", { class: "scene" }, bubIc("chat"), h("div", null, h("div", { class: "eyebrow" }, "SCENE"), h("div", { class: "li-t" }, "對方是" + rp.who), h("div", { style: "opacity:.85" }, rp.sc))),
+    h("div", { class: "small muted" }, "對方說完後，照著中文提示用英文回答。說到重點字就算過關，不用跟示範一模一樣。"), chat, panel);
+  const bubble = (who, content, extra) => { const el = h("div", { class: "bub " + who }, content, extra || null); chat.append(el); requestAnimationFrame(() => el.scrollIntoView({ block: "nearest", behavior: "smooth" })); return el; };
   const turn = () => {
     if (i >= rp.t.length) {
       const stars = first >= rp.t.length - 1 ? 3 : first >= Math.ceil(rp.t.length / 2) ? 2 : 1;
-      panel.replaceChildren(h("div", { class: "card col pop", style: "align-items:center;text-align:center" }, h("div", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)), h("div", { style: "font-weight:700" }, "對話完成！"), h("div", { class: "muted small" }, `${rp.t.length} 句裡有 ${first} 句一次就說對。`), h("button", { class: "btn", onclick: () => { i = 0; first = 0; chat.replaceChildren(); turn(); } }, "再演一次")));
+      fill(panel, h("div", { class: "card result pop" }, starRow(stars), h("div", { class: "li-t" }, "對話完成！"), h("div", { class: "muted small" }, `${rp.t.length} 句裡有 ${first} 句一次就說對。`), h("button", { class: "btn", onclick: () => { i = 0; first = 0; chat.replaceChildren(); turn(); } }, ic("refresh", 16), "再演一次")));
       FX.win(); if (stars >= 2) confetti(); ok(); return;
     }
     const [line, task, model, kw] = rp.t[i]; let tries = 0;
-    bubble("them", line, h("div", { class: "row", style: "gap:6px;margin-top:4px" }, sayBtn(line), sayBtn(line, { rate: .7 }, "🐢")));
-    setTimeout(() => Speech.say(line), 250);
+    const kl = kLine(line); bubble("them", kl, h("div", { class: "row", style: "gap:6px;margin-top:6px" }, kBtns(kl)));
+    setTimeout(() => kl.play(1), 250);
     const hint = h("div", { class: "small muted", hidden: true }, "提示：" + model.split(" ").slice(0, 3).join(" ") + " …");
-    const modelBox = h("div", { class: "row", hidden: true, style: "flex-wrap:nowrap" }, sayBtn(model), h("div", { class: "ex" }, model));
+    const modelBox = h("div", { class: "exbox", hidden: true }, sayBtn(model), h("div", { class: "ex" }, model));
     const fb = h("div");
     const accept = said => { bubble("me", said); i++; setTimeout(turn, 500); };
-    panel.replaceChildren(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `你的回答 ${i + 1} / ${rp.t.length}`), h("div", { style: "font-size:18px;font-weight:600" }, "👉 " + task),
+    fill(panel, h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `YOUR LINE ${pad(i + 1)} / ${pad(rp.t.length)}`), h("div", { class: "pattern" }, task),
       recorder(t => {
         tries++; const r = kwCheck(t, kw), miss = r.filter(x => !x.ok);
-        if (!miss.length) { if (tries === 1) first++; FX.good(); recSpeak(100); dayLog().sp++; save(); fb.replaceChildren(h("div", { class: "pill good pop" }, "✅ 對方聽懂了！")); accept(t); }
-        else { FX.bad(); recSpeak(Math.round(100 * (r.length - miss.length) / r.length)); dayLog().sp++; save(); anim(fb, "shake"); fb.replaceChildren(h("div", { class: "notice" }, `還少了重點：${miss.map(x => x.g).join("、")}。再說一次，或按「看示範」。`)); if (tries >= 2) modelBox.hidden = false; }
+        if (!miss.length) { if (tries === 1) first++; FX.good(); recSpeak(100); dayLog().sp++; save(); fill(fb, h("span", { class: "pill good pop" }, ic("check", 14), "對方聽懂了")); accept(t); }
+        else { FX.bad(); recSpeak(Math.round(100 * (r.length - miss.length) / r.length)); dayLog().sp++; save(); anim(fb, "shake"); fill(fb, note(`還少了重點：${miss.map(x => x.g).join("、")}。再說一次，或按「看示範」。`, "alert")); if (tries >= 2) modelBox.hidden = false; }
       }, { label: "用英文回答" }),
-      h("div", { class: "row" }, h("button", { class: "btn", onclick: () => hint.hidden = false }, "💡 提示"), h("button", { class: "btn", onclick: () => { modelBox.hidden = false; } }, "看示範"), h("button", { class: "btn", onclick: () => accept(model) }, "用示範句繼續")),
+      h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => hint.hidden = false }, ic("bulb", 16), "提示"), h("button", { class: "btn sm", onclick: () => { modelBox.hidden = false; } }, "看示範"), h("button", { class: "btn sm", onclick: () => accept(model) }, "用示範句繼續")),
       hint, modelBox, fb));
     if (!SR) ok();
   };
@@ -561,102 +858,105 @@ const PLACE = [
    ["choose", "", "「It's not my cup of tea.」意思是？", "這不是我喜歡的類型。", "這不是我的茶。", "我不想喝茶。"],
    ["choose", "", "「nevertheless」最接近？", "儘管如此", "從來沒有", "無論如何都不"]]
 ];
+const focusPage = (eyebrow, title, body) => h("div", { class: "lesson" }, h("div", { class: "lbar" }, h("div", { class: "lbar-row" }, h("a", { class: "icon-btn plain", href: "#home", "aria-label": "離開" }, ic("x", 22)), h("div", { class: "lbar-t" }, h("div", { class: "eyebrow" }, eyebrow), h("div", { class: "lbar-title" }, title)))), h("div", { class: "lbody" }, body));
 function placementView(app) {
-  let band = 0, qi = 0, right = 0, passed = 0; const root = h("div", { class: "col" }), bar = h("div", { class: "bar" }, h("i", { style: "width:0%" }));
+  let band = 0, qi = 0, right = 0, passed = 0; const root = h("div", { class: "col", style: "gap:14px" }), bar = h("div", { class: "bar" }, h("i", { style: "width:0%" }));
   const total = PLACE.length * 5, answered = () => band * 5 + qi;
-  const intro = () => root.replaceChildren(h("div", { class: "card col" }, h("div", { class: "result-big" }, "🧭"), h("h3", null, "先測一下你的程度"),
-    h("div", null, "從簡單到難，每一關 5 題，答對 4 題就往下一關。約 5–8 分鐘。"), h("div", { class: "small muted" }, "不會就選「不知道」，不要用猜的，結果才準。"),
+  const intro = () => fill(root, h("div", { class: "card col", style: "gap:14px" }, bubIc("compass", "warn"), h("h2", null, "先測一下你的程度"),
+    h("div", null, "從簡單到難，每一關 5 題，答對 4 題就往下一關。大約 5 到 8 分鐘。"), h("div", { class: "small muted" }, "不會就選「不知道」，不要用猜的，結果才準。"),
     h("button", { class: "btn primary big", onclick: q }, "開始測驗")));
   const q = () => {
     const it = PLACE[band][qi], [type, audio, stem, ans, w1, w2] = it, opts = h("div", { class: "opts" });
     bar.firstChild.style.width = (answered() / total * 100) + "%";
-    [...shuffle([ans, w1, w2]), "不知道"].forEach(v => opts.append(h("button", { class: "opt" + (v === "不知道" ? " idk" : ""), type: "button", onclick: e => {
+    [...shuffle([ans, w1, w2]), "不知道"].forEach((v, k) => opts.append(h("button", { class: "opt" + (v === "不知道" ? " idk" : ""), type: "button", onclick: e => {
       const good = v === ans; [...opts.children].forEach(x => x.disabled = true); e.currentTarget.classList.add(good ? "right" : "wrong"); good ? FX.good() : FX.bad();
       if (good) right++;
       setTimeout(() => { qi++; if (qi < 5) return q(); if (right >= 4) { passed++; band++; qi = 0; right = 0; if (band < PLACE.length) return levelUp(); } result(); }, 450);
-    } }, v)));
-    root.replaceChildren(h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `第 ${band + 1} 關・第 ${qi + 1} / 5 題`), h("span", null, `答對 ${right}`)), bar,
-      h("div", { class: "card q" }, type === "listen" ? h("div", { class: "row" }, h("button", { class: "btn", onclick: () => Speech.say(audio) }, "🔊 再聽一次"), h("button", { class: "btn", onclick: () => Speech.say(audio, { rate: .7 }) }, "🐢 慢速")) : null, h("div", { class: "stem" }, stem), opts));
+    } }, v === "不知道" ? null : h("span", { class: "k" }, "ABC"[k]), h("span", null, v))));
+    fill(root, h("div", { class: "qhead" }, h("span", null, `LEVEL ${pad(band + 1)} · Q ${qi + 1} / 5`), h("span", null, `答對 ${right}`)), bar,
+      h("div", { class: "card q" }, type === "listen" ? h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => Speech.say(audio) }, ic("speaker", 16), "再聽一次"), h("button", { class: "btn sm", onclick: () => Speech.say(audio, { rate: .7 }) }, "慢速 0.7×")) : null, h("div", { class: "stem" }, stem), opts));
     if (type === "listen") setTimeout(() => Speech.say(audio), 250);
   };
-  const levelUp = () => { root.replaceChildren(h("div", { class: "card col pop", style: "align-items:center;text-align:center" }, h("div", { class: "result-big" }, "⬆"), h("div", { style: "font-weight:700" }, `第 ${band} 關通過！`), h("div", { class: "muted" }, "下一關會更難一點。"), h("button", { class: "btn primary", onclick: q }, "繼續"))); FX.win(); };
+  const levelUp = () => { fill(root, h("div", { class: "card result pop" }, bubIc("check", "good"), h("div", { class: "eyebrow" }, `LEVEL ${pad(band)} CLEARED`), h("h2", null, `第 ${band} 關通過！`), h("div", { class: "muted" }, "下一關會更難一點。"), h("button", { class: "btn primary big", onclick: q }, "繼續"))); FX.win(); };
   const result = () => {
     const start = PLACE_START[passed], meta = INDEX.stages[start - 1], ready = !!meta.file;
-    S.placed = { d: today(), passed, start }; save(); confetti(); FX.win();
-    root.replaceChildren(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "測驗結果"),
-      h("div", { class: "row", style: "align-items:flex-end" }, h("div", { class: "result-big" }, meta.lv), h("div", null, h("div", { style: "font-weight:700" }, LV[meta.lv] || ""), h("div", { class: "muted small" }, `通過 ${passed} / ${PLACE.length} 關`))),
+    S.placed = { d: today(), passed, start }; S.ob = 1; save(); confetti(); FX.win();
+    fill(root, h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "測驗結果"),
+      h("div", { class: "row", style: "align-items:flex-end;gap:14px" }, h("div", { class: "result-big" }, meta.lv), h("div", null, h("div", { class: "li-t" }, LV[meta.lv] || ""), h("div", { class: "li-s" }, `通過 ${passed} / ${PLACE.length} 關`))),
       h("div", null, `建議從 第 ${start} 課「${meta.t}」開始。`),
-      !ready ? h("div", { class: "notice" }, `第 ${start} 課的內容還在製作中，目前已開放第 1–${released()} 課。先把前面的課全部解鎖，你可以挑需要的情境練習，新課完成後會從第 ${start} 課接著上。`) : null,
+      !ready ? note(`第 ${start} 課的內容還在製作中，目前已開放第 1 到 ${released()} 課。先把前面的課全部解鎖，你可以挑需要的情境練習，新課完成後會從第 ${start} 課接著上。`) : null,
       h("button", { class: "btn primary big", onclick: () => { S.stage = start; save(); location.hash = ready ? "stage-" + start : "map"; } }, ready ? `從第 ${start} 課開始` : "解鎖並看課程地圖"),
       start > 1 ? h("button", { class: "btn", onclick: () => { S.stage = Math.max(1, S.stage); save(); location.hash = "home"; } }, "不用，我想照原本進度") : null,
-      h("div", { class: "small muted" }, "之後可以在「我的」重新測驗，或手動選擇從哪一課開始。")));
+      h("div", { class: "small muted" }, "之後可以在設定裡重新測驗，或手動選擇從哪一課開始。")));
   };
-  app.append(h("div", { class: "view" }, h("h2", null, "程度測驗"), root)); intro();
+  app.append(focusPage("PLACEMENT TEST", "程度測驗", root)); intro();
 }
 
 /* ========== SRS ========== */
 const INT = [1, 2, 4, 7, 15, 30, 60];
 function dueWords() { const t = today(); return Object.entries(S.words).filter(([, v]) => v.due <= t).map(([k]) => k); }
 function srsDeck(keys, onDone) {
-  const q = keys.slice(); let n = 0; const root = h("div", { class: "col" });
+  const q = keys.slice(); let n = 0; const root = h("div", { class: "col", style: "gap:12px" });
   const show = () => {
-    if (!q.length) { root.replaceChildren(h("div", { class: "card", style: "text-align:center" }, h("div", { class: "result-big" }, "✓"), `複習完成，共 ${n} 次`)); onDone && onDone(); return; }
+    if (!q.length) { fill(root, h("div", { class: "card result" }, bubIc("check", "good"), h("div", { class: "li-t" }, "複習完成"), h("div", { class: "muted" }, `共複習 ${n} 次`))); onDone && onDone(); return; }
     const k = q[0], v = S.words[k];
-    const back = h("div", { class: "col", hidden: true, style: "gap:4px" }, h("div", { style: "font-size:22px;font-weight:700" }, v.z), v.x ? h("div", { class: "ex" }, v.x) : null);
-    const grade = h("div", { class: "row", hidden: true }, ...[["忘了", 0], ["模糊", 1], ["記得", 2]].map(([t, g]) => h("button", { class: "btn" + (g === 2 ? " primary" : ""), onclick: () => {
+    const back = h("div", { class: "col reveal", hidden: true, style: "gap:10px" }, h("div", { class: "mean" }, v.z), v.x ? h("div", { class: "exbox" }, sayBtn(v.x), h("div", { class: "ex" }, v.x)) : null);
+    const grade = h("div", { class: "row nw", hidden: true }, ...[["忘了", 0, ""], ["模糊", 1, ""], ["記得", 2, " primary"]].map(([t, g, c]) => h("button", { class: "btn" + c, style: "flex:1", onclick: () => {
       n++;
       if (g === 2) { v.b = Math.min(v.b + 1, INT.length - 1); v.due = addDays(today(), INT[v.b]); v.n = (v.n || 0) + 1; q.shift(); rec("vocab", true); }
       else if (g === 1) { v.due = addDays(today(), 1); q.shift(); rec("vocab", true); }
       else { v.b = 0; v.e = (v.e || 0) + 1; v.bad = today(); q.push(q.shift()); rec("vocab", false); }
       save(); show();
     } }, t)));
-    const reveal = h("button", { class: "btn primary", onclick: () => { back.hidden = false; grade.hidden = false; reveal.hidden = true; } }, "看答案");
-    root.replaceChildren(h("div", { class: "card col" }, h("div", { class: "small muted" }, `剩 ${q.length} 個`), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(v.w), h("div", { class: "word" }, v.w)), back), h("div", { class: "row" }, reveal, grade));
+    const reveal = h("button", { class: "btn ink big", onclick: () => { back.hidden = false; grade.hidden = false; reveal.hidden = true; } }, "看答案");
+    fill(root, h("div", { class: "card flash" }, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `REVIEW · 剩 ${q.length} 個`), v.e ? h("span", { class: "pill bad" }, `錯過 ${v.e} 次`) : null),
+      h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, v.w), sayBtn(v.w)), back), reveal, grade);
     setTimeout(() => Speech.say(v.w), 150);
   };
   show(); return root;
 }
+const emptyCard = (icn, t, s) => h("div", { class: "card row nw" }, bubIc(icn, "good"), h("div", null, h("div", { class: "li-t" }, t), s ? h("div", { class: "li-s" }, s) : null));
 function reviewView(app) {
   const due = dueWords(), all = Object.keys(S.words);
-  const v = h("div", { class: "view" }, h("a", { href: "#words", class: "small" }, "← 單字"), h("h2", null, "到期複習"), h("div", { class: "small muted" }, "依記憶曲線（1、2、4、7、15、30、60 天）安排。按「忘了」的字會一直排回來，直到記住。"));
-  if (!all.length) v.append(h("div", { class: "card" }, "完成第一課的單字後，單字就會出現在這裡。"));
+  const v = h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "到期複習"), h("div", { class: "small muted" }, "依記憶曲線（1、2、4、7、15、30、60 天）安排。按「忘了」的字會一直排回來，直到記住。")));
+  if (!all.length) v.append(emptyCard("book", "還沒有單字", "完成第一課的單字後，單字就會出現在這裡。"));
   else if (due.length) v.append(srsDeck(due.slice(0, 40)));
-  else v.append(h("div", { class: "card" }, "今天的複習都完成了！"));
+  else v.append(emptyCard("check", "今天的複習都完成了", "明天再回來看看。"));
   app.append(v);
 }
 function weakView(app) {
   const weak = weakWords();
-  const v = h("div", { class: "view" }, h("a", { href: "#words", class: "small" }, "← 單字"), h("h2", null, "加強常錯字"), h("div", { class: "small muted" }, "答錯或忘記 2 次以上、還沒熟記的字。每個字都要按到「記得」才算過。"));
-  if (!weak.length) v.append(h("div", { class: "card" }, "目前沒有常錯的字，很好！"));
-  else v.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `${weak.length} 個常錯字`), h("div", { class: "row" }, weak.map(k => h("span", { class: "pill bad" }, `${S.words[k].w}（錯 ${S.words[k].e} 次）`)))), srsDeck(weak.slice(0, 30)));
+  const v = h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "加強常錯字"), h("div", { class: "small muted" }, "答錯或忘記 2 次以上、還沒熟記的字。每個字都要按到「記得」才算過。")));
+  if (!weak.length) v.append(emptyCard("check", "目前沒有常錯的字", "保持下去。"));
+  else v.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `${weak.length} 個常錯字`), h("div", { class: "row" }, weak.map(k => h("span", { class: "pill bad" }, `${S.words[k].w}・錯 ${S.words[k].e} 次`)))), srsDeck(weak.slice(0, 30)));
   app.append(v);
 }
+const navRow = (href, icn, kind, t, s, tail) => h("a", { href }, bubIc(icn, kind), h("div", { class: "grow" }, h("div", { class: "li-t" }, t), s ? h("div", { class: "li-s" }, s) : null), tail || null, h("span", { class: "chev" }, ic("right", 18)));
 function wordsView(app) {
   const vs = vocabStats(), due = dueWords().length, meta = INDEX.stages[Math.min(S.stage, INDEX.stages.length) - 1], target = VTARGET[meta.lv] || 1000;
-  const vt = S.vt, last = vt[vt.length - 1];
-  const days = Array.from({ length: 30 }, (_, i) => addDays(today(), i - 29)); let prev = 0; const vals = days.map(d => (prev = S.vhist[d] != null ? S.vhist[d] : prev)), max = Math.max(10, ...vals);
-  app.append(h("div", { class: "view" }, h("h2", null, "單字"),
-    h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "我的單字量"),
-      h("div", { class: "stats" }, stat(vs.known, "已熟記"), stat(vs.learning, "學習中"), stat(due, "今天到期"), stat(vs.weak, "常錯字")),
-      h("div", null, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標：熟記 ${target} 字`), h("span", null, `${Math.round(clamp(vs.known / target * 100, 0, 100))}%`)), h("div", { class: "bar" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%;background:var(--good)` }))),
-      h("div", { class: "small muted" }, "「已熟記」＝通過 4 天以上的間隔複習還記得。新字要經過幾次複習才會算進去。")),
-    h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "最近 30 天熟記單字數"),
-      h("div", { style: "display:grid;grid-template-columns:repeat(30,1fr);gap:2px;align-items:end;height:90px" }, vals.map((x, i) => h("div", { title: days[i] + "：" + x, style: `height:${Math.max(2, x / max * 86)}px;border-radius:3px;background:${i === 29 ? "var(--good)" : "var(--good-soft)"}` }))),
-      h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, days[0].slice(5)), h("span", null, "今天"))),
-    h("div", { class: "col" },
-      h("a", { class: "btn primary big", href: "#review" }, due ? `複習到期單字（${due}）` : "今天的複習已完成 ✓"),
-      h("a", { class: "btn big", href: "#weak" }, vs.weak ? `加強常錯字（${vs.weak}）` : "常錯字：目前沒有"),
-      h("a", { class: "btn big", href: "#vtest" }, last ? `單字量測驗（上次 ${last.d}：約 ${last.est.toLocaleString()} 字）` : "單字量測驗：估計你認識多少字"),
-      h("a", { class: "btn big", href: "#wordlist" }, `我的單字本（${vs.all}）`)),
-    vt.length ? h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "單字量測驗紀錄"), ...vt.slice(-6).reverse().map(t => h("div", { class: "row", style: "justify-content:space-between" }, h("span", null, t.d), h("span", { class: "num" }, "約 " + t.est.toLocaleString() + " 字")))) : null));
+  const vt = S.vt, last = vt[vt.length - 1], hist = vhist30();
+  app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "VOCABULARY"), h("h1", null, "單字")),
+    h("div", { class: "card col", style: "gap:12px" },
+      h("div", { class: "vocab" }, h("div", null, h("div", { class: "big-num" }, vs.known), h("div", { class: "small muted" }, "個已熟記")), h("div", null, spark(hist.vals, "最近 30 天熟記單字數"), h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", { class: "mono" }, hist.days[0].slice(5).replace("-", "/")), h("span", null, "最近 30 天")))),
+      h("div", { class: "col", style: "gap:5px" }, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標：熟記 ${target} 字`), h("span", { class: "mono" }, `${Math.round(clamp(vs.known / target * 100, 0, 100))}%`)), h("div", { class: "bar good" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%` }))),
+      h("div", { class: "small muted" }, "「已熟記」是指隔了 4 天以上再複習還記得。新字要經過幾次複習才會算進去。")),
+    h("div", { class: "list" },
+      navRow("#review", "clock", due ? "warn" : "good", due ? "複習到期單字" : "今天的複習已完成", due ? "不複習就會開始忘記" : "明天再回來", due ? h("span", { class: "pill sig" }, due) : null),
+      navRow("#weak", "alert", vs.weak ? "warn" : "", "加強常錯字", vs.weak ? "答錯 2 次以上的字" : "目前沒有常錯的字", vs.weak ? h("span", { class: "pill sig" }, vs.weak) : null),
+      navRow("#vtest", "aa", "", "單字量測驗", last ? `上次 ${last.d}：約 ${last.est.toLocaleString()} 字` : "估計你認識多少英文單字，約 8 分鐘"),
+      navRow("#wordlist", "book", "", "我的單字本", `${vs.all} 個字・${vs.learning} 個學習中`)),
+    vt.length ? h("section", { class: "sec" }, secH("單字量測驗紀錄"), h("div", { class: "list" }, ...vt.slice(-6).reverse().map(t => h("div", null, h("span", { class: "mono muted grow" }, t.d), h("span", { class: "num", style: "font-size:20px" }, "約 " + t.est.toLocaleString() + " 字"))))) : null));
 }
 function wordListView(app) {
-  const q = h("input", { type: "text", placeholder: "搜尋英文或中文" }), list = h("div", { class: "col", style: "gap:6px" });
+  const q = h("input", { type: "text", placeholder: "搜尋英文或中文", "aria-label": "搜尋單字" }), list = h("div", { class: "list" });
   const status = v => v.b >= 3 ? ["good", "熟記"] : (v.e || 0) >= 2 ? ["bad", "常錯"] : ["", "學習中"];
-  const paint = () => { const t = q.value.trim().toLowerCase(); const items = Object.values(S.words).filter(v => !t || v.w.toLowerCase().includes(t) || (v.z || "").includes(t)).sort((a, b) => (b.add || "").localeCompare(a.add || "")).slice(0, 200);
-    list.replaceChildren(...items.map(v => { const st = status(v); return h("div", { class: "line" }, h("div", { class: "col", style: "gap:2px" }, h("div", { class: "en" }, v.w), h("div", { class: "zh" }, v.z), h("div", { class: "small muted" }, `加入 ${v.add || "—"}・下次複習 ${v.due}${v.e ? `・錯 ${v.e} 次` : ""}`)), h("div", { class: "col", style: "gap:6px;align-items:flex-end" }, h("span", { class: "pill " + st[0] }, st[1]), sayBtn(v.w))); })); };
+  const paint = () => {
+    const t = q.value.trim().toLowerCase(); const items = Object.values(S.words).filter(v => !t || v.w.toLowerCase().includes(t) || (v.z || "").includes(t)).sort((a, b) => (b.add || "").localeCompare(a.add || "")).slice(0, 200);
+    list.hidden = !items.length;
+    fill(list, ...items.map(v => { const st = status(v); return h("div", null, sayBtn(v.w), h("div", { class: "grow" }, h("div", { class: "li-t" }, v.w), h("div", { class: "li-s" }, v.z), h("div", { class: "li-s mono" }, `下次複習 ${v.due.slice(5).replace("-", "/")}${v.e ? `・錯 ${v.e} 次` : ""}`)), h("span", { class: "pill " + st[0] }, st[1])); }));
+  };
   q.oninput = paint;
-  app.append(h("div", { class: "view" }, h("a", { href: "#words", class: "small" }, "← 單字"), h("h2", null, "我的單字本"), q, list)); paint();
+  app.append(h("div", { class: "view" }, backLink("#words", "單字"), h("h1", null, "我的單字本"), q, list, Object.keys(S.words).length ? null : emptyCard("book", "單字本還是空的", "上完第一課的單字預習，單字就會出現在這裡。"))); paint();
 }
 
 /* ========== vocabulary size test ========== */
@@ -672,89 +972,121 @@ const VBANDS = [
 ];
 function vtestView(app) {
   const qs = []; VBANDS.forEach(([, ws], bi) => pick(ws, 5).forEach(w => qs.push({ bi, w, opts: shuffle([w[1], ...pick(VBANDS.flatMap(b => b[1]).filter(x => x[1] !== w[1]), 3).map(x => x[1])]) })));
-  const root = h("div", { class: "col" }); let i = 0; const right = VBANDS.map(() => [0, 0]);
+  const root = h("div", { class: "col", style: "gap:12px" }); let i = 0; const right = VBANDS.map(() => [0, 0]);
   const show = () => {
     if (i >= qs.length) return end();
     const q = qs[i];
-    root.replaceChildren(h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `第 ${i + 1} / ${qs.length} 題`), h("span", null, "不會就按「不知道」，不要猜")),
-      h("div", { class: "card col" }, h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(q.w[0]), h("div", { class: "word" }, q.w[0])),
-        h("div", { class: "opts" }, ...q.opts.map(o => h("button", { class: "opt", type: "button", onclick: () => { right[q.bi][1]++; if (o === q.w[1]) right[q.bi][0]++; i++; show(); } }, o)),
-          h("button", { class: "opt", type: "button", style: "color:var(--muted)", onclick: () => { right[q.bi][1]++; i++; show(); } }, "不知道"))));
+    fill(root, h("div", { class: "qhead" }, h("span", null, `Q ${pad(i + 1)} / ${pad(qs.length)}`), h("span", null, "不會就按「不知道」")), h("div", { class: "bar" }, h("i", { style: `width:${i / qs.length * 100}%` })),
+      h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, q.w[0]), sayBtn(q.w[0])),
+        h("div", { class: "opts" }, ...q.opts.map((o, k) => h("button", { class: "opt", type: "button", onclick: () => { right[q.bi][1]++; if (o === q.w[1]) right[q.bi][0]++; i++; show(); } }, h("span", { class: "k" }, "ABCD"[k]), h("span", null, o))),
+          h("button", { class: "opt idk", type: "button", onclick: () => { right[q.bi][1]++; i++; show(); } }, "不知道"))));
   };
   const end = () => {
     let est = 0; VBANDS.forEach(([width], bi) => { const [r, n] = right[bi]; const p = n ? r / n : 0; est += width * clamp((p - .2) / .8, 0, 1); });
     est = Math.round(est / 50) * 50; S.vt.push({ d: today(), est }); save();
     const lvl = est < 600 ? "Pre-A1／A1" : est < 1300 ? "A1+／A2" : est < 2500 ? "A2+／B1" : est < 4000 ? "B1+／B2" : est < 6000 ? "B2+" : "C1";
-    root.replaceChildren(h("div", { class: "card col", style: "align-items:flex-start" }, h("div", { class: "eyebrow" }, "估計單字量"), h("div", { class: "result-big" }, "約 " + est.toLocaleString()), h("div", null, `大約相當於 ${lvl} 程度的單字量。`),
-      h("div", { class: "col", style: "gap:2px;width:100%" }, ...VBANDS.map(([w], bi) => h("div", { class: "row small", style: "justify-content:space-between" }, h("span", null, `常用度第 ${bi + 1} 級`), h("span", null, `${right[bi][0]} / ${right[bi][1]}`)))),
+    fill(root, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "估計單字量"), h("div", { class: "result-big" }, "約 " + est.toLocaleString()), h("div", null, `大約相當於 ${lvl} 程度的單字量。`),
+      h("div", { class: "col", style: "gap:6px" }, ...VBANDS.map((_, bi) => h("div", { class: "skill", style: "grid-template-columns:86px 1fr 40px" }, h("span", { class: "small" }, `常用度 ${bi + 1} 級`), h("div", { class: "bar good" }, h("i", { style: `width:${right[bi][1] ? right[bi][0] / right[bi][1] * 100 : 0}%` })), h("span", { class: "mono", style: "text-align:right" }, `${right[bi][0]}/${right[bi][1]}`)))),
       h("div", { class: "small muted" }, "這是用 35 個字抽樣估計的，誤差可能有幾百字。建議每個月測一次看趨勢。"), h("a", { class: "btn primary", href: "#words" }, "回單字頁")));
   };
-  app.append(h("div", { class: "view" }, h("a", { href: "#words", class: "small" }, "← 單字"), h("h2", null, "單字量測驗"), h("div", { class: "small muted" }, "從很常用到很少見的字各抽幾個，選出中文意思。約 8 分鐘。"), root)); show();
+  app.append(h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "單字量測驗"), h("div", { class: "small muted" }, "從很常用到很少見的字各抽幾個，選出中文意思。約 8 分鐘。")), root)); show();
 }
 
 /* ========== report ========== */
+/* one sentence on the weakest of the five skills, so the chart ends in something to do */
+function skillNote() {
+  const tips = { vocab: "每天把到期的單字複習完，答錯的字多看例句。", grammar: "句型那一步看完說明再作答，答錯的題目讀一次解釋。", phrase: "片語先大聲跟讀例句，再做小測驗。", listen: "聽力題先按 0.7× 慢速聽一次，再選答案。", speak: "跟讀時先聽慢速示範，一句一句說。" };
+  const all = [["vocab", "單字"], ["grammar", "文法"], ["phrase", "片語"], ["listen", "聽力"], ["speak", "口說"]].map(([k, t]) => [k, t, pct(k)]).filter(x => x[2] != null);
+  if (!all.length) return h("div", { class: "small muted" }, "開始上課後，這裡會顯示單字、文法、片語、聽力、口說五項的正確率。");
+  const w = all.slice().sort((a, b) => a[2] - b[2])[0];
+  return h("div", { class: "row nw", style: "align-items:flex-start" }, bubIc("target", w[2] < 70 ? "warn" : "good"), h("div", null, h("div", { class: "li-t" }, w[2] < 70 ? `先加強${w[1]}：目前 ${w[2]}%` : `五項都在 70% 以上，最低是${w[1]} ${w[2]}%`), h("div", { class: "li-s" }, (w[2] < 70 ? tips[w[0]] : "保持每天一課的節奏。") + "數字是答題正確率與跟讀平均分數。")));
+}
 function reportView(app) {
   const meta = INDEX.stages.find(s => s.id === Math.min(S.stage, INDEX.stages.length));
-  const days = Array.from({ length: 14 }, (_, i) => addDays(today(), i - 13)), vals = days.map(d => Math.round(S.mins[d] || 0)), max = Math.max(60, ...vals);
-  const chart = h("div", { style: "display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:140px" }, vals.map((v, i) => h("div", { class: "col", style: "gap:2px;align-items:center;justify-content:flex-end;height:100%" }, h("span", { class: "small", style: "font-size:10px" }, v || ""), h("div", { style: `width:100%;height:${Math.max(2, v / max * 110)}px;border-radius:4px;background:${i === 13 ? "var(--accent)" : "var(--accent-soft)"}` }), h("span", { class: "small muted", style: "font-size:10px" }, days[i].slice(8)))));
-  const logDays = [...new Set([...Object.keys(S.log), ...Object.keys(S.mins)])].sort().reverse().slice(0, 30);
-  const vs = vocabStats();
-  app.append(h("div", { class: "view" }, h("h2", null, "學習紀錄"),
-    h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "目前程度"), h("div", { class: "row", style: "align-items:flex-end" }, h("div", { class: "result-big" }, meta.lv), h("div", null, h("div", { style: "font-weight:700" }, LV[meta.lv] || ""), h("div", { class: "muted small" }, `第 ${meta.id} 課 / ${INDEX.stages.length}・熟記單字 ${vs.known}`))), h("div", { class: "bar" }, h("i", { style: `width:${(S.stage - 1) / INDEX.stages.length * 100}%` }))),
-    h("div", { class: "card col" }, h("h3", null, "能力雷達"), radar([["單字", pct("vocab")], ["文法", pct("grammar")], ["片語", pct("phrase")], ["聽力", pct("listen")], ["口說", pct("speak")]]), h("div", { class: "small muted" }, "越外圈越好。紅字代表低於 70%，需要多練。")),
-    h("div", { class: "card col" }, h("h3", null, "各項能力"), ...[["vocab", "單字"], ["grammar", "文法"], ["phrase", "片語"], ["listen", "聽力"], ["speak", "口說"]].map(([k, t]) => { const p = pct(k); return h("div", { style: "display:grid;grid-template-columns:48px 1fr 44px;gap:8px;align-items:center" }, h("span", null, t), h("div", { class: "bar" }, h("i", { style: `width:${p || 0}%;background:${p != null && p < 70 ? "var(--bad)" : "var(--accent)"}` })), h("span", { class: "num", style: "text-align:right" }, p == null ? "—" : p + "%")); }), h("div", { class: "small muted" }, "紅色代表低於 70%，需要多練。")),
-    h("div", { class: "card col" }, h("h3", null, "最近 14 天（分鐘）"), chart, h("div", { class: "small muted" }, `連續 ${streak()} 天・累計 ${Math.round(Object.values(S.mins).reduce((a, b) => a + b, 0))} 分鐘`)),
-    h("div", { class: "card col" }, h("h3", null, "每日學習日誌"), logDays.length ? logDays.map(d => { const L = S.log[d] || { q: [0, 0], sp: 0, nw: 0, st: [] }, m = Math.round(S.mins[d] || 0);
-      return h("div", { class: "line", style: "grid-template-columns:1fr" }, h("div", { class: "row", style: "justify-content:space-between" }, h("strong", null, d), h("span", { class: "pill " + (m >= 60 ? "good" : m >= 20 ? "" : "bad") }, m + " 分鐘")),
-        h("div", { class: "small muted" }, [L.st.length ? "完成第 " + L.st.join("、") + " 課" : "沒有完成整課", `新單字 ${L.nw}`, L.q[1] ? `答題正確率 ${Math.round(100 * L.q[0] / L.q[1])}%（${L.q[0]}/${L.q[1]}）` : null, L.sp ? `開口練習 ${L.sp} 次` : null].filter(Boolean).join("・"))); }) : h("div", { class: "muted" }, "開始上課後，每天的紀錄會出現在這裡。"))));
+  const days = Array.from({ length: 14 }, (_, i) => addDays(today(), i - 13)), vals = days.map(d => Math.round(S.mins[d] || 0)), max = Math.max(60, ...vals), BH = 112;
+  const chart = h("div", { class: "bars14", role: "img", "aria-label": "最近 14 天每天學習分鐘數：" + vals.join("、") },
+    h("div", { class: "goal", style: `bottom:${14 + 60 / max * BH}px` }, h("span", null, "60 分")),
+    vals.map((v, i) => h("div", { class: "b" + (v ? " has" : "") + (i === 13 ? " today" : ""), title: `${days[i]}：${v} 分鐘` }, h("i", { style: `height:${Math.max(3, v / max * BH)}px` }), h("span", null, days[i].slice(8)))));
+  /* 12 weeks, Monday on top: each square is one day, darker = more minutes (4 steps up to the 60-minute goal) */
+  const dow = (new Date().getDay() + 6) % 7, startOff = -dow - 7 * 11;
+  const heat = h("div", { class: "heat", role: "img", "aria-label": "最近 12 週的學習日" }, Array.from({ length: 84 }, (_, i) => { const off = startOff + i, d = addDays(today(), off), m = S.mins[d] || 0; return h("i", { class: off > 0 ? "fut" : m >= 60 ? "l4" : m >= 40 ? "l3" : m >= 20 ? "l2" : m >= 1 ? "l1" : "", title: off > 0 ? "" : `${d}：${Math.round(m)} 分鐘` }); }));
+  const logDays = [...new Set([...Object.keys(S.log), ...Object.keys(S.mins)])].sort().reverse().slice(0, 90);
+  const logList = h("div", { class: "list" }), logMore = h("div"); let logN = 7;
+  const logRow = d => {
+    const L = S.log[d] || { q: [0, 0], sp: 0, nw: 0, st: [] }, m = Math.round(S.mins[d] || 0);
+    return h("div", { class: "logrow" }, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "mono", style: "font-weight:700" }, d.replace(/-/g, "/")), h("span", { class: "pill " + (m >= 60 ? "good" : m >= 20 ? "" : "bad") }, m + " 分鐘")),
+      h("div", { class: "li-s" }, [L.st.length ? "完成第 " + L.st.join("、") + " 課" : "沒有完成整課", `新單字 ${L.nw}`, L.q[1] ? `答題正確率 ${Math.round(100 * L.q[0] / L.q[1])}%（${L.q[0]}/${L.q[1]}）` : null, L.sp ? `開口練習 ${L.sp} 次` : null].filter(Boolean).join("・")));
+  };
+  const paintLog = () => { fill(logList, ...logDays.slice(0, logN).map(logRow)); fill(logMore, ...(logDays.length > logN ? [h("button", { class: "btn", type: "button", style: "width:100%", onclick: () => { logN += 14; paintLog(); } }, `再看更早的紀錄（還有 ${logDays.length - logN} 天）`)] : [])); };
+  paintLog();
+  const vs = vocabStats(), totalMin = Math.round(Object.values(S.mins).reduce((a, b) => a + b, 0)), studied = Object.values(S.mins).filter(m => m >= 5).length;
+  app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "PROGRESS"), h("h1", null, "學習紀錄")),
+    h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "目前程度"),
+      h("div", { class: "row", style: "align-items:flex-end;gap:14px" }, h("div", { class: "result-big" }, meta.lv), h("div", null, h("div", { class: "li-t" }, LV[meta.lv] || ""), h("div", { class: "li-s" }, `第 ${meta.id} 課 / ${INDEX.stages.length}・熟記單字 ${vs.known}`))),
+      h("div", { class: "bar" }, h("i", { style: `width:${(S.stage - 1) / INDEX.stages.length * 100}%` }))),
+    h("div", { class: "stats" }, stat(streak(), "連續天數", "flame", "warn"), stat(studied, "學習天數", "calendar"), stat(totalMin, "累計分鐘", "clock"), stat(Object.keys(S.done).length, "完成課數", "check", "good")),
+    h("section", { class: "sec" }, secH("五項能力"), h("div", { class: "card col", style: "gap:12px" },
+      radar([["單字", pct("vocab")], ["文法", pct("grammar")], ["片語", pct("phrase")], ["聽力", pct("listen")], ["口說", pct("speak")]]),
+      skillNote())),
+    h("section", { class: "sec" }, secH("最近 14 天"), h("div", { class: "card col", style: "gap:14px" }, chart, h("div", { class: "small muted" }, "每天學習的分鐘數，虛線是每天 60 分鐘的目標。"))),
+    h("section", { class: "sec" }, secH("最近 12 週"), h("div", { class: "card col" }, heat, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "small muted" }, "一格一天，由上到下是週一到週日"), h("span", { class: "legend" }, "少", h("i"), h("i", { style: "background:color-mix(in srgb,var(--signal) 28%,var(--surface-2))" }), h("i", { style: "background:color-mix(in srgb,var(--signal) 55%,var(--surface-2))" }), h("i", { style: "background:color-mix(in srgb,var(--signal) 80%,var(--surface-2))" }), h("i", { style: "background:var(--signal)" }), "多")))),
+    h("section", { class: "sec" }, secH("每日學習日誌"), logDays.length ? [logList, logMore] : emptyCard("calendar", "還沒有紀錄", "開始上課後，每天的紀錄會出現在這裡。"))));
 }
 function meView(app) {
-  const rate = h("select", { style: "padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface)" }, [[.8, "慢速"], [1, "正常"], [1.15, "快速"]].map(([v, t]) => h("option", { value: v, selected: S.settings.rate == v || null }, t)));
+  const rate = h("select", { class: "sel", "aria-label": "示範朗讀語速" }, [[.8, "慢速"], [1, "正常"], [1.15, "快速"]].map(([v, t]) => h("option", { value: v, selected: S.settings.rate == v || null }, t)));
   rate.onchange = () => { S.settings.rate = +rate.value; save(); toast("已更新"); };
   const resetBox = h("div");
-  const jump = h("select", { style: "padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);max-width:100%" }, INDEX.stages.filter(s => s.file).map(s => h("option", { value: s.id, selected: s.id === S.stage || null }, `第 ${s.id} 課：${s.t}`)));
-  app.append(h("div", { class: "view" }, h("h2", null, "我的"),
-    h("div", { class: "card col" }, h("h3", null, "📱 加到手機主畫面"), h("div", null, h("strong", null, "iPhone："), "用 Safari 開啟這個網址 → 點下方「分享」按鈕 → 選「加入主畫面」。"), h("div", null, h("strong", null, "Android："), "用 Chrome 開啟 → 點右上角「⋮」→「加到主畫面」或「安裝應用程式」。"), h("div", { class: "small muted" }, "之後從主畫面的圖示打開，就會像一般 APP 全螢幕使用。進度存在這支手機的瀏覽器裡。")),
-    (() => { const st = h("div", { class: "small muted" }, "檢查中…"), btn = h("button", { class: "btn primary", style: "align-self:flex-start", onclick: () => { btn.disabled = true; btn.textContent = "更新中…"; hardReload(); } }, "強制更新到最新版");
-      latestVer().then(v => st.textContent = v == null ? "目前離線，無法檢查。" : v > APP_VER ? `有新版 v${v}，按下面的按鈕更新。` : "已經是最新版 ✓");
-      return h("div", { class: "card col" }, h("h3", null, "版本"), h("div", null, h("span", { class: "num", style: "font-size:22px" }, "v" + APP_VER), "　右上角也會顯示版本號"), st, btn, h("div", { class: "small muted" }, "APP 打開時會自動檢查新版。按這個按鈕會清掉舊的暫存並重新載入，學習進度不會被刪除。")); })(),
-    h("div", { class: "card col" }, h("h3", null, "設定"), h("label", { class: "row" }, h("span", null, "示範朗讀語速"), rate), h("label", { class: "row" }, h("input", { type: "checkbox", checked: S.settings.sfx !== false || null, onchange: e => { S.settings.sfx = e.target.checked; save(); if (e.target.checked) FX.good(); } }), h("span", null, "答題音效")), h("div", { class: "small muted" }, "語音辨識：" + (SR ? "可使用 ✓" : "這個瀏覽器不支援"))),
-    h("div", { class: "card col" }, h("h3", null, "🧭 程度測驗"), h("div", null, S.placed ? `上次測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, S.placed ? "重新測驗" : "開始測驗"),
-      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn" + (S.stage >= L.from && S.stage <= L.to ? " primary" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`)))),
-    h("div", { class: "card col" }, h("h3", null, "跳到其他課"), h("div", { class: "small muted" }, "覺得太簡單可以直接跳到後面的課（會解鎖到你選的那一課）。建議先做單字量測驗再決定。"), h("div", { class: "row" }, jump, h("button", { class: "btn primary", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); location.hash = "stage-" + jump.value; } }, "前往"))),
-    h("div", { class: "card col" }, h("h3", null, "重設"), h("button", { class: "btn", style: "align-self:flex-start", onclick: () => resetBox.replaceChildren(h("div", { class: "row notice" }, "確定清除所有進度？無法復原。", h("button", { class: "btn rec", onclick: () => { S = DEF(); save(); location.hash = "home"; } }, "確定清除"), h("button", { class: "btn", onclick: () => resetBox.replaceChildren() }, "取消"))) }, "清除所有進度"), resetBox)));
+  const jump = h("select", { class: "sel", "aria-label": "選擇課程" }, INDEX.stages.filter(s => s.file).map(s => h("option", { value: s.id, selected: s.id === S.stage || null }, `第 ${s.id} 課：${s.t}`)));
+  const themeBtns = [["auto", "跟隨手機"], ["light", "淺色"], ["dark", "深色"]].map(([v, t]) => h("button", { type: "button", class: (S.settings.theme || "auto") === v ? "on" : "", onclick: e => { S.settings.theme = v; save(); applyTheme(); themeBtns.forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, t));
+  const verSt = h("div", { class: "li-s" }, "檢查中…"), verBtn = h("button", { class: "btn", style: "align-self:flex-start", onclick: () => { verBtn.disabled = true; verBtn.textContent = "更新中…"; hardReload(); } }, ic("refresh", 16), "強制更新到最新版");
+  latestVer().then(v => verSt.textContent = v == null ? "目前離線，無法檢查。" : v > APP_VER ? `有新版 v${v}，按下面的按鈕更新。` : "已經是最新版");
+  app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "SETTINGS"), h("h1", null, "設定")),
+    h("section", { class: "sec" }, secH("外觀"), h("div", { class: "card col" }, h("div", { class: "seg-ctl", style: "align-self:flex-start", role: "group", "aria-label": "外觀" }, themeBtns), h("div", { class: "small muted" }, "深色適合晚上看影片，淺色適合白天閱讀。"))),
+    h("section", { class: "sec" }, secH("學習"), h("div", { class: "list" },
+      (() => { const nf = nameField(); return h("label", { style: "flex-wrap:wrap" }, bubIc("users"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "你的英文名字"), h("div", { class: "li-s" }, "課程裡的自我介紹會用這個名字")), h("div", { style: "flex-basis:100%" }, nf.input)); })(),
+      h("label", null, bubIc("speaker"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "示範朗讀語速")), rate),
+      h("label", null, bubIc("bolt"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "答題音效")), h("input", { type: "checkbox", class: "switch", role: "switch", "aria-label": "答題音效", checked: S.settings.sfx !== false || null, onchange: e => { S.settings.sfx = e.target.checked; save(); if (e.target.checked) FX.good(); } })),
+      h("div", null, bubIc("mic", SR ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "語音辨識"), h("div", { class: "li-s" }, SR ? "這個瀏覽器可以使用" : "這個瀏覽器不支援，請改用打字，或換 Safari／Chrome"))))),
+    h("section", { class: "sec" }, secH("程度與進度"), h("div", { class: "card col", style: "gap:12px" },
+      h("div", null, S.placed ? `上次程度測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, ic("compass", 18), S.placed ? "重新測驗" : "開始測驗"),
+      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && S.stage <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
+      h("div", { class: "small muted" }, "跳到已開放的某一課（會解鎖到你選的那一課）："), h("div", { class: "row" }, jump, h("button", { class: "btn", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); location.hash = "stage-" + jump.value; } }, "前往")))),
+    h("section", { class: "sec" }, secH("加到手機主畫面"), h("div", { class: "list" },
+      h("div", null, bubIc("share"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "iPhone"), h("div", { class: "li-s" }, "用 Safari 開啟，點下方的分享按鈕，選「加入主畫面」。"))),
+      h("div", null, bubIc("dots"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "Android"), h("div", { class: "li-s" }, "用 Chrome 開啟，點右上角的選單，選「加到主畫面」或「安裝應用程式」。"))),
+      h("div", null, bubIc("phone"), h("div", { class: "grow" }, h("div", { class: "li-s" }, "之後從主畫面的圖示打開，就會全螢幕使用。進度存在這支手機的瀏覽器裡。"))))),
+    h("section", { class: "sec" }, secH("版本"), h("div", { class: "card col" }, h("div", { class: "row", style: "align-items:baseline" }, h("span", { class: "num", style: "font-size:30px;line-height:1" }, "v" + APP_VER), verSt), verBtn, h("div", { class: "small muted" }, "APP 打開時會自動檢查新版。按這個按鈕會清掉舊的暫存並重新載入，學習進度不會被刪除。"))),
+    h("section", { class: "sec" }, secH("影片來源"), h("div", { class: "card col small" }, h("div", null, "所有影片都是 YouTube 上公開的影片，由官方頻道或創作者本人上傳，在 APP 裡用 YouTube 播放器播放。影片的著作權屬於原作者。"),
+      h("div", { class: "row" }, h("a", { href: "https://www.youtube.com/t/terms", target: "_blank", rel: "noopener" }, "YouTube 服務條款"), h("a", { href: "https://policies.google.com/privacy", target: "_blank", rel: "noopener" }, "Google 隱私權政策")))),
+    h("section", { class: "sec" }, secH("重設"), h("div", { class: "card col" }, h("button", { class: "btn", style: "align-self:flex-start", onclick: () => fill(resetBox, h("div", { class: "col" }, note("確定清除所有進度？這個動作無法復原。", "alert"), h("div", { class: "row" }, h("button", { class: "btn rec", onclick: () => { S = DEF(); S.ob = 1; save(); applyTheme(); location.hash = "home"; } }, "確定清除"), h("button", { class: "btn", onclick: () => resetBox.replaceChildren() }, "取消")))) }, ic("trash", 16), "清除所有進度"), resetBox))));
 }
 
 /* ========== clip library ========== */
-const ACC = { US: "🇺🇸 美式", UK: "🇬🇧 英式", AU: "🇦🇺 澳洲", NZ: "🇳🇿 紐西蘭", CA: "🇨🇦 加拿大", IE: "🇮🇪 愛爾蘭", SC: "🏴 蘇格蘭", IN: "🇮🇳 印度", MIX: "🌏 多種口音" };
-const CAT = { movie: "🎬 電影片段", tv: "📺 影集", talk: "🎤 訪談/演講", street: "🗣 真人街訪", accent: "👄 口音/發音課", lesson: "📘 英文小課", vlog: "📷 生活 Vlog" };
-const LVL = { A1: "入門・初級", A2: "基礎", B1: "中級", B2: "中高級", C1: "高級" };
 let LIB = null;
 async function libView(app) {
-  if (!LIB) { try { LIB = await (await fetch("data/library.json", { cache: "no-cache" })).json(); } catch (e) { app.append(h("div", { class: "card" }, "影片庫載入失敗，請檢查網路。")); return; } }
+  if (!LIB) { try { LIB = await (await fetch("data/library.json?a=" + (INDEX.app || 0), { cache: "no-cache" })).json(); } catch (e) { app.append(h("div", { class: "view" }, note("影片庫載入失敗，請檢查網路。", "alert"))); return; } }
   S.lib = S.lib || {}; const f = S.libF || (S.libF = { acc: "", cat: "", lv: "" });
-  const view = h("div", { class: "view" }), top = h("div"), listBox = h("div", { class: "cliplist" }), more = h("div");
+  const view = h("div", { class: "view" }, h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, "CLIP LIBRARY"), h("h1", null, "影片庫"))), top = h("div"), grid = h("div", { class: "libgrid" }), more = h("div"), countEl = h("div", { class: "small muted" }), resEl = h("div", { class: "eyebrow" });
   const seen = () => Object.keys(S.lib).length;
-  const head = h("div", { class: "card col" }, h("h2", null, "影片庫"), h("div", { class: "small muted" }), h("div", { class: "small muted" }, "全部是 YouTube 上官方或創作者本人公開的影片，直接在 APP 裡播放。選口音可以專門模仿美式、英式、澳洲等不同說法。"));
-  const chipRow = (key, map, label) => h("div", { class: "col", style: "gap:4px" }, h("div", { class: "eyebrow" }, label), h("div", { class: "steps" }, h("button", { class: f[key] ? "" : "on", type: "button", onclick: () => { f[key] = ""; save(); paint(); } }, "全部"), ...Object.entries(map).filter(([k]) => LIB.some(c => c[key] === k)).map(([k, v]) => h("button", { class: f[key] === k ? "on" : "", type: "button", onclick: () => { f[key] = k; save(); paint(); } }, v))));
-  const filters = h("div", { class: "col" });
+  const chipRow = (key, map, label) => h("div", { class: "col", style: "gap:4px" }, h("div", { class: "eyebrow" }, label), h("div", { class: "steps filter" }, h("button", { class: f[key] ? "" : "on", type: "button", onclick: () => { f[key] = ""; save(); paint(); } }, "全部"), ...Object.entries(map).filter(([k]) => LIB.some(c => c[key] === k)).map(([k, v]) => h("button", { class: f[key] === k ? "on" : "", type: "button", onclick: () => { f[key] = k; save(); paint(); } }, v))));
+  const filters = h("div", { class: "col", style: "gap:8px" });
   let shown = 20;
   function play(c) {
-    S.lib[c.yt] = 1; save(); head.children[1].textContent = `共 ${LIB.length} 支影片・已看 ${seen()} 支`;
+    S.lib[c.yt] = 1; save();
     const cp = clipPlayer([c], () => { }); leave.push(cp.stop);
-    top.replaceChildren(h("div", { class: "card col" }, cp, c.stage ? h("a", { class: "small", href: "#stage-" + c.stage }, `這支影片出自第 ${c.stage} 課`) : null)); window.scrollTo(0, 0);
+    fill(top, h("div", { class: "col" }, cp, c.stage ? h("a", { class: "btn sm", style: "align-self:flex-start", href: "#stage-" + c.stage }, `這支影片出自第 ${c.stage} 課`, ic("right", 16)) : null)); paint(); window.scrollTo(0, 0);
   }
   function paint() {
-    head.children[1].textContent = `共 ${LIB.length} 支影片・已看 ${seen()} 支`;
-    filters.replaceChildren(chipRow("acc", ACC, "口音"), chipRow("cat", CAT, "類型"), chipRow("lv", LVL, "難度"));
+    countEl.textContent = `共 ${LIB.length} 支真人影片，你看過 ${seen()} 支。全部是 YouTube 上官方或創作者本人公開的影片。選口音可以專門聽美式、英式、澳洲等不同說法。`;
+    fill(filters, chipRow("acc", ACC, "口音"), chipRow("cat", CAT, "類型"), chipRow("lv", LVL, "難度"));
     const items = LIB.filter(c => (!f.acc || c.acc === f.acc) && (!f.cat || c.cat === f.cat) && (!f.lv || c.lv === f.lv));
-    listBox.replaceChildren(h("div", { class: "small muted" }, `符合條件：${items.length} 支`), ...items.slice(0, shown).map(c => h("button", { class: "clipitem", type: "button", onclick: () => play(c) },
-      h("img", { src: `https://i.ytimg.com/vi/${c.yt}/mqdefault.jpg`, alt: "", loading: "lazy" }),
-      h("div", { style: "min-width:0" }, h("div", { class: "t" }, c.title), h("div", { class: "c" }, [ACC[c.acc], CAT[c.cat], LVL[c.lv]].filter(Boolean).join("・")), h("div", { class: "c" }, c.ch)),
-      h("span", null, S.lib[c.yt] ? "✅" : "▶"))));
-    more.replaceChildren(items.length > shown ? h("button", { class: "btn", style: "width:100%", type: "button", onclick: () => { shown += 20; paint(); } }, `再顯示 20 支（還有 ${items.length - shown} 支）`) : null);
+    resEl.textContent = `${items.length} CLIPS`;
+    fill(grid, ...items.slice(0, shown).map(c => h("button", { class: "libcard", type: "button", onclick: () => play(c) },
+      h("div", { class: "lthumb" }, thumb(c.yt), c.end ? h("span", { class: "n" }, mmss(c.end - (c.start || 0))) : null, S.lib[c.yt] ? h("span", { class: "seen" }, ic("check", 13)) : null),
+      h("div", { class: "t" }, c.title), h("div", { class: "c" }, [c.acc === "MIX" ? "多種口音" : ACC[c.acc], CAT[c.cat], c.ch].filter(Boolean).join("・")))));
+    fill(more, items.length > shown ? h("button", { class: "btn", style: "width:100%", type: "button", onclick: () => { shown += 20; paint(); } }, `再顯示 20 支（還有 ${items.length - shown} 支）`) : null);
   }
-  view.append(head, top, h("div", { class: "card col" }, filters), listBox, more); app.append(view); paint();
+  view.firstChild.append(countEl); view.append(top, filters, resEl, grid, more); app.append(view); paint();
 }
 
 /* ========== auto update: if the server has a newer app, drop old caches & reload once ========== */
@@ -779,8 +1111,10 @@ document.addEventListener("visibilitychange", async () => {
 
 /* ========== boot ========== */
 (async () => {
-  Speech.init(); const vb = $("#ver"); if (vb) vb.textContent = "v" + APP_VER;
-  try { await loadIndex(); if (await selfUpdate()) return; } catch (e) { $("#app").replaceChildren(h("div", { class: "card" }, "課程資料載入失敗，請檢查網路後重新整理。")); return; }
+  Speech.init(); applyTheme(); const vb = $("#ver"); if (vb) vb.textContent = "v" + APP_VER;
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) { }
+  const bm = $("#brandmark"); if (bm) bm.replaceWith(brandMark()); const gear = $("#gear"); if (gear) fill(gear, ic("sliders", 22));
+  try { await loadIndex(); if (await selfUpdate()) return; } catch (e) { fill($("#app"), h("div", { class: "card", style: "margin-top:16px" }, "課程資料載入失敗，請檢查網路後重新整理。")); return; }
   route();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { });
 })();

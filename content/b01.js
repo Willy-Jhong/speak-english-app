@@ -14,7 +14,7 @@ interesting|adj.|有趣的|That sounds interesting!|聽起來很有趣！
 enjoy|v.|享受；喜歡|Are you enjoying Taipei?|你喜歡台北嗎？
 weekend|n.|週末|Any plans for the weekend?|週末有什麼計畫嗎？
 chat|v./n.|聊天|Nice chatting with you.|很高興跟你聊天。`,
-ph:`Nice to meet you.|很高興認識你。|Hi, I'm Willy. Nice to meet you.
+ph:`Nice to meet you.|很高興認識你。|Hi, I'm {name}. Nice to meet you.
 What do you do?|你做什麼工作？|So, what do you do?
 Where are you from?|你來自哪裡？|Where are you from originally?
 Nice talking to you.|很高興跟你聊天（道別用）。|Nice talking to you. See you around!`,
@@ -26,13 +26,13 @@ q:`A: Where are you from? B: I'm from Taiwan. ___ you?|And|But|So|回答後用 A
 A: What do you do? B: I'm a teacher. What ___ you?|about|for|to|What about you? = 那你呢？
 ___ to meet you.|Nice|Good|Fine|固定說法：Nice to meet you.
 Nice ___ to you. (道別)|talking|talk|talked|道別時說 Nice talking to you.`},
-sh:`Hi, I'm Willy. Nice to meet you.|嗨，我是 Willy，很高興認識你。
+sh:`Hi, I'm {name}. Nice to meet you.|嗨，我是 {name}，很高興認識你。
 Nice to meet you too. I'm Sarah.|我也很高興認識你，我是 Sarah。
 So, what do you do?|那你做什麼工作呢？
 I'm an engineer. How about you?|我是工程師，你呢？
 Is this your first time in Taiwan?|這是你第一次來台灣嗎？
 Nice talking to you. See you around!|很高興跟你聊天，再見！`,
-sp:`在聚會上遇到外國人：介紹自己（名字、工作、來自哪裡）並反問他兩個問題。|Hi, I'm Willy. I'm an engineer and I live in Taipei. Where are you from? What do you do?
+sp:`在聚會上遇到外國人：介紹自己（名字、工作、來自哪裡）並反問他兩個問題。|Hi, I'm {name}. I'm an engineer and I live in Taipei. Where are you from? What do you do?
 對方說他是第一次來台灣，接著聊下去。|Oh, really? Welcome! How do you like Taipei so far? Have you tried the night markets?`},
 
 {id:2, goal:"能在咖啡店點飲料：選大小、冰熱、內用外帶、付款。",
@@ -298,13 +298,13 @@ q:`___ there a laundry room?|Is|Are|Do|laundry room 單數，用 Is there。
 ___ there any good restaurants near here?|Are|Is|Does|restaurants 複數，用 Are there。
 Is breakfast ___?|included|include|including|be included = 包含在內。
 I have a reservation ___ the name Jhong.|under|on|at|用某名字訂位 = under the name...`},
-sh:`Hi, I have a reservation under Willy Jhong.|嗨，我用 Willy Jhong 的名字訂了房。
+sh:`Hi, I have a reservation under {fullname}.|嗨，我用 {fullname} 的名字訂了房。
 Welcome. May I see your passport?|歡迎，可以看一下您的護照嗎？
 Is breakfast included?|有含早餐嗎？
 Yes, from 6:30 to 10:00 on the second floor.|有，6:30 到 10:00 在二樓。
 What's the Wi-Fi password?|Wi-Fi 密碼是什麼？
 Could I have a late check-out tomorrow?|明天可以晚一點退房嗎？`,
-sp:`到飯店櫃台辦入住：報名字、問早餐時間和 Wi-Fi。|Hi, I have a reservation under Willy Jhong for two nights. Is breakfast included? What's the Wi-Fi password?
+sp:`到飯店櫃台辦入住：報名字、問早餐時間和 Wi-Fi。|Hi, I have a reservation under {fullname} for two nights. Is breakfast included? What's the Wi-Fi password?
 退房時想寄放行李到下午。|Hi, I'd like to check out. Can I leave my bags here until 3 p.m.?`},
 
 {id:10, goal:"檢核 1–9 課：把自我介紹、點餐、購物、問路、交通、機場、飯店串成一趟旅程。",
@@ -332,7 +332,7 @@ q:`Could you speak more ___?|slowly|slow|slower|動詞 speak 用副詞 slowly �
 What does this word ___?|mean|means|meaning|does + 原形 mean。
 Could you ___ that, please?|repeat|repeats|repeating|Could you + 原形。
 I don't ___. Could you explain?|understand|understood|understanding|don't + 原形。`},
-sh:`Hi, I'm Willy. I'm traveling in London for a week.|嗨，我是 Willy，在倫敦旅行一週。
+sh:`Hi, I'm {name}. I'm traveling in London for a week.|嗨，我是 {name}，在倫敦旅行一週。
 Sorry, could you speak more slowly?|抱歉，可以說慢一點嗎？
 Excuse me, how do I get to the museum?|不好意思，博物館怎麼去？
 Can I get a latte to go, please?|可以給我一杯外帶拿鐵嗎？
@@ -371,8 +371,8 @@ For how many people?|幾位？
 Four people, at seven o'clock.|四位，七點。
 Let me check. Hold on, please.|我查一下，請稍等。
 Sorry, we're full at seven. Is eight OK?|抱歉七點滿了，八點可以嗎？
-Eight is fine. My name is Willy.|八點可以，我叫 Willy。`,
-sp:`打電話到餐廳訂週六晚上的位子（人數、時間、名字）。|Hi, I'm calling to book a table for Saturday night. Four people at 7 p.m. My name is Willy.
+Eight is fine. My name is {name}.|八點可以，我叫 {name}。`,
+sp:`打電話到餐廳訂週六晚上的位子（人數、時間、名字）。|Hi, I'm calling to book a table for Saturday night. Four people at 7 p.m. My name is {name}.
 打給診所把明天的預約改到下週。|Hello, I have an appointment tomorrow at 10. I'd like to change it to next week. Is Monday available?`},
 
 {id:12, goal:"能看醫生：說症狀、多久了、聽懂醫生的指示。",
@@ -678,6 +678,6 @@ Are you free on Saturday? Why don't we have lunch?|你星期六有空嗎？我�
 I'm afraid there's a problem with my order.|恐怕我的訂單有點問題。
 Excuse me, where can I find the bread?|不好意思，麵包在哪裡？
 Thanks so much. I really appreciate it.|非常謝謝，真的很感激。`,
-sp:`打電話給朋友：說你感冒了所以要取消明天的約，提議改到下週。|Hi, it's Willy. I'm sorry, but I have a bad cold and a fever. I can't make it tomorrow. Why don't we meet next week instead?
+sp:`打電話給朋友：說你感冒了所以要取消明天的約，提議改到下週。|Hi, it's {name}. I'm sorry, but I have a bad cold and a fever. I can't make it tomorrow. Why don't we meet next week instead?
 跟外國同事說說你這週的工作和週末計畫，並問他的意見。|This week was busy. I had a lot of meetings. This weekend I want to go hiking. What do you think? Do you want to join?`, test:[11,12,13,14,15,16,17,18,19]}
 ];

@@ -51,8 +51,13 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     ids = [s["id"] for s in out]; fn = f"stages-{min(ids):03d}-{max(ids):03d}.json"
     json.dump(out, open(os.path.join(ROOT, "data", fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for st in out:
-        stages[st["id"]-1]["file"] = fn
-        if st["clips"]: stages[st["id"]-1]["v"] = st["clips"][st["main"]]["yt"]
+        m = stages[st["id"]-1]; m["file"] = fn
+        # what the home screen needs without loading the lesson: step count, main video, a line to show as its subtitle
+        m["n"] = 9 - (0 if st.get("dr") else 1) - (0 if st.get("rp") else 1) + (1 if st.get("test") else 0)
+        if st["sh"]: m["k"] = st["sh"][0]
+        if st["clips"]:
+            c = st["clips"][st["main"]]; m["v"] = c["yt"]; m["vc"] = c["ch"]
+            if c.get("end"): m["vd"] = c["end"] - c.get("start", 0)
     print(fn, len(out), "stages,", sum(len(s["clips"]) for s in out), "clips")
 
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
