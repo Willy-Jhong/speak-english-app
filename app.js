@@ -109,7 +109,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 7;
+const APP_VER = 8;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -319,6 +319,7 @@ async function lessonView(app, id) {
 }
 const STEP = {
   video(b, s, ok, reg) {
+    if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { style: "font-weight:700" }, "這一課的真人影片正在更換中"), h("div", { class: "muted" }, "動畫影片已經全部拿掉。新的電影、影集片段確認過畫面後會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
     const main = s.clips[s.main || 0], more = s.clips.filter((c, i) => i !== (s.main || 0));
     const done = new Set(S.vtask && S.vtask[s.id] || []), need = ["w1", "w2"];
     const check = () => { S.vtask = S.vtask || {}; S.vtask[s.id] = [...done]; save(); paintTasks(); if (need.every(k => done.has(k))) ok(); };

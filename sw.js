@@ -1,5 +1,5 @@
 // v7: always fetch app files fresh (no HTTP cache); cache only as offline fallback.
-const C = "speak-v7";
+const C = "speak-v8";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== C) await caches.delete(k);

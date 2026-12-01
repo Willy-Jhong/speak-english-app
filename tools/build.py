@@ -56,11 +56,11 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     print(fn, len(out), "stages,", sum(len(s["clips"]) for s in out), "clips")
 
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
-CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
-CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Real English":"street"}
+CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
-MIXED = ("Learn English by Pocket Passport","Going English","Real English","Easy English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
+MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
     if not st.get("file"): continue
