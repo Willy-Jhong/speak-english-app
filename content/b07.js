@@ -108,7 +108,7 @@ sp:`同事請你看他的簡報。說一個優點、一個可以改進的地方�
 
 {id:124, goal:"能有禮貌地說服別人：提出好處、回應對方的疑慮、用反問句引導，並在說不動的時候退一步。",
 w:`persuade|v.|說服；勸服|I persuaded my dad to see a doctor.|我說服了我爸去看醫生。
-convincing|adj.|有說服力的|That's a convincing reason.|這個理由很有說服力。
+pushy|adj.|咄咄逼人的；強迫推銷的|I don't want to sound pushy, but you should really try it.|我不想顯得咄咄逼人，不過你真的應該試試看。
 stubborn|adj.|固執的|My grandfather is really stubborn.|我爺爺真的很固執。
 reluctant|adj.|不情願的；勉強的|She was reluctant to try it at first.|她一開始不太願意嘗試。
 skeptical|adj.|半信半疑的；抱持懷疑的|I was skeptical about online courses.|我原本對線上課程半信半疑。

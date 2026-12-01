@@ -284,7 +284,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 17;
+const APP_VER = 18;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -505,7 +505,7 @@ function passCard() {
       h("div", { class: "eyebrow" }, "LEVEL PASS · 目前等級"),
       h("div", { class: "pass-lv" + (L.lv.length > 3 ? " long" : "") }, h("span", { class: "num" }, L.lv), h("div", { style: "min-width:0" }, h("b", null, L.name), h("span", null, `第 ${L.from} 到 ${L.to} 課`))),
       h("div", { class: "track" }, INDEX.levels.map((x, i) => { const n = INDEX.stages.filter(s => s.id >= x.from && s.id <= x.to && S.done[s.id]).length; return h("i", { class: i === cur ? "cur" : i < cur ? "past" : "" }, h("b", { style: `width:${n / (x.to - x.from + 1) * 100}%` })); })),
-      h("div", { class: "track-cap" }, `已完成 ${doneAll} 課` + (next ? `，再 ${L.to - id + 1} 課升上 ${next.lv}` : `，還有 ${L.to - id + 1} 課到終點`))),
+      h("div", { class: "track-cap" }, `已完成 ${doneAll} 課` + (S.stage > total ? "，你已經走到終點" : next ? `，再 ${L.to - id + 1} 課升上 ${next.lv}` : `，還有 ${L.to - id + 1} 課到終點`))),
     h("div", { class: "pass-stub" }, h("span", { class: "eyebrow" }, "LESSON"), h("span", { class: "num" }, no3(id)), h("span", { class: "mono" }, "/ " + total)));
 }
 /* how firmly the word book is remembered, from just learned to long-term (boxes 0, 1-2, 3-4, 5-6) */
@@ -535,16 +535,18 @@ function themeGrid() {
 }
 const stripCell = (href, v, t, icn, kind) => h("a", { href }, h("span", { class: "strip-ic" + (kind ? " " + kind : "") }, ic(icn, 16)), h("span", { class: "num" }, v), h("span", { class: "small" }, t));
 function homeView(app) {
-  const meta = INDEX.stages.find(s => s.id === S.stage) || INDEX.stages[INDEX.stages.length - 1];
+  const meta = INDEX.stages.find(s => s.id === S.stage) || INDEX.stages[INDEX.stages.length - 1], total = INDEX.stages.length, allDone = S.stage > total && released() === total, left = INDEX.stages.filter(s => !S.done[s.id]).length;
   const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = VTARGET[meta.lv] || 1000;
   const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0, ahead = doneToday && !steps && !done;
   const hero = h("section", { class: "hero" },
-    lessonFrame(meta, ready ? {} : { tag: "製作中" }),
+    lessonFrame(meta, allDone ? { tag: "課程完成" } : ready ? {} : { tag: "製作中" }),
     h("div", { class: "hero-body" },
       h("div", { class: "slate" }, h("span", null, lessonNo(meta.id)), h("span", null, meta.lv + " " + (LV[meta.lv] || "")), meta.theme ? h("span", null, meta.theme) : null),
-      h("h1", null, meta.t), h("div", { class: "hero-en" }, meta.te),
-      ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : ahead ? "先看下一課" : "開始今天的課"),
+      h("h1", null, allDone ? (left ? "最後一課完成" : `全部 ${total} 課完成`) : meta.t), h("div", { class: "hero-en" }, allDone ? (left ? "Last lesson complete" : "Course complete") : meta.te),
+      allDone ? [note(left ? `你已經上完最後一課，前面還有 ${left} 課沒上過。每天複習到期的單字，再到課程地圖補上沒上過的課，保持開口的習慣。` : `你已經上完全部 ${total} 課。接下來每天複習到期的單字，再挑一課重練口說任務，保持開口的習慣。`, "check"),
+        h("a", { class: "btn primary big", href: "#review" }, ic("clock", 18), "複習單字"), h("a", { class: "btn big", href: "#map" }, left ? "補上沒上過的課" : "挑一課重練")]
+      : ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : ahead ? "先看下一課" : "開始今天的課"),
         h("div", { class: "col", style: "gap:6px" }, h("div", { class: "cue" }, Array.from({ length: planN }, (_, i) => h("i", { class: i < steps ? "ok" : "" }))), h("div", { class: "cue-cap" }, h("span", null, `${steps} / ${planN} 步`), h("span", null, `約 ${meta.min || 60} 分鐘`))),
         inside(meta)]
         : [note(`第 ${meta.id} 課還在製作中。目前已開放第 1 到 ${released()} 課，都已為你解鎖，先挑需要的情境練習。`), h("a", { class: "btn primary big", href: "#map" }, "看已開放的課")]));
@@ -552,11 +554,11 @@ function homeView(app) {
   const wordsSec = h("section", { class: "sec", hidden: true });
   if (ready) stageData(meta.id).then(s => {
     if (!s || !wordsSec.isConnected) return;
-    fill(wordsSec, h("div", { class: "sec-h" }, h("h2", null, "這一課的單字"), h("span", { class: "small muted" }, "點一下聽發音")), h("div", { class: "hscroll wgrid" }, s.w.map(w => wordCard(meta.id, w))));
+    fill(wordsSec, h("div", { class: "sec-h" }, h("h2", null, allDone ? "最後一課的單字" : "這一課的單字"), h("span", { class: "small muted" }, "點一下聽發音")), h("div", { class: "hscroll wgrid" }, s.w.map(w => wordCard(meta.id, w))));
     wordsSec.hidden = false;
   }).catch(() => { });
   app.append(h("div", { class: "view" },
-    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, !ready ? "新的課程製作中" : done || ahead ? "今天的課完成了" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
+    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, allDone ? (left ? "你上完最後一課了" : "你完成了全部課程") : !ready ? "新的課程製作中" : done || ahead ? "今天的課完成了" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
     hero, wordsSec,
     h("div", { class: "card today" },
       h("div", { class: "rings" },
@@ -613,7 +615,7 @@ function mapView(app) {
     fill(levels, INDEX.levels.map((L, i) => {
       const all = INDEX.stages.filter(s => s.id >= L.from && s.id <= L.to), ss = mapTheme ? all.filter(s => s.theme === mapTheme) : all, doneN = all.filter(s => isDone(s.id)).length, builtN = all.filter(s => s.file).length;
       if (!ss.length) return null;
-      return h("details", { class: "level", id: "lv-" + i, open: !!mapTheme || (S.stage >= L.from && S.stage <= L.to) || null },
+      return h("details", { class: "level", id: "lv-" + i, open: !!mapTheme || (S.stage >= L.from && Math.min(S.stage, total) <= L.to) || null },
         h("summary", null, h("span", { class: "lvcode" }, L.lv),
           h("div", { style: "min-width:0" }, h("div", { class: "lt" }, L.name), h("div", { class: "ls" }, h("span", null, mapTheme ? `${mapTheme}主題 ${ss.length} 課` : `第 ${L.from} 到 ${L.to} 課` + (builtN < all.length ? `・${builtN ? "已開放 " + builtN + " 課" : "製作中"}` : "")))),
           h("span", { class: "mono muted" }, `${doneN}/${all.length}`), h("span", { class: "chev" }, ic("right", 18)),
@@ -627,10 +629,10 @@ function mapView(app) {
     h("div", { class: "card col", style: "gap:12px" },
       h("div", { class: "row", style: "justify-content:space-between;align-items:baseline" }, h("span", { class: "li-t" }, `已完成 ${doneAll} 課`), h("span", { class: "mono muted" }, `${doneAll} / ${total}`)),
       seat,
-      h("div", { class: "seat-l" }, [["done", "完成"], ["cur", "現在這課"], ["open", "已解鎖"], ["", "還沒解鎖"], ["soon", "製作中"]].map(([c, t]) => h("span", null, h("i", { class: c }), t))),
+      h("div", { class: "seat-l" }, [["done", "完成"], ["cur", "現在這課"], ["open", "已解鎖"], ["", "還沒解鎖"], ["soon", "製作中"]].filter(x => x[0] !== "soon" || released() < total).map(([c, t]) => h("span", null, h("i", { class: c }), t))),
       h("div", { class: "small muted" }, "一格是一課，一排是一個等級，點一排就跳到那個等級。每天一課，完成一課就會解鎖下一課。")),
     h("div", { class: "strip facts" }, fact(tot.lessons, "已開放課數"), fact(tot.w, "個單字"), fact(tot.ph, "個片語"), fact(tot.clips, "支真人影片")),
-    h("div", { class: "small muted" }, `目前開放第 1 到 ${released()} 課，其餘製作中。` + (noVideo ? `其中 ${noVideo} 課的真人影片還在逐支確認畫面，會陸續補上。` : "")),
+    h("div", { class: "small muted" }, (released() < total ? `目前開放第 1 到 ${released()} 課，其餘製作中。` : `全部 ${total} 課都已開放。`) + (noVideo ? `其中 ${noVideo} 課的真人影片還在逐支確認畫面，會陸續補上。` : "")),
     h("section", { class: "sec" }, secH("依主題篩選"), chips),
     levels));
 }
@@ -771,6 +773,7 @@ async function lessonView(app, id) {
     fill(body, h("div", { class: "card result pop" }, starRow(stars), h("div", { class: "eyebrow" }, lessonNo(id) + " · COMPLETE"), h("h2", null, `第 ${id} 課完成！`),
       h("div", { class: "muted" }, `今天學了 ${Math.floor(S.mins[today()] || 0)} 分鐘，新增 ${L.nw} 個單字。`),
       missing.length ? note(`你跳過了：${missing.join("、")}。有空回來補，教練提醒會一直記著。`, "bookmark") : null,
+      id === INDEX.stages.length ? note(INDEX.stages.some(x => !S.done[x.id]) ? `這是最後一課。前面還有 ${INDEX.stages.filter(x => !S.done[x.id]).length} 課沒上過，可以到課程地圖補上。之後每天複習單字，保持開口的習慣。` : `這是最後一課，你完成了全部 ${id} 課。之後每天複習單字、挑一課重練，保持開口的習慣。`, "check") : null,
       h("div", { class: "col", style: "width:100%" }, h("a", { class: "btn primary big", href: "#home" }, "回首頁"), h("a", { class: "btn big", href: "#review" }, "去複習單字"))),
       nextMeta && nextMeta.file ? h("a", { class: "upnext", href: "#stage-" + nextMeta.id }, still(nextMeta.v, no3(nextMeta.id), nextMeta.theme), h("div", { style: "min-width:0" }, h("div", { class: "eyebrow" }, "UP NEXT · 下一課"), h("div", { class: "lt" }, nextMeta.t), h("div", { class: "ls" }, h("span", null, nextMeta.te))), h("span", { class: "chev" }, ic("right", 18))) : null);
     if (missing.length) S.prog[id] = S.prog[id] || [];
@@ -1238,7 +1241,7 @@ function meView(app) {
   const rate = h("select", { class: "sel", "aria-label": "示範朗讀語速" }, [[.8, "慢速"], [1, "正常"], [1.15, "快速"]].map(([v, t]) => h("option", { value: v, selected: S.settings.rate == v || null }, t)));
   rate.onchange = () => { S.settings.rate = +rate.value; save(); toast("已更新"); };
   const resetBox = h("div");
-  const jump = h("select", { class: "sel", "aria-label": "選擇課程" }, INDEX.stages.filter(s => s.file).map(s => h("option", { value: s.id, selected: s.id === S.stage || null }, `第 ${s.id} 課：${s.t}`)));
+  const jump = h("select", { class: "sel", "aria-label": "選擇課程" }, INDEX.stages.filter(s => s.file).map(s => h("option", { value: s.id, selected: s.id === Math.min(S.stage, INDEX.stages.length) || null }, `第 ${s.id} 課：${s.t}`)));
   const themeBtns = [["auto", "跟隨手機"], ["light", "淺色"], ["dark", "深色"]].map(([v, t]) => h("button", { type: "button", class: (S.settings.theme || "auto") === v ? "on" : "", onclick: e => { S.settings.theme = v; save(); applyTheme(); themeBtns.forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, t));
   const verSt = h("div", { class: "li-s" }, "檢查中…"), verBtn = h("button", { class: "btn", style: "align-self:flex-start", onclick: () => { verBtn.disabled = true; verBtn.textContent = "更新中…"; hardReload(); } }, ic("refresh", 16), "強制更新到最新版");
   latestVer().then(v => verSt.textContent = v == null ? "目前離線，無法檢查。" : v > APP_VER ? `有新版 v${v}，按下面的按鈕更新。` : "已經是最新版");
@@ -1251,7 +1254,7 @@ function meView(app) {
       h("div", null, bubIc("mic", SR ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "語音辨識"), h("div", { class: "li-s" }, SR ? "這個瀏覽器可以使用" : "這個瀏覽器不支援，請改用打字，或換 Safari／Chrome"))))),
     h("section", { class: "sec" }, secH("程度與進度"), h("div", { class: "card col", style: "gap:12px" },
       h("div", null, S.placed ? `上次程度測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, ic("compass", 18), S.placed ? "重新測驗" : "開始測驗"),
-      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && S.stage <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
+      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && Math.min(S.stage, INDEX.stages.length) <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
       h("div", { class: "small muted" }, "跳到已開放的某一課（會解鎖到你選的那一課）："), h("div", { class: "row" }, jump, h("button", { class: "btn", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); location.hash = "stage-" + jump.value; } }, "前往")))),
     h("section", { class: "sec" }, secH("加到手機主畫面"), h("div", { class: "list" },
       h("div", null, bubIc("share"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "iPhone"), h("div", { class: "li-s" }, "用 Safari 開啟，點下方的分享按鈕，選「加入主畫面」。"))),

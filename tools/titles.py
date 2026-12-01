@@ -181,7 +181,7 @@ LEVELS = [
 文化|各地口音：英、澳、美|Accents Around the World
 檢核|第十八次檢核：中高級進階總複習|Checkpoint: B2+ Review"""),
  ("C1", "高級：流利與自信", """社交|辯論技巧|Debating
-娛樂|TED 演講|TED Talks
+娛樂|經典演講|Great Talks
 社交|即興回答|Speaking Off the Cuff
 社交|正式與非正式說法|Formal vs Informal
 職場|說服力演講|Persuasive Speeches

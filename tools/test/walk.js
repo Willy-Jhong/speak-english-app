@@ -282,6 +282,27 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   const nA = await runLesson(first); check(`lesson ${first} runs all its steps`, nA.length === await planned(first), nA.join(' | '));
   await shot('finish_novideo', true);
   const nZ = await runLesson(last); check(`checkpoint lesson ${last} ends with its test`, nZ.length === await planned(last) && nZ[nZ.length - 1] === '檢核測驗', nZ.join(' | '));
+  // once the newest batch is the end of the course: the last result card says so, and the home page offers review instead of a lesson.
+  // A learner who jumped ahead has not taken every lesson, so the wording counts the lessons never taken; both cases are checked.
+  if (last === await p.evaluate(() => INDEX.stages.length)) {
+    const left = await p.evaluate(() => INDEX.stages.filter(s => !S.done[s.id]).length), endNote = p.locator('.result .notice', { hasText: '這是最後一課' });
+    check('last lesson: the result card says so and counts the lessons never taken', left > 0 && await endNote.count() === 1 && (await endNote.innerText()).includes(`還有 ${left} 課沒上過`) && !(await p.locator('.upnext').count()), await p.locator('.result').innerText());
+    await shot('finish_course', true);
+    const heroIs = async (head, title, second) => (await p.locator('.today-h h1').innerText()) === head && (await p.locator('.hero-body h1').innerText()) === title && (await p.locator('.hero-body a[href="#map"]').innerText()) === second
+      && await p.locator('.hero-body a[href="#review"]').count() === 1 && !(await p.locator('.hero-body a[href^="#stage-"]').count()) && (await p.locator('.pass .track-cap').innerText()).includes('走到終點');
+    const heroText = async () => (await p.locator('.hero-body').innerText()).replace(/\n+/g, ' / ') + ' | ' + await p.locator('.pass .track-cap').innerText();
+    await go('home');
+    check('home after the last lesson, some lessons never taken', await heroIs('你上完最後一課了', '最後一課完成', '補上沒上過的課') && (await p.locator('.hero-body .notice').innerText()).includes(`還有 ${left} 課沒上過`), await heroText());
+    await shot('home_course_end', true);
+    const keep = await p.evaluate(() => JSON.stringify(S.done));
+    await p.evaluate(() => { INDEX.stages.forEach(s => { S.done[s.id] = S.done[s.id] || { date: today(), steps: s.n, of: s.n }; }); save(); });
+    await go('map'); await go('home');
+    check('home after the last lesson, every lesson taken', await heroIs('你完成了全部課程', `全部 ${last} 課完成`, '挑一課重練') && (await p.locator('.hero-body .notice').innerText()).includes(`上完全部 ${last} 課`), await heroText());
+    await shot('home_course_done', true);
+    await go('map');
+    check('map after the last lesson: last level open, nothing "being made"', await p.locator('details.level[open]').count() === 1 && await p.locator('details.level').last().evaluate(d => d.open) && !(await p.locator('.view').innerText()).includes('製作中'));
+    await p.evaluate(k => { S.done = JSON.parse(k); save(); }, keep);
+  }
   // full=61-80 also takes every lesson in that range from start to finish (slow; use it once for a new batch)
   const full = (args.find(a => a.startsWith('full=')) || '').slice(5).split('-').map(Number);
   if (full.length === 2) for (let id = full[0]; id <= full[1]; id++) if (id !== first && id !== last) await runLesson(id);
