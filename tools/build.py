@@ -12,24 +12,12 @@ def rows(s, n, where):
         out.append(p)
     return out
 
-# theme of each lesson: explicit for 1-20, keyword rules for the rest
-THEME_FIX = {1:"社交",2:"社交",3:"社交",4:"日常",5:"購物",6:"家庭",7:"學校",8:"美食",9:"日常",10:"檢核",11:"健康",12:"日常",13:"日常",14:"社交",15:"日常",16:"居家",17:"日常",18:"旅遊",19:"運動",20:"檢核"}
-# main video index for 1-20 (the conversation / lesson video; the rest become optional extra videos)
-MAIN_FIX = {1:2,2:2,3:2,4:1,5:2,6:2,7:2,8:2,9:3,10:0,11:3,12:4,13:3,14:2,15:0,16:3,17:0,18:0,19:0,20:0}
-RULES = [("檢核","檢核"),("機場","旅遊"),("飯店","旅遊"),("觀光","旅遊"),("旅行","旅遊"),("問路","旅遊"),("交通","旅遊"),("點餐","美食"),("餐廳","美食"),("食物","美食"),("飲食","美食"),("購物","購物"),("價錢","購物"),("網路購物","購物"),("面試","職場"),("會議","職場"),("Email","職場"),("職場","職場"),("工作","職場"),("客服","職場"),("談判","職場"),("簡報","職場"),("領導","職場"),("創業","職場"),("回饋","職場"),
-  ("看病","健康"),("健康","健康"),("運動","運動"),("賽事","運動"),("電影","娛樂"),("影集","娛樂"),("影評","娛樂"),("播客","娛樂"),("幽默","娛樂"),("藝術","娛樂"),("TED","娛樂"),("文學","娛樂"),("科技","科技"),("社群","科技"),("App","科技"),("科學","科技"),("新聞","時事"),("社會","時事"),("環境","時事"),("全球化","時事"),("媒體","時事"),("法律","時事"),("城市","時事"),("文化","文化"),("節日","文化"),("歷史","文化"),("口音","發音"),("音","發音"),("重音","發音"),("語調","發音"),("節奏","發音"),("縮讀","發音"),("連音","發音"),("弱讀","發音"),("flap","發音"),
-  ("家","居家"),("房","居家"),("朋友","社交"),("邀約","社交"),("送禮","社交"),("閒聊","社交"),("感受","社交"),("請求","社交"),("抱怨","社交"),("訪談","社交"),("辯論","社交"),("對話","社交"),("說服","社交"),("學校","學校"),("教育","學校"),("金錢","日常"),("銀行","日常")]
-def theme_of(i, t):
-    if i in THEME_FIX: return THEME_FIX[i]
-    for k, v in RULES:
-        if k in t: return v
-    return "日常"
 levels, stages = [], []
 for i, (lv, name, block) in enumerate(LEVELS):
     lines = block.strip().split("\n"); assert len(lines) == 20, lv
     levels.append({"lv": lv, "name": name, "from": i*20+1, "to": i*20+20})
     for j, l in enumerate(lines):
-        t, te = l.split("|"); sid = i*20+j+1; stages.append({"id": sid, "lv": lv, "t": t, "te": te, "theme": theme_of(sid, t)})
+        th, t, te = l.split("|"); sid = i*20+j+1; stages.append({"id": sid, "lv": lv, "t": t, "te": te, "theme": th})
 
 clips = json.load(open(os.path.join(ROOT, "content/clips.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/clips.json")) else {}
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
@@ -38,16 +26,14 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     out = []
     for s in raw:
         sid = s["id"]; meta = stages[sid-1]; w = f"stage {sid}"
-        p = s["pho"]
         st = {**meta, "goal": s["goal"],
-              "pho": {"t": p["t"], "e": p["e"], "words": rows(p["words"], 2, w+" pho"), "read": p.get("read", "")},
               "clips": clips.get(str(sid), []),
               "w": rows(s["w"], 5, w+" w"), "ph": rows(s["ph"], 3, w+" ph"),
               "g": {"t": s["g"]["t"], "p": s["g"]["p"], "e": s["g"]["e"], "x": rows(s["g"]["x"], 2, w+" gx"), "q": rows(s["g"]["q"], 5, w+" gq")},
               "sh": rows(s["sh"], 2, w+" sh"), "sp": rows(s["sp"], 2, w+" sp")}
         if s.get("test"): st["test"] = s["test"]
-        st["main"] = s.get("main", MAIN_FIX.get(sid, 0))
-        st["tips"] = s.get("tips") or [x for x in ["發音：" + p["t"], "文法：" + s["g"]["t"] + "（" + s["g"]["p"] + "）", "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None] if x]
+        st["main"] = 0  # clips are ordered with the lesson's main video first
+        st["tips"] = s.get("tips") or [x for x in ["今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。", "句型：" + s["g"]["t"] + "（" + s["g"]["p"] + "）", "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None] if x]
         out.append(st)
     ids = [s["id"] for s in out]; fn = f"stages-{min(ids):03d}-{max(ids):03d}.json"
     json.dump(out, open(os.path.join(ROOT, "data", fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -71,7 +57,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data/stages-*.json"))):
         for c in st["clips"]:
             ch = c["ch"]
             acc = c.get("acc") or CH_ACC.get(ch) or ("MIX" if ch in MIXED else "US")
-            cat = c.get("cat") or CH_CAT.get(ch) or ("accent" if ch in PRON or "/" in c["title"] else "lesson")
+            cat = c.get("cat") or CH_CAT.get(ch) or ("accent" if ch in PRON else "lesson")
             lib.append({**c, "acc": acc, "cat": cat, "lv": lvl, "stage": st["id"]})
 extra = os.path.join(ROOT, "content/library_extra.json")
 if os.path.exists(extra): lib += json.load(open(extra, encoding="utf-8"))

@@ -27,7 +27,7 @@ const LV = { "Pre-A1": "入門", A1: "初級", "A1+": "初級進階", A2: "基�
 const KEY = "speakapp.v2";
 const DEF = () => ({ v: 3, stage: 1, done: {}, words: {}, mins: {}, prog: {}, log: {}, vt: [], vhist: {}, skill: { vocab: [0, 0], grammar: [0, 0], phrase: [0, 0], listen: [0, 0], speak: [0, 0] }, settings: { rate: 1 }, updated: 0 });
 let S = DEF();
-try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(DEF(), JSON.parse(raw)); S.skill = Object.assign(DEF().skill, S.skill); S.settings = Object.assign(DEF().settings, S.settings); } } catch (e) { }
+try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(DEF(), JSON.parse(raw)); S.skill = Object.assign(DEF().skill, S.skill); S.settings = Object.assign(DEF().settings, S.settings); for (const k in S.prog) S.prog[k] = S.prog[k].filter(x => x !== "pho"); } } catch (e) { }
 function save() { S.updated = Date.now(); S.vhist[today()] = vocabStats().known; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 /* daily log: q=[right,total] quiz answers, sp=speaking attempts, nw=new words, st=finished lessons */
 function dayLog(d = today()) { return S.log[d] || (S.log[d] = { q: [0, 0], sp: 0, nw: 0, st: [] }); }
@@ -192,7 +192,7 @@ function coachCard(items) {
 }
 
 /* ========== home ========== */
-const THEME_IC = { 社交: "👋", 日常: "☀️", 家庭: "🏠", 學校: "🏫", 美食: "🍜", 健康: "🩺", 居家: "🛋", 旅遊: "✈️", 運動: "⚽", 購物: "🛍", 職場: "💼", 娛樂: "🎬", 科技: "📱", 文化: "🌏", 時事: "📰", 發音: "👄", 檢核: "📝" };
+const THEME_IC = { 社交: "👋", 日常: "☀️", 家庭: "🏠", 學校: "🏫", 美食: "🍜", 健康: "🩺", 居家: "🛋", 旅遊: "✈️", 運動: "⚽", 購物: "🛍", 職場: "💼", 娛樂: "🎬", 科技: "📱", 文化: "🌏", 時事: "📰", 檢核: "📝" };
 const themePill = t => t ? h("span", { class: "pill" }, (THEME_IC[t] || "") + " " + t) : null;
 function homeView(app) {
   const meta = INDEX.stages.find(s => s.id === S.stage) || INDEX.stages[INDEX.stages.length - 1];
@@ -262,13 +262,13 @@ const gq = q => ({ skill: "grammar", stem: q[0], ans: q[1], opts: shuffle([q[1],
 const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文怎麼說？`, ans: p[0], opts: shuffle([p[0], ...pick(pool.filter(x => x[0] !== p[0]), 3).map(x => x[0])]) });
 
 /* ========== lesson ========== */
-const STEPS = [["words", "單字預習"], ["video", "看影片"], ["phrases", "片語"], ["grammar", "文法"], ["shadow", "跟讀"], ["speak", "口說任務"], ["pho", "發音練習"], ["srs", "複習舊單字"]];
+const STEPS = [["words", "單字預習"], ["video", "看影片"], ["phrases", "片語"], ["grammar", "句型"], ["shadow", "跟讀"], ["speak", "口說任務"], ["srs", "複習舊單字"]];
 async function lessonView(app, id) {
   const meta = INDEX.stages.find(s => s.id === id);
   if (!meta || !meta.file || id > S.stage) { app.append(h("div", { class: "card col" }, h("h2", null, "這一課還不能上"), h("div", { class: "muted" }, !meta || !meta.file ? "還在製作中。" : "請先完成前面的課。"), h("a", { class: "btn primary", href: "#home" }, "回到今日"))); return; }
   app.append(h("div", { class: "card" }, "載入中…"));
   const s = await stageData(id); app.replaceChildren(); studying = true;
-  const plan = STEPS.filter(([k]) => k !== "pho" || s.pho); if (s.test) plan.push(["test", "檢核測驗"]);
+  const plan = STEPS.slice(); if (s.test) plan.push(["test", "檢核測驗"]);
   const saved = new Set(S.prog[id] || []);
   const ok = new Set(plan.map(([k], i) => saved.has(k) ? i : -1).filter(i => i >= 0)), stepsBar = h("div", { class: "steps", role: "tablist" }), body = h("div", { class: "col" });
   let cur = 0, stopper = null;
@@ -309,13 +309,6 @@ async function lessonView(app, id) {
   paint(); go(first < 0 ? 0 : first);
 }
 const STEP = {
-  pho(b, s, ok) {
-    const p = s.pho; let tries = 0;
-    b.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "今天的發音規則"), h("div", { style: "font-weight:700;font-size:19px" }, p.t), h("div", null, p.e)));
-    p.words.forEach(w => { const res = h("div"); b.append(h("div", { class: "line" }, h("div", { class: "col", style: "gap:4px" }, h("div", { class: "en", style: "font-size:22px;font-weight:700" }, rich(w[0])), h("div", { class: "zh" }, w[1]), recorder(t => { res.replaceChildren(scoreView(plain(w[0]), t)); if (++tries >= 3) ok(); }, { label: "唸唸看" }), res), sayBtn(plain(w[0]), { rate: .8 }))); });
-    if (p.read) { const res = h("div"); b.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, "拼讀挑戰：唸出整句"), h("div", { class: "row", style: "flex-wrap:nowrap" }, sayBtn(p.read), h("div", { class: "ex" }, p.read)), recorder(t => { res.replaceChildren(scoreView(p.read, t)); ok(); }, { label: "唸整句" }), res)); }
-    if (!SR) ok();
-  },
   video(b, s, ok, reg) {
     const main = s.clips[s.main || 0], more = s.clips.filter((c, i) => i !== (s.main || 0));
     const done = new Set(S.vtask && S.vtask[s.id] || []), need = ["w1", "w2"];
@@ -359,8 +352,8 @@ const STEP = {
       setTimeout(() => Speech.say(w[0]), 150);
     };
     const quiz = () => {
-      ws.forEach((w, k) => addWord(s.id + ":" + k, w[0], w[2], w[3], "stage:" + s.id)); save();
-      const kq = (f, w) => f(s, w, ws, s.id + ":" + ws.indexOf(w));
+      ws.forEach(w => addWord(s.id + ":" + w[0], w[0], w[2], w[3], "stage:" + s.id)); save();
+      const kq = (f, w) => f(s, w, ws, s.id + ":" + w[0]);
       const n = ws.length, a = Math.ceil(n / 3), c = Math.ceil(2 * n / 3);
       const qs = shuffle([...ws.slice(0, a).map(w => kq(wq, w)), ...ws.slice(a, c).map(w => kq(wqr, w)), ...ws.slice(c).map(w => kq(wql, w))]);
       area.replaceChildren(h("div", { class: "notice" }, "單字已加入你的單字本，會依記憶曲線提醒你複習。"), quizRun(qs, (r, t) => { ok(); if (r < t) area.append(h("div", { class: "notice" }, `答錯的 ${t - r} 個字已標記，今天的「複習」會再出現。`)); }));
