@@ -1,4 +1,4 @@
 __pycache__/
 *.pyc
-tools/test/fonts/
+tools/test/fonts
 node_modules/

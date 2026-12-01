@@ -36,16 +36,16 @@ That sounds beautiful. Did anything go wrong?|說你在山路上暈車了|I got 
 Oh no! How was the food there?|說海鮮很新鮮又好吃|The seafood was fresh and delicious.|seafood/food/fish,fresh/delicious/good/great/tasty
 I'm so jealous. Would you go back?|說你會毫不猶豫再去一次|I'd go back in a heartbeat.|go back/again/return/heartbeat/definitely`}},
 {id:83,
-dr:[{f:"I feel ___ today.", z:"我今天覺得___。", s:`really excited|非常興奮
-a little lonely|有點寂寞
-so relieved|大大鬆了一口氣
-kind of confused|有點困惑
-very proud of myself|很為自己驕傲`},
-{f:"What ___!", z:"真是___！", s:`a boring meeting|一場無聊的會議
-an exciting game|一場刺激的比賽
-a tiring day|累人的一天
-a confusing map|一張讓人看不懂的地圖
-a disappointing ending|令人失望的結局`}],
+dr:[{f:"I'm excited about ___.", z:"我很期待___。", s:`the long weekend|這個連假
+my new job|我的新工作
+seeing my friends|和朋友見面
+our family trip|我們的家族旅行
+the summer vacation|暑假`},
+{f:"I'm tired of ___.", z:"我受夠了___。", s:`waiting in line|排隊
+eating instant noodles|吃泡麵
+working on weekends|週末還要上班
+this rainy weather|這種下雨天
+doing the same thing|一直做同樣的事`}],
 rp:{who:"好朋友 Chloe", sc:"好朋友 Chloe 發現你今天悶悶不樂，關心你的心情。你剛知道自己沒有錄取想要的工作。", t:`Hey, how are you feeling today?|說不太好，你很失望|Not great. I'm really disappointed.|disappointed/sad/upset/down
 Oh no. What happened?|說你沒有得到那份工作|I didn't get the job.|job/position/offer/work
 I'm sorry. I know how you feel.|說你本來很期待|I was so excited about it.|excited/looking forward/hoping/wanted
@@ -164,17 +164,17 @@ Were you nervous?|說你緊張到睡不著|I was so nervous that I couldn't slee
 I bet. Did anything go wrong?|說你迷路了兩次，但是學到很多|I got lost twice, but I learned a lot.|lost/wrong way/missed,learned/learn/lesson/lot
 Good for you. So what's next on your bucket list?|說你還沒看過極光|I haven't seen the northern lights yet.|seen/see/watch,lights/aurora/yet/northern`}},
 {id:91,
-dr:[{f:"Do you mind if I ___?", z:"你介意我___嗎？", s:`sit here|坐這裡
-open the window|開窗戶
-use your charger|用你的充電器
-turn on the light|開燈
-ask you a question|問你一個問題`},
+dr:[{f:"Would you mind if I ___?", z:"你介意我___嗎？", s:`sat here|坐這裡
+opened the window|開窗戶
+used your charger|用你的充電器
+turned on the light|開燈
+asked you a question|問你一個問題`},
 {f:"I was wondering if you could ___.", z:"不知道你能不能___。", s:`help me move|幫我搬家
 lend me your notes|借我你的筆記
 give me a ride|載我一程
 look at my report|幫我看一下報告
 watch my bag|幫我看一下包包`}],
-rp:{who:"咖啡店裡坐隔壁桌的客人", sc:"你在一家客滿的咖啡店裡找位子，需要請隔壁桌的客人幫幾個忙。", t:`Hi. Are you looking for a seat?|問他介不介意你坐這裡|Yes. Do you mind if I sit here?|mind/okay/can/may,sit/seat/here
+rp:{who:"咖啡店裡坐隔壁桌的客人", sc:"你在一家客滿的咖啡店裡找位子，需要請隔壁桌的客人幫幾個忙。", t:`Hi. Are you looking for a seat?|問他介不介意你坐這裡|Yes. Would you mind if I sat here?|mind/okay/can/may/could,sat/sit/seat/here
 Not at all. Go ahead.|道謝，再請他把音樂關小聲一點|Thanks. Would you mind turning down the music a little?|music/volume/sound,turn/turning/down/lower/quiet
 Oh, sorry about that! Is this better?|說好多了，並道謝|Much better. Thank you.|better/good/perfect/fine/great,thank/thanks
 No problem. Do you need anything else?|問能不能借用他的充電器|I was wondering if you could lend me your charger.|charger/charge/cable/charging,lend/borrow/use/could/can

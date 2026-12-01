@@ -47,7 +47,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
         if s.get("test"): st["test"] = s["test"]
         if sid in TALK: st.update(TALK[sid])
         st["main"] = 0  # clips are ordered with the lesson's main video first
-        st["tips"] = s.get("tips") or [x for x in ["今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。", "句型：" + s["g"]["t"], "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None,
+        st["tips"] = s.get("tips") or [x for x in ["今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。", "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None,
                                        f"最後有 20 題檢核測驗，涵蓋第 {s['test'][0]} 到 {s['test'][-1]} 課，70 分以上過關。" if s.get("test") else None] if x]
         out.append(st)
     ids = [s["id"] for s in out]; fn = f"stages-{min(ids):03d}-{max(ids):03d}.json"
@@ -59,6 +59,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
         plan = [k for k in MINUTES if (k != "video" or st["clips"]) and (k != "drill" or st.get("dr")) and (k != "talk" or st.get("rp")) and (k != "test" or st.get("test"))]
         m["n"] = len(plan); m["min"] = sum(MINUTES[k] for k in plan)
         if st["sh"]: m["k"] = st["sh"][0]
+        # what the lesson holds, for the home screen and the course map: the grammar point and [words, phrases, role-play turns]
+        m["g"] = st["g"]["t"]; m["c"] = [len(st["w"]), len(st["ph"]), len(st["rp"]["t"]) if st.get("rp") else 0]
         if st["clips"]:
             c = st["clips"][st["main"]]; m["v"] = c["yt"]; m["vc"] = c["ch"]
             if c.get("end"): m["vd"] = c["end"] - c.get("start", 0)
@@ -88,5 +90,8 @@ json.dump(lib, open(os.path.join(ROOT, "data/library.json"), "w", encoding="utf-
 print("library:", len(lib), "clips")
 
 filler = [["Thank you.", "謝謝。", "Thank you so much!"], ["See you later.", "待會見。", "Bye! See you later."], ["Excuse me.", "不好意思。", "Excuse me, where is the bus stop?"], ["No problem.", "沒問題。", "No problem, I can help."]]
-json.dump({"app": APP_VER, "levels": levels, "stages": stages, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+# totals shown on the course map: only what is really built and verified
+built = [m for m in stages if m.get("file")]
+tot = {"lessons": len(built), "w": sum(m["c"][0] for m in built), "ph": sum(m["c"][1] for m in built), "rp": sum(1 for m in built if m["c"][2]), "clips": len(lib)}
+json.dump({"app": APP_VER, "levels": levels, "stages": stages, "tot": tot, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("index:", len(stages), "stages")

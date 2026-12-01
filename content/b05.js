@@ -21,7 +21,7 @@ I'd love to try it.|我很想試試看。|It sounds exciting. I'd love to try it
 g:{t:"問經驗：Have you ever + 過去分詞？", p:"Have you ever + 過去分詞?（你曾經……嗎）｜I've never + 過去分詞（我從來沒有）｜I've + 過去分詞 + once / twice / many times（次數）", e:"問別人有沒有某個經驗，用 Have you ever 加過去分詞。回答 Yes, I have. 或 No, I haven't.；從來沒有用 never。注意不可以和明確的過去時間一起用：說 I went there last year.，不是 I've been there last year.",
 x:`[Have you ever tried] bungee jumping?|你試過高空彈跳嗎？
 [I've never ridden] a roller coaster.|我從來沒坐過雲霄飛車。
-[I've been] to Japan [twice].|我去過日本兩次。`,
+[I've climbed] that mountain [twice].|那座山我爬過兩次。`,
 q:`Have you ever ___ to Australia?|been|be|went|Have you ever 後面接過去分詞 been。
 I've never ___ sushi.|eaten|ate|eat|have 加 never 之後接過去分詞 eaten。
 A: Have you ever ridden a horse? B: Yes, I ___.|have|did|am|Have you...? 的簡答用 Yes, I have.
@@ -71,7 +71,7 @@ Well, I got carsick on the mountain road. That was awful!|嗯，我在山路上�
 sp:`說一趟你印象最深的旅行：去了哪裡、最精彩的是什麼、你的感想。|Last year, I took a road trip along the east coast. The highlight was the sunrise at the beach. It was the most beautiful view I've ever seen. I'd go back in a heartbeat.
 說一次不太順利的旅行經驗：發生了什麼事、後來怎麼解決。|It was the worst trip I've ever taken. Everything went wrong. We missed our train, and the hotel was awful. Luckily, a local family helped us find a better place.`},
 
-{id:83, goal:"能說出自己的心情和原因、關心朋友的感受，並分清楚「我覺得無聊」和「這件事很無聊」。",
+{id:83, goal:"能說出自己的心情和原因、關心朋友的感受，並說清楚是對什麼事期待、失望或驕傲。",
 w:`excited|adj.|興奮的；期待的|I'm so excited about the concert.|我好期待那場演唱會。
 bored|adj.|覺得無聊的|I'm bored. Let's go out.|我好無聊，我們出去吧。
 disappointed|adj.|失望的|I was disappointed with the movie.|我對那部電影很失望。
@@ -88,15 +88,15 @@ ph:`How are you feeling?|你現在覺得怎麼樣？|You look tired. How are you
 I'm in a good mood.|我心情很好。|The sun is out, and I'm in a good mood.
 I know how you feel.|我懂你的感受。|That's hard. I know how you feel.
 It made my day.|這讓我開心了一整天。|Thanks for the message. It made my day.`,
-g:{t:"-ed 和 -ing 形容詞：bored / boring", p:"人 + be + -ed（人的感受：I'm bored.）｜事物 + be + -ing（事物的特性：The movie is boring.）｜feel + -ed（I feel excited.）", e:"-ed 說的是人的感受，-ing 說的是造成那個感受的人或事。I'm bored. 是「我覺得無聊」；I'm boring. 變成「我這個人很無趣」。常見的組合：excited / exciting、tired / tiring、surprised / surprising、confused / confusing。",
-x:`I'm [bored]. This show is so [boring].|我好無聊，這個節目好無趣。
-We're [excited] about the trip.|我們很期待這趟旅行。
-The news was really [surprising].|那個消息真的很令人驚訝。`,
-q:`The movie was so ___ that I fell asleep.|boring|bored|bore|說電影的特性用 -ing：boring。
-I'm really ___ about my birthday party.|excited|exciting|excite|說人的感受用 -ed：excited。
-This map is ___. I don't know where we are.|confusing|confused|confuse|地圖讓人困惑，用 -ing：confusing。
-She was ___ with her test result.|disappointed|disappointing|disappoint|說人的感受用 -ed：disappointed。
-It was a long and ___ day. I need to rest.|tiring|tired|tire|說這一天的特性用 -ing：tiring。`},
+g:{t:"感受加介系詞：excited about / proud of / disappointed with", p:"excited / worried / confused + about + 名詞、動詞-ing｜proud / jealous / tired / scared + of + 名詞、動詞-ing｜disappointed / bored / annoyed + with + 名詞｜be + 形容詞 + (that) + 句子（I'm relieved that...）", e:"要說「對什麼事」有某種感受時，形容詞後面的介系詞是固定搭配，要整組一起記：excited about（期待）、worried about（擔心）、proud of（驕傲）、jealous of（羨慕）、tired of（厭倦）、disappointed with（失望）、annoyed with（不高興）。介系詞後面接名詞或動詞-ing：I'm tired of waiting. 想用一整句話說原因，就用 that 接句子，口語常把 that 省略：I'm relieved (that) the test is over.",
+x:`I'm [excited about] starting my new job.|我很期待開始新工作。
+She's [proud of] her son.|她為兒子感到驕傲。
+We were [disappointed with] the food.|我們對那裡的餐點很失望。`,
+q:`I'm so proud ___ you. You worked really hard.|of|at|with|proud 固定搭配 of：proud of you。
+We're excited ___ our trip to Japan next week.|about|of|from|excited 搭配 about：excited about our trip。
+He was disappointed ___ his test result.|with|of|to|disappointed 搭配 with，不能用 of 或 to。
+My sister is jealous ___ my new phone.|of|with|to|jealous 搭配 of：jealous of my new phone。
+I'm tired of ___ for the bus every morning.|waiting|wait|to wait|介系詞 of 後面的動詞要加 -ing：tired of waiting。`},
 sh:`How are you feeling today?|你今天心情怎麼樣？
 Not great. I'm disappointed. I didn't get the job.|不太好。我很失望，我沒有錄取那份工作。
 Oh no. I know how you feel.|天啊，我懂你的感受。
@@ -369,22 +369,22 @@ ph:`Do you mind if I...?|你介意我……嗎？|Do you mind if I sit here?
 I was wondering if you could...|不知道你能不能……|I was wondering if you could help me with this.
 Not at all.|一點也不介意。|Do you mind if I open the window? Not at all.
 I'd rather you didn't.|希望你不要。|Do you mind if I smoke? I'd rather you didn't.`,
-g:{t:"客氣的請求：Would you mind + 動詞-ing? / Do you mind if I...?", p:"Would you mind + 動詞-ing?（請對方做）｜Do you mind if I + 現在式?（問自己可不可以做）｜不介意：Not at all. / No, go ahead.｜介意：I'd rather you didn't.", e:"mind 是「介意」，所以回答要小心：答應的時候說 No, not at all.（不介意），說 Yes 反而是介意。請別人做事用 Would you mind 加動詞-ing；問自己能不能做，用 Do you mind if I 加現在式。這兩種說法都比 Can you...? 客氣。",
-x:`[Would you mind closing] the door?|可以麻煩你關門嗎？
-[Do you mind if I] use your charger?|你介意我用你的充電器嗎？
-[Not at all.] Go ahead.|一點也不介意，請用。`,
-q:`Would you mind ___ the volume down?|turning|turn|to turn|Would you mind 後面接動詞-ing。
-Do you mind if I ___ here?|sit|sitting|to sit|Do you mind if I 後面接現在式 sit。
-A: Do you mind if I open the window? B: ___ Go ahead.|Not at all.|Yes, I do.|Yes, please.|不介意要說 Not at all.，說 Yes 反而是介意。
-I was wondering if you ___ help me move this table.|could|can to|will to|I was wondering if you could 是很客氣的請求。
-Would you mind ___ a moment? I'm almost done.|waiting|wait|waited|Would you mind 後面接動詞-ing。`},
-sh:`Excuse me, do you mind if I sit here?|不好意思，你介意我坐這裡嗎？
+g:{t:"更客氣的請求：Would you mind if I + 過去式?", p:"Would you mind if I + 過去式?（問自己可不可以做，最客氣）｜I was wondering if you could + 原形動詞（客氣地請對方做）｜Is there any chance you could + 原形動詞?（有沒有可能……）｜答應：Not at all. / Sure, go ahead.｜婉拒：I'd rather you didn't.", e:"越客氣的請求，時態越往過去退。Do you mind if I open the window? 已經很有禮貌；Would you mind if I opened the window? 用過去式 opened，語氣更保留，適合對不熟的人，或是要麻煩別人的時候。I was wondering if you could... 也是用 was 和 could 讓請求聽起來不強迫。回答 mind 的問句要小心：不介意說 Not at all.，說 Yes 反而是介意。",
+x:`[Would you mind if I opened] the window?|你介意我開個窗戶嗎？
+[I was wondering if you could] help me.|不知道你能不能幫我一個忙。
+[Is there any chance you could] wait a moment?|有沒有可能請你等一下？`,
+q:`Would you mind if I ___ your charger for a moment?|used|using|to use|Would you mind if I 後面用過去式 used，語氣最客氣。
+I was wondering if you ___ lend me your notes.|could|can to|will to|I was wondering if you could 是很客氣的請求。
+A: Would you mind if I sat here? B: ___ Go ahead.|Not at all.|Yes, I would.|Yes, please.|不介意要說 Not at all.，說 Yes 反而是介意。
+Is there any chance you ___ turn down the music?|could|to|are|Is there any chance you could 加原形動詞，是「有沒有可能」的客氣問法。
+A: Do you mind if I smoke here? B: ___ This is a non-smoking area.|I'd rather you didn't.|Not at all.|Go ahead.|婉拒請求可以說 I'd rather you didn't.，比直接說 No 客氣。`},
+sh:`Excuse me, would you mind if I sat here?|不好意思，你介意我坐這裡嗎？
 Not at all. Go ahead.|一點也不介意，請坐。
 Thanks. Would you mind turning down the volume a little?|謝謝。可以麻煩你把音量調小一點嗎？
 Oh, sorry! I didn't realize it was so loud.|喔，抱歉！我沒注意到這麼大聲。
 No problem. And I was wondering if you could lend me your charger.|沒關係。另外，不知道你能不能借我充電器。
 Certainly. Feel free to use it.|當然可以，儘管用。`,
-sp:`你在咖啡店，想坐在別人旁邊的空位，還想借充電器。客氣地開口。|Excuse me, do you mind if I sit here? Thank you. Sorry to interrupt, but I was wondering if you could lend me your charger for a moment. My phone is almost dead.
+sp:`你在咖啡店，想坐在別人旁邊的空位，還想借充電器。客氣地開口。|Excuse me, would you mind if I sat here? Thank you. Sorry to interrupt, but I was wondering if you could lend me your charger for a moment. My phone is almost dead.
 室友的音樂太大聲，你要念書。有禮貌地請他小聲一點，並說明原因。|Hey, sorry to bother you. Would you mind turning down the music a little? I have a test tomorrow, and I need a quiet place to study. Thanks, I really appreciate it.`},
 
 {id:92, goal:"能談送禮的場合和怎麼挑禮物、在送禮和收禮時說得體的話，並真誠地表達感謝。",

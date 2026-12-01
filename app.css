@@ -63,6 +63,8 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:10px}
 .brand{display:flex;gap:9px;align-items:center;color:inherit;text-decoration:none;font-family:var(--f-title);font-weight:900;font-size:16.5px;letter-spacing:.03em}
 .brand svg{width:30px;height:30px;border-radius:8px;display:block;box-shadow:0 0 0 1px var(--line)}
 .brand b{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.brand{white-space:nowrap}
+@media (max-width:369px){header.top .bzh{display:none}}
 .chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;color:inherit}
 .chip.hot{background:var(--signal-soft);border-color:transparent;color:var(--signal-deep)}
 #ver{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-decoration:none;padding:6px 2px}
@@ -146,6 +148,28 @@ select.sel{padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);b
 .cue i.ok{background:var(--signal)}
 .cue-cap{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--on-ink-muted)}
 .hero .notice{background:rgba(255,255,255,.08);color:var(--on-ink)}
+/* poster: a frame with no video still yet. The theme's colour grade is the light, the lesson number is the picture */
+.frame.poster{background:radial-gradient(125% 100% at 14% 0%,var(--p1,#2A3B5C) 0%,var(--p2,#141C2C) 54%,#070A11 100%);container-type:inline-size}
+.poster-no{position:absolute;right:-.02em;top:46%;transform:translateY(-50%);font-family:var(--f-display);font-weight:700;font-size:clamp(150px,50vw,230px);font-size:clamp(120px,56cqw,440px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none;-webkit-user-select:none;user-select:none}
+.tag .ic{flex:none}
+/* what the lesson holds: a quiet footer inside the hero */
+.inside{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.45;color:var(--on-ink-muted)}
+.inside-n{display:flex;flex-wrap:wrap;gap:4px 14px}
+.inside-n span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.inside-g{display:flex;gap:6px;align-items:flex-start;color:#fff;font-weight:600}
+.inside-g .ic{margin-top:2px;color:var(--mark)}
+/* a row that scrolls sideways, edge to edge */
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:2px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));scroll-padding-inline:16px}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll>*{scroll-snap-align:start;flex:none}
+.wgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:136px;gap:8px}
+.wcard{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:9px 11px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-height:86px;min-width:0}
+.wcard:active{background:var(--surface-2)}
+.wcard-top{display:flex;justify-content:space-between;align-items:center;width:100%;color:var(--muted)}
+.wcard-w{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.08;letter-spacing:.01em;overflow-wrap:anywhere}
+.wcard-z{font-size:13px;color:var(--muted);line-height:1.35}
+.wcard.known .wcard-top .ic{color:var(--good)}
+.today{display:flex;flex-direction:column;gap:14px}
 .rings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-items:center}
 .rings>.col{min-width:0;width:100%}
 .rings .ring{width:100%!important;max-width:96px;height:auto!important;aspect-ratio:1}
@@ -160,6 +184,73 @@ select.sel{padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);b
 .vocab{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:end}
 .big-num{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
 .spark{width:100%;height:56px;display:block}
+.week{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.week-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:64px}
+.wb i{width:100%;max-width:36px;border-radius:6px 6px 3px 3px;background:var(--surface-2)}
+.wb.has i{background:color-mix(in srgb,var(--signal) 45%,var(--surface-2))}
+.wb.today i{background:var(--signal)}
+.wb span{font-size:11.5px;line-height:1;color:var(--muted)}
+.wb.today span{color:var(--fg);font-weight:700}
+/* four numbers in one strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 2px}
+.strip>*{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:inherit;min-width:0;padding-inline:2px;text-align:center}
+.strip>*+*{border-left:1px solid var(--line)}
+.strip .num{font-size:27px;line-height:1.05}
+.strip .small{font-size:12px;color:var(--muted);line-height:1.3}
+.strip-ic{color:var(--muted);margin-bottom:2px}
+.strip-ic.warn{color:var(--signal-deep)}.strip-ic.good{color:var(--good)}
+/* coming attractions */
+.ncard{width:164px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ncard .lthumb{border-radius:12px}
+.ncard .when{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.ncard .lt{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* the level pass: a ticket. The stub carries the lesson number, the notches are punched out of the page colour */
+.pass{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink-2);color:var(--on-ink);border-radius:20px;text-decoration:none;overflow:hidden;box-shadow:var(--shadow)}
+.pass .eyebrow{color:var(--on-ink-muted)}
+.pass-main{padding:16px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.pass-lv{display:flex;align-items:center;gap:12px}
+.pass-lv .num{font-size:46px;line-height:.86;white-space:nowrap}
+.pass-lv.long .num{font-size:34px}
+.pass-lv b{display:block;font-family:var(--f-title);font-weight:900;font-size:15px;line-height:1.3}
+.pass-lv div span{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;color:var(--on-ink-muted)}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding-block:3px}
+.track i{height:9px;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.track i.past{background:rgba(255,255,255,.34)}
+.track i b{position:absolute;left:0;top:0;bottom:0;background:#3CC88C}
+.track i.cur{box-shadow:0 0 0 1.5px var(--ink-2),0 0 0 3px #fff;overflow:visible}
+.track i.cur b{border-radius:3px}
+.track-cap{font-size:12.5px;color:var(--on-ink-muted);line-height:1.4}
+.pass-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:16px 16px 16px 17px;border-left:2px dashed rgba(255,255,255,.24)}
+.pass-stub::before,.pass-stub::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.pass-stub::before{top:-9px}.pass-stub::after{bottom:-9px}
+.pass-stub .num{font-size:42px;line-height:.9}
+.pass-stub .mono{color:var(--on-ink-muted);font-size:11.5px}
+/* memory strength of the word book */
+.mem{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden}
+.mem i{display:block;height:100%;min-width:4px}
+.mem-l{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--muted)}
+.mem-l span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mem-l i{width:9px;height:9px;border-radius:3px}
+.m0{background:color-mix(in srgb,var(--good) 16%,var(--surface-2))}.m1{background:color-mix(in srgb,var(--good) 42%,var(--surface-2))}.m2{background:color-mix(in srgb,var(--good) 72%,var(--surface-2))}.m3{background:var(--good)}
+/* five skills as meters */
+.eq{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.eq-c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.eq-c .num{font-size:23px;line-height:1}
+.eq-b{width:100%;max-width:44px;height:60px;border-radius:8px;background:var(--surface-2);position:relative;overflow:hidden}
+.eq-b i{position:absolute;left:0;right:0;bottom:0;background:var(--fg);border-radius:8px 8px 0 0}
+.eq-b::after{content:"";position:absolute;left:0;right:0;bottom:70%;border-top:1.5px dashed var(--surface)}
+.eq-c.low .eq-b i{background:var(--bad)}.eq-c.low .num{color:var(--bad)}
+.eq-l{font-size:12.5px;font-weight:700;color:var(--muted)}
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:inherit;min-width:0}
+.tcard:active{background:var(--surface-2)}
+.tcard .sw{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));margin-bottom:6px}
+.tcard .li-t{font-size:15px}
+.tcard .mono{font-size:11px;color:var(--muted)}
+@media (min-width:600px){.themes{grid-template-columns:repeat(5,1fr)}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
 .stat .num{font-size:28px;line-height:1;display:block}
@@ -167,13 +258,29 @@ select.sel{padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);b
 
 /* ---------- map ---------- */
 details.level{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
-details.level summary{list-style:none;padding:14px;cursor:pointer;display:grid;grid-template-columns:66px 1fr auto auto;gap:10px;align-items:center}
+/* seating plan: one row per level, one seat per lesson */
+.seat{display:flex;flex-direction:column;gap:4px}
+.seat-r{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;background:none;border:0;padding:0;text-align:left;color:inherit}
+.seat-r .lv{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+.seat-c{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.seat-c i,.seat-l i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--fg) 13%,var(--surface))}
+.seat i.open,.seat-l i.open{background:color-mix(in srgb,var(--fg) 46%,var(--surface))}
+.seat i.done,.seat-l i.done{background:var(--good)}
+.seat i.cur,.seat-l i.cur{background:var(--signal)}
+.seat i.soon,.seat-l i.soon{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.seat-l{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.seat-l span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.seat-l i{width:11px}
+.facts .num{font-size:25px}
+details.level{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+details.level summary{list-style:none;padding:14px;cursor:pointer;display:grid;grid-template-columns:minmax(52px,auto) minmax(0,1fr) auto auto;gap:8px 10px;align-items:center}
+.lvbar{grid-column:1/-1;height:5px}
 details.level summary::-webkit-details-marker{display:none}
 details.level summary .lvcode{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;letter-spacing:.01em;white-space:nowrap}
 details.level summary .chev{transition:transform .2s}
 details.level[open] summary .chev{transform:rotate(90deg)}
 .lrows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.lrow{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;color:inherit}
+.lrow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;text-decoration:none;color:inherit}
 .lrow+.lrow{border-top:1px solid var(--line)}
 .lrow.soon{grid-template-columns:44px 1fr auto;padding-block:9px;color:var(--muted)}
 .lrow.lock .lt{color:var(--muted)}
@@ -183,15 +290,20 @@ details.level[open] summary .chev{transform:rotate(90deg)}
 .lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lthumb .n{position:absolute;left:5px;bottom:5px;padding:0 6px;border-radius:5px;background:rgba(5,8,14,.72);color:#fff;font-family:var(--f-mono);font-size:11px;line-height:1.6}
 /* no still yet (the lesson's video is still being verified): the number becomes the picture, like a film slate */
-.lthumb.none{display:grid;place-items:center}
-.lthumb.none::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.16);border-radius:6px}
-.lthumb.none .n{position:static;padding:0;background:none;font-family:var(--f-display);font-weight:700;font-size:27px;letter-spacing:.05em;line-height:1;color:rgba(255,255,255,.92)}
+.lthumb.none{background:linear-gradient(135deg,var(--p1,var(--ink-2)) 0%,var(--p2,var(--ink)) 78%)}
+.lthumb.none .n{left:9px;bottom:7px;padding:0;background:none;font-family:var(--f-display);font-weight:700;font-size:27px;letter-spacing:.04em;line-height:.9;color:rgba(255,255,255,.95)}
+.lthumb .th{position:absolute;right:7px;top:7px;color:rgba(255,255,255,.78)}
 .lrow.lock .lthumb.none{opacity:.62}
 .lnum{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
 .lt{font-weight:700;line-height:1.35}
 .ls{font-size:12.5px;color:var(--muted);line-height:1.4;display:flex;gap:5px;align-items:center;min-width:0}
 .ls b{flex:none;font-weight:600}
 .ls span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the lesson's grammar point: marker yellow, because it is language to notice */
+.lg{display:flex;gap:6px;align-items:flex-start;min-width:0;margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.lg b{flex:none;font-size:11px;font-weight:700;line-height:1.55;padding:0 6px;border-radius:5px;background:var(--mark-soft);color:var(--fg);box-shadow:inset 0 -1.5px 0 var(--mark)}
+.lg span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lrow.lock .lg b{opacity:.7}
 .state{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--muted)}
 .state.done{background:var(--good-soft);color:var(--good)}
 .state.go{background:var(--signal);color:var(--on-signal)}
@@ -214,6 +326,14 @@ details.level[open] summary .chev{transform:rotate(90deg)}
 .lcount:active{background:var(--surface-2)}
 .lbody{display:flex;flex-direction:column;gap:16px;padding-block:8px 20px;flex:1}
 .goal-t{font-size:17.5px;font-weight:700;line-height:1.5}
+.cover-en{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.cover-meta{display:flex;flex-wrap:wrap;gap:6px}
+.cues .grow{display:flex;flex-direction:column;gap:1px}
+.cues .li-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.wchips{display:flex;flex-wrap:wrap;gap:7px}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;line-height:1.25;min-height:38px;text-align:left}
+.wchip:active{background:var(--surface-2)}
+.wchip.known{border-color:transparent;background:var(--good-soft);color:var(--good)}
 /* cue sheet: the lesson's steps as a numbered running order */
 .cues>button{gap:11px;padding-block:11px;min-height:52px}
 .cue-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--surface-2);font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--muted)}

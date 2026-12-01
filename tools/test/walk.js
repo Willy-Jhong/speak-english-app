@@ -46,6 +46,8 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await p.click('text=直接從第 1 課開始'); await p.waitForTimeout(400);
   check('home after welcome', await p.locator('.hero').count() === 1);
   check('home hero has subtitle', (await p.locator('.sub-en').innerText()).length > 3);
+  await p.waitForSelector('.wcard');
+  check('home: the lesson\'s words, this week, coming lessons, level pass, skills and themes are all there', await p.locator('.wcard').count() === 12 && await p.locator('.week-bars .wb').count() === 7 && await p.locator('.ncard').count() === 6 && await p.locator('.pass').count() === 1 && await p.locator('.eq-c').count() === 5 && await p.locator('.tcard').count() >= 10);
   await shot('home_new', true);
 
   /* ---------- lesson 1, start to finish ---------- */
@@ -55,6 +57,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   console.log('STEPS', names.join(' | '));
   check('lesson opens on its cover with 9 steps', names.length === 9, String(names.length));
   check('cover: start button', (await mainText()).includes('開始上課'), await mainText());
+  check('cover: every step says what it holds, and the words and the pattern are previewed', await p.locator('.cues button .li-s').count() === 9 && await p.locator('.wchip').count() === st.w.length && await p.locator('.lbody .formula span').count() >= 2);
   await shot('cover', true);
   await main().click(); await p.waitForTimeout(400);
   // words
@@ -189,6 +192,11 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await p.click(placeReady ? 'text=從第 61 課開始' : 'text=解鎖並看課程地圖'); await p.waitForTimeout(400);
   if (placeReady) { check('placement: opens the suggested lesson', (await p.evaluate(() => location.hash)) === '#stage-61' && await p.locator('.cues button').count() > 0, await p.evaluate(() => location.hash)); await go('map'); }
   check('placement: the map lists every level', await p.locator('details.level').count() > 5);
+  check('map: the seating plan has a seat for every lesson', await p.locator('.seat-r').count() === 10 && await p.locator('.seat-c i').count() === await p.evaluate(() => INDEX.stages.length));
+  await p.locator('.steps button', { hasText: '旅遊' }).click(); await p.waitForTimeout(150);
+  check('map: a theme filter keeps only that theme', await p.$$eval('.lrow .ls b', bs => bs.length > 5 && bs.every(x => x.textContent === '旅遊')));
+  await p.locator('.steps button', { hasText: '全部主題' }).click(); await p.waitForTimeout(150);
+  check('map: the filter resets', await p.locator('details.level').count() === 10);
   await shot('map_after', true);
 
   /* ---------- seeded learner: reviews, tests, library, settings ---------- */
