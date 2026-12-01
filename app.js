@@ -109,9 +109,9 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 6;
+const APP_VER = 7;
 let INDEX = null; const BATCH = {};
-async function loadIndex() { INDEX = await (await fetch("data/index.json", { cache: "no-cache" })).json(); }
+async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
   const meta = INDEX.stages.find(s => s.id === id); if (!meta || !meta.file) return null;
   if (!BATCH[meta.file]) BATCH[meta.file] = await (await fetch("data/" + meta.file + "?a=" + (INDEX.app || 0), { cache: "no-cache" })).json();
@@ -714,6 +714,9 @@ function meView(app) {
   const jump = h("select", { style: "padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);max-width:100%" }, INDEX.stages.filter(s => s.file).map(s => h("option", { value: s.id, selected: s.id === S.stage || null }, `第 ${s.id} 課：${s.t}`)));
   app.append(h("div", { class: "view" }, h("h2", null, "我的"),
     h("div", { class: "card col" }, h("h3", null, "📱 加到手機主畫面"), h("div", null, h("strong", null, "iPhone："), "用 Safari 開啟這個網址 → 點下方「分享」按鈕 → 選「加入主畫面」。"), h("div", null, h("strong", null, "Android："), "用 Chrome 開啟 → 點右上角「⋮」→「加到主畫面」或「安裝應用程式」。"), h("div", { class: "small muted" }, "之後從主畫面的圖示打開，就會像一般 APP 全螢幕使用。進度存在這支手機的瀏覽器裡。")),
+    (() => { const st = h("div", { class: "small muted" }, "檢查中…"), btn = h("button", { class: "btn primary", style: "align-self:flex-start", onclick: () => { btn.disabled = true; btn.textContent = "更新中…"; hardReload(); } }, "強制更新到最新版");
+      latestVer().then(v => st.textContent = v == null ? "目前離線，無法檢查。" : v > APP_VER ? `有新版 v${v}，按下面的按鈕更新。` : "已經是最新版 ✓");
+      return h("div", { class: "card col" }, h("h3", null, "版本"), h("div", null, h("span", { class: "num", style: "font-size:22px" }, "v" + APP_VER), "　右上角也會顯示版本號"), st, btn, h("div", { class: "small muted" }, "APP 打開時會自動檢查新版。按這個按鈕會清掉舊的暫存並重新載入，學習進度不會被刪除。")); })(),
     h("div", { class: "card col" }, h("h3", null, "設定"), h("label", { class: "row" }, h("span", null, "示範朗讀語速"), rate), h("label", { class: "row" }, h("input", { type: "checkbox", checked: S.settings.sfx !== false || null, onchange: e => { S.settings.sfx = e.target.checked; save(); if (e.target.checked) FX.good(); } }), h("span", null, "答題音效")), h("div", { class: "small muted" }, "語音辨識：" + (SR ? "可使用 ✓" : "這個瀏覽器不支援"))),
     h("div", { class: "card col" }, h("h3", null, "🧭 程度測驗"), h("div", null, S.placed ? `上次測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, S.placed ? "重新測驗" : "開始測驗"),
       h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn" + (S.stage >= L.from && S.stage <= L.to ? " primary" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`)))),
@@ -754,20 +757,29 @@ async function libView(app) {
 }
 
 /* ========== auto update: if the server has a newer app, drop old caches & reload once ========== */
+async function hardReload(tag) {
+  try { if ("serviceWorker" in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) { }
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) { }
+  location.replace(location.pathname + "?u=" + (tag || Date.now()) + location.hash);
+}
+async function latestVer() { try { return (await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json()).app || 0; } catch (e) { return null; } }
 async function selfUpdate() {
   if (!INDEX || !INDEX.app || INDEX.app <= APP_VER) return false;
   let tried = null; try { tried = sessionStorage.getItem("upd"); } catch (e) { }
   if (tried == String(INDEX.app)) return false;
   try { sessionStorage.setItem("upd", String(INDEX.app)); } catch (e) { }
-  try { if ("serviceWorker" in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) { }
-  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) { }
-  location.replace(location.pathname + "?u=" + INDEX.app + location.hash); return true;
+  await hardReload(INDEX.app); return true;
 }
+// when the app comes back to the foreground, check for a newer version and switch to it
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || studying) return;
+  const v = await latestVer(); if (v && v > APP_VER) { toast("有新版，正在更新…"); setTimeout(() => hardReload(v), 800); }
+});
 
 /* ========== boot ========== */
 (async () => {
-  Speech.init();
+  Speech.init(); const vb = $("#ver"); if (vb) vb.textContent = "v" + APP_VER;
   try { await loadIndex(); if (await selfUpdate()) return; } catch (e) { $("#app").replaceChildren(h("div", { class: "card" }, "課程資料載入失敗，請檢查網路後重新整理。")); return; }
   route();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { });
 })();
