@@ -211,21 +211,23 @@ function recorder(onResult, opts = {}) {
   } else box.append(h("div", { class: "rec-cap" }, label), typeRow, live);
   return box;
 }
-const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "he'd": "he would", "she'd": "she would", "they'd": "they would", "mustn't": "must not", "that'll": "that will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "ok": "okay" });
-/* Speech recognition writes "7:30", "25", "$400" or "3rd" where a lesson line says "seven thirty", "twenty-five",
-   "four hundred dollars" or "third". Both sides are folded into the same digits before they are compared. */
+const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "he'd": "he would", "she'd": "she would", "they'd": "they would", "mustn't": "must not", "that'll": "that will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "gotta": "got to", "kinda": "kind of", "sorta": "sort of", "lemme": "let me", "gimme": "give me", "dunno": "do not know", "hadn't": "had not", "should've": "should have", "could've": "could have", "would've": "would have", "must've": "must have", "might've": "might have", "it'd": "it would", "that'd": "that would", "who'll": "who will", "there'll": "there will", "y'all": "you all", "c'mon": "come on", "ok": "okay" });
+/* Speech recognition writes "7:30", "25", "$400", "3rd", "2,000,000" or "20s" where a lesson line says "seven thirty", "twenty-five",
+   "four hundred dollars", "third", "two million" or "twenties". Both sides are folded into the same digits before they are compared. */
 const NUMW = Object.assign(Object.create(null), { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 });
 const ORDW = Object.assign(Object.create(null), { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 });
+const DECW = Object.assign(Object.create(null), { twenties: "20s", thirties: "30s", forties: "40s", fifties: "50s", sixties: "60s", seventies: "70s", eighties: "80s", nineties: "90s" });
 const ordSfx = n => n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
 /* one written word → the lower-case tokens it is compared as ("I'd" → i would, "$4.50" → 4 50 dollars, "Wi-Fi." → wifi) */
-const canon = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/(\d)°[cf]?/, "$1 degrees ").replace(/(\d{1,2}):00(?!\d)/, "$1 o'clock ").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
-  .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).flatMap(x => (CONTR[x] || x.replace(/'s$/, "")).split(" ")).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean);
+const canon = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/(\d)°[cf]?/, "$1 degrees ").replace(/(\d{1,2}):00(?!\d)/, "$1 o'clock ").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/(\d0)'s\b/, "$1s").replace(/wi-?fi/, "wifi")
+  .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).flatMap(x => (CONTR[x] || DECW[x] || x.replace(/'s$/, "")).split(" ")).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean);
 /* W: the words as written, C: the tokens they are compared as, from: which written words each token came from */
 function parse(str) {
   const W = plain(str).split(/\s+/).filter(Boolean), flat = [], at = [], C = [], from = [];
   W.forEach((w, k) => canon(w).forEach(t => { flat.push(t); at.push(k); }));
   flat.forEach((t, i) => { if (t === "used" && flat[i + 1] === "to") flat[i] = "use"; });   // "didn't use to" and "didn't used to" sound the same, so the phone may write either
-  const big = w => w === "hundred" || w === "thousand";
+  flat.forEach((t, i) => { if (t === "dollars" && (flat[i + 1] === "million" || flat[i + 1] === "billion") && /^\d+$/.test(flat[i - 1] || "")) { flat[i] = flat[i + 1]; flat[i + 1] = "dollars"; } });   // "$300 million" is read "300 million dollars"
+  const big = w => w === "hundred" || w === "thousand" || w === "million" || w === "billion";
   const small = i => {   // a number below 100 that starts at flat[i]: [value, next index, is it an ordinal]
     const w = flat[i]; if (w === undefined) return null; if (w in ORDW) return [ORDW[w], i + 1, true]; if (!(w in NUMW)) return null;
     let v = NUMW[w], j = i + 1; const nx = flat[j];
@@ -246,6 +248,7 @@ function parse(str) {
       if (t && !t[2] && flat[t[1]] === "hundred") { v += t[0] * 100; i = t[1] + 1; const u = under(100, i); if (u) { v += u[0]; i = u[1]; ord = u[2]; } }
       else if (t) { v += t[0]; i = t[1]; ord = t[2]; }
     }
+    if (!ord && (flat[i] === "million" || flat[i] === "billion")) { v *= flat[i] === "million" ? 1e6 : 1e9; i++; }   // "two million" and "2,000,000"
     C.push(v + (ord ? ordSfx(v) : "")); from.push([...new Set(at.slice(start, i))]);
   }
   return { W, C, from };
@@ -281,7 +284,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 16;
+const APP_VER = 17;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
