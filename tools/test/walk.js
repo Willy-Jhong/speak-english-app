@@ -70,7 +70,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await main().click(); await p.waitForTimeout(120);
   check('words: back button appears on 2nd word', await p.locator('.stepnav .back-btn').count() === 1);
   await p.locator('.stepnav .back-btn').click(); await p.waitForTimeout(120);
-  check('words: back returns to word 1', (await p.locator('.flash .eyebrow').first().innerText()).includes('01'));
+  check('words: back returns to word 1', (await p.locator('.flash .wno').first().innerText()).includes('01'));
   for (let i = 0; i < st.w.length - 1; i++) { await main().click(); await p.waitForTimeout(60); }
   check('words: last word offers quiz', (await mainText()).startsWith('做小測驗'), await mainText());
   await main().click(); await p.waitForTimeout(200);

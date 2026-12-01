@@ -168,9 +168,22 @@ const Speech = {
 };
 const sayBtn = (text, o) => h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => Speech.say(text, o) }, ic("speaker", 20));
 const slowBtn = text => h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => Speech.say(text, { rate: .7 }) }, "0.7×");
+/* which words of an example line are the head word: "make fun of" → "make fun of", "ghost" → "ghosted", "break down" → "broke down" */
+const HW_IRR = { broke: "break", got: "get", went: "go", ran: "run", fell: "fall", came: "come", found: "find", took: "take", made: "make", gave: "give", told: "tell", lost: "lose", left: "leave", met: "meet", kept: "keep", paid: "pay", said: "say", saw: "see", sold: "sell", spent: "spend", stood: "stand", thought: "think", threw: "throw", wore: "wear", wrote: "write", ate: "eat", drove: "drive", flew: "fly", forgot: "forget", grew: "grow", held: "hold", knew: "know", spoke: "speak", taught: "teach", woke: "wake", won: "win", bought: "buy", brought: "bring", built: "build", caught: "catch", chose: "choose", felt: "feel", heard: "hear", hid: "hide", blew: "blow", stuck: "stick", hung: "hang", laid: "lay", led: "lead", sent: "send", shook: "shake", stole: "steal", swore: "swear", tore: "tear", feet: "foot", men: "man", women: "woman", children: "child", people: "person" };
+function headIdx(en, head) {
+  const tok = plain(en).split(/\s+/).map(t => t.toLowerCase().replace(/[^a-z'-]/g, "").replace(/'s$/, "")), parts = head.toLowerCase().replace(/\.\.\.|[^a-z' -]/g, "").split(" ").filter(Boolean);
+  const is = (t, p) => { if (!t) return false; if (t === p || HW_IRR[t] === p) return true; const e = p.slice(0, -1), l = p.slice(-1);
+    return [p + "s", p + "es", p + "d", p + "ed", p + "ing", e + "ing", e + "ed", p + l + "ing", p + l + "ed", e + "ies", e + "ied", p + "ly", p + "r", p + "er"].includes(t) || (p.length > 4 && t.startsWith(p.slice(0, -2)) && t.length - p.length <= 4); };
+  for (let i = 0; i + parts.length <= tok.length; i++) if (parts.every((p, k) => is(tok[i + k], p))) return new Set(parts.map((_, k) => i + k));
+  /* the parts are apart ("turn it down"): mark each one that is not a small word */
+  const small = new Set("a an the of for to on in up at with from out off down away over back be it".split(" ")), out = new Set();
+  parts.forEach(p => { if (!small.has(p)) { const k = tok.findIndex((t, x) => !out.has(x) && is(t, p)); if (k >= 0) out.add(k); } });
+  return out;
+}
 /* a sentence whose words light up while the model voice reads it, like a subtitle */
-function kLine(en) {
-  const spans = plain(en).split(/\s+/).map(w => h("span", { class: "kw" }, w));
+function kLine(en, head) {
+  const mark = head ? headIdx(en, head) : null;
+  const spans = plain(en).split(/\s+/).map((w, k) => h("span", { class: "kw" + (mark && mark.has(k) ? " hw" : "") }, w));
   const el = h("div", { class: "kline" }, spans.flatMap(s => [s, " "]));
   const clear = () => spans.forEach(s => s.classList.remove("on"));
   el.play = rate => { clear(); return Speech.say(en, { rate, onword: i => spans.forEach((s, k) => s.classList.toggle("on", k <= i)), onend: () => setTimeout(clear, 450) }); };
@@ -818,15 +831,22 @@ const STEP = {
     let i = 0; const ws = s.w, area = h("div", { class: "col", style: "gap:14px" });
     b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字都是這個情境會用到的。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
     const card = () => {
-      const w = ws[i], res = h("div"), ex = kLine(w[3]);
-      const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: "zh reveal", hidden: true }, w[4]);
-      fill(area, 
+      const w = ws[i], ph = w[5], res = h("div"), ex = kLine(w[3], ph ? w[0] : null), no = `WORD ${pad(i + 1)} / ${pad(ws.length)}`;
+      const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: (ph ? "sub-zh" : "zh") + " reveal", hidden: true }, w[4]);
+      const head = h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, w[0]), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0])));
+      const show = h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思");
+      const rec = recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" });
+      /* a word with a photograph is shown as a still: the picture, and its example line as the subtitle with the word marked */
+      if (ph) { ex.classList.add("sub-en"); fill(area,
+        h("div", { class: "card flash shot" },
+          h("div", { class: "frame wshot" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
+            h("div", { class: "frame-top" }, h("span", { class: "tag mono wno" }, no), h("span", { class: "tag mono" }, w[1])), h("div", { class: "subs" }, ex, exZh)),
+          h("div", { class: "wbody" }, head, show, mean, h("div", { class: "credit" }, h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)))),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "eyebrow" }, "先聽例句，再跟讀"), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), rec, res)); }
+      else fill(area, 
         h("div", { class: "card flash" },
-          h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `WORD ${pad(i + 1)} / ${pad(ws.length)}`), h("span", { class: "pos" }, w[1])),
-          h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, w[0]), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0]))),
-          h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思"), mean),
-        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh,
-          recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" }), res));
+          h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow wno" }, no), h("span", { class: "pos" }, w[1])), head, show, mean),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh, rec, res));
       dock.set({ label: i < ws.length - 1 ? "下一個單字" : "做小測驗", next: () => { i++; i < ws.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
       setTimeout(() => Speech.say(w[0]), 150);
     };

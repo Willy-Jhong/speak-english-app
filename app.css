@@ -396,6 +396,17 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 .exbox{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface-2)}
 .exbox .zh{font-size:13.5px;color:var(--muted)}
 .reveal{animation:rise .25s ease}
+/* word still: a photograph of the word in use, its example line set as the subtitle with the word marked */
+.flash.shot{padding:0;gap:0;overflow:hidden}
+.frame.wshot{aspect-ratio:4/3;background:var(--ink)}
+.frame.wshot::after{background:linear-gradient(180deg,rgba(5,8,14,.34) 0%,rgba(5,8,14,0) 22%,rgba(5,8,14,0) 46%,rgba(5,8,14,.9) 100%)}
+.frame.wshot .subs{left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:3px}
+.frame.wshot .sub-en{font-size:19px;line-height:1.28}
+.sub-en .hw{color:var(--mark)}
+.sub-en .kw.on{color:#170D05;text-shadow:none}
+.wbody{display:flex;flex-direction:column;gap:14px;padding:16px 18px 12px}
+.credit{display:flex;flex-wrap:wrap;justify-content:flex-end;font-family:var(--f-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);opacity:.85}
+.credit span+span::before{content:"·";margin:0 6px;opacity:.6}
 
 /* quiz */
 .q{display:flex;flex-direction:column;gap:12px}
