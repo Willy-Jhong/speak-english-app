@@ -1,6 +1,7 @@
 """Build data/index.json and data/stages-XXX-YYY.json from content/bNN.js + tools/titles.py + content/clips.json."""
 import json, os, subprocess, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_VER = int(__import__("re").search(r"const APP_VER = (\d+)", open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()).group(1))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from titles import LEVELS
 
@@ -21,8 +22,19 @@ for i, (lv, name, block) in enumerate(LEVELS):
 
 clips = json.load(open(os.path.join(ROOT, "content/clips.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/clips.json")) else {}
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+def loadjs(f): return json.loads(subprocess.check_output(["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(f)})))"]))
+# original speaking practice: drills (dr) + role-play (rp)
+TALK = {}
+for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
+    for x in loadjs(f):
+        w = f"talk {x['id']}"
+        dr = [{"f": d["f"], "z": d["z"], "s": rows(d["s"], 2, w+" dr")} for d in x["dr"]]
+        for d in dr: assert "___" in d["f"] and "___" in d["z"], w
+        t = rows(x["rp"]["t"], 4, w+" rp")
+        for r in t: assert r[3], w
+        TALK[x["id"]] = {"dr": dr, "rp": {"who": x["rp"]["who"], "sc": x["rp"]["sc"], "t": t}}
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
-    raw = json.loads(subprocess.check_output(["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(f)})))"]))
+    raw = loadjs(f)
     out = []
     for s in raw:
         sid = s["id"]; meta = stages[sid-1]; w = f"stage {sid}"
@@ -32,6 +44,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
               "g": {"t": s["g"]["t"], "p": s["g"]["p"], "e": s["g"]["e"], "x": rows(s["g"]["x"], 2, w+" gx"), "q": rows(s["g"]["q"], 5, w+" gq")},
               "sh": rows(s["sh"], 2, w+" sh"), "sp": rows(s["sp"], 2, w+" sp")}
         if s.get("test"): st["test"] = s["test"]
+        if sid in TALK: st.update(TALK[sid])
         st["main"] = 0  # clips are ordered with the lesson's main video first
         st["tips"] = s.get("tips") or [x for x in ["今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。", "句型：" + s["g"]["t"] + "（" + s["g"]["p"] + "）", "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None] if x]
         out.append(st)
@@ -43,9 +56,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     print(fn, len(out), "stages,", sum(len(s["clips"]) for s in out), "clips")
 
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
-CH_ACC = {"BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
-CH_CAT = {"Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Real English":"street"}
+CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Real English":"street"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","Easy English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
@@ -66,5 +79,5 @@ json.dump(lib, open(os.path.join(ROOT, "data/library.json"), "w", encoding="utf-
 print("library:", len(lib), "clips")
 
 filler = [["Thank you.", "謝謝。", "Thank you so much!"], ["See you later.", "待會見。", "Bye! See you later."], ["Excuse me.", "不好意思。", "Excuse me, where is the bus stop?"], ["No problem.", "沒問題。", "No problem, I can help."]]
-json.dump({"levels": levels, "stages": stages, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"app": APP_VER, "levels": levels, "stages": stages, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("index:", len(stages), "stages")

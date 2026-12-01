@@ -1,326 +1,683 @@
-// Lessons 1-20 (Pre-A1): beginner vocabulary by topic. Pipe-separated rows.
-// w: en|pos|zh|example|example_zh  ph: en|zh|example  g.x: en|zh  g.q: stem|answer|wrong1|wrong2|explain  sh: en|zh  sp: prompt|model
+// Lessons 1-20: practical communication situations (A1). Pipe-separated rows.
+// w: en|pos|zh|example|example_zh  ph: en|zh|example  g.x: en|zh  g.q: stem|answer|wrong1|wrong2|explain  sh: en|zh (dialogue lines)  sp: prompt|model
 module.exports = [
- {
-  "id": 1,
-  "goal": "學會 12 個打招呼和自我介紹的單字，能說出 Hi, I'm... Nice to meet you.",
-  "w": "hello|int.|你好|Hello, I'm Ann.|你好，我是 Ann。\nhi|int.|嗨|Hi, Tom!|嗨，Tom！\nname|n.|名字|My name is Willy.|我的名字是 Willy。\nnice|adj.|好的；很高興的|Nice to meet you.|很高興認識你。\nmeet|v.|認識；見面|Nice to meet you, too.|我也很高興認識你。\nfriend|n.|朋友|This is my friend, Ben.|這是我的朋友 Ben。\nfrom|prep.|來自|I'm from Taiwan.|我來自台灣。\nlive|v.|住|I live in Taipei.|我住在台北。\nteacher|n.|老師|She is a teacher.|她是老師。\nstudent|n.|學生|I'm a student.|我是學生。\nmorning|n.|早上|Good morning!|早安！\ngoodbye|int.|再見|Goodbye! See you.|再見！回頭見。",
-  "ph": "Nice to meet you.|很高興認識你。|Hi, I'm Willy. Nice to meet you.\nGood morning.|早安。|Good morning, everyone!\nSee you later.|待會見。|Bye! See you later.\nThis is...|這位是……（介紹別人）|This is my friend, Amy.",
-  "g": {
-   "t": "a / an：一個",
-   "p": "a + 子音開頭｜an + 母音開頭（a e i o u）",
-   "e": "英文說「一個」時，名詞前要加 a 或 an。後面單字的「發音」是母音開頭就用 an，例如 an apple、an egg；其他用 a，例如 a cat、a bag。",
-   "x": "This is [a] cat.|這是一隻貓。\nI have [an] apple.|我有一顆蘋果。\nIt's [a] map.|這是一張地圖。",
-   "q": "I have ___ bag.|a|an|-|bag 是子音 b 開頭，用 a。\nThis is ___ apple.|an|a|-|apple 是母音開頭，用 an。\nIt's ___ hat.|a|an|-|hat 是子音 h 開頭，用 a。\nShe has ___ egg.|an|a|-|egg 是母音開頭，用 an。"
-  },
-  "sh": "Hi! I'm Willy.|嗨！我是 Willy。\nNice to meet you.|很高興認識你。\nI'm from Taiwan.|我來自台灣。\nI live in Taipei.|我住在台北。\nThis is my friend, Ben.|這是我的朋友 Ben。\nGoodbye! See you later.|再見！待會見。",
-  "sp": "用英文跟新朋友打招呼，說出名字、來自哪裡。|Hi! I'm Willy. I'm from Taiwan. Nice to meet you.\n介紹你的一位朋友。|This is my friend, Ben. He is a student."
- },
- {
-  "id": 2,
-  "goal": "學會問「你好嗎」和回答的單字，能說出自己的感受。",
-  "w": "fine|adj.|很好的|I'm fine, thank you.|我很好，謝謝。\ngood|adj.|好的|I'm good. How about you?|我很好，你呢？\ngreat|adj.|很棒的|I feel great today.|我今天感覺很棒。\ntired|adj.|累的|I'm tired after work.|我下班後很累。\nhappy|adj.|開心的|I'm happy to see you.|很開心見到你。\nsad|adj.|難過的|Why are you sad?|你為什麼難過？\nbusy|adj.|忙的|I'm busy today.|我今天很忙。\nhungry|adj.|餓的|I'm hungry. Let's eat.|我餓了，我們去吃東西吧。\nthank|v.|謝謝|Thank you very much.|非常謝謝你。\ntoday|adv.|今天|How are you today?|你今天好嗎？\nvery|adv.|非常|I'm very well.|我非常好。\nwell|adv.|好地；健康的|I'm not very well.|我不太舒服。",
-  "ph": "How are you?|你好嗎？|Hi, Tom! How are you?\nI'm fine, thanks.|我很好，謝謝。|I'm fine, thanks. And you?\nHow about you?|那你呢？|I'm good. How about you?\nNot bad.|還不錯。|Not bad, thanks.",
-  "g": {
-   "t": "I am / You are：我是、你是",
-   "p": "I + am｜You + are",
-   "e": "be 動詞的意思是「是」。主詞是 I（我）用 am，是 you（你）用 are。口說常縮寫成 I'm、you're。",
-   "x": "[I'm] good.|我很好。\n[You are] my friend.|你是我的朋友。\n[I am] Ben.|我是 Ben。",
-   "q": "I ___ fine.|am|are|is|I 用 am。\nYou ___ nice.|are|am|is|you 用 are。\n___ good, thanks. (I am 縮寫)|I'm|Im|I'am|I am 縮寫為 I'm。\nHow ___ you?|are|am|is|How are you? 固定用 are。"
-  },
-  "sh": "How are you today?|你今天好嗎？\nI'm fine, thanks. And you?|我很好，謝謝。你呢？\nI'm a little tired.|我有一點累。\nI'm very busy today.|我今天很忙。\nI'm hungry. Let's eat!|我餓了，我們吃東西吧！\nThank you very much.|非常謝謝你。",
-  "sp": "朋友問你 How are you? 用兩句話回答並反問他。|I'm good, thanks. I'm a little tired today. How about you?\n說說你今天的感覺，以及為什麼。|I'm happy today. I'm not busy."
- },
- {
-  "id": 3,
-  "goal": "學會問名字、拼名字、交朋友的單字。",
-  "w": "what|pron.|什麼|What's your name?|你叫什麼名字？\nyour|det.|你的|Is this your phone?|這是你的手機嗎？\nmy|det.|我的|My name is Kim.|我的名字是 Kim。\nfirst name|n.|名字（不含姓）|My first name is Willy.|我的名字是 Willy。\nlast name|n.|姓|My last name is Jhong.|我姓鍾。\nspell|v.|拼寫|How do you spell that?|那個怎麼拼？\ncall|v.|稱呼；打電話|Please call me Willy.|請叫我 Willy 就好。\nagain|adv.|再一次|Can you say that again?|你可以再說一次嗎？\nnew|adj.|新的|She is my new classmate.|她是我的新同學。\nclassmate|n.|同學|We are classmates.|我們是同學。\nphone number|n.|電話號碼|What's your phone number?|你的電話號碼是幾號？\nsorry|adj.|抱歉的|Sorry, what's your name again?|抱歉，你剛說你叫什麼名字？",
-  "ph": "What's your name?|你叫什麼名字？|Hi, what's your name?\nPlease call me...|請叫我……|Please call me Will.\nHow do you spell it?|怎麼拼？|Willy? How do you spell it?\nSorry?|不好意思，你說什麼？|Sorry? Can you say that again?",
-  "g": {
-   "t": "my / your：我的、你的",
-   "p": "my + 名詞｜your + 名詞",
-   "e": "my 表示「我的」，your 表示「你的」，後面直接接名詞，不需要再加 a 或 the。",
-   "x": "[My] name is Tim.|我的名字是 Tim。\nWhat's [your] name?|你叫什麼名字？\nThis is [my] fish.|這是我的魚。",
-   "q": "What's ___ name? (問對方)|your|my|you|問對方用 your。\n___ name is Kim. (我的)|My|I|Me|「我的」是 My。\nThis is ___ bag. (我的)|my|I|me|「我的」是 my。\nIs this ___ pen? (你的)|your|you|yours|後接名詞用 your。"
-  },
-  "sh": "What's your name?|你叫什麼名字？\nMy name is Willy.|我的名字是 Willy。\nPlease call me Will.|請叫我 Will。\nHow do you spell that?|那怎麼拼？\nW-I-L-L-Y.|W-I-L-L-Y。\nSorry, can you say that again?|抱歉，你可以再說一次嗎？",
-  "sp": "有人問你的名字，說出全名並拼出來。|My name is Willy Jhong. W-I-L-L-Y. Please call me Willy.\n問新朋友的名字和電話。|What's your name? What's your phone number?"
- },
- {
-  "id": 4,
-  "goal": "學會數字 1–20 和說年齡、數量。",
-  "w": "one|num.|一|I have one brother.|我有一個哥哥。\ntwo|num.|二|Two coffees, please.|兩杯咖啡，謝謝。\nthree|num.|三|I have three cats.|我有三隻貓。\nfive|num.|五|It's five dollars.|五塊錢。\nseven|num.|七|I get up at seven.|我七點起床。\nten|num.|十|Count to ten.|數到十。\ntwelve|num.|十二|There are twelve months.|一年有十二個月。\ntwenty|num.|二十|I'm twenty years old.|我二十歲。\nold|adj.|……歲的；老的|How old are you?|你幾歲？\nyear|n.|年|I'm thirty years old.|我三十歲。\nhow many|phr.|多少個|How many people are there?|有多少人？\nnumber|n.|數字；號碼|What's your room number?|你的房號是幾號？",
-  "ph": "How old are you?|你幾歲？|How old is your son?\nI'm ... years old.|我……歲。|I'm forty years old.\nHow many...?|有幾個……？|How many books do you have?\nThat's ...|那是……（數量、價錢）|That's twenty dollars.",
-  "g": {
-   "t": "複數名詞：加 -s / -es",
-   "p": "一個：a dog｜兩個以上：dogs｜s, x, sh, ch 結尾加 -es",
-   "e": "兩個以上的東西要用複數，大部分名詞加 -s（dogs、pens）；字尾是 s、x、sh、ch 的加 -es（boxes、fishes 常用 fish）。",
-   "x": "one dog, two [dogs]|一隻狗，兩隻狗\nthree [boxes]|三個盒子\nI have five [pens].|我有五支筆。",
-   "q": "I have two ___.|cats|cat|cates|複數加 -s。\nfour ___|boxes|boxs|box|x 結尾加 -es。\none ___|dog|dogs|doges|一個用單數。\nsix ___|bags|bag|bages|複數加 -s。"
-  },
-  "sh": "How old are you?|你幾歲？\nI'm thirty-five years old.|我三十五歲。\nI have two children.|我有兩個小孩。\nHow many cats do you have?|你有幾隻貓？\nI have three cats.|我有三隻貓。\nMy number is 0912 345 678.|我的號碼是 0912 345 678。",
-  "sp": "說出你的年齡和家裡有幾個人。|I'm forty years old. There are four people in my family.\n用英文數 1 到 20。|one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty"
- },
- {
-  "id": 5,
-  "goal": "學會顏色和衣服的單字，能描述自己穿什麼。",
-  "w": "red|adj.|紅色的|I like your red shirt.|我喜歡你的紅色襯衫。\nblue|adj.|藍色的|My jeans are blue.|我的牛仔褲是藍色的。\nblack|adj.|黑色的|He has a black jacket.|他有一件黑色外套。\nwhite|adj.|白色的|I want white shoes.|我想要白色的鞋子。\ngreen|adj.|綠色的|The bag is green.|這個包包是綠色的。\ncolor|n.|顏色|What's your favorite color?|你最喜歡什麼顏色？\nshirt|n.|襯衫|This shirt is nice.|這件襯衫很好看。\nT-shirt|n.|T 恤|I wear a T-shirt in summer.|我夏天穿 T 恤。\npants|n.|長褲|These pants are long.|這件褲子很長。\nshoes|n.|鞋子|My shoes are new.|我的鞋子是新的。\njacket|n.|外套|Take a jacket. It's cold.|帶件外套，很冷。\nwear|v.|穿；戴|I wear glasses.|我戴眼鏡。",
-  "ph": "What color is it?|那是什麼顏色？|What color is your car?\nMy favorite color is...|我最喜歡的顏色是……|My favorite color is blue.\nI like your...|我喜歡你的……|I like your shoes!\nIt looks nice.|看起來很好看。|Your jacket looks nice.",
-  "g": {
-   "t": "形容詞放在名詞前面",
-   "p": "a + 形容詞 + 名詞｜It is + 形容詞",
-   "e": "形容詞（顏色、大小）描述名詞，放在名詞前面：a red cup、a big bus。也可以放在 be 動詞後面：The cup is red.",
-   "x": "It's a [blue] cup.|它是一個藍色的杯子。\nThe bus is [yellow].|公車是黃色的。\nI have a [big] [black] dog.|我有一隻大黑狗。",
-   "q": "正確的說法是？|a red cup|a cup red|red a cup|形容詞放名詞前。\nThe sun ___ yellow.|is|are|am|單數主詞用 is。\n正確的說法是？|It's a big bus.|It's a bus big.|It big bus.|形容詞在名詞前。\nWhat ___ is it? It's green.|color|name|old|問顏色用 What color。"
-  },
-  "sh": "What's your favorite color?|你最喜歡什麼顏色？\nMy favorite color is blue.|我最喜歡藍色。\nI'm wearing a white T-shirt.|我穿著一件白色 T 恤。\nI like your red jacket.|我喜歡你的紅色外套。\nMy shoes are black.|我的鞋子是黑色的。\nIt looks nice on you.|你穿起來很好看。",
-  "sp": "描述你今天穿的衣服和顏色。|I'm wearing a blue shirt, black pants and white shoes.\n稱讚朋友的衣服。|I like your jacket. It looks nice. What color is it? It's green."
- },
- {
-  "id": 6,
-  "goal": "學會家人的單字，能介紹自己的家人。",
-  "w": "family|n.|家庭；家人|I love my family.|我愛我的家人。\nfather|n.|父親|My father is a doctor.|我爸爸是醫生。\nmother|n.|母親|My mother cooks every day.|我媽媽每天煮飯。\nparents|n.|父母|My parents live in Tainan.|我爸媽住在台南。\nbrother|n.|兄弟|I have an older brother.|我有一個哥哥。\nsister|n.|姊妹|My sister is a nurse.|我姊姊是護士。\nson|n.|兒子|My son is ten.|我兒子十歲。\ndaughter|n.|女兒|Her daughter is very smart.|她女兒很聰明。\nwife|n.|太太|This is my wife, Lisa.|這是我太太 Lisa。\nhusband|n.|先生|Her husband works in a bank.|她先生在銀行工作。\ngrandmother|n.|祖母；外婆|My grandmother is eighty.|我奶奶八十歲。\nchildren|n.|小孩（複數）|They have two children.|他們有兩個小孩。",
-  "ph": "This is my...|這是我的……|This is my mother.\nHow many people are in your family?|你家有幾個人？|How many people are in your family? Five.\nolder / younger|年紀較大的／較小的|I have a younger sister.\nlook like|長得像|You look like your father.",
-  "g": {
-   "t": "he is / she is：他是、她是",
-   "p": "He / She / It + is｜We / They + are",
-   "e": "說第三個人時，男生用 he，女生用 she，東西用 it，後面的 be 動詞都是 is。兩個人以上（we、they）用 are。",
-   "x": "[He is] my brother.|他是我的兄弟。\n[She's] my mom.|她是我的媽媽。\n[They are] my parents.|他們是我的父母。",
-   "q": "This is Ben. ___ is my brother.|He|She|It|男生用 He。\nThis is Amy. ___ my sister.|She's|He's|It's|女生用 She's。\nThey ___ my parents.|are|is|am|they 用 are。\nMy grandma ___ kind.|is|are|am|單數第三人稱用 is。"
-  },
-  "sh": "There are four people in my family.|我家有四個人。\nThis is my wife. She is a teacher.|這是我太太，她是老師。\nI have a son and a daughter.|我有一個兒子和一個女兒。\nMy parents live in Tainan.|我爸媽住在台南。\nHe is my younger brother.|他是我弟弟。\nYou look like your mother.|你長得像你媽媽。",
-  "sp": "介紹你的家人（至少三個人）。|There are four people in my family: my wife, my son, my daughter and me. My son is ten.\n問朋友他家有幾個人。|How many people are in your family? Do you have any brothers or sisters?"
- },
- {
-  "id": 7,
-  "goal": "學會教室和辦公桌上常見物品的單字。",
-  "w": "book|n.|書|Open your book.|打開你的書。\npen|n.|原子筆|Can I use your pen?|我可以用你的筆嗎？\npencil|n.|鉛筆|I need a pencil.|我需要一支鉛筆。\ndesk|n.|書桌|The book is on the desk.|書在桌上。\nchair|n.|椅子|Sit on the chair.|坐在椅子上。\npaper|n.|紙|Give me a piece of paper.|給我一張紙。\nnotebook|n.|筆記本|Write it in your notebook.|寫在你的筆記本裡。\nbag|n.|包包|My bag is heavy.|我的包包很重。\ndoor|n.|門|Close the door, please.|請關門。\nwindow|n.|窗戶|Open the window.|打開窗戶。\ncomputer|n.|電腦|I use a computer at work.|我上班用電腦。\nquestion|n.|問題|Can I ask a question?|我可以問一個問題嗎？",
-  "ph": "Can I borrow...?|我可以借……嗎？|Can I borrow your pen?\nHere you are.|給你。|Here you are. – Thanks!\nWhat's this in English?|這個英文怎麼說？|What's this in English? – It's a stapler.\nI don't understand.|我不懂。|Sorry, I don't understand.",
-  "g": {
-   "t": "this / that：這個、那個",
-   "p": "This is...（近）｜That is...（遠）｜Is this...?",
-   "e": "指近的東西用 this，遠的東西用 that。問句把 is 放前面：Is this your book? 回答 Yes, it is. / No, it isn't.",
-   "x": "[This] is my desk.|這是我的書桌。\n[That] is a window.|那是一扇窗戶。\n[Is this] your phone? Yes, it is.|這是你的手機嗎？是的。",
-   "q": "___ is my book. (在手上)|This|That|It's|近的用 This。\n___ is the door. (在遠處)|That|This|These|遠的用 That。\n___ this your pen?|Is|Are|Am|問句：Is this...?\nIs this your chair? No, it ___.|isn't|is|aren't|否定簡答 No, it isn't。"
-  },
-  "sh": "What's this in English?|這個英文怎麼說？\nThis is my notebook.|這是我的筆記本。\nThat is the door.|那是門。\nCan I borrow your pen?|我可以借你的筆嗎？\nHere you are.|給你。\nCan I ask a question?|我可以問一個問題嗎？",
-  "sp": "說出你桌上有哪些東西。|On my desk, there is a computer, a notebook and two pens.\n跟同事借東西並道謝。|Excuse me, can I borrow your pen? Thank you!"
- },
- {
-  "id": 8,
-  "goal": "學會食物和飲料的單字，能說喜歡和不喜歡。",
-  "w": "rice|n.|米飯|I eat rice every day.|我每天吃飯。\nnoodles|n.|麵|I like beef noodles.|我喜歡牛肉麵。\nbread|n.|麵包|I have bread for breakfast.|我早餐吃麵包。\negg|n.|蛋|I want two eggs.|我要兩顆蛋。\nchicken|n.|雞肉|Chicken or beef?|雞肉還是牛肉？\nfish|n.|魚|I don't like fish.|我不喜歡吃魚。\nfruit|n.|水果|Fruit is good for you.|水果對你很好。\nvegetable|n.|蔬菜|Eat more vegetables.|多吃蔬菜。\nwater|n.|水|A glass of water, please.|請給我一杯水。\ncoffee|n.|咖啡|I drink coffee in the morning.|我早上喝咖啡。\ntea|n.|茶|Do you want some tea?|你要喝點茶嗎？\ndelicious|adj.|好吃的|This soup is delicious!|這湯好好喝！",
-  "ph": "I like...|我喜歡……|I like spicy food.\nI don't like...|我不喜歡……|I don't like fish.\nWhat do you want to eat?|你想吃什麼？|What do you want to eat for lunch?\nIt tastes good.|很好吃。|Try this. It tastes good.",
-  "g": {
-   "t": "I like / I don't like",
-   "p": "I like + 名詞｜I don't like + 名詞｜Do you like...?",
-   "e": "說喜歡用 I like，不喜歡用 I don't like（don't = do not）。問別人喜不喜歡：Do you like...? 回答 Yes, I do. / No, I don't.",
-   "x": "I [like] rice.|我喜歡米飯。\nI [don't like] milk.|我不喜歡牛奶。\n[Do] you [like] fruit? Yes, I do.|你喜歡水果嗎？喜歡。",
-   "q": "I ___ like vegetables.|don't|not|no|否定用 don't。\n___ you like noodles?|Do|Are|Is|問句用 Do。\nDo you like rice? Yes, I ___.|do|like|am|簡答 Yes, I do。\nI ___ fruit very much.|love|loves|loving|I 後面用原形 love。"
-  },
-  "sh": "I like noodles very much.|我非常喜歡吃麵。\nI don't like fish.|我不喜歡魚。\nDo you like coffee?|你喜歡咖啡嗎？\nYes, I do. I drink it every day.|喜歡，我每天都喝。\nWhat do you want for lunch?|你午餐想吃什麼？\nThis is delicious!|這好好吃！",
-  "sp": "說出兩種你喜歡和一種不喜歡的食物。|I like noodles and chicken. I don't like fish.\n問朋友喜歡吃什麼。|What food do you like? Do you like spicy food?"
- },
- {
-  "id": 9,
-  "goal": "學會動物和寵物的單字，能說動物會做什麼。",
-  "w": "dog|n.|狗|My dog is very friendly.|我的狗很友善。\ncat|n.|貓|The cat is sleeping.|貓在睡覺。\nbird|n.|鳥|Birds can fly.|鳥會飛。\npet|n.|寵物|Do you have a pet?|你有養寵物嗎？\nhorse|n.|馬|A horse can run fast.|馬可以跑很快。\ncow|n.|牛|Cows give us milk.|牛提供我們牛奶。\npig|n.|豬|The pig is pink.|這隻豬是粉紅色的。\nrabbit|n.|兔子|My rabbit eats carrots.|我的兔子吃紅蘿蔔。\nanimal|n.|動物|What's your favorite animal?|你最喜歡什麼動物？\nswim|v.|游泳|Fish can swim.|魚會游泳。\nrun|v.|跑|My dog can run very fast.|我的狗跑很快。\ncute|adj.|可愛的|Your cat is so cute!|你的貓好可愛！",
-  "ph": "Do you have a pet?|你有養寵物嗎？|Do you have a pet? – Yes, a dog.\nSo cute!|好可愛！|Look at the puppy. So cute!\ntake care of|照顧|I take care of my dog.\nIt can...|牠會……|It can swim.",
-  "g": {
-   "t": "can / can't：會、不會",
-   "p": "主詞 + can / can't + 動詞原形｜Can you...?",
-   "e": "can 表示「會、能夠」，後面接動詞原形，所有主詞都一樣（He can swim，不是 He cans swims）。不會用 can't。",
-   "x": "Birds [can] fly.|鳥會飛。\nI [can't] swim.|我不會游泳。\n[Can] you [swim]? Yes, I can.|你會游泳嗎？會。",
-   "q": "A fish ___ swim.|can|cans|can to|can 不加 s。\nI ___ fly.|can't|don't can|not can|不會用 can't。\nCan you ___?|swim|swims|swimming|can 後接原形。\nCan a dog fly? No, it ___.|can't|can|isn't|簡答 No, it can't。"
-  },
-  "sh": "Do you have a pet?|你有養寵物嗎？\nYes, I have a dog.|有，我養一隻狗。\nMy cat is so cute.|我的貓好可愛。\nBirds can fly.|鳥會飛。\nFish can swim, but they can't walk.|魚會游泳，但不會走路。\nWhat's your favorite animal?|你最喜歡什麼動物？",
-  "sp": "介紹你最喜歡的動物，牠會做什麼？|My favorite animal is the dog. Dogs can run and swim. They are cute.\n問朋友有沒有養寵物。|Do you have a pet? What's its name?"
- },
- {
-  "id": 10,
-  "goal": "複習 1–9 課：國家、城市、工作，完整說一段自我介紹。",
-  "w": "country|n.|國家|What country are you from?|你來自哪個國家？\ncity|n.|城市|Taipei is a big city.|台北是個大城市。\nTaiwan|n.|台灣|I'm from Taiwan.|我來自台灣。\nJapan|n.|日本|She is from Japan.|她來自日本。\nAmerica|n.|美國|He lives in America.|他住在美國。\nEnglish|n.|英文|I'm learning English.|我在學英文。\nChinese|n.|中文|I speak Chinese.|我說中文。\nspeak|v.|說（語言）|Do you speak English?|你會說英文嗎？\nwork|v.|工作|I work in an office.|我在辦公室工作。\njob|n.|工作|What's your job?|你做什麼工作？\nlike|v.|喜歡|I like movies.|我喜歡電影。\nabout|prep.|關於|Tell me about yourself.|說說你自己吧。",
-  "ph": "Where are you from?|你來自哪裡？|Where are you from? – I'm from Taiwan.\nTell me about yourself.|說說你自己。|Tell me about yourself, please.\nI'm learning English.|我正在學英文。|I'm learning English every day.\nWhat do you do?|你做什麼工作？|What do you do? – I'm an engineer.",
-  "g": {
-   "t": "Where are you from? 你來自哪裡",
-   "p": "Where are you from?｜I'm from + 地方｜Where do you live?｜I live in + 城市",
-   "e": "問來自哪裡：Where are you from? 回答 I'm from Taiwan. 問住哪裡：Where do you live? 回答 I live in Taipei.",
-   "x": "[Where are you from]?|你來自哪裡？\n[I'm from] Taiwan.|我來自台灣。\n[I live in] Taichung.|我住在台中。",
-   "q": "Where are you ___?|from|in|to|固定說法 Where are you from?\nI'm ___ Japan.|from|in|at|來自用 from。\nI live ___ Taipei.|in|from|on|住在城市用 in。\n___ do you live?|Where|What|Who|問地點用 Where。"
-  },
-  "sh": "Hi, I'm Willy. I'm from Taiwan.|嗨，我是 Willy，我來自台灣。\nI live in Taipei. It's a big city.|我住在台北，是個大城市。\nI speak Chinese and a little English.|我會說中文和一點英文。\nI'm learning English every day.|我每天學英文。\nI like movies and coffee.|我喜歡電影和咖啡。\nNice to meet you!|很高興認識你！",
-  "sp": "用 5 句話做完整的自我介紹（名字、來自哪裡、住哪、家人、喜歡什麼）。|Hi, I'm Willy. I'm from Taiwan and I live in Taipei. There are four people in my family. I like movies and coffee. Nice to meet you!\n問一位外國朋友來自哪裡、說什麼語言。|Where are you from? Do you speak Chinese?",
-  "test": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9
-  ]
- },
- {
-  "id": 11,
-  "goal": "學會身體部位的單字，能說哪裡痛、聽懂簡單指令。",
-  "w": "head|n.|頭|My head hurts.|我頭痛。\neye|n.|眼睛|Close your eyes.|閉上眼睛。\near|n.|耳朵|Touch your ears.|摸你的耳朵。\nnose|n.|鼻子|My nose is red.|我的鼻子紅紅的。\nmouth|n.|嘴巴|Open your mouth.|張開嘴巴。\nhand|n.|手|Wash your hands.|洗手。\narm|n.|手臂|My arm is tired.|我的手臂很痠。\nleg|n.|腿|I hurt my leg.|我的腿受傷了。\nfoot|n.|腳（複數 feet）|My feet are cold.|我的腳很冷。\nback|n.|背|My back hurts.|我背痛。\nstomach|n.|肚子；胃|I have a stomachache.|我肚子痛。\nhurt|v.|痛；受傷|Does it hurt?|會痛嗎？",
-  "ph": "My ... hurts.|我的……痛。|My back hurts.\nWhat's wrong?|怎麼了？|You look tired. What's wrong?\nAre you OK?|你還好嗎？|Are you OK? – I'm fine.\nTake a rest.|休息一下。|You should take a rest.",
-  "g": {
-   "t": "祈使句：叫別人做動作",
-   "p": "動詞原形開頭：Touch / Open / Wash｜不要：Don't + 動詞",
-   "e": "要別人做某個動作時，直接用動詞開頭，不需要主詞：Open your mouth. 要別人不要做時，用 Don't 開頭：Don't touch it.",
-   "x": "[Touch] your nose.|摸你的鼻子。\n[Wash] your hands.|洗你的手。\n[Don't] touch your eyes.|不要摸眼睛。",
-   "q": "___ your mouth.|Open|Opens|Opening|祈使句用原形。\n___ touch it!|Don't|Not|No|否定祈使句用 Don't。\n___ your hands, please.|Wash|Washes|You wash|原形開頭。\nMy head ___.|hurts|hurt|hurting|my head 是單數，用 hurts。"
-  },
-  "sh": "What's wrong?|怎麼了？\nMy head hurts.|我頭痛。\nI have a stomachache.|我肚子痛。\nOpen your mouth, please.|請張開嘴巴。\nWash your hands before dinner.|晚餐前洗手。\nAre you OK?|你還好嗎？",
-  "sp": "你身體不舒服，告訴朋友哪裡痛。|I don't feel well. My head hurts and my back hurts, too.\n朋友看起來不舒服，關心他。|Are you OK? What's wrong? Take a rest."
- },
- {
-  "id": 12,
-  "goal": "學會星期和一週計畫的單字，能說哪天做什麼。",
-  "w": "Monday|n.|星期一|I work on Monday.|我星期一上班。\nTuesday|n.|星期二|See you on Tuesday.|星期二見。\nWednesday|n.|星期三|Wednesday is busy.|星期三很忙。\nThursday|n.|星期四|I swim on Thursdays.|我每週四游泳。\nFriday|n.|星期五|Thank God it's Friday!|終於星期五了！\nSaturday|n.|星期六|I sleep late on Saturday.|我星期六睡晚一點。\nSunday|n.|星期日|We visit my parents on Sunday.|我們星期日去看爸媽。\nweek|n.|週|I go to the gym three times a week.|我一週去健身房三次。\nweekend|n.|週末|What do you do on the weekend?|你週末做什麼？\ntomorrow|adv.|明天|See you tomorrow.|明天見。\nplan|n.|計畫|Do you have any plans?|你有什麼計畫嗎？\nfree|adj.|有空的；免費的|Are you free on Friday?|你星期五有空嗎？",
-  "ph": "What day is it today?|今天星期幾？|What day is it today? – It's Monday.\nAre you free on...?|你……有空嗎？|Are you free on Saturday?\nSee you on...|……見|See you on Monday!\non the weekend|在週末|I relax on the weekend.",
-  "g": {
-   "t": "on + 星期：在星期幾",
-   "p": "on Monday｜on Fridays（每個星期五）｜It's + 星期",
-   "e": "說在星期幾做某事，前面加 on：on Monday。星期加 s（on Fridays）表示每週的那一天。星期的第一個字母要大寫。",
-   "x": "I play basketball [on] Saturday.|我星期六打籃球。\n[It's] Wednesday today.|今天星期三。\nI go to the gym [on Mondays].|我每週一去健身房。",
-   "q": "See you ___ Friday.|on|in|at|星期前用 on。\nWhat day is it today? ___ Sunday.|It's|Is|It|It's + 星期。\nI work ___ Mondays.|on|in|at|on + 星期。\n正確的寫法是？|Tuesday|tuesday|TUESDAY|星期第一個字母大寫。"
-  },
-  "sh": "What day is it today?|今天星期幾？\nIt's Wednesday.|今天星期三。\nI work from Monday to Friday.|我週一到週五上班。\nAre you free on Saturday?|你星期六有空嗎？\nI visit my parents on Sundays.|我每週日去看爸媽。\nSee you tomorrow!|明天見！",
-  "sp": "說出你這週的計畫（至少三天）。|On Monday, I work. On Wednesday, I go to the gym. On Saturday, I watch a movie.\n約朋友週末見面。|Are you free on Saturday? Let's have lunch."
- },
- {
-  "id": 13,
-  "goal": "學會日常隨身物品的單字，會用 this / these / that / those 指東西。",
-  "w": "phone|n.|手機|This is my new phone.|這是我的新手機。\nkey|n.|鑰匙|Where are my keys?|我的鑰匙在哪？\nwallet|n.|錢包|I can't find my wallet.|我找不到我的錢包。\numbrella|n.|雨傘|Take an umbrella.|帶把傘。\nglasses|n.|眼鏡|These are my glasses.|這是我的眼鏡。\nwatch|n.|手錶|That watch is expensive.|那支錶很貴。\ncup|n.|杯子|This cup is mine.|這個杯子是我的。\nbottle|n.|瓶子|A bottle of water, please.|請給我一瓶水。\nbox|n.|盒子；箱子|What's in that box?|那個箱子裡是什麼？\nthing|n.|東西|I have many things in my bag.|我包包裡有很多東西。\nmine|pron.|我的（東西）|That umbrella is mine.|那把傘是我的。\nyours|pron.|你的（東西）|Is this yours?|這是你的嗎？",
-  "ph": "Is this yours?|這是你的嗎？|Is this yours? – Yes, thank you!\nWhere are my...?|我的……在哪？|Where are my keys?\nI can't find...|我找不到……|I can't find my phone.\nHere it is!|在這裡！|My wallet? Here it is!",
-  "g": {
-   "t": "this / these / that / those",
-   "p": "近：this（一個）these（多個）｜遠：that（一個）those（多個）",
-   "e": "近的東西：一個用 this is，多個用 these are。遠的東西：一個用 that is，多個用 those are。",
-   "x": "[These are] my shoes.|這些是我的鞋子。\n[Those are] my friends.|那些是我的朋友。\n[This is] my mother.|這是我媽媽。",
-   "q": "___ are my pens. (近，多個)|These|This|Those|近的多個用 These。\n___ is a bird. (遠，一個)|That|Those|These|遠的一個用 That。\nThose ___ my shoes.|are|is|am|those 用 are。\n___ are cats over there.|Those|These|That|遠的多個用 Those。"
-  },
-  "sh": "Is this your phone?|這是你的手機嗎？\nNo, it isn't. That's my phone.|不是，那支才是我的手機。\nThese are my keys.|這些是我的鑰匙。\nThose are your glasses.|那些是你的眼鏡。\nI can't find my wallet.|我找不到我的錢包。\nHere it is!|在這裡！",
-  "sp": "說出你包包裡有什麼。|In my bag, there is a phone, a wallet, my keys and a bottle of water.\n你撿到一把傘，問是不是對方的。|Excuse me, is this yours? Is this your umbrella?"
- },
- {
-  "id": 14,
-  "goal": "學會問問題的單字：who / what / where / when / why / how。",
-  "w": "who|pron.|誰|Who is that man?|那個男人是誰？\nwhere|adv.|哪裡|Where is the bathroom?|洗手間在哪裡？\nwhen|adv.|什麼時候|When is your birthday?|你生日是什麼時候？\nwhy|adv.|為什麼|Why are you late?|你為什麼遲到？\nhow|adv.|如何；怎樣|How is the weather?|天氣怎麼樣？\nwhich|det.|哪一個|Which one do you want?|你要哪一個？\nbirthday|n.|生日|Happy birthday!|生日快樂！\nbathroom|n.|浴室；洗手間|Where's the bathroom?|洗手間在哪？\nlate|adj.|晚的；遲到的|Sorry, I'm late.|抱歉，我遲到了。\nbecause|conj.|因為|I'm late because of the traffic.|我遲到是因為塞車。\nask|v.|問|Can I ask you something?|我可以問你一件事嗎？\nknow|v.|知道|I don't know.|我不知道。",
-  "ph": "Excuse me, where is...?|不好意思，……在哪裡？|Excuse me, where is the station?\nI don't know.|我不知道。|Sorry, I don't know.\nWhat time...?|幾點……？|What time is the meeting?\nHow about...?|……怎麼樣？|How about Friday?",
-  "g": {
-   "t": "Wh- 問句",
-   "p": "Who（誰）What（什麼）Where（哪裡）When（何時）Why（為什麼）How（如何）＋ be 動詞 ＋ 主詞?",
-   "e": "問問題時，把疑問詞放句首，後面接 is / are 和主詞：Where is my phone? Who are they?",
-   "x": "[Who is] that man?|那個男人是誰？\n[Where is] the bus stop?|公車站在哪裡？\n[When is] your birthday?|你的生日是什麼時候？",
-   "q": "___ is my bag? It's on the chair.|Where|Who|When|問地點用 Where。\n___ is she? She's my sister.|Who|What|Where|問人用 Who。\n___ is your birthday? In May.|When|Where|Who|問時間用 When。\n___ are you? I'm fine.|How|Who|What|How are you? 問狀況。"
-  },
-  "sh": "Excuse me, where is the bathroom?|不好意思，洗手間在哪裡？\nWho is that woman?|那位女士是誰？\nWhen is your birthday?|你生日是什麼時候？\nWhy are you so happy?|你為什麼這麼開心？\nWhich one do you like?|你喜歡哪一個？\nSorry, I don't know.|抱歉，我不知道。",
-  "sp": "認識新朋友時，用三個不同的 Wh- 問題問他。|Where are you from? What do you do? When is your birthday?\n問路人洗手間在哪。|Excuse me, where is the bathroom?"
- },
- {
-  "id": 15,
-  "goal": "學會常見動作的單字，能說「現在正在做什麼」。",
-  "w": "eat|v.|吃|I'm eating lunch.|我在吃午餐。\ndrink|v.|喝|She's drinking tea.|她在喝茶。\nread|v.|讀|He's reading a book.|他在看書。\nwrite|v.|寫|I'm writing an email.|我在寫電子郵件。\nwatch|v.|看（影片、電視）|We're watching a movie.|我們在看電影。\nlisten|v.|聽|I'm listening to music.|我在聽音樂。\ncook|v.|煮飯|My mom is cooking dinner.|我媽在煮晚餐。\nwalk|v.|走路|They're walking to the park.|他們正走去公園。\nsit|v.|坐|Please sit down.|請坐。\nwait|v.|等|I'm waiting for the bus.|我在等公車。\ntalk|v.|說話；聊天|Who are you talking to?|你在跟誰說話？\nnow|adv.|現在|What are you doing now?|你現在在做什麼？",
-  "ph": "What are you doing?|你在做什麼？|Hey, what are you doing?\nI'm on my way.|我在路上了。|I'm on my way. See you soon.\nJust a moment.|等一下。|Just a moment, please.\nright now|就是現在|I'm busy right now.",
-  "g": {
-   "t": "現在進行式入門：I'm running",
-   "p": "主詞 + am / is / are + 動詞-ing",
-   "e": "說「現在正在做」用 be 動詞 + 動詞-ing：I'm eating. 字尾是 e 的去 e（make → making），短母音加子音結尾要重複子音（run → running）。",
-   "x": "I'm [eating] lunch.|我正在吃午餐。\nShe's [running].|她正在跑步。\nThey're [playing] a game.|他們正在玩遊戲。",
-   "q": "I'm ___ now.|eating|eat|eats|進行式用 -ing。\nHe is ___. (run)|running|runing|runs|run 要重複 n。\nThey ___ playing.|are|is|am|they 用 are。\nShe's ___ a book.|reading|read|reads|進行式用 -ing。"
-  },
-  "sh": "What are you doing now?|你現在在做什麼？\nI'm cooking dinner.|我在煮晚餐。\nHe's watching TV.|他在看電視。\nWe're waiting for the bus.|我們在等公車。\nI'm listening to music.|我在聽音樂。\nSorry, I'm busy right now.|抱歉，我現在在忙。",
-  "sp": "朋友打電話問你在做什麼，回答他。|I'm at home. I'm cooking dinner and listening to music.\n描述你身邊的人正在做什麼。|My wife is reading a book. My son is watching TV."
- },
- {
-  "id": 16,
-  "goal": "學會家裡房間和家具的單字，會用 in / on / under 說位置。",
-  "w": "house|n.|房子|My house is small.|我家很小。\napartment|n.|公寓|I live in an apartment.|我住在公寓。\nroom|n.|房間|My room is clean.|我的房間很乾淨。\nbedroom|n.|臥室|There are two bedrooms.|有兩間臥室。\nkitchen|n.|廚房|Mom is in the kitchen.|媽媽在廚房。\nliving room|n.|客廳|We watch TV in the living room.|我們在客廳看電視。\nbed|n.|床|The cat is on the bed.|貓在床上。\ntable|n.|桌子|The keys are on the table.|鑰匙在桌上。\nsofa|n.|沙發|The dog is under the sofa.|狗在沙發底下。\nfloor|n.|地板；樓層|I live on the fifth floor.|我住在五樓。\nclean|adj.|乾淨的|Keep your room clean.|保持房間乾淨。\nbig|adj.|大的|The living room is big.|客廳很大。",
-  "ph": "Come in!|請進！|Come in! Welcome to my home.\nMake yourself at home.|當自己家。|Sit down. Make yourself at home.\nThere is / There are...|有……|There are three rooms in my apartment.\nnext to|在……旁邊|The bathroom is next to the kitchen.",
-  "g": {
-   "t": "in / on / under：位置介系詞",
-   "p": "in（在裡面）｜on（在上面）｜under（在下面）",
-   "e": "描述東西的位置：in the box（在盒子裡）、on the table（在桌上）、under the bed（在床底下）。",
-   "x": "The cat is [in] the box.|貓在盒子裡。\nThe cup is [on] the table.|杯子在桌上。\nMy shoes are [under] the bed.|我的鞋在床底下。",
-   "q": "The clock is ___ the wall.|on|in|under|掛在牆上用 on。\nMom is ___ the kitchen.|in|on|under|在房間裡用 in。\nThe dog is ___ the table. (下面)|under|on|in|在下面用 under。\nThe book is ___ the desk. (上面)|on|in|under|在上面用 on。"
-  },
-  "sh": "I live in an apartment.|我住在公寓。\nThere are three bedrooms.|有三間臥室。\nThe keys are on the table.|鑰匙在桌上。\nThe cat is under the bed.|貓在床底下。\nCome in! Make yourself at home.|請進！當自己家。\nMy kitchen is small but clean.|我的廚房很小但很乾淨。",
-  "sp": "介紹你的家：有幾個房間、你最喜歡哪裡。|I live in an apartment. There are three bedrooms and a big living room. I like my living room.\n朋友來你家，歡迎他。|Come in! Welcome to my home. Please sit on the sofa."
- },
- {
-  "id": 17,
-  "goal": "學會天氣的單字，能聊今天的天氣。",
-  "w": "weather|n.|天氣|How's the weather today?|今天天氣如何？\nsunny|adj.|晴朗的|It's sunny today.|今天是晴天。\nrainy|adj.|下雨的|It's rainy in Taipei.|台北在下雨。\ncloudy|adj.|多雲的|It's cloudy this morning.|今天早上多雲。\nwindy|adj.|颳風的|It's very windy.|風很大。\nhot|adj.|熱的|It's so hot in summer.|夏天好熱。\ncold|adj.|冷的|It's cold. Wear a jacket.|很冷，穿外套。\nwarm|adj.|溫暖的|It's warm and sunny.|天氣溫暖晴朗。\nrain|v./n.|下雨；雨|It's raining.|正在下雨。\ntyphoon|n.|颱風|A typhoon is coming.|颱風要來了。\nsummer|n.|夏天|I love summer.|我愛夏天。\nwinter|n.|冬天|Winter in Taiwan is short.|台灣的冬天很短。",
-  "ph": "How's the weather?|天氣怎麼樣？|How's the weather in Taipei?\nIt's raining cats and dogs.|下傾盆大雨。|Take an umbrella. It's raining cats and dogs.\nWhat a nice day!|天氣真好！|What a nice day! Let's go out.\nTake an umbrella.|帶把傘。|It looks like rain. Take an umbrella.",
-  "g": {
-   "t": "It's + 天氣",
-   "p": "It's sunny / cloudy / rainy｜It's raining（正在下雨）",
-   "e": "英文說天氣時，主詞用 it：It's sunny. 正在下雨可以說 It's raining 或 It's rainy。問天氣：How's the weather?",
-   "x": "[It's] sunny today.|今天是晴天。\n[It's raining].|正在下雨。\n[How's the weather] in Tokyo?|東京天氣如何？",
-   "q": "___ cold today.|It's|Is|It|天氣用 It's。\nHow's the ___?|weather|sunny|rain|問天氣 How's the weather?\nIt's ___. Take an umbrella.|raining|sunny|hot|帶傘因為在下雨。\nIt's ___. Let's go to the beach!|sunny|rainy|cold|去海邊因為晴天。"
-  },
-  "sh": "How's the weather today?|今天天氣怎麼樣？\nIt's sunny and hot.|晴天而且很熱。\nIt's raining. Take an umbrella.|在下雨，帶把傘。\nIt's cold. Wear a jacket.|很冷，穿件外套。\nA typhoon is coming.|颱風要來了。\nWhat a nice day!|天氣真好！",
-  "sp": "說說今天你那裡的天氣，並建議朋友帶什麼。|It's cloudy and a little cold today. Wear a jacket and take an umbrella.\n說說你最喜歡的季節和原因。|I like winter because it's not hot."
- },
- {
-  "id": 18,
-  "goal": "學會交通工具的單字，能說怎麼去上班、上學。",
-  "w": "bus|n.|公車|I take the bus to work.|我搭公車上班。\ntrain|n.|火車|The train is fast.|火車很快。\nMRT|n.|捷運|I go by MRT.|我搭捷運。\ncar|n.|汽車|I drive a car.|我開車。\ntaxi|n.|計程車|Let's take a taxi.|我們搭計程車吧。\nbike|n.|腳踏車|I ride a bike to school.|我騎腳踏車上學。\nscooter|n.|機車|Many people ride scooters in Taiwan.|台灣很多人騎機車。\nstation|n.|車站|Where is the train station?|火車站在哪？\nticket|n.|票|One ticket, please.|請給我一張票。\ndrive|v.|開車|Can you drive?|你會開車嗎？\nride|v.|騎；搭乘|I ride my scooter every day.|我每天騎機車。\nget to|phr.|到達|How do you get to work?|你怎麼去上班？",
-  "ph": "How do you get to work?|你怎麼去上班？|How do you get to work? – By MRT.\ntake the bus / train|搭公車／火車|I take the train to Taichung.\non foot|走路|I go to the station on foot.\nHow long does it take?|要多久？|How long does it take by bus?",
-  "g": {
-   "t": "by + 交通工具／take the + 交通工具",
-   "p": "I go by bus / car / MRT｜I take the bus / train｜走路：on foot",
-   "e": "說用什麼方式去：by + 交通工具（不加 the），或 take the + 交通工具。走路是 on foot 或 I walk。",
-   "x": "I go to work [by] MRT.|我搭捷運上班。\nI [take the] bus to school.|我搭公車上學。\nI go [on foot].|我走路去。",
-   "q": "I go to work ___ car.|by|on|in|搭交通工具用 by。\nI ___ the train every day.|take|by|ride|take the train。\nI go to school ___ foot.|on|by|in|走路是 on foot。\nHow do you ___ to work?|get|go by|take|How do you get to...?"
-  },
-  "sh": "How do you get to work?|你怎麼去上班？\nI take the MRT.|我搭捷運。\nI ride my scooter to the office.|我騎機車去辦公室。\nWhere is the bus station?|公車站在哪裡？\nOne ticket to Taichung, please.|請給我一張到台中的票。\nIt takes thirty minutes.|要三十分鐘。",
-  "sp": "說說你每天怎麼去上班或上學，要多久。|I ride my scooter to work. It takes twenty minutes.\n在車站買票。|Excuse me, one ticket to Kaohsiung, please. How much is it?"
- },
- {
-  "id": 19,
-  "goal": "學會運動和休閒活動的單字，會用 play / go 說運動。",
-  "w": "sport|n.|運動|What sports do you like?|你喜歡什麼運動？\nbasketball|n.|籃球|I play basketball on Sundays.|我週日打籃球。\nbaseball|n.|棒球|Baseball is popular in Taiwan.|棒球在台灣很受歡迎。\nsoccer|n.|足球|Do you play soccer?|你踢足球嗎？\ntennis|n.|網球|Let's play tennis.|我們去打網球吧。\nswimming|n.|游泳|I go swimming in summer.|我夏天去游泳。\nhiking|n.|爬山；健行|We go hiking on weekends.|我們週末去爬山。\ngym|n.|健身房|I go to the gym after work.|我下班後去健身房。\nteam|n.|隊伍|My favorite team won!|我最愛的隊伍贏了！\ngame|n.|比賽；遊戲|Did you watch the game?|你有看比賽嗎？\nwin|v.|贏|We want to win.|我們想贏。\nexercise|v./n.|運動|I exercise three times a week.|我一週運動三次。",
-  "ph": "play + 球類|打……球|I play basketball.\ngo + 運動-ing|去做……運動|Let's go swimming.\nwork out|健身|I work out at the gym.\nGood game!|打得好！|Good game, everyone!",
-  "g": {
-   "t": "play + 球類運動／go + 運動-ing",
-   "p": "play basketball / tennis｜go swimming / hiking",
-   "e": "球類運動用 play：play basketball。用 -ing 的活動用 go：go swimming、go running。",
-   "x": "I [play] basketball.|我打籃球。\nLet's [go swimming].|我們去游泳吧。\nShe [plays] tennis on Sundays.|她星期天打網球。",
-   "q": "I ___ soccer with my friends.|play|go|do|球類用 play。\nLet's go ___ this weekend.|swimming|swim|to swim|go + -ing。\nHe ___ baseball.|plays|play|playing|he 用 plays。\nDo you ___ tennis?|play|go|playing|球類用 play。"
-  },
-  "sh": "What sports do you like?|你喜歡什麼運動？\nI play basketball with my friends.|我跟朋友打籃球。\nLet's go hiking this weekend.|這週末去爬山吧。\nI work out at the gym after work.|我下班後去健身房。\nDid you watch the baseball game?|你有看那場棒球賽嗎？\nOur team won!|我們的隊伍贏了！",
-  "sp": "說說你喜歡的運動，多久做一次。|I like hiking. I go hiking every Saturday.\n約朋友一起運動。|Do you want to play tennis on Sunday?"
- },
- {
-  "id": 20,
-  "goal": "複習 11–19 課：用時間說出你一天做的事。",
-  "w": "get up|phr.|起床|I get up at seven.|我七點起床。\nbreakfast|n.|早餐|I have breakfast at home.|我在家吃早餐。\nlunch|n.|午餐|We have lunch at noon.|我們中午吃午餐。\ndinner|n.|晚餐|Dinner is at seven.|晚餐七點。\nshower|n.|淋浴|I take a shower at night.|我晚上洗澡。\ngo to bed|phr.|上床睡覺|I go to bed at eleven.|我十一點睡覺。\no'clock|adv.|……點鐘|It's three o'clock.|現在三點。\nhalf past|phr.|……點半|It's half past six.|現在六點半。\nusually|adv.|通常|I usually walk to work.|我通常走路上班。\nalways|adv.|總是|I always drink coffee.|我總是喝咖啡。\nthen|adv.|然後|I eat breakfast, then I go to work.|我吃早餐，然後去上班。\nevery day|phr.|每天|I study English every day.|我每天學英文。",
-  "ph": "What time do you...?|你幾點……？|What time do you get up?\nin the morning|在早上|I exercise in the morning.\nat night|在晚上|I read at night.\nfirst... then...|先……然後……|First I shower, then I eat breakfast.",
-  "g": {
-   "t": "at + 時間／in the + 時段",
-   "p": "at seven｜at 7:30｜in the morning / afternoon / evening｜at night",
-   "e": "確切的時間點用 at：at seven。一段時間用 in the：in the morning。晚上可以說 in the evening 或 at night。",
-   "x": "I get up [at] seven.|我七點起床。\nI work [in the] afternoon.|我下午工作。\nI go to bed [at] night.|我晚上睡覺。",
-   "q": "I get up ___ six thirty.|at|in|on|時間點用 at。\nI study ___ the evening.|in|at|on|in the evening。\nI sleep ___ night.|at|in|on|at night 是固定說法。\nLunch is ___ noon.|at|in|on|at noon。"
-  },
-  "sh": "I get up at half past six.|我六點半起床。\nFirst I take a shower, then I have breakfast.|我先洗澡，然後吃早餐。\nI take the MRT to work at eight.|我八點搭捷運去上班。\nI have lunch at noon.|我中午吃午餐。\nI usually go to the gym after work.|我下班通常去健身房。\nI go to bed at eleven o'clock.|我十一點睡覺。",
-  "sp": "用 6 句話說出你一天的作息（加上時間）。|I get up at seven. I have breakfast at seven thirty. I go to work by MRT. I have lunch at noon. I go home at six. I go to bed at eleven.\n問朋友幾點起床、幾點睡覺。|What time do you get up? What time do you go to bed?",
-  "test": [
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19
-  ]
- }
+{id:1, goal:"能跟外國人自我介紹並開啟閒聊：名字、工作、來自哪裡、接著問對方。",
+w:`introduce|v.|介紹|Let me introduce myself.|讓我自我介紹一下。
+myself|pron.|我自己|I'm here by myself.|我自己一個人來的。
+originally|adv.|原本；最初|I'm originally from Tainan.|我老家在台南。
+engineer|n.|工程師|I'm an engineer at a tech company.|我在科技公司當工程師。
+company|n.|公司|What company do you work for?|你在哪家公司上班？
+visit|v.|拜訪；遊覽|Is this your first visit to Taiwan?|這是你第一次來台灣嗎？
+trip|n.|旅行|How was your trip?|你的旅程怎麼樣？
+actually|adv.|其實|Actually, I live near here.|其實我住在這附近。
+interesting|adj.|有趣的|That sounds interesting!|聽起來很有趣！
+enjoy|v.|享受；喜歡|Are you enjoying Taipei?|你喜歡台北嗎？
+weekend|n.|週末|Any plans for the weekend?|週末有什麼計畫嗎？
+chat|v./n.|聊天|Nice chatting with you.|很高興跟你聊天。`,
+ph:`Nice to meet you.|很高興認識你。|Hi, I'm Willy. Nice to meet you.
+What do you do?|你做什麼工作？|So, what do you do?
+Where are you from?|你來自哪裡？|Where are you from originally?
+Nice talking to you.|很高興跟你聊天（道別用）。|Nice talking to you. See you around!`,
+g:{t:"問句接力：回答後反問 And you?", p:"I'm from... And you?｜What about you?｜How about you?", e:"聊天要能接下去：回答完對方的問題，馬上用 And you? / What about you? 把問題丟回去，對話就不會冷場。",
+x:`I'm from Taiwan. [And you]?|我來自台灣，你呢？
+I work in sales. [What about you]?|我做業務，你呢？
+I love it here. [How about you]?|我很喜歡這裡，你呢？`,
+q:`A: Where are you from? B: I'm from Taiwan. ___ you?|And|But|So|回答後用 And you? 反問。
+A: What do you do? B: I'm a teacher. What ___ you?|about|for|to|What about you? = 那你呢？
+___ to meet you.|Nice|Good|Fine|固定說法：Nice to meet you.
+Nice ___ to you. (道別)|talking|talk|talked|道別時說 Nice talking to you.`},
+sh:`Hi, I'm Willy. Nice to meet you.|嗨，我是 Willy，很高興認識你。
+Nice to meet you too. I'm Sarah.|我也很高興認識你，我是 Sarah。
+So, what do you do?|那你做什麼工作呢？
+I'm an engineer. How about you?|我是工程師，你呢？
+Is this your first time in Taiwan?|這是你第一次來台灣嗎？
+Nice talking to you. See you around!|很高興跟你聊天，再見！`,
+sp:`在聚會上遇到外國人：介紹自己（名字、工作、來自哪裡）並反問他兩個問題。|Hi, I'm Willy. I'm an engineer and I live in Taipei. Where are you from? What do you do?
+對方說他是第一次來台灣，接著聊下去。|Oh, really? Welcome! How do you like Taipei so far? Have you tried the night markets?`},
+
+{id:2, goal:"能在咖啡店點飲料：選大小、冰熱、內用外帶、付款。",
+w:`order|v./n.|點餐；訂單|Are you ready to order?|你準備好點餐了嗎？
+latte|n.|拿鐵|A hot latte, please.|請給我一杯熱拿鐵。
+iced|adj.|冰的|I'd like an iced americano.|我要一杯冰美式。
+size|n.|尺寸|What size would you like?|你要什麼尺寸？
+small|adj.|小的|A small one, please.|小杯的，謝謝。
+large|adj.|大的|Can I get a large coffee?|我可以點一杯大杯咖啡嗎？
+sugar|n.|糖|No sugar, please.|不要加糖。
+milk|n.|牛奶|With oat milk, please.|請加燕麥奶。
+for here|phr.|內用|For here or to go?|內用還是外帶？
+to go|phr.|外帶|It's to go, thanks.|外帶，謝謝。
+pay|v.|付錢|Can I pay by card?|我可以刷卡嗎？
+receipt|n.|收據|Do you need a receipt?|你需要收據嗎？`,
+ph:`Can I get...?|我可以點……嗎？|Can I get a medium latte?
+I'd like...|我想要……|I'd like an iced tea, please.
+For here or to go?|內用還是外帶？|For here or to go? – To go, please.
+That's all.|就這樣。|That's all, thanks.`,
+g:{t:"禮貌點餐：I'd like... / Can I get...?", p:"I'd like + 東西｜Can I get + 東西?｜..., please", e:"點餐時用 I'd like（我想要）或 Can I get...?（我可以點……嗎）比 I want 更禮貌自然，最後加 please。",
+x:`[I'd like] a hot latte, please.|我想要一杯熱拿鐵。
+[Can I get] a large iced coffee?|可以給我一杯大杯冰咖啡嗎？
+[Could I have] some water, please?|可以給我一些水嗎？`,
+q:`___ like a cappuccino, please.|I'd|I|I'm|I'd like = I would like，禮貌說法。
+Can I ___ a small tea?|get|got|getting|Can I + 動詞原形。
+For here or ___ go?|to|for|at|固定說法 to go = 外帶。
+Could I ___ the bill?|have|has|having|Could I + 動詞原形。`},
+sh:`Hi, what can I get for you?|嗨，你要點什麼？
+Can I get a medium iced latte?|可以給我一杯中杯冰拿鐵嗎？
+Sure. Any sugar?|好的，要加糖嗎？
+No sugar, thanks.|不用加糖，謝謝。
+For here or to go?|內用還是外帶？
+To go, please. Can I pay by card?|外帶，可以刷卡嗎？`,
+sp:`在咖啡店點一杯你常喝的飲料（大小、冰熱、加不加糖、內用外帶）。|Hi, can I get a large hot americano, no sugar? It's to go, please.
+店員問你還要什麼，再點一個點心並付款。|Can I also get a blueberry muffin? That's all. Can I pay by card?`},
+
+{id:3, goal:"能在餐廳訂位入座、點主餐與飲料、提出需求並買單。",
+w:`table|n.|桌子；座位|A table for two, please.|兩位，謝謝。
+menu|n.|菜單|Could we see the menu?|可以給我們看菜單嗎？
+recommend|v.|推薦|What do you recommend?|你推薦什麼？
+dish|n.|一道菜|This dish is very popular.|這道菜很受歡迎。
+starter|n.|前菜|Let's share a starter.|我們分一道前菜吧。
+main course|n.|主菜|For the main course, I'll have the steak.|主菜我要牛排。
+spicy|adj.|辣的|Is it spicy?|會辣嗎？
+allergic|adj.|過敏的|I'm allergic to peanuts.|我對花生過敏。
+waiter|n.|服務生|Let's ask the waiter.|我們問一下服務生吧。
+bill|n.|帳單|Could we have the bill, please?|可以買單嗎？
+tip|n.|小費|Is the tip included?|有含小費嗎？
+separately|adv.|分開地|Can we pay separately?|我們可以分開付嗎？`,
+ph:`A table for two, please.|兩位，謝謝。|Hi, a table for two, please.
+I'll have...|我要點……|I'll have the chicken salad.
+What do you recommend?|你推薦什麼？|It's our first time here. What do you recommend?
+Could we have the bill?|可以買單嗎？|Excuse me, could we have the bill, please?`,
+g:{t:"I'll have...：決定點什麼", p:"I'll have + 餐點｜I'll go with...｜Same for me.", e:"在餐廳決定要點什麼時，最常用 I'll have...。朋友點了一樣的，就說 Same for me.",
+x:`[I'll have] the beef noodles.|我要牛肉麵。
+[I'll go with] the fish.|我選魚。
+[Same for me], please.|我也一樣。`,
+q:`I'll ___ the pasta, please.|have|having|had|I'll + 動詞原形。
+Could we ___ the bill?|have|has|to have|Could we + 動詞原形。
+I'm allergic ___ shrimp.|to|of|with|allergic to + 東西。
+A table ___ three, please.|for|of|to|a table for + 人數。`},
+sh:`Hi, do you have a table for two?|嗨，有兩位的座位嗎？
+Are you ready to order?|可以點餐了嗎？
+What do you recommend?|你推薦什麼？
+I'll have the steak, medium, please.|我要牛排，五分熟。
+Is it spicy? I can't eat spicy food.|會辣嗎？我不能吃辣。
+Could we have the bill, please?|可以買單嗎？`,
+sp:`走進餐廳：要座位、問推薦、點一道主餐和飲料。|Hi, a table for two, please. What do you recommend? OK, I'll have the chicken curry and an iced tea.
+吃完要買單，並問能不能刷卡、分開付。|Excuse me, could we have the bill, please? Can we pay separately? Can I pay by card?`},
+
+{id:4, goal:"能在商店問價錢、問有沒有、議價與付款。",
+w:`price|n.|價格|What's the price of this?|這個多少錢？
+cost|v.|花費|How much does it cost?|這要多少錢？
+expensive|adj.|貴的|It's a bit expensive.|有點貴。
+cheap|adj.|便宜的|Do you have anything cheaper?|有便宜一點的嗎？
+discount|n.|折扣|Is there a discount?|有折扣嗎？
+sale|n.|特價|Is this on sale?|這有特價嗎？
+cash|n.|現金|I'll pay in cash.|我付現金。
+credit card|n.|信用卡|Do you take credit cards?|你們收信用卡嗎？
+change|n.|找零|Here's your change.|這是找你的錢。
+bag|n.|袋子|Do you need a bag?|你需要袋子嗎？
+look for|phr.|尋找|I'm looking for a gift.|我在找禮物。
+just looking|phr.|只是看看|I'm just looking, thanks.|我只是看看，謝謝。`,
+ph:`How much is this?|這個多少錢？|Excuse me, how much is this?
+I'm just looking.|我只是看看。|No thanks, I'm just looking.
+Do you have...?|你們有……嗎？|Do you have this in black?
+I'll take it.|我要買這個。|OK, I'll take it.`,
+g:{t:"How much is / are...?", p:"How much is + 單數｜How much are + 複數｜It's... / They're...", e:"問價錢時看東西是單數還是複數：一件用 is，多件用 are。回答用 It's... 或 They're...。",
+x:`How much [is] this jacket? – [It's] fifty dollars.|這件外套多少錢？50 元。
+How much [are] these shoes? – [They're] 80 dollars.|這雙鞋多少錢？80 元。
+Do you [take] credit cards?|你們收信用卡嗎？`,
+q:`How much ___ these socks?|are|is|be|socks 是複數，用 are。
+How much ___ this bag?|is|are|am|bag 是單數，用 is。
+I'm ___ for a present.|looking|look|looked|be looking for = 正在找。
+Do you have this ___ a smaller size?|in|on|at|in + 尺寸／顏色。`},
+sh:`Hi, can I help you?|嗨，需要幫忙嗎？
+I'm just looking, thanks.|我只是看看，謝謝。
+Excuse me, how much is this?|不好意思，這個多少錢？
+It's 1,200 dollars. It's on sale.|1200 元，在特價。
+Do you have anything cheaper?|有便宜一點的嗎？
+OK, I'll take it. Can I pay by card?|好，我要買，可以刷卡嗎？`,
+sp:`在店裡看到想買的東西，問價錢、問有沒有折扣，最後決定買。|Excuse me, how much is this? Is there a discount? OK, I'll take it.
+店員來招呼，你只想看看；之後再問有沒有其他顏色。|I'm just looking, thanks. Actually, do you have this in blue?`},
+
+{id:5, goal:"能買衣服：問尺寸、顏色、試穿、說合不合身、退換貨。",
+w:`try on|phr.|試穿|Can I try this on?|我可以試穿這件嗎？
+fitting room|n.|試衣間|Where's the fitting room?|試衣間在哪裡？
+medium|adj.|中號的|Do you have a medium?|有 M 號嗎？
+fit|v.|合身|It fits perfectly.|非常合身。
+tight|adj.|緊的|These jeans are too tight.|這件牛仔褲太緊了。
+loose|adj.|鬆的|It's a little loose.|有點鬆。
+bigger|adj.|大一點的|Do you have a bigger size?|有大一點的尺寸嗎？
+style|n.|款式|I like this style.|我喜歡這個款式。
+look good|phr.|好看|It looks good on you.|你穿很好看。
+return|v.|退貨|Can I return it?|可以退貨嗎？
+exchange|v.|換貨|I'd like to exchange this.|我想換這件。
+size|n.|尺寸|What size are you?|你穿幾號？`,
+ph:`Can I try this on?|我可以試穿嗎？|Excuse me, can I try this on?
+It's too small.|太小了。|It's too small. Do you have a large?
+It looks good on you.|你穿很好看。|Wow, it looks good on you!
+I'd like to return this.|我想退這個。|Hi, I'd like to return this shirt.`,
+g:{t:"too + 形容詞：太……", p:"It's too big / small / tight｜It's not big enough", e:"衣服不合身時用 too（太）＋形容詞。要說「不夠……」就用 not + 形容詞 + enough。",
+x:`It's [too] tight.|太緊了。
+These pants are [too] long.|這褲子太長了。
+It's not big [enough].|不夠大。`,
+q:`This shirt is ___ small. I need a bigger one.|too|to|two|too + 形容詞 = 太……
+Can I try it ___?|on|in|at|try on = 試穿。
+It's not long ___.|enough|too|very|not + 形容詞 + enough = 不夠……
+It looks great ___ you.|on|in|at|look good on + 人 = 某人穿很好看。`},
+sh:`Excuse me, can I try this on?|不好意思，我可以試穿這件嗎？
+Sure. The fitting room is over there.|當然，試衣間在那邊。
+How is it?|怎麼樣？
+It's a little tight. Do you have a bigger size?|有點緊，有大一點的嗎？
+It looks good on you!|你穿很好看！
+Great. I'll take it.|太好了，我要買。`,
+sp:`你想買一件外套：問有沒有你的尺寸和其他顏色，然後要求試穿。|Hi, do you have this jacket in a medium? Do you have it in black? Can I try it on?
+試穿後太緊，請店員拿大一號。|It's too tight. Can I try a large, please?`},
+
+{id:6, goal:"能問路並聽懂指路：直走、左轉、右轉、在旁邊、走幾分鐘。",
+w:`station|n.|車站|Where's the nearest MRT station?|最近的捷運站在哪？
+straight|adv.|直直地|Go straight for two blocks.|直走兩個路口。
+turn|v.|轉彎|Turn left at the corner.|在轉角左轉。
+left|n./adv.|左邊|It's on your left.|在你的左手邊。
+right|n./adv.|右邊|Turn right at the traffic light.|在紅綠燈右轉。
+corner|n.|轉角|It's on the corner.|在轉角。
+block|n.|街區；路口|It's three blocks away.|離這裡三個路口。
+across from|phr.|在……對面|It's across from the bank.|在銀行對面。
+next to|phr.|在……旁邊|The café is next to the hotel.|咖啡店在飯店旁邊。
+far|adj.|遠的|Is it far from here?|離這裡遠嗎？
+walk|v./n.|走路|It's a five-minute walk.|走路五分鐘。
+lost|adj.|迷路的|I think I'm lost.|我好像迷路了。`,
+ph:`Excuse me, how do I get to...?|不好意思，……怎麼去？|Excuse me, how do I get to Taipei 101?
+Is it far from here?|離這裡遠嗎？|Is it far from here?
+You can't miss it.|你一定看得到。|It's right there. You can't miss it.
+Could you show me on the map?|可以在地圖上指給我看嗎？|Sorry, could you show me on the map?`,
+g:{t:"指路用祈使句", p:"Go straight｜Turn left / right｜Take the second right｜It's on your left", e:"指路時直接用動詞開頭（祈使句）：Go、Turn、Take、Walk。說位置用 on your left / right。",
+x:`[Go straight] for two blocks.|直走兩個路口。
+[Turn right] at the traffic light.|在紅綠燈右轉。
+It's [on your left].|在你左手邊。`,
+q:`___ left at the corner.|Turn|Turns|Turning|指路用動詞原形開頭。
+It's ___ your right.|on|in|at|on your right = 在你右手邊。
+It's across ___ the post office.|from|of|to|across from = 在對面。
+How do I ___ to the station?|get|go|arrive|how do I get to... = 怎麼到……`},
+sh:`Excuse me, how do I get to the train station?|不好意思，火車站怎麼走？
+Go straight for two blocks.|直走兩個路口。
+Then turn left at the traffic light.|然後在紅綠燈左轉。
+It's across from the park.|在公園對面。
+Is it far from here?|離這裡遠嗎？
+No, it's about a ten-minute walk.|不會，走路大約十分鐘。`,
+sp:`你在台北迷路了，問路人怎麼去最近的捷運站，並問遠不遠。|Excuse me, I think I'm lost. How do I get to the nearest MRT station? Is it far from here?
+外國人問你便利商店在哪，幫他指路。|Go straight and turn right at the corner. It's next to the bank. You can't miss it.`},
+
+{id:7, goal:"能搭計程車和公車：說目的地、問時間和價錢、請司機停車。",
+w:`taxi|n.|計程車|Let's take a taxi.|我們搭計程車吧。
+driver|n.|司機|The driver was very friendly.|司機很友善。
+address|n.|地址|Here's the address.|這是地址。
+airport|n.|機場|Please take me to the airport.|請載我去機場。
+traffic|n.|交通；車流|The traffic is terrible today.|今天交通很糟。
+fare|n.|車資|How much is the fare?|車資多少？
+stop|n./v.|站牌；停|Please stop here.|請在這裡停。
+get off|phr.|下車|I'll get off at the next stop.|我下一站下車。
+get on|phr.|上車|Get on the bus at the front.|從前門上車。
+how long|phr.|多久|How long does it take?|要多久？
+hurry|n./v.|趕時間|I'm in a hurry.|我在趕時間。
+seat belt|n.|安全帶|Please fasten your seat belt.|請繫好安全帶。`,
+ph:`Take me to..., please.|請載我去……|Take me to the Grand Hotel, please.
+How long does it take?|要多久？|How long does it take to get there?
+Can you stop here?|可以在這裡停嗎？|Can you stop here, please?
+Keep the change.|不用找了。|Here you go. Keep the change.`,
+g:{t:"How long does it take?", p:"How long does it take (to + 動詞)?｜It takes + 時間", e:"問「要花多久」用 How long does it take?，回答用 It takes + 時間。",
+x:`[How long does it take] to the airport?|到機場要多久？
+[It takes] about thirty minutes.|大約三十分鐘。
+It usually [takes] an hour by bus.|搭公車通常要一小時。`,
+q:`How long does it ___?|take|takes|took|does 後面用原形 take。
+It ___ twenty minutes.|takes|take|taking|It + takes + 時間。
+I want to get ___ at the next stop.|off|out|down|下公車 = get off。
+Please take me ___ this address.|to|at|in|take me to + 地點。`},
+sh:`Hi, please take me to Taipei Main Station.|嗨，請載我到台北車站。
+Sure. Please fasten your seat belt.|好的，請繫好安全帶。
+How long does it take?|要多久？
+About twenty minutes, but there's a lot of traffic.|大約二十分鐘，但車很多。
+Can you stop here, please?|可以停這裡嗎？
+How much is it? Keep the change.|多少錢？不用找了。`,
+sp:`上計程車：告訴司機地址、問要多久，說你在趕時間。|Hi, please take me to this address. How long does it take? I'm in a bit of a hurry.
+搭公車時問司機這班車有沒有到台北車站、在哪一站下。|Excuse me, does this bus go to Taipei Main Station? Where should I get off?`},
+
+{id:8, goal:"能在機場辦理報到、托運行李、選座位、找登機門。",
+w:`passport|n.|護照|May I see your passport?|可以看一下您的護照嗎？
+check in|phr.|辦理報到|Where do I check in?|在哪裡辦理報到？
+luggage|n.|行李|How many pieces of luggage?|有幾件行李？
+carry-on|n.|手提行李|This is my carry-on.|這是我的手提行李。
+boarding pass|n.|登機證|Here's your boarding pass.|這是您的登機證。
+gate|n.|登機門|Your gate is B12.|您的登機門是 B12。
+flight|n.|班機|My flight is delayed.|我的班機延誤了。
+window seat|n.|靠窗座位|Can I have a window seat?|可以給我靠窗的位子嗎？
+aisle seat|n.|走道座位|I'd prefer an aisle seat.|我比較想要走道的位子。
+delayed|adj.|延誤的|The flight is delayed by an hour.|班機延誤一小時。
+board|v.|登機|We start boarding at 9:30.|我們 9:30 開始登機。
+security|n.|安檢|Security is over there.|安檢在那邊。`,
+ph:`I'd like to check in.|我要辦理報到。|Hi, I'd like to check in for my flight to Tokyo.
+Can I have a window seat?|可以給我靠窗座位嗎？|Can I have a window seat, please?
+What time does boarding start?|幾點開始登機？|What time does boarding start?
+Is the flight on time?|班機準時嗎？|Excuse me, is the flight to Osaka on time?`,
+g:{t:"Can I / Could I...?：提出請求", p:"Can I have...?｜Could I...?｜Is it possible to...?", e:"在機場、飯店提出請求時，用 Can I...? 或更禮貌的 Could I...?，後面接動詞原形。",
+x:`[Can I have] an aisle seat?|可以給我走道座位嗎？
+[Could I] take this on the plane?|我可以帶這個上飛機嗎？
+[Is it possible to] change my seat?|可以換座位嗎？`,
+q:`Could I ___ a window seat?|have|having|has|Could I + 動詞原形。
+What time ___ boarding start?|does|is|do|boarding 是單數，用 does。
+My flight is ___ by two hours.|delayed|delay|delaying|be delayed = 被延誤。
+I'd like to check ___.|in|on|at|check in = 辦理報到。`},
+sh:`Hi, I'd like to check in. Here's my passport.|嗨，我要辦理報到，這是我的護照。
+Do you have any luggage to check?|有要托運的行李嗎？
+Just one suitcase. Can I have a window seat?|只有一個行李箱。可以給我靠窗的位子嗎？
+Sure. Here's your boarding pass.|好的，這是您的登機證。
+Boarding starts at 9:30 at gate B12.|9:30 在 B12 登機門開始登機。
+Thank you. Where is security?|謝謝，安檢在哪裡？`,
+sp:`在機場櫃台報到：給護照、托運一件行李、要求座位。|Hi, I'd like to check in for my flight to Tokyo. Here's my passport. I have one bag to check. Could I have an aisle seat?
+聽到班機延誤，問地勤人員新的登機時間。|Excuse me, is the flight to Tokyo delayed? What time does boarding start now?`},
+
+{id:9, goal:"能在飯店入住：報訂房名字、問早餐和 Wi-Fi、提出需求、退房。",
+w:`reservation|n.|預訂|I have a reservation under Jhong.|我用鍾的名字訂了房。
+check out|phr.|退房|What time is check-out?|幾點退房？
+room|n.|房間|I'd like a quiet room.|我想要安靜的房間。
+key card|n.|房卡|Here's your key card.|這是您的房卡。
+floor|n.|樓層|Your room is on the 8th floor.|您的房間在八樓。
+breakfast|n.|早餐|Is breakfast included?|有含早餐嗎？
+included|adj.|包含的|Wi-Fi is included.|包含 Wi-Fi。
+password|n.|密碼|What's the Wi-Fi password?|Wi-Fi 密碼是什麼？
+elevator|n.|電梯|The elevator is on your right.|電梯在您右邊。
+towel|n.|毛巾|Could I have some extra towels?|可以多給我幾條毛巾嗎？
+late|adj.|晚的|Can I have a late check-out?|可以晚點退房嗎？
+front desk|n.|櫃台|Please call the front desk.|請打給櫃台。`,
+ph:`I have a reservation.|我有訂房。|Hi, I have a reservation for two nights.
+Is breakfast included?|有含早餐嗎？|Is breakfast included in the price?
+Could I have...?|可以給我……嗎？|Could I have an extra pillow?
+Can I leave my bags here?|行李可以寄放這裡嗎？|Can I leave my bags here after check-out?`,
+g:{t:"There is / There are：有……", p:"Is there...?（單數）｜Are there...?（複數）｜There's a... / There are some...", e:"問飯店有沒有某個設施用 Is there...? / Are there...?，回答用 There is / There are。",
+x:`[Is there] a gym in the hotel?|飯店有健身房嗎？
+[Are there] any restaurants nearby?|附近有餐廳嗎？
+[There's] a pool on the top floor.|頂樓有游泳池。`,
+q:`___ there a laundry room?|Is|Are|Do|laundry room 單數，用 Is there。
+___ there any good restaurants near here?|Are|Is|Does|restaurants 複數，用 Are there。
+Is breakfast ___?|included|include|including|be included = 包含在內。
+I have a reservation ___ the name Jhong.|under|on|at|用某名字訂位 = under the name...`},
+sh:`Hi, I have a reservation under Willy Jhong.|嗨，我用 Willy Jhong 的名字訂了房。
+Welcome. May I see your passport?|歡迎，可以看一下您的護照嗎？
+Is breakfast included?|有含早餐嗎？
+Yes, from 6:30 to 10:00 on the second floor.|有，6:30 到 10:00 在二樓。
+What's the Wi-Fi password?|Wi-Fi 密碼是什麼？
+Could I have a late check-out tomorrow?|明天可以晚一點退房嗎？`,
+sp:`到飯店櫃台辦入住：報名字、問早餐時間和 Wi-Fi。|Hi, I have a reservation under Willy Jhong for two nights. Is breakfast included? What's the Wi-Fi password?
+退房時想寄放行李到下午。|Hi, I'd like to check out. Can I leave my bags here until 3 p.m.?`},
+
+{id:10, goal:"檢核 1–9 課：把自我介紹、點餐、購物、問路、交通、機場、飯店串成一趟旅程。",
+w:`travel|v.|旅行|I love to travel.|我喜歡旅行。
+abroad|adv.|在國外|Have you been abroad?|你出過國嗎？
+plan|n./v.|計畫|What's your plan for tomorrow?|你明天有什麼計畫？
+book|v.|預訂|I booked a hotel online.|我在網路上訂了飯店。
+local|adj.|當地的|I want to try local food.|我想吃當地的食物。
+tourist|n.|觀光客|This place is full of tourists.|這裡都是觀光客。
+map|n.|地圖|Can I have a map?|可以給我一張地圖嗎？
+help|n./v.|幫忙|Could you help me?|你可以幫我嗎？
+understand|v.|理解|Sorry, I don't understand.|抱歉，我聽不懂。
+slowly|adv.|慢慢地|Could you speak more slowly?|可以說慢一點嗎？
+repeat|v.|重複|Could you repeat that?|可以再說一次嗎？
+mean|v.|意思是|What does that mean?|那是什麼意思？`,
+ph:`Could you speak more slowly?|可以說慢一點嗎？|Sorry, could you speak more slowly?
+Could you repeat that?|可以再說一次嗎？|Sorry, could you repeat that?
+What does ... mean?|……是什麼意思？|What does "to go" mean?
+Thanks for your help.|謝謝你的幫忙。|Thanks for your help. Have a nice day!`,
+g:{t:"聽不懂時的救命句", p:"Sorry?｜Could you repeat that?｜Could you speak more slowly?｜What does... mean?", e:"真實溝通一定會遇到聽不懂。不要沉默，用這幾句請對方重複、放慢或解釋，就能把對話接下去。",
+x:`[Could you repeat that], please?|可以請你再說一次嗎？
+[Could you speak more slowly]?|可以說慢一點嗎？
+[What does] "receipt" [mean]?|receipt 是什麼意思？`,
+q:`Could you speak more ___?|slowly|slow|slower|動詞 speak 用副詞 slowly 修飾。
+What does this word ___?|mean|means|meaning|does + 原形 mean。
+Could you ___ that, please?|repeat|repeats|repeating|Could you + 原形。
+I don't ___. Could you explain?|understand|understood|understanding|don't + 原形。`},
+sh:`Hi, I'm Willy. I'm traveling in London for a week.|嗨，我是 Willy，在倫敦旅行一週。
+Sorry, could you speak more slowly?|抱歉，可以說慢一點嗎？
+Excuse me, how do I get to the museum?|不好意思，博物館怎麼去？
+Can I get a latte to go, please?|可以給我一杯外帶拿鐵嗎？
+I have a reservation under Jhong.|我用鍾的名字訂了房。
+Thanks for your help. Have a nice day!|謝謝你的幫忙，祝你有美好的一天！`,
+sp:`想像你剛到國外機場：跟計程車司機說飯店地址，問要多久。|Hi, please take me to the Park Hotel. Here's the address. How long does it take?
+到飯店後聽不懂櫃台說的話，請他重複並說慢一點，然後問早餐時間。|Sorry, could you repeat that? Could you speak more slowly? What time is breakfast?`, test:[1,2,3,4,5,6,7,8,9]},
+
+{id:11, goal:"能打電話訂位、預約、留言，並聽懂電話裡的回應。",
+w:`call|v.|打電話|I'll call you back.|我再回電給你。
+book|v.|預訂|I'd like to book a table.|我想訂位。
+appointment|n.|預約|I have an appointment at 3.|我三點有預約。
+available|adj.|有空的；可用的|Is 7 p.m. available?|晚上七點有位子嗎？
+speak to|phr.|跟……說話|Could I speak to Ms. Lee?|可以請李小姐聽電話嗎？
+hold on|phr.|稍等|Hold on, please.|請稍等。
+message|n.|留言；訊息|Can I leave a message?|我可以留言嗎？
+number|n.|號碼|What's your phone number?|你的電話號碼是？
+confirm|v.|確認|I'm calling to confirm my booking.|我打來確認我的預訂。
+cancel|v.|取消|I need to cancel my appointment.|我需要取消預約。
+change|v.|更改|Can I change the time?|可以改時間嗎？
+tonight|adv.|今晚|Do you have a table for tonight?|今晚有位子嗎？`,
+ph:`I'm calling to...|我打來是要……|I'm calling to book a table.
+Could I speak to...?|請……聽電話好嗎？|Could I speak to the manager?
+Can I leave a message?|我可以留言嗎？|He's not here? Can I leave a message?
+I'll call back later.|我晚點再打。|OK, I'll call back later.`,
+g:{t:"I'd like to... / I'm calling to...", p:"I'd like to + 動詞｜I'm calling to + 動詞", e:"電話開頭直接說目的：I'm calling to book / change / cancel...。I'd like to... 也是禮貌提出需求的好用句。",
+x:`[I'm calling to] book a table for four.|我打來訂四位的位子。
+[I'd like to] change my appointment.|我想更改預約。
+[I'd like to] cancel my booking.|我想取消預訂。`,
+q:`I'm calling ___ make an appointment.|to|for|at|I'm calling to + 動詞原形。
+I'd like ___ book a table.|to|for|with|I'd like to + 動詞原形。
+Hold ___, please.|on|in|up|hold on = 稍等。
+Could I ___ to Mr. Chen?|speak|speaks|speaking|Could I + 原形。`},
+sh:`Hello, I'm calling to book a table for tonight.|你好，我打來訂今晚的位子。
+For how many people?|幾位？
+Four people, at seven o'clock.|四位，七點。
+Let me check. Hold on, please.|我查一下，請稍等。
+Sorry, we're full at seven. Is eight OK?|抱歉七點滿了，八點可以嗎？
+Eight is fine. My name is Willy.|八點可以，我叫 Willy。`,
+sp:`打電話到餐廳訂週六晚上的位子（人數、時間、名字）。|Hi, I'm calling to book a table for Saturday night. Four people at 7 p.m. My name is Willy.
+打給診所把明天的預約改到下週。|Hello, I have an appointment tomorrow at 10. I'd like to change it to next week. Is Monday available?`},
+
+{id:12, goal:"能看醫生：說症狀、多久了、聽懂醫生的指示。",
+w:`symptom|n.|症狀|What are your symptoms?|你有什麼症狀？
+fever|n.|發燒|I have a fever.|我發燒了。
+headache|n.|頭痛|I've had a headache since yesterday.|我從昨天開始頭痛。
+cough|n./v.|咳嗽|I have a bad cough.|我咳得很嚴重。
+sore throat|n.|喉嚨痛|I have a sore throat.|我喉嚨痛。
+runny nose|n.|流鼻水|My son has a runny nose.|我兒子流鼻水。
+dizzy|adj.|頭暈的|I feel dizzy.|我覺得頭暈。
+pain|n.|疼痛|I have a pain in my back.|我背痛。
+since|prep.|自從|Since Monday.|從星期一開始。
+rest|n./v.|休息|Get some rest.|多休息。
+medicine|n.|藥|Take this medicine after meals.|飯後吃這個藥。
+prescription|n.|處方箋|Here's your prescription.|這是您的處方箋。`,
+ph:`I don't feel well.|我不太舒服。|I don't feel well today.
+I have a...|我有……（症狀）|I have a fever and a cough.
+How long have you had it?|這樣多久了？|How long have you had the cough?
+Get well soon!|早日康復！|Take care. Get well soon!`,
+g:{t:"I have + 症狀 / since + 時間點", p:"I have a fever / a headache｜since Monday｜for three days", e:"說症狀用 I have + 症狀。說「多久了」：since + 開始的時間點，for + 一段時間。",
+x:`[I have] a sore throat.|我喉嚨痛。
+I've had a cough [since] Friday.|我從星期五開始咳嗽。
+I've had a headache [for] two days.|我頭痛兩天了。`,
+q:`I ___ a fever.|have|am|has|說症狀用 I have。
+I've been sick ___ Monday.|since|for|from|since + 時間點。
+I've had this cough ___ three days.|for|since|in|for + 一段時間。
+I feel ___. The room is spinning.|dizzy|dizziness|dizzily|feel + 形容詞。`},
+sh:`What seems to be the problem?|哪裡不舒服？
+I have a sore throat and a fever.|我喉嚨痛又發燒。
+How long have you had it?|多久了？
+Since yesterday morning.|從昨天早上開始。
+Take this medicine three times a day.|這個藥一天吃三次。
+Get some rest and drink lots of water.|多休息、多喝水。`,
+sp:`在國外看醫生：說出你的兩個症狀和開始的時間。|I don't feel well. I have a headache and a bad cough. I've had them since Monday.
+問醫生藥怎麼吃、要不要回診。|How often should I take this medicine? Do I need to come back?`},
+
+{id:13, goal:"能在藥局說明需要什麼藥、問用法和副作用。",
+w:`pharmacy|n.|藥局|Is there a pharmacy near here?|附近有藥局嗎？
+pharmacist|n.|藥師|Ask the pharmacist.|問藥師。
+painkiller|n.|止痛藥|Do you have any painkillers?|你們有止痛藥嗎？
+cold|n.|感冒|I think I have a cold.|我好像感冒了。
+allergy|n.|過敏|I have a pollen allergy.|我對花粉過敏。
+tablet|n.|藥片|Take two tablets a day.|一天吃兩顆。
+side effect|n.|副作用|Are there any side effects?|有副作用嗎？
+sleepy|adj.|想睡的|This medicine may make you sleepy.|這藥可能會讓你想睡。
+before meals|phr.|飯前|Take it before meals.|飯前吃。
+after meals|phr.|飯後|Take it after meals.|飯後吃。
+stomachache|n.|胃痛；肚子痛|I have a stomachache.|我肚子痛。
+bandage|n.|繃帶；OK 繃|I need some bandages.|我需要一些 OK 繃。`,
+ph:`Do you have something for...?|你們有治……的藥嗎？|Do you have something for a cold?
+How many should I take?|要吃幾顆？|How many should I take a day?
+Does it have side effects?|有副作用嗎？|Does it have any side effects?
+Do I need a prescription?|需要處方箋嗎？|Do I need a prescription for this?`,
+g:{t:"How often / How many?", p:"How often...?（多常）｜How many...?（幾個）｜once / twice / three times a day", e:"問吃藥頻率用 How often，問數量用 How many。回答用 once a day（一天一次）、twice a day（兩次）、three times a day（三次）。",
+x:`[How often] should I take it? – [Twice a day].|多久吃一次？一天兩次。
+[How many] tablets? – Two.|吃幾顆？兩顆。
+Take one [three times a day].|一天三次，每次一顆。`,
+q:`How ___ should I take this? – Twice a day.|often|many|much|問頻率用 How often。
+How ___ tablets should I take?|many|much|often|tablets 可數，用 How many。
+Take it ___ a day.|once|one|first|一天一次 = once a day。
+Do you have something ___ a headache?|for|to|with|something for + 症狀。`},
+sh:`Hi, do you have something for a cold?|嗨，有治感冒的藥嗎？
+Do you have a fever?|你有發燒嗎？
+No, just a runny nose and a sore throat.|沒有，只是流鼻水和喉嚨痛。
+Try this. Take one tablet three times a day.|試試這個，一天三次，一次一顆。
+Does it make you sleepy?|會讓人想睡嗎？
+A little. Don't drive after taking it.|有一點，吃完不要開車。`,
+sp:`你在國外胃痛，到藥局說明狀況並買藥。|Hi, I have a stomachache. Do you have something for it? How often should I take it?
+問藥師這個藥要飯前還是飯後吃、有沒有副作用。|Should I take it before or after meals? Are there any side effects?`},
+
+{id:14, goal:"能約朋友、答應或婉拒邀請、改約時間。",
+w:`invite|v.|邀請|I want to invite you to dinner.|我想邀你吃晚餐。
+free|adj.|有空的|Are you free on Friday?|你星期五有空嗎？
+busy|adj.|忙的|Sorry, I'm busy that day.|抱歉，那天我很忙。
+join|v.|加入|Do you want to join us?|你要加入我們嗎？
+party|n.|派對|We're having a party on Saturday.|我們星期六開派對。
+sounds good|phr.|聽起來不錯|Sounds good to me!|我覺得不錯！
+maybe|adv.|也許|Maybe next time.|也許下次吧。
+another time|phr.|改天|Can we do it another time?|我們可以改天嗎？
+meet|v.|碰面|Where should we meet?|我們在哪裡碰面？
+o'clock|adv.|……點鐘|Let's meet at seven o'clock.|我們七點見。
+promise|v.|答應；保證|I promise I'll come.|我保證會去。
+can't make it|phr.|沒辦法去|Sorry, I can't make it.|抱歉，我沒辦法去。`,
+ph:`Do you want to...?|你想要……嗎？|Do you want to grab a coffee?
+I'd love to!|我很樂意！|Dinner on Friday? I'd love to!
+I'm afraid I can't.|恐怕我不行。|I'm afraid I can't. I have to work.
+How about...?|……怎麼樣？|How about Sunday instead?`,
+g:{t:"邀約與回應：Do you want to...? / How about...?", p:"Do you want to + 動詞?｜Let's + 動詞｜How about + 名詞/動詞-ing?", e:"邀約用 Do you want to...? 或 Let's...。提出其他時間或選項用 How about...?，後面接名詞或動詞-ing。",
+x:`[Do you want to] see a movie tonight?|你今晚想看電影嗎？
+[Let's] meet at the station.|我們在車站碰面吧。
+[How about] Saturday afternoon?|星期六下午怎麼樣？`,
+q:`Do you want ___ have lunch together?|to|for|-|Do you want to + 原形。
+How about ___ hiking on Sunday?|going|go|to go|How about + 動詞-ing。
+___ meet at 6:30.|Let's|Let|Lets|Let's = Let us，後接原形。
+Sorry, I can't ___ it on Friday.|make|do|go|can't make it = 沒辦法赴約。`},
+sh:`Hey, are you free this Saturday?|嘿，你這星期六有空嗎？
+I think so. Why?|應該有，怎麼了？
+Do you want to go hiking with us?|你想跟我們去爬山嗎？
+I'd love to! What time?|好啊！幾點？
+How about nine o'clock at the MRT station?|九點在捷運站怎麼樣？
+Sounds good. See you then!|好，到時見！`,
+sp:`約一位外國同事這週五下班去吃飯，說時間地點。|Hey, are you free on Friday after work? Do you want to have dinner? How about 7 p.m. at the hot pot place near the office?
+朋友約你，但你沒空，婉拒並提出改天。|Thanks for asking, but I'm afraid I can't make it. I have to work. How about next weekend?`},
+
+{id:15, goal:"能聊興趣和週末做了什麼，讓閒聊更自然。",
+w:`hobby|n.|嗜好|What are your hobbies?|你的嗜好是什麼？
+free time|n.|空閒時間|What do you do in your free time?|你空閒時做什麼？
+into|prep.|熱衷於|I'm really into photography.|我很迷攝影。
+hiking|n.|健行|I go hiking on weekends.|我週末去健行。
+movie|n.|電影|I watched a great movie.|我看了一部很棒的電影。
+relax|v.|放鬆|I just relaxed at home.|我就在家放鬆。
+went|v.|去（go 的過去式）|I went to Yilan last weekend.|我上週末去了宜蘭。
+had|v.|有；吃（have 的過去式）|We had a great time.|我們玩得很開心。
+fun|n./adj.|樂趣；好玩的|It was so much fun!|超好玩的！
+boring|adj.|無聊的|The movie was boring.|那部電影很無聊。
+usually|adv.|通常|I usually play badminton on Sundays.|我星期天通常打羽毛球。
+How was...?|phr.|……怎麼樣？|How was your weekend?|你週末過得怎樣？`,
+ph:`How was your weekend?|週末過得怎樣？|Hi! How was your weekend?
+I'm into...|我很喜歡……|I'm into cooking these days.
+It was great / OK / boring.|很棒／還好／很無聊|It was great, thanks!
+What about you?|你呢？|I stayed home. What about you?`,
+g:{t:"過去式：說週末做了什麼", p:"went / had / watched / stayed｜Did you...?｜How was...? – It was...", e:"說已經發生的事用過去式：規則動詞加 -ed（watched、stayed），常用不規則動詞要背（go→went、have→had、see→saw）。",
+x:`I [went] to the beach.|我去了海邊。
+We [watched] a movie and [had] dinner.|我們看了電影、吃了晚餐。
+[How was] it? – It [was] fun!|怎麼樣？很好玩！`,
+q:`Last weekend I ___ to Taichung.|went|go|goes|last weekend 用過去式 went。
+___ you do anything fun?|Did|Do|Were|過去式問句用 Did。
+It ___ really relaxing.|was|is|were|It 的過去式用 was。
+I'm really ___ jazz music.|into|in|on|be into = 很喜歡。`},
+sh:`Hi! How was your weekend?|嗨！週末過得怎麼樣？
+It was great. I went hiking in Yangmingshan.|很棒，我去陽明山爬山。
+Nice! What about you?|不錯！你呢？
+I just stayed home and watched Netflix.|我就待在家看 Netflix。
+What did you watch?|你看了什麼？
+A new drama. It was really good!|一部新的影集，很好看！`,
+sp:`同事問你週末過得怎樣，說說你做了兩件事，並反問他。|It was good, thanks. I went to the night market on Saturday and watched a movie on Sunday. How about you?
+聊你的興趣：做什麼、多久做一次、為什麼喜歡。|I'm really into hiking. I usually go every Sunday because I love nature.`},
+
+{id:16, goal:"能跟陌生人或同事閒聊：天氣、交通、最近怎樣，自然開啟與結束對話。",
+w:`small talk|n.|閒聊|I'm not good at small talk.|我不太會閒聊。
+lovely|adj.|很好的；宜人的|Lovely day, isn't it?|天氣真好，對吧？
+humid|adj.|潮濕的|It's so humid today.|今天好潮濕。
+crazy|adj.|瘋狂的；誇張的|The traffic was crazy this morning.|今天早上交通好誇張。
+lately|adv.|最近|What have you been up to lately?|你最近在忙什麼？
+busy|adj.|忙碌的|Work has been busy.|工作一直很忙。
+anyway|adv.|總之；不管怎樣|Anyway, I have to go.|總之，我得走了。
+catch up|phr.|敘舊；聊近況|Let's catch up soon.|改天聊聊近況吧。
+by the way|phr.|順便一提|By the way, how's your new job?|對了，你新工作怎麼樣？
+same here|phr.|我也是|Same here!|我也是！
+take care|phr.|保重|Take care!|保重！
+I'd better go|phr.|我得走了|I'd better go. See you!|我得走了，再見！`,
+ph:`How's it going?|最近怎樣？|Hey Tom, how's it going?
+Nice weather today, isn't it?|今天天氣很好，對吧？|Nice weather today, isn't it?
+What have you been up to?|你最近在忙什麼？|Long time no see! What have you been up to?
+I'd better get going.|我得走了。|Well, I'd better get going. Nice talking to you!`,
+g:{t:"附加問句：..., isn't it?", p:"It's hot, isn't it?｜You're new here, aren't you?｜肯定句 + 否定尾巴", e:"閒聊時用附加問句邀請對方回應：前面肯定，後面就用否定的短問句（isn't it? / aren't you? / don't you?）。",
+x:`It's really hot today, [isn't it]?|今天真熱，對吧？
+You work on the 5th floor, [don't you]?|你在五樓上班，對吧？
+The coffee here is great, [isn't it]?|這裡的咖啡很棒，對吧？`,
+q:`It's a lovely day, ___ it?|isn't|is|doesn't|肯定句 It's → 尾巴 isn't it?
+You're from Canada, ___ you?|aren't|are|don't|You're → aren't you?
+You like spicy food, ___ you?|don't|aren't|do|一般動詞 like → don't you?
+What have you been ___ to lately?|up|on|in|be up to = 在忙什麼。`},
+sh:`Hey, how's it going?|嘿，最近怎樣？
+Not bad. It's so humid today, isn't it?|還不錯。今天好潮濕喔，對吧？
+I know! And the traffic was crazy this morning.|對啊！而且今天早上交通好誇張。
+By the way, how's your new project?|對了，你的新專案怎麼樣？
+Busy, but good. Anyway, I'd better go.|很忙但還好。總之我得走了。
+OK, let's catch up soon. Take care!|好，改天再聊，保重！`,
+sp:`在電梯遇到外國同事，用天氣開啟閒聊，再問他最近怎樣。|Hi! It's really hot today, isn't it? How's it going? What have you been up to lately?
+聊了一下後禮貌結束對話。|Anyway, I'd better get going. Nice talking to you. Let's catch up soon!`},
+
+{id:17, goal:"能介紹自己的工作：做什麼、在哪裡、喜歡和不喜歡的地方。",
+w:`job|n.|工作|What's your job?|你的工作是什麼？
+work for|phr.|為……工作|I work for a bank.|我在銀行上班。
+in charge of|phr.|負責|I'm in charge of sales.|我負責業務。
+colleague|n.|同事|My colleagues are friendly.|我的同事很友善。
+boss|n.|老闆；主管|My boss is very strict.|我的主管很嚴格。
+office|n.|辦公室|I work in an office downtown.|我在市中心的辦公室上班。
+customer|n.|客戶；顧客|I talk to customers every day.|我每天跟客戶講話。
+meeting|n.|會議|I have a lot of meetings.|我有很多會議。
+overtime|n.|加班|I often work overtime.|我常加班。
+salary|n.|薪水|The salary is good.|薪水不錯。
+stressful|adj.|有壓力的|My job is a bit stressful.|我的工作有點壓力。
+enjoy|v.|喜歡；享受|I enjoy working with people.|我喜歡跟人一起工作。`,
+ph:`What do you do for a living?|你從事什麼工作？|So, what do you do for a living?
+I work in...|我在……行業／部門工作|I work in marketing.
+I'm responsible for...|我負責……|I'm responsible for training new staff.
+How do you like your job?|你喜歡你的工作嗎？|How do you like your new job?`,
+g:{t:"現在簡單式：說工作日常", p:"I work / He works｜I don't... / He doesn't...｜Do you...? / Does she...?", e:"說平常的工作內容用現在簡單式。主詞是 he / she / it 時動詞加 -s，否定用 doesn't。",
+x:`I [work] for a tech company.|我在科技公司上班。
+My wife [teaches] English.|我太太教英文。
+I [don't work] on weekends.|我週末不上班。`,
+q:`She ___ for an airline.|works|work|working|she 後面動詞加 -s。
+___ you work overtime a lot?|Do|Does|Are|you 用 Do 開頭問。
+He ___ like his boss.|doesn't|don't|isn't|he 的否定用 doesn't。
+I'm in charge ___ marketing.|of|for|with|in charge of = 負責。`},
+sh:`So, what do you do for a living?|那你做什麼工作？
+I work for a tech company in Neihu.|我在內湖一家科技公司上班。
+What do you do there?|你在那裡做什麼？
+I'm in charge of customer support.|我負責客戶支援。
+How do you like it?|你喜歡嗎？
+I like my colleagues, but it's a bit stressful.|我喜歡我的同事，但有點壓力。`,
+sp:`向外國朋友介紹你的工作：公司、負責什麼、喜不喜歡。|I work for a tech company in Taipei. I'm in charge of sales. I like my colleagues, but I often work overtime.
+問對方的工作並追問一個問題。|What do you do for a living? Oh, that sounds interesting. How long have you been doing that?`},
+
+{id:18, goal:"能有禮貌地抱怨與請求協助：房間問題、上錯菜、東西壞了。",
+w:`problem|n.|問題|There's a problem with my room.|我的房間有問題。
+broken|adj.|壞掉的|The air conditioner is broken.|冷氣壞了。
+work|v.|運作|The shower doesn't work.|淋浴間的水不能用。
+noisy|adj.|吵的|The room is too noisy.|房間太吵了。
+dirty|adj.|髒的|The towels are dirty.|毛巾是髒的。
+wrong|adj.|錯的|I think this is the wrong order.|我想這個點錯了。
+fix|v.|修理|Could someone fix it?|可以請人來修嗎？
+change|v.|換|Could I change rooms?|我可以換房間嗎？
+complain|v.|抱怨|I'm sorry to complain, but...|抱歉要抱怨一下，但……
+manager|n.|經理|Could I speak to the manager?|可以請經理來嗎？
+refund|n.|退款|Can I get a refund?|可以退款嗎？
+apologize|v.|道歉|We apologize for the trouble.|造成困擾，我們很抱歉。`,
+ph:`Excuse me, there's a problem with...|不好意思，……有問題。|Excuse me, there's a problem with my room.
+...doesn't work.|……不能用。|The TV doesn't work.
+Could you send someone?|可以派人來嗎？|Could you send someone to fix it?
+I'm afraid...|恐怕……（委婉帶出壞消息）|I'm afraid this isn't what I ordered.`,
+g:{t:"委婉抱怨：I'm afraid... / Could you...?", p:"I'm afraid + 句子｜Could you please + 動詞?｜I was wondering if...", e:"抱怨時先用 Excuse me / I'm afraid... 軟化語氣，再用 Could you please...? 提出具體要求，比直接說 This is bad 有效又禮貌。",
+x:`[I'm afraid] the shower doesn't work.|恐怕淋浴間的水不能用。
+[Could you please] bring me a new one?|可以請你幫我換一個新的嗎？
+[I was wondering if] I could change rooms.|我在想能不能換房間。`,
+q:`The air conditioner doesn't ___.|work|works|working|doesn't + 原形。
+Could you please ___ someone to fix it?|send|sending|sent|Could you please + 原形。
+I'm ___ this isn't what I ordered.|afraid|sorry for|scared|I'm afraid... = 恐怕……（委婉）。
+There's a problem ___ my bill.|with|on|at|a problem with + 東西。`},
+sh:`Excuse me, there's a problem with my room.|不好意思，我的房間有問題。
+The air conditioner doesn't work.|冷氣不能用。
+I'm so sorry. I'll send someone right away.|非常抱歉，我馬上派人過去。
+Also, I'm afraid the room is very noisy.|還有，恐怕房間很吵。
+Could I change to a quieter room?|可以換到安靜一點的房間嗎？
+Of course. We apologize for the trouble.|當然可以，造成困擾很抱歉。`,
+sp:`打給飯店櫃台：房間淋浴沒熱水，請他們派人修。|Hi, this is room 805. I'm afraid there's no hot water in the shower. Could you please send someone to fix it?
+餐廳上錯菜，禮貌地告訴服務生。|Excuse me, I'm afraid this isn't what I ordered. I ordered the chicken, not the fish.`},
+
+{id:19, goal:"能在超市與便利商店找東西、問位置、結帳和處理會員、袋子等問題。",
+w:`aisle|n.|走道（貨架間）|It's in aisle 5.|在第五排走道。
+shelf|n.|貨架|It's on the top shelf.|在最上層貨架。
+fresh|adj.|新鮮的|Is the fish fresh?|魚新鮮嗎？
+frozen|adj.|冷凍的|Frozen food is over there.|冷凍食品在那邊。
+bottle|n.|瓶|A bottle of water, please.|一瓶水，謝謝。
+pack|n.|包；盒|A pack of gum.|一包口香糖。
+checkout|n.|結帳櫃台|Where's the checkout?|結帳櫃台在哪？
+cashier|n.|收銀員|The cashier was very kind.|收銀員很親切。
+membership card|n.|會員卡|Do you have a membership card?|您有會員卡嗎？
+heat up|phr.|加熱|Could you heat this up?|可以幫我加熱嗎？
+out of stock|phr.|缺貨|Sorry, it's out of stock.|抱歉，缺貨了。
+total|n.|總共|Your total is 230 dollars.|總共 230 元。`,
+ph:`Where can I find...?|……在哪裡可以找到？|Excuse me, where can I find the milk?
+Do you have any...?|你們有……嗎？|Do you have any oat milk?
+Could you heat this up?|可以幫我加熱嗎？|Could you heat this up, please?
+That's everything.|就這些。|That's everything, thanks.`,
+g:{t:"some / any：有沒有", p:"肯定：some｜問句、否定：any｜a bottle / a pack / a bag of...", e:"肯定句用 some，問句和否定句用 any。說數量時用容器：a bottle of water、a pack of gum、a bag of rice。",
+x:`Do you have [any] fresh bread?|你們有新鮮麵包嗎？
+I'd like [some] apples.|我想要一些蘋果。
+A [bottle of] water and a [pack of] tissues.|一瓶水和一包衛生紙。`,
+q:`Do you have ___ soy milk?|any|some|a|問句用 any。
+I need ___ eggs.|some|any|a|肯定句用 some。
+Sorry, we don't have ___ left.|any|some|no|否定句用 any。
+A ___ of chips, please.|bag|bottle|glass|洋芋片用 a bag of。`},
+sh:`Excuse me, where can I find the coffee?|不好意思，咖啡在哪裡？
+It's in aisle 3, on the top shelf.|在第三排最上層。
+Do you have any oat milk?|你們有燕麥奶嗎？
+Sorry, it's out of stock today.|抱歉，今天缺貨。
+Do you need a bag?|需要袋子嗎？
+No, thanks. Could you heat this up?|不用，謝謝。可以幫我加熱這個嗎？`,
+sp:`在國外超市找不到牛奶，問店員在哪裡，再問有沒有低脂的。|Excuse me, where can I find the milk? Do you have any low-fat milk?
+在便利商店結帳：不要袋子、請店員加熱便當、問可不可以刷卡。|I don't need a bag, thanks. Could you heat this up? Can I pay by card?`},
+
+{id:20, goal:"檢核 11–19 課：電話、看醫生、藥局、邀約、閒聊、工作、抱怨、購物，一次綜合練習。",
+w:`schedule|n.|行程；時間表|My schedule is full this week.|我這週行程很滿。
+arrange|v.|安排|Let's arrange a time to meet.|我們約個時間碰面吧。
+available|adj.|有空的|When are you available?|你什麼時候有空？
+suggest|v.|建議|What do you suggest?|你有什麼建議？
+decide|v.|決定|I can't decide.|我決定不了。
+prefer|v.|比較喜歡|I prefer tea to coffee.|比起咖啡我比較喜歡茶。
+explain|v.|解釋|Could you explain that again?|你可以再解釋一次嗎？
+agree|v.|同意|I agree with you.|我同意你。
+sure|adj.|確定的|Are you sure?|你確定嗎？
+problem|n.|問題|No problem!|沒問題！
+appreciate|v.|感激|I really appreciate your help.|非常感謝你的幫忙。
+in the end|phr.|最後|In the end, we had a great time.|最後我們玩得很開心。`,
+ph:`What do you think?|你覺得呢？|Let's go on Saturday. What do you think?
+I'd prefer...|我比較想……|I'd prefer to meet in the afternoon.
+That works for me.|那個時間我可以。|Friday at 7? That works for me.
+I really appreciate it.|非常感謝。|Thanks for helping me. I really appreciate it.`,
+g:{t:"表達偏好與建議", p:"I'd prefer (to)...｜Why don't we...?｜What do you think?", e:"溝通時常要商量：用 Why don't we...? 提議，用 I'd prefer... 說你比較想要的，再問 What do you think? 讓對方表達意見。",
+x:`[Why don't we] meet at the station?|我們何不在車站碰面？
+[I'd prefer] to go in the morning.|我比較想早上去。
+Let's try the new place. [What do you think]?|我們試試那家新店，你覺得呢？`,
+q:`Why don't we ___ a taxi?|take|taking|to take|Why don't we + 原形。
+I'd prefer ___ stay home tonight.|to|for|-|I'd prefer to + 原形。
+I really ___ your help.|appreciate|appreciated by|thank for|appreciate + 東西。
+That ___ for me.|works|work|working|That works for me = 我可以。`},
+sh:`Hi, I'm calling to change my appointment.|你好，我打來是要改預約。
+I have a bad cold. I have a fever and a cough.|我感冒很嚴重，發燒又咳嗽。
+Are you free on Saturday? Why don't we have lunch?|你星期六有空嗎？我們何不一起吃午餐？
+I'm afraid there's a problem with my order.|恐怕我的訂單有點問題。
+Excuse me, where can I find the bread?|不好意思，麵包在哪裡？
+Thanks so much. I really appreciate it.|非常謝謝，真的很感激。`,
+sp:`打電話給朋友：說你感冒了所以要取消明天的約，提議改到下週。|Hi, it's Willy. I'm sorry, but I have a bad cold and a fever. I can't make it tomorrow. Why don't we meet next week instead?
+跟外國同事說說你這週的工作和週末計畫，並問他的意見。|This week was busy. I had a lot of meetings. This weekend I want to go hiking. What do you think? Do you want to join?`, test:[11,12,13,14,15,16,17,18,19]}
 ];

@@ -1,72 +1,72 @@
-# 200 daily lessons (theme|zh|en), 20 per level. Vocabulary-first, organised by everyday topics. No phonics lessons.
+# 200 daily lessons (theme|zh|en), 20 per level. Communication-first: every lesson is a real situation. No phonics lessons.
 LEVELS = [
- ("Pre-A1", "入門：第一批生活單字", """社交|打招呼與自我介紹|Hello & Introductions
-社交|你好嗎？問候與感受|How Are You?
-社交|名字與認識新朋友|Names & New Friends
-日常|數字與年齡|Numbers & Age
-購物|顏色與衣服|Colors & Clothes
-家庭|我的家人|My Family
-學校|教室與桌上物品|Classroom Things
-美食|食物與飲料|Food & Drinks
-日常|動物與寵物|Animals & Pets
-檢核|第一次檢核：完整自我介紹|Checkpoint: All About Me
-健康|身體部位|Body Parts
-日常|星期與一週計畫|Days of the Week
-日常|隨身物品：這個、那個|My Things
-社交|問問題：誰、什麼、哪裡|Asking Questions
-日常|正在做什麼：常見動作|Actions Right Now
-居家|我的家與房間|My Home
-日常|天氣|The Weather
-旅遊|交通工具|Getting Around
-運動|運動與休閒|Sports & Free Time
-檢核|第二次檢核：我的一天|Checkpoint: My Day"""),
- ("A1", "初級：生活基本對話", """日常|時間與作息|Time & Daily Routine
-美食|在咖啡店點餐|Ordering at a Café
-購物|購物與價錢|Shopping & Prices
-社交|國家與國籍|Countries & Nationalities
-職場|工作與職業|Jobs
-旅遊|問路與方向|Asking for Directions
-居家|家具與家事|Furniture & Chores
-美食|超市採買|At the Supermarket
-健康|身體不舒服|Feeling Sick
-檢核|第三次檢核：生活對話|Checkpoint: Everyday Talk
-社交|興趣與嗜好|Hobbies
-日常|月份、季節與日期|Months & Dates
-社交|邀約與回覆|Invitations
-旅遊|搭公車與捷運|Bus & Subway
+ ("Pre-A1", "入門：生活溝通第一步", """社交|自我介紹與開啟閒聊|Introductions & Small Talk
+美食|在咖啡店點飲料|Ordering at a Café
+美食|餐廳點餐與買單|At a Restaurant
+購物|問價錢與付款|Shopping & Prices
 購物|買衣服與試穿|Buying Clothes
-美食|餐廳用餐|At a Restaurant
-日常|週末做了什麼|Last Weekend
-科技|手機與網路|Phones & the Internet
+旅遊|問路與指路|Asking for Directions
+旅遊|搭計程車與公車|Taxis & Buses
+旅遊|機場報到|Airport Check-in
+旅遊|飯店入住|Hotel Check-in
+檢核|第一次檢核：一趟旅程|Checkpoint: A Trip
+職場|打電話預約與訂位|Phone Calls & Bookings
+健康|看醫生|At the Doctor
+健康|藥局買藥|At the Pharmacy
+社交|邀約與回覆|Invitations
+社交|聊興趣和週末|Hobbies & Weekends
+社交|閒聊：天氣與近況|Small Talk
+職場|介紹你的工作|Talking About Your Job
+社交|禮貌地抱怨與求助|Polite Complaints
+購物|超市與便利商店|Supermarket & Convenience Store
+檢核|第二次檢核：生活溝通|Checkpoint: Everyday Talk"""),
+ ("A1", "初級：日常溝通進階", """日常|時間、約時間與遲到|Time & Being Late
+社交|國家、文化與家鄉|Where You're From
+家庭|介紹家人與朋友|Family & Friends
+居家|找房子與室友|Home & Roommates
+旅遊|搭火車與高鐵|Trains
+美食|外帶、外送與點餐 App|Takeout & Delivery
+日常|銀行與換錢|Bank & Money Exchange
+購物|網路購物與退貨|Online Shopping & Returns
+居家|家事與分工|Chores
+檢核|第三次檢核：日常溝通|Checkpoint: Daily Life
+日常|日期與行程安排|Dates & Schedules
 文化|節日與慶祝|Holidays
+科技|手機、網路與 App 求助|Phones & Tech Help
+美食|請客、分帳與聚餐|Eating Out with Friends
+日常|上週發生的事|Last Week
+社交|描述人：外表與個性|Describing People
+娛樂|電影與影集|Movies & TV
+娛樂|音樂與演唱會|Music & Concerts
+旅遊|觀光景點與問建議|Sightseeing
 檢核|第四次檢核：初級總複習|Checkpoint: A1 Review"""),
- ("A1+", "初級進階：旅行入門", """旅遊|機場報到|Airport Check-in
+ ("A1+", "初級進階：旅行全流程", """旅遊|安檢與登機|Security & Boarding
 旅遊|飛機上|On the Plane
 旅遊|入境與海關|Immigration & Customs
-旅遊|飯店入住|Hotel Check-in
-旅遊|飯店問題與服務|Hotel Problems
+旅遊|訂房與比較住宿|Booking a Place to Stay
+旅遊|行李遺失與班機延誤|Lost Bags & Delays
 美食|街頭小吃與市場|Street Food & Markets
-旅遊|觀光景點與問建議|Sightseeing
 購物|紀念品與殺價|Souvenirs & Bargaining
 旅遊|租車與加油|Renting a Car
+旅遊|跟團與當地導覽|Tours & Guides
 檢核|第五次檢核：旅行英文|Checkpoint: Travel
-健康|藥局買藥|At the Pharmacy
+健康|旅途中生病或受傷|Getting Sick on a Trip
 社交|比較：更大、更好|Comparing Things
-社交|描述外表|Describing People
-社交|描述個性|Personality
+社交|請陌生人幫忙|Asking Strangers for Help
+社交|交換聯絡方式|Staying in Touch
 美食|做菜與食譜|Cooking & Recipes
 日常|天氣與穿著建議|Weather & What to Wear
-娛樂|電影與影集|Movies & TV
-娛樂|音樂|Music
+娛樂|買票與活動|Tickets & Events
+文化|博物館與展覽|Museums
 旅遊|旅行意外處理|Travel Problems
 檢核|第六次檢核：初級進階總複習|Checkpoint: A1+ Review"""),
  ("A2", "基礎：生活任務", """日常|未來計畫|Future Plans
 職場|上班的一天|A Day at Work
-職場|打電話與留言|Phone Calls
-健康|看醫生|At the Doctor
+職場|請假與換班|Taking Time Off
+健康|看牙醫與健康檢查|Dentist & Check-ups
 居家|租房與搬家|Renting a Place
-日常|銀行與郵局|Bank & Post Office
-購物|網路購物與退貨|Online Shopping & Returns
+日常|辦證件與填表格|Forms & Paperwork
+購物|保固與維修|Repairs & Warranties
 美食|健康飲食|Healthy Eating
 運動|健身房與運動習慣|Gym & Exercise
 檢核|第七次檢核：生活任務|Checkpoint: Daily Tasks
@@ -77,7 +77,7 @@ LEVELS = [
 娛樂|社群媒體|Social Media
 科技|電腦與 App|Computers & Apps
 日常|說故事：先後順序|Telling a Story
-社交|抱怨與道歉|Complaints & Apologies
+社交|道歉與原諒|Apologies
 美食|點飲料與酒吧|Drinks & Bars
 檢核|第八次檢核：基礎總複習|Checkpoint: A2 Review"""),
  ("A2+", "基礎進階：經驗與感受", """社交|經驗：你去過嗎？|Have You Ever...?

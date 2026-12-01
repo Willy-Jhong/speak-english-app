@@ -92,3 +92,36 @@ details.level .stagelist{padding:0 12px 12px}
 .coach.warn{background:var(--bad-soft)}
 .coach .btn{flex:none;min-height:38px;padding:6px 12px;font-size:14px}
 a.card{display:flex}
+/* v6: interaction & visuals */
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-items:center}
+.ring{position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0}
+.ring-in{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ring-in .num{font-size:22px}.ring-in .small{font-size:11px}
+.radar{width:100%;max-width:320px;align-self:center}
+.placecard{border:2px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+.stars{font-size:34px;color:var(--sun);letter-spacing:4px}
+.combo{color:var(--sun);font-weight:800}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--surface-2)}.dots i.ok{background:var(--good)}.dots i.on{background:var(--accent)}
+.build{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:19px;font-weight:600;padding:12px;border-radius:12px;background:var(--surface-2);transition:background .2s}
+.build.done{background:var(--good-soft)}
+.slot{display:inline-flex;flex-wrap:wrap;gap:6px;min-width:90px;min-height:40px;align-items:center;padding:2px 8px;border-bottom:2px dashed var(--accent)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;padding:8px 14px;font-weight:700;font-size:17px;min-height:44px;box-shadow:0 2px 0 var(--accent-soft);transition:transform .12s}
+.tile:active{transform:scale(.94)}.tile[disabled]{opacity:.25}
+.tile.in{background:var(--accent);color:var(--accent-ink);min-height:36px;padding:4px 10px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:85%;padding:10px 14px;border-radius:16px;font-size:17px;animation:rise .25s ease}
+.bub.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.opt{transition:transform .12s,background .2s,border-color .2s}.opt:active{transform:scale(.98)}
+.opt.idk{color:var(--muted)}
+.pop{animation:pop .35s ease}.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{transition:box-shadow .2s}.view>.card{box-shadow:0 1px 2px rgba(20,30,60,.05)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:105%;transform:translateX(40px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.pop,.shake,.bub{animation:none}}
