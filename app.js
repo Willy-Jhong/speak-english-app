@@ -211,19 +211,20 @@ function recorder(onResult, opts = {}) {
   } else box.append(h("div", { class: "rec-cap" }, label), typeRow, live);
   return box;
 }
-const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "ok": "okay" });
+const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "he'd": "he would", "she'd": "she would", "they'd": "they would", "mustn't": "must not", "that'll": "that will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "ok": "okay" });
 /* Speech recognition writes "7:30", "25", "$400" or "3rd" where a lesson line says "seven thirty", "twenty-five",
    "four hundred dollars" or "third". Both sides are folded into the same digits before they are compared. */
 const NUMW = Object.assign(Object.create(null), { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 });
 const ORDW = Object.assign(Object.create(null), { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 });
 const ordSfx = n => n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
 /* one written word → the lower-case tokens it is compared as ("I'd" → i would, "$4.50" → 4 50 dollars, "Wi-Fi." → wifi) */
-const canon = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/(\d)°[cf]?/, "$1 degrees ").replace(/(\d{1,2}):00(?!\d)/, "$1 o'clock ").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
+const canon = w => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/(\d)°[cf]?/, "$1 degrees ").replace(/(\d{1,2}):00(?!\d)/, "$1 o'clock ").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
   .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).flatMap(x => (CONTR[x] || x.replace(/'s$/, "")).split(" ")).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean);
 /* W: the words as written, C: the tokens they are compared as, from: which written words each token came from */
 function parse(str) {
   const W = plain(str).split(/\s+/).filter(Boolean), flat = [], at = [], C = [], from = [];
   W.forEach((w, k) => canon(w).forEach(t => { flat.push(t); at.push(k); }));
+  flat.forEach((t, i) => { if (t === "used" && flat[i + 1] === "to") flat[i] = "use"; });   // "didn't use to" and "didn't used to" sound the same, so the phone may write either
   const big = w => w === "hundred" || w === "thousand";
   const small = i => {   // a number below 100 that starts at flat[i]: [value, next index, is it an ordinal]
     const w = flat[i]; if (w === undefined) return null; if (w in ORDW) return [ORDW[w], i + 1, true]; if (!(w in NUMW)) return null;
@@ -250,8 +251,20 @@ function parse(str) {
   return { W, C, from };
 }
 const norm = s => parse(s).C;
+/* compound words get written both ways ("checkup" / "check-up", "nonstop" / "non-stop", "log in" / "login"):
+   what was heard is brought into the spelling of the target before the two are compared */
+function joinLike(T, H) {
+  const one = new Set(T), two = new Map(), out = [];
+  for (let i = 0; i + 1 < T.length; i++) two.set(T[i] + T[i + 1], [T[i], T[i + 1]]);
+  for (let j = 0; j < H.length; j++) {
+    if (!one.has(H[j]) && two.has(H[j])) out.push(...two.get(H[j]));
+    else if (j + 1 < H.length && one.has(H[j] + H[j + 1]) && !(one.has(H[j]) && one.has(H[j + 1]))) out.push(H[j] + H[++j]);
+    else out.push(H[j]);
+  }
+  return out;
+}
 function scoreSpeech(target, heard) {
-  const P = parse(target), T = P.C, H = norm(heard), n = T.length, m = H.length;
+  const P = parse(target), T = P.C, H = joinLike(T, norm(heard)), n = T.length, m = H.length;
   const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = T[i] === H[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const hit = new Array(n).fill(false); let i = 0, j = 0;
@@ -268,7 +281,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 11;
+const APP_VER = 12;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -794,8 +807,9 @@ function radar(items) {
 
 /* ========== speaking: keyword check for role-play ========== */
 function kwCheck(heard, kw) {
-  const H = norm(heard), near = x => H.includes(x) || H.includes(x + "s") || H.includes(x + "es") || (x.length > 3 && x.endsWith("s") && H.includes(x.slice(0, -1)));   // "ticket" also counts for "tickets"
-  return kw.split(",").map(g => { const alts = g.split("/"); return { g: alts[0], ok: alts.some(a => { const A = norm(a); return A.length && A.every(near); }) }; });
+  const H = norm(heard), J = H.slice(1).map((x, i) => H[i] + x), has = x => H.includes(x) || J.includes(x),   // J: "check up" also counts as "checkup"
+    near = x => has(x) || has(x + "s") || has(x + "es") || (x.length > 3 && x.endsWith("s") && has(x.slice(0, -1)));   // "ticket" also counts for "tickets"
+  return kw.split(",").map(g => { const alts = g.split("/"); return { g: alts[0], ok: alts.some(a => { const A = norm(a); return A.length && (A.every(near) || (A.length > 1 && near(A.join("")))); }) }; });
 }
 
 /* ========== STEP: sentence drill (tap tiles, then say it) ========== */

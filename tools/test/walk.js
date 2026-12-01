@@ -1,6 +1,6 @@
 // End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
 // reviews, every lesson's every step, and a consistency check of the lesson content.
-// usage: node walk.js [dark] [sr] [noshots] [full=41-60]
+// usage: node walk.js [dark] [sr] [noshots] [full=61-80]
 const { open, seed, SP } = require('./harness.js');
 const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
@@ -184,8 +184,11 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   }
   await p.waitForTimeout(300); await shot('place_end', true);
   check('placement: passed 3 bands', await p.evaluate(() => S.placed && S.placed.passed === 3 && S.placed.start === 61), await p.evaluate(() => JSON.stringify(S.placed)));
-  await p.click('text=解鎖並看課程地圖'); await p.waitForTimeout(400);
-  check('placement: lands on map', await p.locator('details.level').count() > 5);
+  // the result offers the suggested lesson when it is written, and the map when it is still being made
+  const placeReady = await p.evaluate(() => !!INDEX.stages[S.placed.start - 1].file);
+  await p.click(placeReady ? 'text=從第 61 課開始' : 'text=解鎖並看課程地圖'); await p.waitForTimeout(400);
+  if (placeReady) { check('placement: opens the suggested lesson', (await p.evaluate(() => location.hash)) === '#stage-61' && await p.locator('.cues button').count() > 0, await p.evaluate(() => location.hash)); await go('map'); }
+  check('placement: the map lists every level', await p.locator('details.level').count() > 5);
   await shot('map_after', true);
 
   /* ---------- seeded learner: reviews, tests, library, settings ---------- */
@@ -265,12 +268,15 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await go('stage-21');
   check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));
   await shot('cover_novideo', true);
-  const n41 = await runLesson(41); check('lesson 41 has 8 steps', n41.length === 8, n41.join(' | '));
+  // the newest batch of 20 lessons: its first lesson and its checkpoint lesson
+  const built = fs.readdirSync(path.join(__dirname, '..', '..', 'data')).filter(f => /^stages-\d+-\d+\.json$/.test(f)).reduce((a, f) => a + JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')).length, 0);
+  const first = built - 19, last = built, planned = id => p.evaluate(id => INDEX.stages[id - 1].n, id);
+  const nA = await runLesson(first); check(`lesson ${first} runs all its steps`, nA.length === await planned(first), nA.join(' | '));
   await shot('finish_novideo', true);
-  const n60 = await runLesson(60); check('checkpoint lesson 60 ends with its test', n60.length === 9 && n60[8] === '檢核測驗', n60.join(' | '));
-  // full=41-60 also takes every lesson in that range from start to finish (slow; use it once for a new batch)
+  const nZ = await runLesson(last); check(`checkpoint lesson ${last} ends with its test`, nZ.length === await planned(last) && nZ[nZ.length - 1] === '檢核測驗', nZ.join(' | '));
+  // full=61-80 also takes every lesson in that range from start to finish (slow; use it once for a new batch)
   const full = (args.find(a => a.startsWith('full=')) || '').slice(5).split('-').map(Number);
-  if (full.length === 2) for (let id = full[0]; id <= full[1]; id++) if (id !== 41 && id !== 60) await runLesson(id);
+  if (full.length === 2) for (let id = full[0]; id <= full[1]; id++) if (id !== first && id !== last) await runLesson(id);
 
   /* ---------- every lesson, every step opens ---------- */
   const total = await p.evaluate(() => INDEX.stages.filter(s => s.file).length);
@@ -282,8 +288,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     for (let i = 0; i < n; i++) { await p.locator('.cues button').nth(i).click(); await p.waitForTimeout(110); if (!(await p.locator('.stepnav .btn.primary').count())) check(`lesson ${id} step ${i + 1} has a dock`, false); await junk(`lesson ${id} step ${i + 1}`); await p.locator('.lcount').click(); await p.waitForTimeout(70); }
     if (n !== want) check(`lesson ${id} step count`, false, n + ' on screen, ' + want + ' in the index');
   }
-  const built = fs.readdirSync(path.join(__dirname, '..', '..', 'data')).filter(f => /^stages-\d+-\d+\.json$/.test(f)).reduce((a, f) => a + JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')).length, 0);
-  check('all built lessons open: ' + total, total === built && total >= 60, 'built ' + built);
+  check('all built lessons open: ' + total, total === built && total % 20 === 0, 'built ' + built);
   await go('map'); await shot('map_all', true);
 
   /* ---------- content: model answers pass their own key words, drill sentences score themselves in full ---------- */

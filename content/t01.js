@@ -65,7 +65,7 @@ a gift box|禮盒`}],
 rp:{who:"商店店員", sc:"你在國外的一家小店看到一個喜歡的錢包。", t:`Hi! Can I help you find anything?|說你只是看看，然後問這個錢包多少錢|I'm just looking. How much is this wallet?|how,much
 It's sixty dollars.|說有點貴，問有沒有便宜一點的|That's a bit expensive. Do you have a cheaper one?|expensive/cheaper/cheap
 This one is forty dollars, and it's on sale today.|問能不能刷卡|Great. Can I pay by card?|card
-Sure. Would you like a bag?|說不用，謝謝|No, thanks. I don't need a bag.|no/not
+Sure. Would you like a bag?|說不用，謝謝|No, thanks. I don't need a bag.|no/nope/need/fine
 Here's your receipt. Have a nice day!|說謝謝，你也是|Thanks, you too!|thank/thanks,you`}},
 {id:5,
 dr:[{f:"Can I try ___ on?", z:"我可以試穿___嗎？", s:`this jacket|這件外套
@@ -272,7 +272,7 @@ our social media|社群媒體
 customer service|客服
 new projects|新專案
 a team of five|一個五人團隊`}],
-rp:{who:"在交流活動認識的外國人", sc:"在一個交流活動上，對方問你的工作。", t:`So, what do you do?|說你是工程師|I'm an engineer.|engineer/i
+rp:{who:"在交流活動認識的外國人", sc:"在一個交流活動上，對方問你的工作。", t:`So, what do you do?|說你是工程師|I'm an engineer.|engineer/am/work/job
 Oh cool. Who do you work for?|說你在一家科技公司工作|I work for a tech company in Hsinchu.|work,company
 What do you do there exactly?|說你負責測試新產品|I'm in charge of testing new products.|charge/responsible/test
 Do you like it?|說喜歡，但有時候很忙|I like it, but it's sometimes really busy.|like,busy
@@ -307,7 +307,7 @@ cold drinks|冷飲`}],
 rp:{who:"超市店員和收銀員", sc:"你在國外超市買東西。", t:`Hi! Do you need any help?|問雞蛋在哪裡|Yes, where can I find the eggs?|where,eggs/egg
 Aisle five, next to the milk.|問有沒有燕麥奶|Thanks. Do you have any oat milk?|oat,milk
 Yes, it's on the top shelf.|（到了收銀台）說你要結帳|Hi, I'd like to pay for these.|pay
-Do you have a member card?|說沒有|No, I don't.|no/not
+Do you have a member card?|說沒有|No, I don't.|no/nope/don't have/not have/not yet/none
 Do you need a bag? It's ten cents.|說要一個|Yes, one bag, please.|yes/one/1,bag`}},
 {id:20,
 dr:[{f:"I'd rather ___.", z:"我比較想___。", s:`stay in tonight|今晚待在家
