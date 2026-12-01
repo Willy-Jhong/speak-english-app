@@ -7,7 +7,7 @@ myself|pron.|我自己|I'm here by myself.|我自己一個人來的。
 originally|adv.|原本；最初|I'm originally from Tainan.|我老家在台南。
 engineer|n.|工程師|I'm an engineer at a tech company.|我在科技公司當工程師。
 company|n.|公司|What company do you work for?|你在哪家公司上班？
-visit|v.|拜訪；遊覽|Is this your first visit to Taiwan?|這是你第一次來台灣嗎？
+visit|v./n.|拜訪；遊覽|Is this your first visit to Taiwan?|這是你第一次來台灣嗎？
 trip|n.|旅行|How was your trip?|你的旅程怎麼樣？
 actually|adv.|其實|Actually, I live near here.|其實我住在這附近。
 interesting|adj.|有趣的|That sounds interesting!|聽起來很有趣！
@@ -24,8 +24,9 @@ I work in sales. [What about you]?|我做業務，你呢？
 I love it here. [How about you]?|我很喜歡這裡，你呢？`,
 q:`A: Where are you from? B: I'm from Taiwan. ___ you?|And|But|So|回答後用 And you? 反問。
 A: What do you do? B: I'm a teacher. What ___ you?|about|for|to|What about you? = 那你呢？
-___ to meet you.|Nice|Good|Fine|固定說法：Nice to meet you.
-Nice ___ to you. (道別)|talking|talk|talked|道別時說 Nice talking to you.`},
+___ to meet you.|Nice|Well|Fine|固定說法：Nice to meet you.
+A: I have to go now. B: OK. Nice ___ to you.|talking|talk|talked|道別時說 Nice talking to you.
+I'm on vacation. How about ___?|you|your|you're|How about you? = 那你呢？`},
 sh:`Hi, I'm {name}. Nice to meet you.|嗨，我是 {name}，很高興認識你。
 Nice to meet you too. I'm Sarah.|我也很高興認識你，我是 Sarah。
 So, what do you do?|那你做什麼工作呢？
@@ -59,7 +60,8 @@ x:`[I'd like] a hot latte, please.|我想要一杯熱拿鐵。
 q:`___ like a cappuccino, please.|I'd|I|I'm|I'd like = I would like，禮貌說法。
 Can I ___ a small tea?|get|got|getting|Can I + 動詞原形。
 For here or ___ go?|to|for|at|固定說法 to go = 外帶。
-Could I ___ the bill?|have|has|having|Could I + 動詞原形。`},
+Could I ___ the bill?|have|has|having|Could I + 動詞原形。
+I'd ___ a hot tea, please.|like|likes|liking|I'd like + 東西 = 我想要……`},
 sh:`Hi, what can I get for you?|嗨，你要點什麼？
 Can I get a medium iced latte?|可以給我一杯中杯冰拿鐵嗎？
 Sure. Any sugar?|好的，要加糖嗎？
@@ -93,7 +95,8 @@ x:`[I'll have] the beef noodles.|我要牛肉麵。
 q:`I'll ___ the pasta, please.|have|having|had|I'll + 動詞原形。
 Could we ___ the bill?|have|has|to have|Could we + 動詞原形。
 I'm allergic ___ shrimp.|to|of|with|allergic to + 東西。
-A table ___ three, please.|for|of|to|a table for + 人數。`},
+A table ___ three, please.|for|of|to|a table for + 人數。
+A: I'll have the steak. B: Same ___ me, please.|for|to|at|Same for me. = 我也一樣。`},
 sh:`Hi, do you have a table for two?|嗨，有兩位的座位嗎？
 Are you ready to order?|可以點餐了嗎？
 What do you recommend?|你推薦什麼？
@@ -122,12 +125,13 @@ Do you have...?|你們有……嗎？|Do you have this in black?
 I'll take it.|我要買這個。|OK, I'll take it.`,
 g:{t:"How much is / are...?", p:"How much is + 單數｜How much are + 複數｜It's... / They're...", e:"問價錢時看東西是單數還是複數：一件用 is，多件用 are。回答用 It's... 或 They're...。",
 x:`How much [is] this jacket? – [It's] fifty dollars.|這件外套多少錢？50 元。
-How much [are] these shoes? – [They're] 80 dollars.|這雙鞋多少錢？80 元。
+How much [are] these shoes? – [They're] eighty dollars.|這雙鞋多少錢？80 元。
 Do you [take] credit cards?|你們收信用卡嗎？`,
 q:`How much ___ these socks?|are|is|be|socks 是複數，用 are。
 How much ___ this bag?|is|are|am|bag 是單數，用 is。
 I'm ___ for a present.|looking|look|looked|be looking for = 正在找。
-Do you have this ___ a smaller size?|in|on|at|in + 尺寸／顏色。`},
+Do you have this ___ a smaller size?|in|on|at|in + 尺寸／顏色。
+A: How much is this hat? B: ___ twenty dollars.|It's|They're|Its|hat 是單數，用 It's 回答。`},
 sh:`Hi, can I help you?|嗨，需要幫忙嗎？
 I'm just looking, thanks.|我只是看看，謝謝。
 Excuse me, how much is this?|不好意思，這個多少錢？
@@ -140,7 +144,7 @@ sp:`在店裡看到想買的東西，問價錢、問有沒有折扣，最後決�
 {id:5, goal:"能買衣服：問尺寸、顏色、試穿、說合不合身、退換貨。",
 w:`try on|phr.|試穿|Can I try this on?|我可以試穿這件嗎？
 fitting room|n.|試衣間|Where's the fitting room?|試衣間在哪裡？
-medium|adj.|中號的|Do you have a medium?|有 M 號嗎？
+medium|adj./n.|中號的；中號|Do you have a medium?|有 M 號嗎？
 fit|v.|合身|It fits perfectly.|非常合身。
 tight|adj.|緊的|These jeans are too tight.|這件牛仔褲太緊了。
 loose|adj.|鬆的|It's a little loose.|有點鬆。
@@ -161,7 +165,8 @@ It's not big [enough].|不夠大。`,
 q:`This shirt is ___ small. I need a bigger one.|too|to|two|too + 形容詞 = 太……
 Can I try it ___?|on|in|at|try on = 試穿。
 It's not long ___.|enough|too|very|not + 形容詞 + enough = 不夠……
-It looks great ___ you.|on|in|at|look good on + 人 = 某人穿很好看。`},
+It looks great ___ you.|on|in|at|look good on + 人 = 某人穿很好看。
+These shoes are too ___. Do you have a bigger size?|small|big|long|要換大一點的，表示鞋子太小：too small。`},
 sh:`Excuse me, can I try this on?|不好意思，我可以試穿這件嗎？
 Sure. The fitting room is over there.|當然，試衣間在那邊。
 How is it?|怎麼樣？
@@ -195,7 +200,8 @@ It's [on your left].|在你左手邊。`,
 q:`___ left at the corner.|Turn|Turns|Turning|指路用動詞原形開頭。
 It's ___ your right.|on|in|at|on your right = 在你右手邊。
 It's across ___ the post office.|from|of|to|across from = 在對面。
-How do I ___ to the station?|get|go|arrive|how do I get to... = 怎麼到……`},
+How do I ___ to the station?|get|reach|arrive|how do I get to... = 怎麼到……
+___ the second right.|Take|Takes|Taking|指路用動詞原形開頭：Take the second right.`},
 sh:`Excuse me, how do I get to the train station?|不好意思，火車站怎麼走？
 Go straight for two blocks.|直走兩個路口。
 Then turn left at the traffic light.|然後在紅綠燈左轉。
@@ -223,13 +229,14 @@ How long does it take?|要多久？|How long does it take to get there?
 Can you stop here?|可以在這裡停嗎？|Can you stop here, please?
 Keep the change.|不用找了。|Here you go. Keep the change.`,
 g:{t:"How long does it take?", p:"How long does it take (to + 動詞)?｜It takes + 時間", e:"問「要花多久」用 How long does it take?，回答用 It takes + 時間。",
-x:`[How long does it take] to the airport?|到機場要多久？
+x:`[How long does it take] to get to the airport?|到機場要多久？
 [It takes] about thirty minutes.|大約三十分鐘。
 It usually [takes] an hour by bus.|搭公車通常要一小時。`,
 q:`How long does it ___?|take|takes|took|does 後面用原形 take。
 It ___ twenty minutes.|takes|take|taking|It + takes + 時間。
-I want to get ___ at the next stop.|off|out|down|下公車 = get off。
-Please take me ___ this address.|to|at|in|take me to + 地點。`},
+I want to get ___ at the next stop.|off|up|over|下公車 = get off。
+Please take me ___ this address.|to|at|in|take me to + 地點。
+It takes an hour ___ get there by bus.|to|for|at|It takes + 時間 + to + 動詞原形。`},
 sh:`Hi, please take me to Taipei Main Station.|嗨，請載我到台北車站。
 Sure. Please fasten your seat belt.|好的，請繫好安全帶。
 How long does it take?|要多久？
@@ -263,7 +270,8 @@ x:`[Can I have] an aisle seat?|可以給我走道座位嗎？
 q:`Could I ___ a window seat?|have|having|has|Could I + 動詞原形。
 What time ___ boarding start?|does|is|do|boarding 是單數，用 does。
 My flight is ___ by two hours.|delayed|delay|delaying|be delayed = 被延誤。
-I'd like to check ___.|in|on|at|check in = 辦理報到。`},
+I'd like to check ___.|in|on|at|check in = 辦理報到。
+Is it possible ___ get an earlier flight?|to|for|of|Is it possible to + 動詞原形。`},
 sh:`Hi, I'd like to check in. Here's my passport.|嗨，我要辦理報到，這是我的護照。
 Do you have any luggage to check?|有要托運的行李嗎？
 Just one suitcase. Can I have a window seat?|只有一個行李箱。可以給我靠窗的位子嗎？
@@ -297,7 +305,8 @@ x:`[Is there] a gym in the hotel?|飯店有健身房嗎？
 q:`___ there a laundry room?|Is|Are|Do|laundry room 單數，用 Is there。
 ___ there any good restaurants near here?|Are|Is|Does|restaurants 複數，用 Are there。
 Is breakfast ___?|included|include|including|be included = 包含在內。
-I have a reservation ___ the name {fullname}.|under|on|at|用某名字訂位 = under the name...`},
+I have a reservation ___ the name {fullname}.|under|on|at|用某名字訂位 = under the name...
+There ___ two restaurants in the hotel.|are|is|have|restaurants 複數，用 There are。`},
 sh:`Hi, I have a reservation under {fullname}.|嗨，我用 {fullname} 的名字訂了房。
 Welcome. May I see your passport?|歡迎，可以看一下您的護照嗎？
 Is breakfast included?|有含早餐嗎？
@@ -331,7 +340,8 @@ x:`[Could you repeat that], please?|可以請你再說一次嗎？
 q:`Could you speak more ___?|slowly|slow|slower|動詞 speak 用副詞 slowly 修飾。
 What does this word ___?|mean|means|meaning|does + 原形 mean。
 Could you ___ that, please?|repeat|repeats|repeating|Could you + 原形。
-I don't ___. Could you explain?|understand|understood|understanding|don't + 原形。`},
+I don't ___. Could you explain?|understand|understood|understanding|don't + 原形。
+Sorry? Could you say that ___?|again|against|more|請對方再說一次：Could you say that again?`},
 sh:`Hi, I'm {name}. I'm traveling in London for a week.|嗨，我是 {name}，在倫敦旅行一週。
 Sorry, could you speak more slowly?|抱歉，可以說慢一點嗎？
 Excuse me, how do I get to the museum?|不好意思，博物館怎麼去？
@@ -364,8 +374,9 @@ x:`[I'm calling to] book a table for four.|我打來訂四位的位子。
 [I'd like to] cancel my booking.|我想取消預訂。`,
 q:`I'm calling ___ make an appointment.|to|for|at|I'm calling to + 動詞原形。
 I'd like ___ book a table.|to|for|with|I'd like to + 動詞原形。
-Hold ___, please.|on|in|up|hold on = 稍等。
-Could I ___ to Mr. Chen?|speak|speaks|speaking|Could I + 原形。`},
+Hold ___, please.|on|in|at|hold on = 稍等。
+Could I ___ to Mr. Chen?|speak|speaks|speaking|Could I + 原形。
+I'm ___ to cancel my booking.|calling|call|calls|打電話說明目的：I'm calling to + 動詞原形。`},
 sh:`Hello, I'm calling to book a table for tonight.|你好，我打來訂今晚的位子。
 For how many people?|幾位？
 Four people, at seven o'clock.|四位，七點。
@@ -399,7 +410,8 @@ I've had a headache [for] two days.|我頭痛兩天了。`,
 q:`I ___ a fever.|have|am|has|說症狀用 I have。
 I've been sick ___ Monday.|since|for|from|since + 時間點。
 I've had this cough ___ three days.|for|since|in|for + 一段時間。
-I feel ___. The room is spinning.|dizzy|dizziness|dizzily|feel + 形容詞。`},
+I feel ___. The room is spinning.|dizzy|dizziness|dizzily|feel + 形容詞。
+I've had a fever ___ last night.|since|for|at|since + 開始的時間點（last night）。`},
 sh:`What seems to be the problem?|哪裡不舒服？
 I have a sore throat and a fever.|我喉嚨痛又發燒。
 How long have you had it?|多久了？
@@ -433,7 +445,8 @@ Take one [three times a day].|一天三次，每次一顆。`,
 q:`How ___ should I take this? – Twice a day.|often|many|much|問頻率用 How often。
 How ___ tablets should I take?|many|much|often|tablets 可數，用 How many。
 Take it ___ a day.|once|one|first|一天一次 = once a day。
-Do you have something ___ a headache?|for|to|with|something for + 症狀。`},
+Do you have something ___ a headache?|for|to|with|something for + 症狀。
+Take two tablets ___ a day, in the morning and at night.|twice|two|second|一天兩次 = twice a day。`},
 sh:`Hi, do you have something for a cold?|嗨，有治感冒的藥嗎？
 Do you have a fever?|你有發燒嗎？
 No, just a runny nose and a sore throat.|沒有，只是流鼻水和喉嚨痛。
@@ -467,7 +480,8 @@ x:`[Do you want to] see a movie tonight?|你今晚想看電影嗎？
 q:`Do you want ___ have lunch together?|to|for|-|Do you want to + 原形。
 How about ___ hiking on Sunday?|going|go|to go|How about + 動詞-ing。
 ___ meet at 6:30.|Let's|Let|Lets|Let's = Let us，後接原形。
-Sorry, I can't ___ it on Friday.|make|do|go|can't make it = 沒辦法赴約。`},
+Sorry, I can't ___ it on Friday.|make|come|go|can't make it = 沒辦法赴約。
+How ___ Sunday morning?|about|for|with|How about + 名詞 = ……怎麼樣？`},
 sh:`Hey, are you free this Saturday?|嘿，你這星期六有空嗎？
 I think so. Why?|應該有，怎麼了？
 Do you want to go hiking with us?|你想跟我們去爬山嗎？
@@ -489,7 +503,7 @@ had|v.|有；吃（have 的過去式）|We had a great time.|我們玩得很開�
 fun|n./adj.|樂趣；好玩的|It was so much fun!|超好玩的！
 boring|adj.|無聊的|The movie was boring.|那部電影很無聊。
 usually|adv.|通常|I usually play badminton on Sundays.|我星期天通常打羽毛球。
-How was...?|phr.|……怎麼樣？|How was your weekend?|你週末過得怎樣？`,
+sport|n.|運動（項目）|What sports do you like?|你喜歡什麼運動？`,
 ph:`How was your weekend?|週末過得怎樣？|Hi! How was your weekend?
 I'm into...|我很喜歡……|I'm into cooking these days.
 It was great / OK / boring.|很棒／還好／很無聊|It was great, thanks!
@@ -500,8 +514,9 @@ We [watched] a movie and [had] dinner.|我們看了電影、吃了晚餐。
 [How was] it? – It [was] fun!|怎麼樣？很好玩！`,
 q:`Last weekend I ___ to Taichung.|went|go|goes|last weekend 用過去式 went。
 ___ you do anything fun?|Did|Do|Were|過去式問句用 Did。
-It ___ really relaxing.|was|is|were|It 的過去式用 was。
-I'm really ___ jazz music.|into|in|on|be into = 很喜歡。`},
+A: How was your trip? B: It ___ really relaxing.|was|is|were|問的是過去的事，It 的過去式用 was。
+I'm really ___ jazz music.|into|in|on|be into = 很喜歡。
+We ___ a movie last night.|watched|watch|watching|last night 用過去式 watched。`},
 sh:`Hi! How was your weekend?|嗨！週末過得怎麼樣？
 It was great. I went hiking in Yangmingshan.|很棒，我去陽明山爬山。
 Nice! What about you?|不錯！你呢？
@@ -523,19 +538,20 @@ catch up|phr.|敘舊；聊近況|Let's catch up soon.|改天聊聊近況吧。
 by the way|phr.|順便一提|By the way, how's your new job?|對了，你新工作怎麼樣？
 same here|phr.|我也是|Same here!|我也是！
 take care|phr.|保重|Take care!|保重！
-I'd better go|phr.|我得走了|I'd better go. See you!|我得走了，再見！`,
+rainy|adj.|下雨的；多雨的|It's rainy again today, isn't it?|今天又下雨了，對吧？`,
 ph:`How's it going?|最近怎樣？|Hey Tom, how's it going?
 Nice weather today, isn't it?|今天天氣很好，對吧？|Nice weather today, isn't it?
 What have you been up to?|你最近在忙什麼？|Long time no see! What have you been up to?
 I'd better get going.|我得走了。|Well, I'd better get going. Nice talking to you!`,
 g:{t:"附加問句：..., isn't it?", p:"It's hot, isn't it?｜You're new here, aren't you?｜肯定句 + 否定尾巴", e:"閒聊時用附加問句邀請對方回應：前面肯定，後面就用否定的短問句（isn't it? / aren't you? / don't you?）。",
 x:`It's really hot today, [isn't it]?|今天真熱，對吧？
-You work on the 5th floor, [don't you]?|你在五樓上班，對吧？
+You work on the fifth floor, [don't you]?|你在五樓上班，對吧？
 The coffee here is great, [isn't it]?|這裡的咖啡很棒，對吧？`,
 q:`It's a lovely day, ___ it?|isn't|is|doesn't|肯定句 It's → 尾巴 isn't it?
 You're from Canada, ___ you?|aren't|are|don't|You're → aren't you?
 You like spicy food, ___ you?|don't|aren't|do|一般動詞 like → don't you?
-What have you been ___ to lately?|up|on|in|be up to = 在忙什麼。`},
+What have you been ___ to lately?|up|on|in|be up to = 在忙什麼。
+She works here, ___ she?|doesn't|isn't|don't|一般動詞 works → 尾巴用 doesn't she?`},
 sh:`Hey, how's it going?|嘿，最近怎樣？
 Not bad. It's so humid today, isn't it?|還不錯。今天好潮濕喔，對吧？
 I know! And the traffic was crazy this morning.|對啊！而且今天早上交通好誇張。
@@ -569,7 +585,8 @@ I [don't work] on weekends.|我週末不上班。`,
 q:`She ___ for an airline.|works|work|working|she 後面動詞加 -s。
 ___ you work overtime a lot?|Do|Does|Are|you 用 Do 開頭問。
 He ___ like his boss.|doesn't|don't|isn't|he 的否定用 doesn't。
-I'm in charge ___ marketing.|of|for|with|in charge of = 負責。`},
+I'm in charge ___ marketing.|of|for|with|in charge of = 負責。
+___ she work on weekends?|Does|Do|Is|she 用 Does 開頭問。`},
 sh:`So, what do you do for a living?|那你做什麼工作？
 I work for a tech company in Neihu.|我在內湖一家科技公司上班。
 What do you do there?|你在那裡做什麼？
@@ -603,7 +620,8 @@ x:`[I'm afraid] the shower doesn't work.|恐怕淋浴間的水不能用。
 q:`The air conditioner doesn't ___.|work|works|working|doesn't + 原形。
 Could you please ___ someone to fix it?|send|sending|sent|Could you please + 原形。
 I'm ___ this isn't what I ordered.|afraid|sorry for|scared|I'm afraid... = 恐怕……（委婉）。
-There's a problem ___ my bill.|with|on|at|a problem with + 東西。`},
+There's a problem ___ my bill.|with|of|at|a problem with + 東西。
+I was wondering ___ I could have another towel.|if|that|what|I was wondering if... = 我在想能不能……`},
 sh:`Excuse me, there's a problem with my room.|不好意思，我的房間有問題。
 The air conditioner doesn't work.|冷氣不能用。
 I'm so sorry. I'll send someone right away.|非常抱歉，我馬上派人過去。
@@ -627,17 +645,18 @@ heat up|phr.|加熱|Could you heat this up?|可以幫我加熱嗎？
 out of stock|phr.|缺貨|Sorry, it's out of stock.|抱歉，缺貨了。
 total|n.|總共|Your total is 230 dollars.|總共 230 元。`,
 ph:`Where can I find...?|……在哪裡可以找到？|Excuse me, where can I find the milk?
-Do you have any...?|你們有……嗎？|Do you have any oat milk?
+Which aisle is it in?|在第幾排走道？|I'm looking for the rice. Which aisle is it in?
 Could you heat this up?|可以幫我加熱嗎？|Could you heat this up, please?
 That's everything.|就這些。|That's everything, thanks.`,
 g:{t:"some / any：有沒有", p:"肯定：some｜問句、否定：any｜a bottle / a pack / a bag of...", e:"肯定句用 some，問句和否定句用 any。說數量時用容器：a bottle of water、a pack of gum、a bag of rice。",
 x:`Do you have [any] fresh bread?|你們有新鮮麵包嗎？
 I'd like [some] apples.|我想要一些蘋果。
 A [bottle of] water and a [pack of] tissues.|一瓶水和一包衛生紙。`,
-q:`Do you have ___ soy milk?|any|some|a|問句用 any。
+q:`Do you have ___ soy milk?|any|many|a|問句用 any；soy milk 不可數，不能用 many 或 a。
 I need ___ eggs.|some|any|a|肯定句用 some。
 Sorry, we don't have ___ left.|any|some|no|否定句用 any。
-A ___ of chips, please.|bag|bottle|glass|洋芋片用 a bag of。`},
+A ___ of chips, please.|bag|bottle|glass|洋芋片用 a bag of。
+Can I have a ___ of water, please?|bottle|bag|piece|水用 a bottle of。`},
 sh:`Excuse me, where can I find the coffee?|不好意思，咖啡在哪裡？
 It's in aisle 3, on the top shelf.|在第三排最上層。
 Do you have any oat milk?|你們有燕麥奶嗎？
@@ -671,7 +690,8 @@ Let's try the new place. [What do you think]?|我們試試那家新店，你覺�
 q:`Why don't we ___ a taxi?|take|taking|to take|Why don't we + 原形。
 I'd prefer ___ stay home tonight.|to|for|-|I'd prefer to + 原形。
 I really ___ your help.|appreciate|appreciated by|thank for|appreciate + 東西。
-That ___ for me.|works|work|working|That works for me = 我可以。`},
+That ___ for me.|works|work|working|That works for me = 我可以。
+Let's take the train. What do you ___?|think|thinking|thought|What do you think? = 你覺得呢？`},
 sh:`Hi, I'm calling to change my appointment.|你好，我打來是要改預約。
 I have a bad cold. I have a fever and a cough.|我感冒很嚴重，發燒又咳嗽。
 Are you free on Saturday? Why don't we have lunch?|你星期六有空嗎？我們何不一起吃午餐？

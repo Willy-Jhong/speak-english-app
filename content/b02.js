@@ -420,7 +420,7 @@ That sounds fun! Do you get any days off?|聽起來很好玩！你們有放假�
 Yes, we usually get about a week off.|有，我們通常放一個星期左右。
 Happy New Year! I wish you all the best.|新年快樂！祝你一切順利。`,
 sp:`外國朋友問你台灣最重要的節日。介紹農曆新年：什麼時候、通常做什麼、吃什麼。|Lunar New Year is the biggest holiday in Taiwan. It's usually in January or February. We always have a big dinner with our family, and kids get red envelopes.
-你的外國同事今天生日，而且剛升職。恭喜他，並問他打算怎麼慶祝。|Happy birthday! And congratulations on your new job! How are you going to celebrate tonight?`},
+你的外國朋友今天生日，而且剛找到新工作。恭喜他，並問他打算怎麼慶祝。|Happy birthday! And congratulations on your new job! How are you going to celebrate tonight?`},
 
 {id:33, goal:"能說明手機和網路的問題，聽懂對方教你怎麼解決，並請人幫忙設定。",
 w:`battery|n.|電池|My battery is almost dead.|我的手機快沒電了。
@@ -495,7 +495,7 @@ sp:`朋友問你晚餐想吃什麼。提議一家餐廳和原因，並問他的�
 {id:35, goal:"能用過去式聊上週末做了什麼、發生了什麼事，並對別人說的事做出反應。",
 w:`ago|adv.|……以前|I moved here two years ago.|我兩年前搬來這裡。
 happen|v.|發生|What happened to your phone?|你的手機怎麼了？
-forgot|v.|忘記（forget 的過去式）|I forgot my wallet at home.|我把錢包忘在家裡了。
+forgot|v.|忘記（forget 的過去式）|Oh no, I forgot my wallet!|糟了，我忘了帶錢包！
 lost|v.|弄丟（lose 的過去式）|I lost my keys yesterday.|我昨天把鑰匙弄丟了。
 found|v.|找到（find 的過去式）|I found a great coffee shop.|我發現一家很棒的咖啡店。
 bought|v.|買（buy 的過去式）|I bought a new jacket last week.|我上星期買了一件新外套。
@@ -521,7 +521,7 @@ We ___ the bus because it was raining.|took|take|taked|take 的過去式是 took
 sh:`What did you do last weekend?|你上週末做了什麼？
 I went hiking, but I lost my phone.|我去爬山，可是把手機弄丟了。
 Oh no! What happened?|天啊！怎麼了？
-I forgot it on the bus. But guess what!|我把它忘在公車上了。不過你猜怎麼了！
+I left it on the bus. But guess what!|我把它忘在公車上了。不過你猜怎麼了！
 Someone found it and called my friend.|有人撿到了，還打電話給我朋友。
 I finally got it back two days ago.|我兩天前終於把它拿回來了。`,
 sp:`同事問你上週末做了什麼。說三件事，其中一件是沒做成的事（用 didn't）。|I stayed home on Saturday and did the laundry. On Sunday I met a friend, and we saw a movie. I didn't go hiking because the weather was terrible.

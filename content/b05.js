@@ -17,7 +17,7 @@ so far|phr.|到目前為止|So far, I've visited ten countries.|到目前為止�
 ph:`Have you ever...?|你曾經……嗎？|Have you ever tried stinky tofu?
 I've never done that.|我從來沒做過那件事。|Skydiving? I've never done that.
 What was it like?|那是什麼感覺？|You climbed that mountain? What was it like?
-I'd love to try it.|我很想試試看。|It sounds exciting. I'd love to try it.`,
+I've always wanted to...|我一直很想……|I've always wanted to try surfing.`,
 g:{t:"問經驗：Have you ever + 過去分詞？", p:"Have you ever + 過去分詞?（你曾經……嗎）｜I've never + 過去分詞（我從來沒有）｜I've + 過去分詞 + once / twice / many times（次數）", e:"問別人有沒有某個經驗，用 Have you ever 加過去分詞。回答 Yes, I have. 或 No, I haven't.；從來沒有用 never。注意不可以和明確的過去時間一起用：說 I went there last year.，不是 I've been there last year.",
 x:`[Have you ever tried] bungee jumping?|你試過高空彈跳嗎？
 [I've never ridden] a roller coaster.|我從來沒坐過雲霄飛車。
@@ -31,7 +31,7 @@ sh:`Have you ever been abroad?|你出過國嗎？
 Yes, I have. I've been to Japan twice.|有，我去過日本兩次。
 Really? What was it like?|真的嗎？那裡怎麼樣？
 It was amazing. Have you ever tried the hot springs there?|很棒。你泡過那裡的溫泉嗎？
-No, I've never done that, but I'd love to try it.|沒有，我從來沒泡過，但是我很想試試看。
+No, I've never done that, but I've always wanted to try it.|沒有，我從來沒泡過，但是我一直很想試試看。
 You should go in winter. It's the best time.|你應該冬天去，那是最好的時候。`,
 sp:`朋友問你有沒有出過國。說你去過哪裡、去過幾次、最喜歡哪一次。|Yes, I've been abroad several times. I've been to Japan twice and Korea once. My favorite trip so far was Kyoto. Have you ever been there?
 說一件你從來沒做過、但很想試試看的事，並說明原因。|I've never ridden a roller coaster. I've always been too scared. But my friends say it's really fun, so I'd love to try it someday.`},
@@ -234,7 +234,7 @@ It was [such a stressful week that] I couldn't sleep.|那個星期壓力大到�
 I drank [so much coffee that] I was awake all night.|我喝了太多咖啡，結果整晚都醒著。`,
 q:`I was ___ tired that I went to bed at eight.|so|such|very|形容詞 tired 前面用 so，後面接 that。
 It was ___ a noisy night that nobody slept well.|such|so|too|後面有名詞 night，用 such a。
-He was so anxious ___ he couldn't eat.|that|than|because|so ... that 表示「太……以至於」。
+He was so anxious ___ he couldn't eat.|that|than|which|so ... that 表示「太……以至於」。
 She has ___ work that she never takes a break.|so much|such|so many|work 不可數，用 so much。
 It was such ___ long meeting that I almost fell asleep.|a|an|the|such a 加形容詞和單數名詞；long 是子音開頭，用 a。`},
 sh:`You look exhausted. Are you OK?|你看起來累壞了，你還好嗎？
@@ -303,10 +303,10 @@ x:`[If you buy] two, [you'll get] one free.|如果你買兩個，就會送一個
 [I'll buy] it [if it's] on sale.|如果有特價，我就買。
 [If you pay] by card, [you can use] your points.|如果你刷卡，就可以用點數。`,
 q:`If you ___ today, you'll get ten percent off.|order|will order|ordered|if 那一邊用現在式，不加 will。
-If it's too expensive, I ___ buy it.|won't|don't|didn't|結果那一邊用 will 或 won't。
+If it's too expensive, I ___ buy it.|won't|am not|didn't|結果那一邊用 will 或 won't。
 You'll save money if you ___ the prices first.|compare|will compare|comparing|if 後面用現在式 compare。
 If she ___ a member, she'll get free shipping.|becomes|will become|become|主詞 she 用現在式第三人稱 becomes。
-What ___ you do if the store is closed?|will|do|are|問未來可能的情況，用 will。`},
+What ___ you do if the store is closed?|will|did|are|問未來可能的情況，用 will。`},
 sh:`Excuse me, is this jacket on sale?|不好意思，這件外套有特價嗎？
 Yes, it's thirty percent off today.|有，今天打七折。
 That's a great deal. What's the regular price?|真划算。原價是多少？
@@ -411,8 +411,8 @@ He [bought some flowers for his wife].|他買了一些花給他太太。`,
 q:`I sent a thank-you card ___ my teacher.|to|for|at|send 把東西放前面時，人的前面用 to。
 My dad bought a new bike ___ me.|for|to|at|buy 把東西放前面時，人的前面用 for。
 Can you show ___ the photos?|me|to me|for me|show 後面直接接人再接東西：show me the photos。
-I love this book. My friend gave ___.|it to me|me it|it for me|東西是 it 的時候，要說 give it to + 人。
-She made a cake ___ her grandmother.|for|to|with|make 把東西放前面時，人的前面用 for。`},
+I love this book. My friend gave ___.|it to me|to me it|it for me|東西是 it 的時候，要說 give it to + 人。
+She made a cake ___ her grandmother.|for|to|at|make 把東西放前面時，人的前面用 for。`},
 sh:`Happy birthday! This is for you.|生日快樂！這是送你的。
 You shouldn't have! Can I open it now?|你太客氣了！我可以現在打開嗎？
 Go ahead. I picked it out myself.|打開吧，這是我自己挑的。
@@ -480,7 +480,7 @@ I take the bus [instead of driving].|我搭公車，不開車。
 We can reduce waste [by recycling] more.|我們可以多回收來減少垃圾。`,
 q:`We can save electricity by ___ off the lights.|turning|turn|turned|by 後面接動詞-ing。
 I use a reusable bottle instead of ___ plastic ones.|buying|buy|to buy|instead of 後面接動詞-ing。
-You can help ___ sorting your trash.|by|with|to|說明方法用 by + 動詞-ing。
+You can help ___ sorting your trash.|by|for|to|說明方法用 by + 動詞-ing。
 Let's walk instead ___ taking a taxi.|of|for|to|固定說法：instead of。
 She reduces waste by ___ leftovers for lunch.|taking|takes|take|by 後面接動詞-ing。`},
 sh:`Do you need a bag?|你需要袋子嗎？

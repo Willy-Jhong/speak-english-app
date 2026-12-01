@@ -174,7 +174,7 @@ It's not what it looks like. I had no choice.|事情不是你看到的那樣。�
 You betrayed me. How could you?|你背叛了我。你怎麼可以這樣？
 Please don't storm out. Let me confess everything.|拜託不要氣沖沖地走掉。讓我把一切都說出來。`,
 sp:`你回到家，發現門開著、桌上的蛋糕不見了。用三句推測的話說說可能發生了什麼事。|The door is open, and the cake is gone. Someone must have come in while I was out. It can't have been my roommate, because she's away this week. My brother might have stopped by. He has a key, and he loves cake. I'm going to call him right now.
-描述一部劇情片裡最讓你驚訝的一幕，不用說片名。說發生了什麼事，以及你的感覺。|In the last episode, the detective confessed that he was the killer. Nobody saw that twist coming. He must have planned it for years, because he wanted revenge for his brother. I just stared at the screen. Honestly, I was heartbroken for the victim's family.`},
+描述一部劇情片或影集裡最讓你驚訝的一幕，不用說片名。說發生了什麼事，以及你的感覺。|In the last episode, the detective confessed that he was the killer. Nobody saw that twist coming. He must have planned it for years, because he wanted revenge for his brother. I just stared at the screen. Honestly, I was heartbroken for the victim's family.`},
 
 {id:166, goal:"能聽懂脫口秀主持人和來賓一來一往的訪談，並用回聲問句表達驚訝、請對方多說一點。",
 w:`applause|n.|掌聲|Let's have a big round of applause for our guest.|讓我們給來賓一個熱烈的掌聲。

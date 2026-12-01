@@ -22,7 +22,7 @@ g:{t:"一直在做：have / has been + 動詞-ing", p:"have / has been + 動詞-
 x:`[I've been working] in marketing for six years.|我在行銷這一行做了六年。
 She [has been studying] English since January.|她從一月開始一直在學英文。
 How long [have you been looking] for a job?|你找工作找多久了？`,
-q:`I ___ at this company for five years, and I still love it.|have been working|worked|am working|從過去持續到現在還在做，用 have been + 動詞-ing。
+q:`I ___ at this company for five years now, and I still love it.|have been working|worked|am working|從過去持續到現在還在做，用 have been + 動詞-ing。
 How long ___ you been learning Japanese?|have|are|did|How long have you been + 動詞-ing?
 He has been ___ for a new job since March.|looking|looked|look|has been 後面接動詞-ing。
 I've ___ my manager for ten years.|known|been knowing|knowing|know 是狀態動詞，不用進行式，說 I've known。

@@ -438,7 +438,7 @@ reach|v.|搆得到；拿得到|I can't reach the top shelf.|我搆不到最上�
 ph:`Sorry to bother you.|不好意思打擾你。|Sorry to bother you, but could you help me?
 Could you do me a favor?|可以請你幫我一個忙嗎？|Excuse me, could you do me a favor?
 Do you know where... is?|你知道……在哪裡嗎？|Do you know where the bus stop is?
-Thanks, I really appreciate it.|謝謝，真的很感謝你。|Thanks for your help. I really appreciate it.`,
+That's very kind of you.|你人真好，太感謝了。|Thank you. That's very kind of you.`,
 g:{t:"客氣地問：Do you know where ... is?", p:"Do you know where + 主詞 + be 動詞?｜Could you tell me how to + 原形動詞?｜Do you know if + 主詞 + 動詞?（是不是……）", e:"直接問 Where is the station? 有點突然。前面加 Do you know 或 Could you tell me 就客氣多了。注意後半句要變回一般句子的順序：主詞在前、動詞在後，說 where the station is，不是 where is the station。",
 x:`Do you know [where the station is]?|你知道車站在哪裡嗎？
 Could you tell me [how to get to] the museum?|可以告訴我怎麼去博物館嗎？
@@ -453,7 +453,7 @@ Could you keep an eye on my bag for a minute?|可以幫我看一下包包嗎？�
 Do you know where the nearest restroom is?|你知道最近的洗手間在哪裡嗎？
 Could you tell me how to get to the station?|可以告訴我怎麼去車站嗎？
 Sure. Go straight and turn left at the bank.|當然。直走，在銀行那裡左轉。
-Thanks. I really appreciate it.|謝謝，真的很感謝你。`,
+Thanks. That's very kind of you.|謝謝，你人真好。`,
 sp:`你一個人在咖啡店，想去洗手間，但是筆電還在桌上。請隔壁桌的人幫忙看一下。|Excuse me, sorry to bother you. Could you keep an eye on my laptop for a minute? I just need to go to the restroom. Thanks, I really appreciate it.
 你在國外迷路了，手機也沒電。向路人問最近的地鐵站在哪裡、怎麼走。|Excuse me, could you do me a favor? I'm lost, and my phone is dead. Do you know where the nearest subway station is? Could you tell me how to get there?`},
 

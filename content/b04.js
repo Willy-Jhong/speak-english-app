@@ -49,7 +49,7 @@ responsible|adj.|負責的|Who's responsible for this project?|這個專案是�
 team|n.|團隊|There are six people on my team.|我的團隊有六個人。
 lunch break|n.|午休時間|I usually take a short lunch break.|我午休通常休得很短。
 commute|v./n.|通勤|I commute by train every day.|我每天搭火車通勤。`,
-ph:`What do you do every day?|你每天都做些什麼？|What do you do every day at work?
+ph:`What's a typical day like?|平常的一天是什麼樣子？|What's a typical day like at your company?
 I'm in a meeting right now.|我現在在開會。|Can I call you back? I'm in a meeting right now.
 I have a lot on my plate.|我手上的事情很多。|Sorry, I can't help today. I have a lot on my plate.
 Let's get started.|我們開始吧。|Everyone's here. Let's get started.`,
@@ -62,7 +62,7 @@ He's really good ___ dealing with clients.|at|for|to|擅長是 be good at。
 Are you interested ___ working with our team?|in|at|on|有興趣是 be interested in。
 She's responsible ___ the whole department.|for|at|in|負責是 be responsible for。
 I'm not good at ___ in front of people.|speaking|speak|spoke|at 後面的動詞加 -ing。`},
-sh:`What do you do every day at work?|你上班每天都做些什麼？
+sh:`What's a typical day like at work?|你上班平常的一天是什麼樣子？
 I reply to emails first, and then I attend a team meeting.|我先回電子郵件，然後參加團隊會議。
 What are you responsible for?|你負責什麼？
 I'm responsible for dealing with our clients.|我負責應對我們的客戶。
@@ -119,7 +119,7 @@ blood test|n.|驗血|You need a blood test before breakfast.|你需要在早餐�
 blood pressure|n.|血壓|Your blood pressure is a little high.|你的血壓有一點高。
 result|n.|結果|The results will be ready on Friday.|結果星期五會出來。
 numb|adj.|麻麻的；沒有感覺的|My mouth is still numb.|我的嘴巴還是麻麻的。`,
-ph:`I have a toothache.|我牙痛。|I have a toothache on the left side.
+ph:`Will it hurt?|會痛嗎？|I've never had a filling before. Will it hurt?
 Open wide, please.|請張大嘴巴。|Open wide, please. This won't hurt.
 I'd like to get my teeth cleaned.|我想洗牙。|Hi, I'd like to get my teeth cleaned this week.
 When will I get the results?|我什麼時候可以拿到結果？|When will I get the results of the blood test?`,

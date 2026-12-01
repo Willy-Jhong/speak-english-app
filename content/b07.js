@@ -273,7 +273,7 @@ She didn't have any cash because she ___ her purse on the bus.|had left|leaves|w
 By the time the police arrived, the thief ___.|had run away|runs away|has run away|警察到之前小偷已經跑了：had run away。
 I ___ never lost anything before that trip.|had|have|was|在那趟旅行之前的經驗，用 had never + 過去分詞。`},
 sh:`Hi, I'd like to file a claim. I had an accident on my trip.|你好，我想申請理賠。我在旅途中出了意外。
-I'm sorry about that. What happened exactly?|很遺憾。請問到底發生了什麼事？
+I'm sorry to hear that. What happened exactly?|很遺憾。請問到底發生了什麼事？
 I slipped at the hotel and cut my hand. I needed five stitches.|我在飯店滑倒，割傷了手，縫了五針。
 I see. Had you bought the insurance before you left?|了解。你出發前就已經買好保險了嗎？
 Yes. I had bought it online two days before the flight.|有，我在搭機前兩天就在網路上買好了。
@@ -294,7 +294,7 @@ let down|phr.|讓（某人）失望|I promise I won't let you down.|我保證不
 count on|phr.|依靠；指望|You can always count on me.|你隨時都可以靠我。
 get rid of|phr.|丟掉；擺脫|I need to get rid of these old clothes.|我得把這些舊衣服處理掉。
 come across|phr.|偶然發現；偶然遇到|I come across great recipes online all the time.|我常常在網路上偶然看到很棒的食譜。`,
-ph:`What are you up to?|你在忙什麼？|Hey, what are you up to this weekend?
+ph:`Count me in.|算我一份。|A road trip this weekend? Count me in.
 I'm not up for it.|我沒那個心情。|A horror movie? I'm not up for it tonight.
 Hang in there.|撐下去，加油。|I know this week is hard. Hang in there.
 Knock it off.|別鬧了。|You two, knock it off. I'm trying to watch this.`,
@@ -336,7 +336,7 @@ In a nutshell, ...|簡單來說……|In a nutshell, it's cheaper and faster.`,
 g:{t:"正反兩面與補充：On the one hand... On the other hand... / Besides / What's more", p:"On the one hand, + 句子. On the other hand, + 句子.｜句子. Besides, + 句子.（補充另一個理由）｜句子. What's more, + 句子.（再加一點）", e:"討論時要讓對方跟得上你的思路，靠的是這些小路標。說正反兩面，用 On the one hand... On the other hand...：兩句的方向相反。補充同方向的理由，用 Besides 或 What's more：It's too far. Besides, it's expensive.。這些詞放在句子開頭，後面加逗號，然後接完整的句子。注意 besides（此外）和 beside（在旁邊）差一個 s，意思完全不同。",
 x:`[On the one hand], the pay is good. [On the other hand], the hours are long.|一方面薪水不錯，另一方面工時很長。
 I don't want to go out. [Besides], it's raining.|我不想出門，而且外面在下雨。
-The plan is cheap. [What's more], it's easy to start.|這個方案很便宜，更重要的是很容易開始。`,
+The plan is cheap. [What's more], it's easy to start.|這個方案很便宜，而且還很容易開始。`,
 q:`On the one hand, I love the city. On the ___ hand, it's too crowded.|other|another|second|固定說法：On the one hand... On the other hand...
 It's too late to call her. ___, she's probably asleep.|Besides|Beside|Although|補充另一個理由，用 Besides（有 s）。
 The food was great. What's ___, the service was fast.|more|most|much|固定說法：What's more（而且、更重要的是）。
@@ -610,7 +610,7 @@ level up|phr.|（遊戲裡）升級|I finally leveled up last night.|我昨晚�
 lag|n./v.|延遲；卡頓|The lag is terrible tonight.|今晚延遲得很嚴重。
 teammate|n.|隊友|My teammates keep leaving the game.|我的隊友一直跳出遊戲。`,
 ph:`One more round.|再一局就好。|I know it's late. One more round.
-I can't put it down.|我停不下來。|This game is amazing. I can't put it down.
+You're on fire!|你今天手感超好！|Three wins in a row? You're on fire!
 Game over.|遊戲結束；完蛋了。|If the boss catches you, it's game over.
 Nice one!|漂亮！|You beat the boss? Nice one!`,
 g:{t:"做到了沒：managed to / was able to / couldn't + 原形動詞", p:"managed to + 原形動詞（費了一番力氣，終於做到）｜was / were able to + 原形動詞（那一次做到了）｜couldn't + 原形動詞（那一次沒做到）", e:"could 是「以前一直有的能力」：I could swim when I was five.。但是說「某一次終於成功了」，不用 could，要用 managed to 或 was able to：After ten tries, I managed to beat the boss.。managed to 多了一層「不容易、費了力」的感覺。否定就沒有這個限制，那一次沒做到，直接說 couldn't：I couldn't finish the level.。三個後面都接原形動詞。",

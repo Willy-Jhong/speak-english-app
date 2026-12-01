@@ -1,6 +1,6 @@
 // End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
 // reviews, every lesson's every step, and a consistency check of the lesson content.
-// usage: node walk.js [dark] [sr] [noshots] [full=61-80]
+// usage: node walk.js [dark] [sr] [noshots] [full=61-80 | full=1-20,87-94,101] [nosweep]
 const { open, seed, SP } = require('./harness.js');
 const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
@@ -230,7 +230,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   /* ---------- a lesson whose video is not ready yet, and a checkpoint lesson, start to finish ---------- */
   const tile = w => p.locator('.tiles .tile:not([disabled])', { hasText: new RegExp('^' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).first();
   const runLesson = async id => {
-    await p.evaluate(id => { S.stage = Math.max(S.stage, id); delete S.done[id]; delete S.prog[id]; save(); }, id);
+    await p.evaluate(id => { S.stage = Math.max(S.stage, id); delete S.done[id]; delete S.prog[id]; if (S.vtask) delete S.vtask[id]; save(); }, id);
     await go('stage-' + id);
     const st = await data(id), names = await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent));
     // the checkpoint test asks about earlier lessons, so the answer key needs their words, phrases and questions too
@@ -242,6 +242,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
       const title = await p.locator('.step-h h2').innerText();
       if (title !== name) { check(`lesson ${id}: step order`, false, title + ' / ' + name); return names; }
       if (name === '單字預習') { for (let i = 0; i < st.w.length; i++) { await main().click(); await p.waitForTimeout(50); } await quiz(st.w.length); }
+      else if (name === '看影片') { await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80); }
       else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(st.ph.length); }
       else if (name === '句型') { await main().click(); await p.waitForTimeout(150); await quiz(st.g.q.length); }
       else if (name === '句型快練') {
@@ -303,21 +304,28 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     check('map after the last lesson: last level open, nothing "being made"', await p.locator('details.level[open]').count() === 1 && await p.locator('details.level').last().evaluate(d => d.open) && !(await p.locator('.view').innerText()).includes('製作中'));
     await p.evaluate(k => { S.done = JSON.parse(k); save(); }, keep);
   }
-  // full=61-80 also takes every lesson in that range from start to finish (slow; use it once for a new batch)
-  const full = (args.find(a => a.startsWith('full=')) || '').slice(5).split('-').map(Number);
-  if (full.length === 2) for (let id = full[0]; id <= full[1]; id++) if (id !== first && id !== last) await runLesson(id);
+  // full=61-80 also takes every lesson in that range from start to finish (slow; use it once for a new batch).
+  // Several ranges or single lessons, for a change that touches lessons far apart: full=1-20,87-94,101
+  for (const part of (args.find(a => a.startsWith('full=')) || '').slice(5).split(',').filter(Boolean)) {
+    const [from, to = from] = part.split('-').map(Number);
+    if (!(from >= 1 && to >= from && to <= last)) { check('full= names lessons that exist: ' + part, false); continue; }
+    for (let id = from; id <= to; id++) if (id !== first && id !== last) await runLesson(id);
+  }
 
   /* ---------- every lesson, every step opens ---------- */
-  const total = await p.evaluate(() => INDEX.stages.filter(s => s.file).length);
+  // "nosweep" leaves this part out (about nine minutes for 200 lessons). Only for a change that touches nothing but the
+  // text of the lessons named in full=, which are then walked from start to finish anyway.
+  const total = await p.evaluate(() => INDEX.stages.filter(s => s.file).length), sweep = !args.includes('nosweep');
   await p.evaluate(t => { S.stage = t + 1; save(); }, total);
-  for (let id = 1; id <= total; id++) {
+  for (let id = 1; sweep && id <= total; id++) {
     await go('stage-' + id);
     if (!(await p.locator('.cues').count())) { await p.locator('.lcount').click(); await p.waitForTimeout(120); }
     const n = await p.locator('.cues button').count(), want = await p.evaluate(id => INDEX.stages[id - 1].n, id);
     for (let i = 0; i < n; i++) { await p.locator('.cues button').nth(i).click(); await p.waitForTimeout(110); if (!(await p.locator('.stepnav .btn.primary').count())) check(`lesson ${id} step ${i + 1} has a dock`, false); await junk(`lesson ${id} step ${i + 1}`); await p.locator('.lcount').click(); await p.waitForTimeout(70); }
     if (n !== want) check(`lesson ${id} step count`, false, n + ' on screen, ' + want + ' in the index');
   }
-  check('all built lessons open: ' + total, total === built && total % 20 === 0, 'built ' + built);
+  if (sweep) check('all built lessons open: ' + total, total === built && total % 20 === 0, 'built ' + built);
+  else { check('every built lesson is in the index: ' + total, total === built && total % 20 === 0, 'built ' + built); console.log('     (nosweep: the pass that opens every step of every lesson was left out)'); }
   await go('map'); await shot('map_all', true);
 
   /* ---------- content: model answers pass their own key words, drill sentences score themselves in full ---------- */

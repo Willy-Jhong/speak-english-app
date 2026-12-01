@@ -106,14 +106,14 @@ the Hilton Hotel|希爾頓飯店
 the city center|市中心
 Terminal 2|第二航廈`},
 {f:"How long does it take to get to ___?", z:"到___要多久？", s:`the airport|機場
-downtown|市區
+the train station|火車站
 the beach|海邊
 the next stop|下一站
 my hotel|我的飯店`}],
 rp:{who:"計程車司機", sc:"你在國外坐上一台計程車。", t:`Hi! Where to?|說要去中央飯店|Hi, could you take me to the Central Hotel?|central,hotel
 Sure. Do you have the address?|說有，給他看你的手機|Yes, here it is on my phone.|yes/here,phone
 OK, got it.|問到那裡要多久|How long does it take to get there?|how,long
-About twenty minutes, if the traffic is OK.|說你在趕時間，請他開快一點但安全|I'm in a hurry. Could you go a bit faster?|hurry/rush/late,faster/quick
+About twenty minutes, if the traffic is OK.|說你在趕時間，請他開快一點|I'm in a hurry. Could you go a bit faster?|hurry/rush/late,faster/quick
 Here we are. That's thirty-two dollars.|給他錢並說不用找了|Here's forty. Keep the change.|keep,change`}},
 {id:8,
 dr:[{f:"Could I have ___?", z:"我可以要___嗎？", s:`a window seat|靠窗座位
@@ -177,7 +177,7 @@ next Monday|下星期一`}],
 rp:{who:"餐廳接電話的人", sc:"你打電話到餐廳訂位。", t:`Good afternoon, Bella Pasta. How can I help you?|說你打來訂位|Hi, I'm calling to book a table.|book/reserve/reservation,table
 Sure. For what day and time?|說星期六晚上七點|This Saturday at seven, please.|saturday,seven/7
 And how many people?|說四個人|Four people.|four/4
-Can I have your name and phone number?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name/repeat/check
+Can I have your name, please?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name/repeat/check
 Of course. A table for four, Saturday at seven, under {name}.|說謝謝，到時候見|Great, thanks. See you then!|thank/thanks/see`}},
 {id:12,
 dr:[{f:"I have ___.", z:"我___。", s:`a headache|頭痛
