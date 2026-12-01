@@ -49,7 +49,7 @@ land|v.|降落|We land at six in the morning.|我們早上六點降落。
 turbulence|n.|亂流|There was a lot of turbulence.|亂流很多。
 lavatory|n.|（飛機上的）洗手間|The lavatory is at the back.|洗手間在後面。
 switch seats|phr.|換座位|Would you mind switching seats with me?|你介意跟我換座位嗎？`,
-ph:`Could I have...?|可以給我……嗎？|Could I have some water, please?
+ph:`What drinks do you have?|有什麼飲料？|Excuse me, what drinks do you have?
 Chicken or beef?|雞肉還是牛肉？|Would you like chicken or beef?
 Would you mind...?|你介意……嗎？|Would you mind switching seats?
 Excuse me, I think this is my seat.|不好意思，這好像是我的位子。|Excuse me, I think this is my seat. I have the window seat.`,
@@ -121,7 +121,7 @@ shared|adj.|共用的|The kitchen is shared.|廚房是共用的。
 cancellation|n.|取消|Is there free cancellation?|可以免費取消嗎？`,
 ph:`Do you have any rooms available?|你們還有空房嗎？|Do you have any rooms available for tonight?
 How much is it per night?|一個晚上多少錢？|How much is it per night with breakfast?
-Is breakfast included?|有含早餐嗎？|Is breakfast included in the price?
+Is there free cancellation?|可以免費取消嗎？|Is there free cancellation before Friday?
 I'd like to book a room.|我想訂一間房。|I'd like to book a room for three nights.`,
 g:{t:"夠不夠：形容詞 + enough", p:"形容詞 + enough（big enough）｜not + 形容詞 + enough（not quiet enough）｜too + 形容詞（too far）", e:"enough 放在形容詞後面，表示「夠……」。not big enough 是「不夠大」，意思和 too small 一樣。比較住宿時很好用。",
 x:`The room is big [enough] for two people.|這間房夠兩個人住。

@@ -149,7 +149,7 @@ style|n.|款式|I like this style.|我喜歡這個款式。
 look good|phr.|好看|It looks good on you.|你穿很好看。
 return|v.|退貨|Can I return it?|可以退貨嗎？
 exchange|v.|換貨|I'd like to exchange this.|我想換這件。
-size|n.|尺寸|What size are you?|你穿幾號？`,
+another color|phr.|另一個顏色|Do you have this in another color?|這件有別的顏色嗎？`,
 ph:`Can I try this on?|我可以試穿嗎？|Excuse me, can I try this on?
 It's too small.|太小了。|It's too small. Do you have a large?
 It looks good on you.|你穿很好看。|Wow, it looks good on you!
@@ -183,7 +183,7 @@ across from|phr.|在……對面|It's across from the bank.|在銀行對面。
 next to|phr.|在……旁邊|The café is next to the hotel.|咖啡店在飯店旁邊。
 far|adj.|遠的|Is it far from here?|離這裡遠嗎？
 walk|v./n.|走路|It's a five-minute walk.|走路五分鐘。
-lost|adj.|迷路的|I think I'm lost.|我好像迷路了。`,
+get lost|phr.|迷路|I always get lost in this city.|我在這個城市老是迷路。`,
 ph:`Excuse me, how do I get to...?|不好意思，……怎麼去？|Excuse me, how do I get to Taipei 101?
 Is it far from here?|離這裡遠嗎？|Is it far from here?
 You can't miss it.|你一定看得到。|It's right there. You can't miss it.
@@ -311,7 +311,7 @@ sp:`到飯店櫃台辦入住：報名字、問早餐時間和 Wi-Fi。|Hi, I hav
 w:`travel|v.|旅行|I love to travel.|我喜歡旅行。
 abroad|adv.|在國外|Have you been abroad?|你出過國嗎？
 plan|n./v.|計畫|What's your plan for tomorrow?|你明天有什麼計畫？
-book|v.|預訂|I booked a hotel online.|我在網路上訂了飯店。
+country|n.|國家|Which country do you want to visit?|你想去哪個國家？
 local|adj.|當地的|I want to try local food.|我想吃當地的食物。
 tourist|n.|觀光客|This place is full of tourists.|這裡都是觀光客。
 map|n.|地圖|Can I have a map?|可以給我一張地圖嗎？
@@ -352,7 +352,7 @@ message|n.|留言；訊息|Can I leave a message?|我可以留言嗎？
 number|n.|號碼|What's your phone number?|你的電話號碼是？
 confirm|v.|確認|I'm calling to confirm my booking.|我打來確認我的預訂。
 cancel|v.|取消|I need to cancel my appointment.|我需要取消預約。
-change|v.|更改|Can I change the time?|可以改時間嗎？
+voicemail|n.|語音信箱；語音留言|I left you a voicemail.|我留了語音留言給你。
 tonight|adv.|今晚|Do you have a table for tonight?|今晚有位子嗎？`,
 ph:`I'm calling to...|我打來是要……|I'm calling to book a table.
 Could I speak to...?|請……聽電話好嗎？|Could I speak to the manager?
@@ -517,7 +517,7 @@ lovely|adj.|很好的；宜人的|Lovely day, isn't it?|天氣真好，對吧？
 humid|adj.|潮濕的|It's so humid today.|今天好潮濕。
 crazy|adj.|瘋狂的；誇張的|The traffic was crazy this morning.|今天早上交通好誇張。
 lately|adv.|最近|What have you been up to lately?|你最近在忙什麼？
-busy|adj.|忙碌的|Work has been busy.|工作一直很忙。
+weather|n.|天氣|The weather is lovely today.|今天天氣很好。
 anyway|adv.|總之；不管怎樣|Anyway, I have to go.|總之，我得走了。
 catch up|phr.|敘舊；聊近況|Let's catch up soon.|改天聊聊近況吧。
 by the way|phr.|順便一提|By the way, how's your new job?|對了，你新工作怎麼樣？
@@ -557,7 +557,7 @@ meeting|n.|會議|I have a lot of meetings.|我有很多會議。
 overtime|n.|加班|I often work overtime.|我常加班。
 salary|n.|薪水|The salary is good.|薪水不錯。
 stressful|adj.|有壓力的|My job is a bit stressful.|我的工作有點壓力。
-enjoy|v.|喜歡；享受|I enjoy working with people.|我喜歡跟人一起工作。`,
+full-time|adj.|全職的|I have a full-time job at a bank.|我在銀行有一份全職工作。`,
 ph:`What do you do for a living?|你從事什麼工作？|So, what do you do for a living?
 I work in...|我在……行業／部門工作|I work in marketing.
 I'm responsible for...|我負責……|I'm responsible for training new staff.
@@ -587,7 +587,7 @@ noisy|adj.|吵的|The room is too noisy.|房間太吵了。
 dirty|adj.|髒的|The towels are dirty.|毛巾是髒的。
 wrong|adj.|錯的|I think this is the wrong order.|我想這個點錯了。
 fix|v.|修理|Could someone fix it?|可以請人來修嗎？
-change|v.|換|Could I change rooms?|我可以換房間嗎？
+smell|n./v.|氣味；聞起來|There's a bad smell in the bathroom.|浴室裡有臭味。
 complain|v.|抱怨|I'm sorry to complain, but...|抱歉要抱怨一下，但……
 manager|n.|經理|Could I speak to the manager?|可以請經理來嗎？
 refund|n.|退款|Can I get a refund?|可以退款嗎？
@@ -650,14 +650,14 @@ sp:`在國外超市找不到牛奶，問店員在哪裡，再問有沒有低脂�
 {id:20, goal:"檢核 11–19 課：電話、看醫生、藥局、邀約、閒聊、工作、抱怨、購物，一次綜合練習。",
 w:`schedule|n.|行程；時間表|My schedule is full this week.|我這週行程很滿。
 arrange|v.|安排|Let's arrange a time to meet.|我們約個時間碰面吧。
-available|adj.|有空的|When are you available?|你什麼時候有空？
+reason|n.|原因；理由|What's the reason?|原因是什麼？
 suggest|v.|建議|What do you suggest?|你有什麼建議？
 decide|v.|決定|I can't decide.|我決定不了。
 prefer|v.|比較喜歡|I prefer tea to coffee.|比起咖啡我比較喜歡茶。
 explain|v.|解釋|Could you explain that again?|你可以再解釋一次嗎？
 agree|v.|同意|I agree with you.|我同意你。
 sure|adj.|確定的|Are you sure?|你確定嗎？
-problem|n.|問題|No problem!|沒問題！
+important|adj.|重要的|This meeting is important to me.|這場會議對我很重要。
 appreciate|v.|感激|I really appreciate your help.|非常感謝你的幫忙。
 in the end|phr.|最後|In the end, we had a great time.|最後我們玩得很開心。`,
 ph:`What do you think?|你覺得呢？|Let's go on Saturday. What do you think?
