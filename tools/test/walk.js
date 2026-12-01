@@ -1,6 +1,6 @@
 // End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
 // reviews, every lesson's every step, and a consistency check of the lesson content.
-// usage: node walk.js [dark] [sr] [noshots]
+// usage: node walk.js [dark] [sr] [noshots] [full=41-60]
 const { open, seed, SP } = require('./harness.js');
 const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
@@ -265,9 +265,12 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await go('stage-21');
   check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));
   await shot('cover_novideo', true);
-  const n21 = await runLesson(21); check('lesson 21 has 8 steps', n21.length === 8, n21.join(' | '));
+  const n41 = await runLesson(41); check('lesson 41 has 8 steps', n41.length === 8, n41.join(' | '));
   await shot('finish_novideo', true);
-  const n30 = await runLesson(30); check('checkpoint lesson 30 ends with its test', n30.length === 9 && n30[8] === '檢核測驗', n30.join(' | '));
+  const n60 = await runLesson(60); check('checkpoint lesson 60 ends with its test', n60.length === 9 && n60[8] === '檢核測驗', n60.join(' | '));
+  // full=41-60 also takes every lesson in that range from start to finish (slow; use it once for a new batch)
+  const full = (args.find(a => a.startsWith('full=')) || '').slice(5).split('-').map(Number);
+  if (full.length === 2) for (let id = full[0]; id <= full[1]; id++) if (id !== 41 && id !== 60) await runLesson(id);
 
   /* ---------- every lesson, every step opens ---------- */
   const total = await p.evaluate(() => INDEX.stages.filter(s => s.file).length);
@@ -280,7 +283,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     if (n !== want) check(`lesson ${id} step count`, false, n + ' on screen, ' + want + ' in the index');
   }
   const built = fs.readdirSync(path.join(__dirname, '..', '..', 'data')).filter(f => /^stages-\d+-\d+\.json$/.test(f)).reduce((a, f) => a + JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')).length, 0);
-  check('all built lessons open: ' + total, total === built && total >= 40, 'built ' + built);
+  check('all built lessons open: ' + total, total === built && total >= 60, 'built ' + built);
   await go('map'); await shot('map_all', true);
 
   /* ---------- content: model answers pass their own key words, drill sentences score themselves in full ---------- */

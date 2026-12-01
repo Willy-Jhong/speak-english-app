@@ -23,6 +23,10 @@ function today(off = 0) { const d = new Date(); d.setDate(d.getDate() + off); re
 function addDays(ds, n) { const [y, m, d] = ds.split("-").map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate()); }
 function rich(str) { const out = []; str.split(/(\[[^\]]+\])/).forEach(p => { if (!p) return; out.push(p[0] === "[" ? h("span", { class: "hl" }, p.slice(1, -1)) : p); }); return out; }
 const plain = s => s.replace(/[\[\]]/g, "");
+/* word joiners keep grammar terms such as "動詞-ing" and "-ed" from being split across two lines */
+const nb = s => s.replace(/(?:動詞|形容詞|名詞|副詞)?-[A-Za-z]+/g, m => [...m].join("\u2060"));
+/* a pattern chip ("主詞 + 動詞過去式") wraps at its spaces, never inside a Chinese term */
+const nbChip = s => nb(s).replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, "$1\u2060");
 function toast(msg) { const t = h("div", { class: "toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 2600); }
 const LV = { "Pre-A1": "入門", A1: "初級", "A1+": "初級進階", A2: "基礎", "A2+": "基礎進階", B1: "中級", "B1+": "中級進階", B2: "中高級", "B2+": "中高級進階", C1: "高級" };
 const BRAND = { en: "Speak", zh: "英文口說", line: "每天一部真人影片，開口說英文" };
@@ -214,7 +218,7 @@ const NUMW = Object.assign(Object.create(null), { zero: 0, one: 1, two: 2, three
 const ORDW = Object.assign(Object.create(null), { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 });
 const ordSfx = n => n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
 /* one written word → the lower-case tokens it is compared as ("I'd" → i would, "$4.50" → 4 50 dollars, "Wi-Fi." → wifi) */
-const canon = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
+const canon = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/(\d)°[cf]?/, "$1 degrees ").replace(/(\d{1,2}):00(?!\d)/, "$1 o'clock ").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
   .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).flatMap(x => (CONTR[x] || x.replace(/'s$/, "")).split(" ")).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean);
 /* W: the words as written, C: the tokens they are compared as, from: which written words each token came from */
 function parse(str) {
@@ -264,7 +268,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 10;
+const APP_VER = 11;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -495,7 +499,7 @@ function quizCard(q, onAnswer) {
   q.opts.forEach((v, k) => opts.append(h("button", { class: "opt", type: "button", "data-v": v, onclick: e => {
     if (done) return; done = true; const ok = v === q.ans;
     [...opts.children].forEach(b => { b.disabled = true; if (b.dataset.v === q.ans) b.classList.add("right"); }); if (!ok) e.currentTarget.classList.add("wrong");
-    exp.hidden = false; exp.className = "fb " + (ok ? "good" : "bad"); fill(exp, ic(ok ? "check" : "x", 20), h("div", null, h("strong", null, ok ? "答對了" : "正確答案：" + q.ans), q.explain ? h("div", null, q.explain) : null));
+    exp.hidden = false; exp.className = "fb " + (ok ? "good" : "bad"); fill(exp, ic(ok ? "check" : "x", 20), h("div", null, h("strong", null, ok ? "答對了" : "正確答案：" + q.ans), q.explain ? h("div", null, nb(q.explain)) : null));
     if (ok) { FX.good(); anim(e.currentTarget, "pop"); } else { FX.bad(); anim(e.currentTarget, "shake"); }
     rec(q.skill, ok); if (q.wkey) wordHit(q.wkey, ok); const L = dayLog(); L.q[1]++; if (ok) L.q[0]++; save(); onAnswer(ok);
   } }, h("span", { class: "k" }, "ABCDEF"[k]), h("span", null, v))));
@@ -587,7 +591,7 @@ async function lessonView(app, id) {
       h("div", { class: "frame solo" }, c ? thumb(c.yt, true) : null,
         h("div", { class: "frame-top" }, h("span", { class: "tag" }, c ? c.ch : "真人影片準備中"), c && c.end ? h("span", { class: "tag mono" }, ic("play", 11), mmss(c.end - (c.start || 0))) : null),
         line ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, line[0]), h("div", { class: "sub-zh" }, line[1])) : null),
-      h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map(t => h("div", { class: "tip" }, ic("check", 15), h("div", null, t)))),
+      h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map(t => h("div", { class: "tip" }, ic("check", 15), h("div", null, nb(t))))),
       hasClip ? null : note("這一課的真人影片還在逐支確認畫面，確認好會自動加進來，不用另外更新。今天先練單字、句型和對話。", "clip"),
       h("section", { class: "sec" }, h("div", { class: "sec-h" }, h("h2", null, "今天的流程"), h("span", { class: "mono muted" }, `${plan.length} 步 · 約 ${mins} 分鐘`)),
         h("div", { class: "list cues" }, plan.map(([k, t, icn, min], i) => h("button", { type: "button", class: ok.has(i) ? "ok" : "", onclick: () => go(i) }, h("span", { class: "cue-n" }, ok.has(i) ? ic("check", 14) : pad(i + 1)), ic(icn, 20), h("span", { class: "grow li-t" }, t), h("span", { class: "mono muted" }, min + " 分"), h("span", { class: "chev" }, ic("right", 16)))))));
@@ -694,14 +698,14 @@ const STEP = {
     card();
   },
   grammar(b, s, ok, reg, dock) {
-    const g = s.g, formula = () => h("div", { class: "formula" }, g.p.split("｜").map(x => h("span", null, x)));
+    const g = s.g, formula = () => h("div", { class: "formula" }, g.p.split("｜").map(x => h("span", null, nbChip(x))));
     const explain = () => {
-      fill(b, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "今天的句型"), h("div", { class: "pattern" }, g.t), formula(), h("div", null, g.e),
+      fill(b, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "今天的句型"), h("div", { class: "pattern" }, nb(g.t)), formula(), h("div", null, nb(g.e)),
         g.x.map(x => h("div", { class: "exbox" }, sayBtn(plain(x[0])), h("div", null, h("div", { class: "ex" }, rich(x[0])), h("div", { class: "zh" }, x[1]))))));
       dock.set({ label: "做練習題", next: quiz });
     };
     const quiz = () => {
-      fill(b, h("details", { class: "brief" }, h("summary", null, bubIc("pattern", "mark"), h("span", null, g.t), h("span", { class: "chev" }, ic("right", 18))), h("div", { class: "brief-in" }, formula(), h("div", null, g.e))),
+      fill(b, h("details", { class: "brief" }, h("summary", null, bubIc("pattern", "mark"), h("span", null, nb(g.t)), h("span", { class: "chev" }, ic("right", 18))), h("div", { class: "brief-in" }, formula(), h("div", null, nb(g.e)))),
         quizRun(shuffle(g.q.map(gq)), () => ok(), dock));
       dock.top(b);
     };

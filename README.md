@@ -13,7 +13,7 @@
 
 ## 口說評分
 
-語音辨識會把數字寫成 `7:30`、`$400`、`15th`，課文寫的是 seven thirty、four hundred dollars、fifteenth。`app.js` 的 `parse()` 會先把兩邊折成同樣的數字再比對，所以寫課文時數字一律寫成英文字。
+語音辨識會把數字寫成 `7:30`、`8:00`、`$400`、`15th`、`28°`，課文寫的是 seven thirty、eight o'clock、four hundred dollars、fifteenth、twenty-eight degrees。`app.js` 的 `parse()` 會先把兩邊折成同樣的數字再比對，所以寫課文時數字一律寫成英文字。
 
 ## 發版
 
@@ -23,7 +23,7 @@
 
 需要 Playwright（含 Chromium）。測試不連外，影片畫面用替代圖。
 
-- `node tools/test/walk.js`：從第一次開啟、程度測驗、整課上完（有影片的課、沒有影片的課、檢核課各一）到複習與設定，全部走一遍，並檢查每一課的示範答案都能通過自己的關鍵字。加 `dark` 測深色，加 `sr` 用模擬的語音辨識。
+- `node tools/test/walk.js`：從第一次開啟、程度測驗、整課上完（有影片的課、沒有影片的課、檢核課各一）到複習與設定，全部走一遍，並檢查每一課的示範答案都能通過自己的關鍵字。加 `dark` 測深色，加 `sr` 用模擬的語音辨識。新增一批課之後加 `full=41-60`（換成新課號），會把這個範圍的每一課從頭到尾各上完一次，約需十幾分鐘。
 - `node tools/test/sizes.js`：小螢幕、平板與橫向的版面檢查。
 
 ## 設計
