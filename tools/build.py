@@ -40,6 +40,29 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     for i in ids: stages[i-1]["file"] = fn
     print(fn, len(out), "stages,", sum(len(s["clips"]) for s in out), "clips")
 
+# clip library: every stage clip + content/library_extra.json (verified extra clips)
+CH_ACC = {"BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+  "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
+CH_CAT = {"Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Real English":"street"}
+PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
+MIXED = ("Learn English by Pocket Passport","Going English","Real English","Easy English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
+lib = []
+for st in stages:
+    if not st.get("file"): continue
+for f in sorted(glob.glob(os.path.join(ROOT, "data/stages-*.json"))):
+    for st in json.load(open(f, encoding="utf-8")):
+        lvl = {"Pre-A1":"A1","A1":"A1","A1+":"A2","A2":"A2","A2+":"A2","B1":"B1","B1+":"B1","B2":"B2","B2+":"B2","C1":"C1"}[st["lv"]]
+        for c in st["clips"]:
+            ch = c["ch"]
+            acc = c.get("acc") or CH_ACC.get(ch) or ("MIX" if ch in MIXED else "US")
+            cat = c.get("cat") or CH_CAT.get(ch) or ("accent" if ch in PRON or "/" in c["title"] else "lesson")
+            lib.append({**c, "acc": acc, "cat": cat, "lv": lvl, "stage": st["id"]})
+extra = os.path.join(ROOT, "content/library_extra.json")
+if os.path.exists(extra): lib += json.load(open(extra, encoding="utf-8"))
+ids = [c["yt"] for c in lib]; assert len(ids) == len(set(ids)), "duplicate clip ids"
+json.dump(lib, open(os.path.join(ROOT, "data/library.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("library:", len(lib), "clips")
+
 filler = [["Thank you.", "謝謝。", "Thank you so much!"], ["See you later.", "待會見。", "Bye! See you later."], ["Excuse me.", "不好意思。", "Excuse me, where is the bus stop?"], ["No problem.", "沒問題。", "No problem, I can help."]]
 json.dump({"levels": levels, "stages": stages, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("index:", len(stages), "stages")

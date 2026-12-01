@@ -25,8 +25,8 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
 .brand img{width:28px;height:28px;border-radius:8px}
 .spacer{flex:1}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.bottom .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--muted);text-decoration:none}
+nav.bottom .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:11px;white-space:nowrap;color:var(--muted);text-decoration:none}
 nav.bottom a .ic{font-size:20px;line-height:1.2}
 nav.bottom a[aria-current="page"]{color:var(--accent);font-weight:700}
 main{padding-block:16px 24px}

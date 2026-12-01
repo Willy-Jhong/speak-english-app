@@ -127,7 +127,7 @@ function clipPlayer(clips, onWatched) {
     h("button", { class: "btn", type: "button", onclick: () => { if (player) { player.seekTo(clips[cur].start || 0, true); player.playVideo(); } } }, "↺ 重看片段"));
   const paintList = () => list.replaceChildren(...clips.map((c, i) => h("button", { class: "clipitem" + (i === cur ? " on" : ""), type: "button", onclick: () => select(i) },
     h("img", { src: `https://i.ytimg.com/vi/${c.yt}/mqdefault.jpg`, alt: "", loading: "lazy" }), h("div", { style: "min-width:0" }, h("div", { class: "t" }, `${i + 1}. ${c.title}`), h("div", { class: "c" }, c.ch)), h("span", null, watched.has(i) ? "✅" : "▶"))));
-  const paintInfo = () => { const c = clips[cur]; info.replaceChildren(h("div", { class: "eyebrow" }, `片段 ${cur + 1} / ${clips.length}・${c.ch}`), h("div", { style: "font-weight:700" }, c.title), c.focus ? h("div", { class: "notice" }, "👂 看點：" + c.focus) : null, h("div", { class: "small muted" }, "字幕會自動開啟英文。看第一次先享受劇情，第二次專心聽關鍵句，第三次用慢速跟著說。")); };
+  const paintInfo = () => { const c = clips[cur]; info.replaceChildren(h("div", { class: "row", style: "gap:6px" }, h("span", { class: "eyebrow" }, `片段 ${cur + 1} / ${clips.length}・${c.ch}`), c.acc ? h("span", { class: "pill lv" }, ACC[c.acc] || c.acc) : null), h("div", { style: "font-weight:700" }, c.title), c.focus ? h("div", { class: "notice" }, "👂 看點：" + c.focus) : null, h("div", { class: "small muted" }, "字幕會自動開啟英文。看第一次先享受劇情，第二次專心聽關鍵句，第三次用慢速跟著說。")); };
   function select(i) {
     cur = i; paintList(); paintInfo(); const c = clips[i];
     if (player && player.loadVideoById) player.loadVideoById({ videoId: c.yt, startSeconds: c.start || 0, endSeconds: c.end || undefined });
@@ -147,7 +147,7 @@ function clipPlayer(clips, onWatched) {
 }
 
 /* ========== router ========== */
-const TABS = [["home", "🏠", "今日"], ["map", "🗺", "階段"], ["review", "🔁", "複習"], ["report", "📊", "報告"], ["me", "⚙️", "我的"]];
+const TABS = [["home", "🏠", "今日"], ["map", "🗺", "階段"], ["lib", "🎬", "影片庫"], ["review", "🔁", "複習"], ["report", "📊", "報告"], ["me", "⚙️", "我的"]];
 let leave = [];
 function route() {
   leave.forEach(f => { try { f(); } catch (e) { } }); leave = []; Speech.stop(); studying = false;
@@ -155,7 +155,7 @@ function route() {
   const m = v.match(/^stage-(\d+)$/);
   $("#nav").replaceChildren(...TABS.map(([k, ic, t]) => h("a", { href: "#" + k, "aria-current": (v === k || (m && k === "map")) ? "page" : null }, h("span", { class: "ic" }, ic), t)));
   if (m) return lessonView(app, +m[1]);
-  ({ home: homeView, map: mapView, review: reviewView, report: reportView, me: meView }[v] || homeView)(app);
+  ({ home: homeView, map: mapView, lib: libView, review: reviewView, report: reportView, me: meView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -375,6 +375,38 @@ function meView(app) {
     h("div", { class: "card col" }, h("h3", null, "設定"), h("label", { class: "row" }, h("span", null, "示範朗讀語速"), rate), h("div", { class: "small muted" }, "語音辨識：" + (SR ? "可使用 ✓" : "這個瀏覽器不支援"))),
     h("div", { class: "card col" }, h("h3", null, "跳到其他階段"), h("div", { class: "small muted" }, "覺得太簡單可以直接跳到後面的階段（會解鎖到你選的階段）。"), h("div", { class: "row" }, jump, h("button", { class: "btn primary", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); location.hash = "stage-" + jump.value; } }, "前往"))),
     h("div", { class: "card col" }, h("h3", null, "重設"), h("button", { class: "btn", style: "align-self:flex-start", onclick: () => resetBox.replaceChildren(h("div", { class: "row notice" }, "確定清除所有進度？無法復原。", h("button", { class: "btn rec", onclick: () => { S = DEF(); save(); location.hash = "home"; } }, "確定清除"), h("button", { class: "btn", onclick: () => resetBox.replaceChildren() }, "取消"))) }, "清除所有進度"), resetBox)));
+}
+
+/* ========== clip library ========== */
+const ACC = { US: "🇺🇸 美式", UK: "🇬🇧 英式", AU: "🇦🇺 澳洲", NZ: "🇳🇿 紐西蘭", CA: "🇨🇦 加拿大", IE: "🇮🇪 愛爾蘭", SC: "🏴 蘇格蘭", IN: "🇮🇳 印度", MIX: "🌏 多種口音" };
+const CAT = { movie: "🎬 電影片段", tv: "📺 影集", talk: "🎤 訪談/演講", street: "🗣 真人街訪", accent: "👄 口音/發音課", lesson: "📘 英文小課", vlog: "📷 生活 Vlog" };
+const LVL = { A1: "入門・初級", A2: "基礎", B1: "中級", B2: "中高級", C1: "高級" };
+let LIB = null;
+async function libView(app) {
+  if (!LIB) { try { LIB = await (await fetch("data/library.json", { cache: "no-cache" })).json(); } catch (e) { app.append(h("div", { class: "card" }, "影片庫載入失敗，請檢查網路。")); return; } }
+  S.lib = S.lib || {}; const f = S.libF || (S.libF = { acc: "", cat: "", lv: "" });
+  const view = h("div", { class: "view" }), top = h("div"), listBox = h("div", { class: "cliplist" }), more = h("div");
+  const seen = () => Object.keys(S.lib).length;
+  const head = h("div", { class: "card col" }, h("h2", null, "影片庫"), h("div", { class: "small muted" }), h("div", { class: "small muted" }, "全部是 YouTube 上官方或創作者本人公開的影片，直接在 APP 裡播放。選口音可以專門模仿美式、英式、澳洲等不同說法。"));
+  const chipRow = (key, map, label) => h("div", { class: "col", style: "gap:4px" }, h("div", { class: "eyebrow" }, label), h("div", { class: "steps" }, h("button", { class: f[key] ? "" : "on", type: "button", onclick: () => { f[key] = ""; save(); paint(); } }, "全部"), ...Object.entries(map).filter(([k]) => LIB.some(c => c[key] === k)).map(([k, v]) => h("button", { class: f[key] === k ? "on" : "", type: "button", onclick: () => { f[key] = k; save(); paint(); } }, v))));
+  const filters = h("div", { class: "col" });
+  let shown = 20;
+  function play(c) {
+    S.lib[c.yt] = 1; save(); head.children[1].textContent = `共 ${LIB.length} 支影片・已看 ${seen()} 支`;
+    const cp = clipPlayer([c], () => { }); leave.push(cp.stop);
+    top.replaceChildren(h("div", { class: "card col" }, cp, c.stage ? h("a", { class: "small", href: "#stage-" + c.stage }, `這支影片出自階段 ${c.stage}`) : null)); window.scrollTo(0, 0);
+  }
+  function paint() {
+    head.children[1].textContent = `共 ${LIB.length} 支影片・已看 ${seen()} 支`;
+    filters.replaceChildren(chipRow("acc", ACC, "口音"), chipRow("cat", CAT, "類型"), chipRow("lv", LVL, "難度"));
+    const items = LIB.filter(c => (!f.acc || c.acc === f.acc) && (!f.cat || c.cat === f.cat) && (!f.lv || c.lv === f.lv));
+    listBox.replaceChildren(h("div", { class: "small muted" }, `符合條件：${items.length} 支`), ...items.slice(0, shown).map(c => h("button", { class: "clipitem", type: "button", onclick: () => play(c) },
+      h("img", { src: `https://i.ytimg.com/vi/${c.yt}/mqdefault.jpg`, alt: "", loading: "lazy" }),
+      h("div", { style: "min-width:0" }, h("div", { class: "t" }, c.title), h("div", { class: "c" }, [ACC[c.acc], CAT[c.cat], LVL[c.lv]].filter(Boolean).join("・")), h("div", { class: "c" }, c.ch)),
+      h("span", null, S.lib[c.yt] ? "✅" : "▶"))));
+    more.replaceChildren(items.length > shown ? h("button", { class: "btn", style: "width:100%", type: "button", onclick: () => { shown += 20; paint(); } }, `再顯示 20 支（還有 ${items.length - shown} 支）`) : null);
+  }
+  view.append(head, top, h("div", { class: "card col" }, filters), listBox, more); app.append(view); paint();
 }
 
 /* ========== boot ========== */
