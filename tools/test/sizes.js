@@ -11,6 +11,8 @@ const { open, seed, SP } = require('./harness.js');
     await go('stage-6'); await p.locator('.lcount').click(); await p.waitForTimeout(200); await wide('cover'); await p.screenshot({ path: SP + 'shots/z_' + name + '_cover.png' });
     const n = await p.locator('.cues button').count();
     for (let i = 0; i < n; i++) { await p.locator('.cues button').nth(i).click(); await p.waitForTimeout(250); await wide('step' + i); if (i === 0 || i === 4 || i === 6) await p.screenshot({ path: SP + 'shots/z_' + name + '_step' + i + '.png' }); await p.locator('.lcount').click(); await p.waitForTimeout(120); }
+    // a lesson whose video is not ready yet has its own cover and home hero
+    await p.evaluate(() => { S.stage = 21; save(); }); await go('home'); await wide('home21'); await go('stage-21'); await wide('cover21'); await p.screenshot({ path: SP + 'shots/z_' + name + '_cover21.png' });
     console.log(name, 'done', JSON.stringify(errs));
     await b.close();
   }

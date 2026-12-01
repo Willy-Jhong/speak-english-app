@@ -274,7 +274,7 @@ sp:`在機場櫃台報到：給護照、托運一件行李、要求座位。|Hi,
 聽到班機延誤，問地勤人員新的登機時間。|Excuse me, is the flight to Tokyo delayed? What time does boarding start now?`},
 
 {id:9, goal:"能在飯店入住：報訂房名字、問早餐和 Wi-Fi、提出需求、退房。",
-w:`reservation|n.|預訂|I have a reservation under Jhong.|我用鍾的名字訂了房。
+w:`reservation|n.|預訂|I have a reservation under {fullname}.|我用 {fullname} 的名字訂了房。
 check out|phr.|退房|What time is check-out?|幾點退房？
 room|n.|房間|I'd like a quiet room.|我想要安靜的房間。
 key card|n.|房卡|Here's your key card.|這是您的房卡。
@@ -297,7 +297,7 @@ x:`[Is there] a gym in the hotel?|飯店有健身房嗎？
 q:`___ there a laundry room?|Is|Are|Do|laundry room 單數，用 Is there。
 ___ there any good restaurants near here?|Are|Is|Does|restaurants 複數，用 Are there。
 Is breakfast ___?|included|include|including|be included = 包含在內。
-I have a reservation ___ the name Jhong.|under|on|at|用某名字訂位 = under the name...`},
+I have a reservation ___ the name {fullname}.|under|on|at|用某名字訂位 = under the name...`},
 sh:`Hi, I have a reservation under {fullname}.|嗨，我用 {fullname} 的名字訂了房。
 Welcome. May I see your passport?|歡迎，可以看一下您的護照嗎？
 Is breakfast included?|有含早餐嗎？
@@ -336,7 +336,7 @@ sh:`Hi, I'm {name}. I'm traveling in London for a week.|嗨，我是 {name}，�
 Sorry, could you speak more slowly?|抱歉，可以說慢一點嗎？
 Excuse me, how do I get to the museum?|不好意思，博物館怎麼去？
 Can I get a latte to go, please?|可以給我一杯外帶拿鐵嗎？
-I have a reservation under Jhong.|我用鍾的名字訂了房。
+I have a reservation under {fullname}.|我用 {fullname} 的名字訂了房。
 Thanks for your help. Have a nice day!|謝謝你的幫忙，祝你有美好的一天！`,
 sp:`想像你剛到國外機場：跟計程車司機說飯店地址，問要多久。|Hi, please take me to the Park Hotel. Here's the address. How long does it take?
 到飯店後聽不懂櫃台說的話，請他重複並說慢一點，然後問早餐時間。|Sorry, could you repeat that? Could you speak more slowly? What time is breakfast?`, test:[1,2,3,4,5,6,7,8,9]},

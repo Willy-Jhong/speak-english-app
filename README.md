@@ -6,9 +6,14 @@
 
 - `content/bNN.js`、`content/tNN.js`：課程原稿（每批 20 課）。句子裡的 `{name}`、`{fullname}` 會換成學習者自己填的英文名字。
 - `tools/clips_bNN.py`：每一課的影片清單，寫入 `content/clips.json`。只收真人影片（電影、影集、街訪、真人教學），每支都要先確認畫面。
+- 還沒有確認好影片的課不會出現「看影片」這一步，封面和首頁會標示「真人影片準備中」，影片加入 `content/clips.json` 後就會自動出現。
 - `tools/build.py`：產生 `data/` 內的 APP 資料。改了原稿或影片清單後執行 `python3 tools/build.py`。
 - `tools/icons.js`：由品牌標誌產生 `icons/` 裡的 APP 圖示。
 - 影片皆為 YouTube 上公開且允許內嵌的官方或創作者上傳，只用 YouTube 播放器播放。
+
+## 口說評分
+
+語音辨識會把數字寫成 `7:30`、`$400`、`15th`，課文寫的是 seven thirty、four hundred dollars、fifteenth。`app.js` 的 `parse()` 會先把兩邊折成同樣的數字再比對，所以寫課文時數字一律寫成英文字。
 
 ## 發版
 
@@ -18,7 +23,7 @@
 
 需要 Playwright（含 Chromium）。測試不連外，影片畫面用替代圖。
 
-- `node tools/test/walk.js`：從第一次開啟、程度測驗、整課上完到複習與設定，全部走一遍。加 `dark` 測深色，加 `sr` 用模擬的語音辨識。
+- `node tools/test/walk.js`：從第一次開啟、程度測驗、整課上完（有影片的課、沒有影片的課、檢核課各一）到複習與設定，全部走一遍，並檢查每一課的示範答案都能通過自己的關鍵字。加 `dark` 測深色，加 `sr` 用模擬的語音辨識。
 - `node tools/test/sizes.js`：小螢幕、平板與橫向的版面檢查。
 
 ## 設計

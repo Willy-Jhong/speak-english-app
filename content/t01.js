@@ -47,7 +47,7 @@ a table by the window|靠窗的位子
 two more plates|再兩個盤子
 a box for this|打包盒`}],
 rp:{who:"餐廳服務生", sc:"你和朋友兩個人走進一家餐廳。", t:`Good evening! Do you have a reservation?|說沒有，要兩個人的位子|No, we don't. A table for two, please.|two/2,table
-Right this way. Can I get you something to drink?|點兩杯水和一杯啤酒|Two waters and one beer, please.|water,beer
+Right this way. Can I get you something to drink?|點兩杯水和一杯啤酒|Two waters and one beer, please.|water/waters,beer
 Are you ready to order?|問他推薦什麼|Yes. What do you recommend?|recommend/suggest/good
 The salmon is really popular.|說好，你要點鮭魚|Sounds good. I'll have the salmon.|salmon
 How was everything?|說很好吃，並要帳單|It was delicious. Could we get the check, please?|check/bill`}},
@@ -142,7 +142,7 @@ a gym in the hotel|飯店健身房
 a bus to the airport|去機場的巴士
 a restaurant nearby|附近的餐廳
 a safe in the room|房間保險箱`}],
-rp:{who:"飯店櫃台人員", sc:"你到了飯店，準備辦入住。", t:`Good evening! Welcome to the Park Hotel. Checking in?|說是，你用 Jhong 這個名字訂了房|Yes, I have a reservation under Jhong.|reservation/booking/booked,jhong
+rp:{who:"飯店櫃台人員", sc:"你到了飯店，準備辦入住。", t:`Good evening! Welcome to the Park Hotel. Checking in?|說是，你用自己的名字訂了房|Yes, I have a reservation under {fullname}.|reservation/booking/booked/under
 Let me see... Two nights, a double room?|說對|Yes, that's right.|yes/right/correct
 May I see your passport, please?|說好，這是護照|Sure, here you are.|here/sure
 You're in room 1205.|問早餐是幾點|What time is breakfast?|breakfast
@@ -177,7 +177,7 @@ next Monday|下星期一`}],
 rp:{who:"餐廳接電話的人", sc:"你打電話到餐廳訂位。", t:`Good afternoon, Bella Pasta. How can I help you?|說你打來訂位|Hi, I'm calling to book a table.|book/reserve/reservation,table
 Sure. For what day and time?|說星期六晚上七點|This Saturday at seven, please.|saturday,seven/7
 And how many people?|說四個人|Four people.|four/4
-Can I have your name and phone number?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name
+Can I have your name and phone number?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name/repeat/check
 Of course. A table for four, Saturday at seven, under {name}.|說謝謝，到時候見|Great, thanks. See you then!|thank/thanks/see`}},
 {id:12,
 dr:[{f:"I have ___.", z:"我___。", s:`a headache|頭痛
@@ -291,7 +291,7 @@ fix it today|今天修好`}],
 rp:{who:"飯店櫃台", sc:"你打電話到飯店櫃台，房間有問題。", t:`Front desk, how may I help you?|說你是 805 房，沒有熱水|Hi, this is room 805. I'm afraid there's no hot water.|805/eight,hot,water
 I'm very sorry about that.|請他派人上來看|Could you please send someone up to check?|send/someone/check
 Of course. Someone will be there in fifteen minutes.|問可不可以快一點，你等一下要出門|Could it be faster? I need to go out soon.|faster/sooner/quick
-I'll ask them to come right away.|說謝謝，並問如果修不好能不能換房|Thanks. If it can't be fixed, can I change rooms?|change,room
+I'll ask them to come right away.|說謝謝，並問如果修不好能不能換房|Thanks. If it can't be fixed, can I change rooms?|change/move,room/rooms
 Yes, of course. Again, sorry for the trouble.|說沒關係，謝謝幫忙|That's OK. Thanks for your help.|thank/thanks,ok/okay/fine/help`}},
 {id:19,
 dr:[{f:"Where can I find ___?", z:"___在哪裡？", s:`the milk|牛奶

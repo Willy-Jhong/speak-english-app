@@ -182,6 +182,11 @@ details.level[open] summary .chev{transform:rotate(90deg)}
 .lthumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--ink-2),var(--ink))}
 .lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lthumb .n{position:absolute;left:5px;bottom:5px;padding:0 6px;border-radius:5px;background:rgba(5,8,14,.72);color:#fff;font-family:var(--f-mono);font-size:11px;line-height:1.6}
+/* no still yet (the lesson's video is still being verified): the number becomes the picture, like a film slate */
+.lthumb.none{display:grid;place-items:center}
+.lthumb.none::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.16);border-radius:6px}
+.lthumb.none .n{position:static;padding:0;background:none;font-family:var(--f-display);font-weight:700;font-size:27px;letter-spacing:.05em;line-height:1;color:rgba(255,255,255,.92)}
+.lrow.lock .lthumb.none{opacity:.62}
 .lnum{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
 .lt{font-weight:700;line-height:1.35}
 .ls{font-size:12.5px;color:var(--muted);line-height:1.4;display:flex;gap:5px;align-items:center;min-width:0}

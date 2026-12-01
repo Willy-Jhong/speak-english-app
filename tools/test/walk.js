@@ -1,7 +1,8 @@
-// End-to-end walk: first run, placement, one whole lesson through the dock, reviews, every lesson's every step.
+// End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
+// reviews, every lesson's every step, and a consistency check of the lesson content.
 // usage: node walk.js [dark] [sr] [noshots]
 const { open, seed, SP } = require('./harness.js');
-const fs = require('fs');
+const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
 const args = process.argv.slice(2), dark = args.includes('dark'), sr = args.includes('sr'), noshots = args.includes('noshots');
 const tag = (dark ? 'd' : 'l') + (sr ? 's' : '');
@@ -62,6 +63,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await p.click('text=看意思'); await p.waitForTimeout(250);
   await say(st.w[0][3]); await shot('words1');
   check('words: score shown', await p.locator('.scorebox').count() === 1);
+  check('words: score shows the sentence as written', (await p.locator('.scorebox .w-ok').allInnerTexts()).join(' ') === st.w[0][3], (await p.locator('.scorebox .w-ok').allInnerTexts()).join(' '));
   await main().click(); await p.waitForTimeout(120);
   check('words: back button appears on 2nd word', await p.locator('.stepnav .back-btn').count() === 1);
   await p.locator('.stepnav .back-btn').click(); await p.waitForTimeout(120);
@@ -214,17 +216,89 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await go('report'); check('report: log shows a week', await p.locator('.logrow').count() === 7);
   await p.locator('text=再看更早的紀錄').click(); await p.waitForTimeout(100); check('report: more days on request', await p.locator('.logrow').count() > 7);
 
-  /* ---------- every lesson, every step opens ---------- */
+  /* ---------- a lesson whose video is not ready yet, and a checkpoint lesson, start to finish ---------- */
+  const tile = w => p.locator('.tiles .tile:not([disabled])', { hasText: new RegExp('^' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).first();
+  const runLesson = async id => {
+    await p.evaluate(id => { S.stage = Math.max(S.stage, id); delete S.done[id]; delete S.prog[id]; save(); }, id);
+    await go('stage-' + id);
+    const st = await data(id), names = await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent));
+    // the checkpoint test asks about earlier lessons, so the answer key needs their words, phrases and questions too
+    const key = { w: [...st.w], ph: [...st.ph], g: { q: [...st.g.q] } };
+    for (const t of st.test || []) { const x = await data(t); key.w.push(...x.w); key.ph.push(...x.ph); key.g.q.push(...x.g.q); }
+    const quiz = async n => { for (let i = 0; i < n; i++) { await answer(key); await main().click(); await p.waitForTimeout(80); } await p.waitForTimeout(250); };
+    await main().click(); await p.waitForTimeout(350);
+    for (const name of names) {
+      const title = await p.locator('.step-h h2').innerText();
+      if (title !== name) { check(`lesson ${id}: step order`, false, title + ' / ' + name); return names; }
+      if (name === '單字預習') { for (let i = 0; i < st.w.length; i++) { await main().click(); await p.waitForTimeout(50); } await quiz(st.w.length); }
+      else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(st.ph.length); }
+      else if (name === '句型') { await main().click(); await p.waitForTimeout(150); await quiz(st.g.q.length); }
+      else if (name === '句型快練') {
+        const items = st.dr.flatMap(d => d.s.map(([fill, zh]) => ({ fill, full: d.f.replace('___', fill), zfull: d.z.replace('___', zh) })));
+        for (let k = 0; k < items.length; k++) {
+          const zh = await p.locator('.prompt').innerText(), it = items.find(x => x.zfull === zh);
+          if (!it) { check(`lesson ${id} drill: item found`, false, zh); return names; }
+          for (const w of it.fill.split(' ')) { await tile(w).click(); await p.waitForTimeout(25); }
+          await p.waitForTimeout(100); await say(it.full);
+          if (!(await p.locator('.scorebox .score.good').count())) check(`lesson ${id} drill: full score for "${it.full}"`, false, await p.locator('.scorebox').last().innerText());
+          await main().click(); await p.waitForTimeout(80);
+        }
+      }
+      else if (name === '跟讀') { for (let k = 0; k < st.sh.length; k++) { await say(st.sh[k][0]); if (k < st.sh.length - 1) { await main().click(); await p.waitForTimeout(80); } } }
+      else if (name === '情境對話') { for (let k = 0; k < st.rp.t.length; k++) { await say(st.rp.t[k][2]); await p.waitForTimeout(750); } await p.waitForTimeout(300); if (!(await p.locator('.result:has-text("對話完成")').count())) check(`lesson ${id} talk: every model answer accepted`, false); }
+      else if (name === '口說任務') { for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await p.locator('.typerow input').nth(k).fill(st.sp[k][1]); await p.locator('.typerow .btn').nth(k).click(); await p.waitForTimeout(100); } } }
+      else if (name === '複習舊單字') { for (let k = 0; k < 40 && await p.locator('text=看答案').count(); k++) { await p.click('text=看答案'); await p.waitForTimeout(40); await p.locator('.btn', { hasText: /^記得$/ }).click(); await p.waitForTimeout(60); } }
+      else if (name === '檢核測驗') { await p.waitForSelector('.q .stem'); await quiz(20); check(`lesson ${id}: checkpoint passed`, await p.evaluate(id => (S.testScore || {})[id] >= 70, id), await p.evaluate(id => String((S.testScore || {})[id]), id)); }
+      else { check(`lesson ${id}: unexpected step`, false, name); return names; }
+      await junk(`lesson ${id} ${name}`);
+      if (await main().isDisabled()) { check(`lesson ${id}: "${name}" completes`, false, await mainText()); return names; }
+      await main().click(); await p.waitForTimeout(350);
+    }
+    await p.waitForTimeout(400);
+    check(`lesson ${id}: finished with every step done`, await p.evaluate(([id, n]) => !!S.done[id] && S.done[id].steps === n && S.done[id].of === n && S.stage >= id + 1, [id, names.length]), await p.evaluate(id => JSON.stringify(S.done[id]), id));
+    return names;
+  };
   await p.evaluate(() => { S.stage = 21; save(); });
+  await go('home');
+  check('home: a lesson without a video says so', (await p.locator('.hero .frame .tag').first().innerText()) === '真人影片準備中' && (await p.locator('.today-h h1').innerText()) === '今天上這一課' && (await p.locator('.cue-cap').innerText()).includes('48'), await p.locator('.cue-cap').innerText());
+  await shot('home_novideo', true);
+  await go('stage-21');
+  check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));
+  await shot('cover_novideo', true);
+  const n21 = await runLesson(21); check('lesson 21 has 8 steps', n21.length === 8, n21.join(' | '));
+  await shot('finish_novideo', true);
+  const n30 = await runLesson(30); check('checkpoint lesson 30 ends with its test', n30.length === 9 && n30[8] === '檢核測驗', n30.join(' | '));
+
+  /* ---------- every lesson, every step opens ---------- */
   const total = await p.evaluate(() => INDEX.stages.filter(s => s.file).length);
+  await p.evaluate(t => { S.stage = t + 1; save(); }, total);
   for (let id = 1; id <= total; id++) {
     await go('stage-' + id);
     if (!(await p.locator('.cues').count())) { await p.locator('.lcount').click(); await p.waitForTimeout(120); }
-    const n = await p.locator('.cues button').count();
+    const n = await p.locator('.cues button').count(), want = await p.evaluate(id => INDEX.stages[id - 1].n, id);
     for (let i = 0; i < n; i++) { await p.locator('.cues button').nth(i).click(); await p.waitForTimeout(110); if (!(await p.locator('.stepnav .btn.primary').count())) check(`lesson ${id} step ${i + 1} has a dock`, false); await junk(`lesson ${id} step ${i + 1}`); await p.locator('.lcount').click(); await p.waitForTimeout(70); }
-    if (!(n === 9 || n === 10)) check(`lesson ${id} step count`, false, String(n));
+    if (n !== want) check(`lesson ${id} step count`, false, n + ' on screen, ' + want + ' in the index');
   }
-  check('all lessons open: ' + total, total === 20);
+  const built = fs.readdirSync(path.join(__dirname, '..', '..', 'data')).filter(f => /^stages-\d+-\d+\.json$/.test(f)).reduce((a, f) => a + JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')).length, 0);
+  check('all built lessons open: ' + total, total === built && total >= 40, 'built ' + built);
+  await go('map'); await shot('map_all', true);
+
+  /* ---------- content: model answers pass their own key words, drill sentences score themselves in full ---------- */
+  const contentBad = await p.evaluate(async () => {
+    const bad = [];
+    for (const m of INDEX.stages.filter(s => s.file)) {
+      const s = await stageData(m.id);
+      for (const [, , model, kw] of (s.rp ? s.rp.t : [])) if (kwCheck(model, kw).some(x => !x.ok)) bad.push(`${m.id} model answer misses its key words: ${model}`);
+      for (const d of s.dr || []) for (const [fill] of d.s) { const full = d.f.replace("___", fill); if (scoreSpeech(full, full).score !== 100) bad.push(`${m.id} drill: ${full}`); }
+      if (/\{(full)?name\}/.test(JSON.stringify(s))) bad.push(`${m.id} has an unfilled name`);
+      const zh = s.w.map(w => w[2]); if (new Set(zh).size !== zh.length) bad.push(`${m.id} two words share one meaning`);
+      for (const q of s.g.q) if (new Set([q[1], q[2], q[3]]).size !== 3 || !q[0].includes("___")) bad.push(`${m.id} question: ${q[0]}`);
+    }
+    return bad;
+  });
+  check('content: every lesson is consistent', contentBad.length === 0, contentBad.slice(0, 6).join(' / '));
+  const heard = await p.evaluate(() => [["Let's meet at seven thirty sharp.", "let's meet at 7:30 sharp"], ["It's four hundred dollars a month.", "it's $400 a month"], ["It's Tuesday, the fifteenth.", "it's Tuesday the 15th"], ["Twelve thousand Taiwan dollars, please.", "12,000 Taiwan dollars please"], ["We'll arrive on May twenty-first.", "we will arrive on May 21st"], ["I can't connect to the Wi-Fi.", "I cannot connect to the WiFi"]].filter(([t, h]) => scoreSpeech(t, h).score !== 100).map(x => x[0]));
+  check('speech: numbers heard as digits still match the written line', heard.length === 0, heard.join(' / '));
   const real = errs.filter(e => !/youtube|ytimg|fonts|ERR_|net::|Failed to load resource/i.test(e));
   check('no page errors', real.length === 0, JSON.stringify(real));
   console.log(fails.length ? '\nFAILED ' + fails.length + '\n' + fails.join('\n') : '\nALL PASSED');

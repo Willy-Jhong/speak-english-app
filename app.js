@@ -207,25 +207,64 @@ function recorder(onResult, opts = {}) {
   } else box.append(h("div", { class: "rec-cap" }, label), typeRow, live);
   return box;
 }
-const CONTR = { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "isn't": "is not", "aren't": "are not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "i'll": "i will", "i'd": "i would", "i've": "i have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is" };
-function norm(s) { return plain(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).flatMap(w => (CONTR[w] || w.replace(/'s$/, "")).split(" ")); }
+const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "ok": "okay" });
+/* Speech recognition writes "7:30", "25", "$400" or "3rd" where a lesson line says "seven thirty", "twenty-five",
+   "four hundred dollars" or "third". Both sides are folded into the same digits before they are compared. */
+const NUMW = Object.assign(Object.create(null), { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 });
+const ORDW = Object.assign(Object.create(null), { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 });
+const ordSfx = n => n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
+/* one written word → the lower-case tokens it is compared as ("I'd" → i would, "$4.50" → 4 50 dollars, "Wi-Fi." → wifi) */
+const canon = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d{3})/g, "$1").replace(/\$(\d[\d.]*)/, " $1 dollars ").replace(/(\d)%/, "$1 percent").replace(/\b([ap])\.m\b\.?/, "$1m").replace(/(\d)([ap]m)\b/, "$1 $2").replace(/wi-?fi/, "wifi")
+  .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).flatMap(x => (CONTR[x] || x.replace(/'s$/, "")).split(" ")).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean);
+/* W: the words as written, C: the tokens they are compared as, from: which written words each token came from */
+function parse(str) {
+  const W = plain(str).split(/\s+/).filter(Boolean), flat = [], at = [], C = [], from = [];
+  W.forEach((w, k) => canon(w).forEach(t => { flat.push(t); at.push(k); }));
+  const big = w => w === "hundred" || w === "thousand";
+  const small = i => {   // a number below 100 that starts at flat[i]: [value, next index, is it an ordinal]
+    const w = flat[i]; if (w === undefined) return null; if (w in ORDW) return [ORDW[w], i + 1, true]; if (!(w in NUMW)) return null;
+    let v = NUMW[w], j = i + 1; const nx = flat[j];
+    if (v >= 20 && nx !== undefined) { if (NUMW[nx] > 0 && NUMW[nx] < 10) { v += NUMW[nx]; j++; } else if (ORDW[nx] < 10) return [v + ORDW[nx], j + 1, true]; }
+    return [v, j, false];
+  };
+  for (let i = 0; i < flat.length;) {
+    const start = i; let v = null, ord = false; const r = small(i);
+    if (r) [v, i, ord] = r;
+    else if (/^\d+$/.test(flat[i]) && big(flat[i + 1])) v = +flat[i++];
+    else if ((flat[i] === "a" || flat[i] === "an") && big(flat[i + 1])) { v = 1; i++; }
+    else if (big(flat[i])) v = 1;
+    if (v === null) { C.push(flat[i]); from.push([at[i]]); i++; continue; }
+    const under = (lim, k) => { const t = small(flat[k] === "and" ? k + 1 : k); return t && t[0] < lim ? t : null; };   // "(and) twenty-five" after a hundred
+    if (!ord && flat[i] === "hundred") { v *= 100; i++; const t = under(100, i); if (t) { v += t[0]; i = t[1]; ord = t[2]; } }
+    if (!ord && flat[i] === "thousand") {
+      v *= 1000; i++; const t = under(1000, i);
+      if (t && !t[2] && flat[t[1]] === "hundred") { v += t[0] * 100; i = t[1] + 1; const u = under(100, i); if (u) { v += u[0]; i = u[1]; ord = u[2]; } }
+      else if (t) { v += t[0]; i = t[1]; ord = t[2]; }
+    }
+    C.push(v + (ord ? ordSfx(v) : "")); from.push([...new Set(at.slice(start, i))]);
+  }
+  return { W, C, from };
+}
+const norm = s => parse(s).C;
 function scoreSpeech(target, heard) {
-  const T = norm(target), H = norm(heard), n = T.length, m = H.length;
+  const P = parse(target), T = P.C, H = norm(heard), n = T.length, m = H.length;
   const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = T[i] === H[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const hit = new Array(n).fill(false); let i = 0, j = 0;
   while (i < n && j < m) { if (T[i] === H[j]) { hit[i] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
-  return { score: n ? clamp(Math.round(100 * dp[0][0] / Math.max(n, m * .85)), 0, 100) : 0, T, hit };
+  /* a written word counts as said when every token it turned into was heard; a word that is only punctuation has no verdict */
+  const said = P.W.map((_, k) => { const js = P.from.map((f, x) => f.includes(k) ? x : -1).filter(x => x >= 0); return js.length ? js.every(x => hit[x]) : null; });
+  return { score: n ? clamp(Math.round(100 * dp[0][0] / Math.max(n, m * .85)), 0, 100) : 0, W: P.W, said };
 }
 function scoreView(target, heard) {
   const r = scoreSpeech(target, heard), lab = r.score >= 85 ? ["good", "很棒！"] : r.score >= 60 ? ["", "不錯，再一次會更好"] : ["bad", "先聽示範再說一次"];
   recSpeak(r.score); dayLog().sp++; save();
   return h("div", { class: "scorebox" }, h("div", { class: "row" }, h("span", { class: "score " + lab[0] }, r.score, h("small", null, "分")), h("span", { class: "small muted" }, lab[1])),
-    h("div", null, r.T.map((w, k) => [h("span", { class: r.hit[k] ? "w-ok" : "w-miss" }, w), " "])));
+    h("div", null, r.W.map((w, k) => [h("span", { class: r.said[k] === null ? "" : r.said[k] ? "w-ok" : "w-miss" }, w), " "])));
 }
 
 /* ========== data ========== */
-const APP_VER = 9;
+const APP_VER = 10;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -250,7 +289,7 @@ function thumb(yt, big) {
   img.src = big ? `https://i.ytimg.com/vi/${yt}/hq720.jpg` : small;
   return img;
 }
-const still = (yt, tag) => h("div", { class: "lthumb" }, yt ? thumb(yt) : null, tag ? h("span", { class: "n" }, tag) : null);
+const still = (yt, tag) => h("div", { class: "lthumb" + (yt ? "" : " none") }, yt ? thumb(yt) : null, tag ? h("span", { class: "n" }, tag) : null);
 let ytReady = null;
 function loadYT() {
   if (ytReady) return ytReady;
@@ -396,16 +435,16 @@ function homeView(app) {
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0;
   const hero = h("section", { class: "hero" },
     h("div", { class: "frame" }, meta.v ? thumb(meta.v, true) : null,
-      h("div", { class: "frame-top" }, meta.vc ? h("span", { class: "tag" }, meta.vc) : h("span"), meta.vd ? h("span", { class: "tag mono" }, ic("play", 11), mmss(meta.vd)) : null),
+      h("div", { class: "frame-top" }, ready ? h("span", { class: "tag" }, meta.vc || "真人影片準備中") : h("span"), meta.vd ? h("span", { class: "tag mono" }, ic("play", 11), mmss(meta.vd)) : null),
       meta.k ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, personal(meta.k[0])), h("div", { class: "sub-zh" }, personal(meta.k[1]))) : null),
     h("div", { class: "hero-body" },
       h("div", { class: "slate" }, h("span", null, lessonNo(meta.id)), h("span", null, meta.lv + " " + (LV[meta.lv] || "")), meta.theme ? h("span", null, meta.theme) : null),
       h("h1", null, meta.t), h("div", { class: "hero-en" }, meta.te),
       ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : doneToday ? "先看下一課" : "開始今天的課"),
-        h("div", { class: "col", style: "gap:6px" }, h("div", { class: "cue" }, Array.from({ length: planN }, (_, i) => h("i", { class: i < steps ? "ok" : "" }))), h("div", { class: "cue-cap" }, h("span", null, `${steps} / ${planN} 步`), h("span", null, "約 60 分鐘")))]
+        h("div", { class: "col", style: "gap:6px" }, h("div", { class: "cue" }, Array.from({ length: planN }, (_, i) => h("i", { class: i < steps ? "ok" : "" }))), h("div", { class: "cue-cap" }, h("span", null, `${steps} / ${planN} 步`), h("span", null, `約 ${meta.min || 60} 分鐘`)))]
         : [note(`第 ${meta.id} 課還在製作中。目前已開放第 1 到 ${released()} 課，都已為你解鎖，先挑需要的情境練習。`), h("a", { class: "btn primary big", href: "#map" }, "看已開放的課")]));
   app.append(h("div", { class: "view" },
-    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, done || (doneToday && !steps) ? "今天的課完成了" : steps ? "接著上今天的課" : "今天看這一部"))),
+    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, done || (doneToday && !steps) ? "今天的課完成了" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
     hero,
     h("div", { class: "card rings" },
       h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(mins / 60, mins, "/ 60 分"), h("span", { class: "ring-cap" }, "今日時間")),
@@ -429,11 +468,11 @@ function homeView(app) {
 
 /* ========== map ========== */
 function mapView(app) {
-  const total = INDEX.stages.length, doneAll = Object.keys(S.done).length;
+  const total = INDEX.stages.length, doneAll = Object.keys(S.done).length, noVideo = INDEX.stages.filter(s => s.file && !s.v).length;
   const view = h("div", { class: "view" },
     h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, `${total} LESSONS · A1 TO C1`), h("h1", null, "課程地圖"),
       h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `已完成 ${doneAll} 課`), h("span", { class: "mono" }, `${doneAll} / ${total}`)), h("div", { class: "bar good" }, h("i", { style: `width:${doneAll / total * 100}%` })),
-      h("div", { class: "small muted" }, `每天一課，每課一部真人主影片。目前開放第 1 到 ${released()} 課，其餘製作中。完成一課就會解鎖下一課。`)));
+      h("div", { class: "small muted" }, `每天一課。目前開放第 1 到 ${released()} 課，其餘製作中，完成一課就會解鎖下一課。` + (noVideo ? `其中 ${noVideo} 課的真人影片還在確認畫面，會陸續補上。` : ""))));
   INDEX.levels.forEach(L => {
     const ss = INDEX.stages.filter(s => s.id >= L.from && s.id <= L.to), doneN = ss.filter(s => isDone(s.id)).length;
     const row = s => {
@@ -501,7 +540,8 @@ async function lessonView(app, id) {
   }
   app.append(h("div", { class: "card", style: "margin-top:16px" }, "載入中…"));
   const s = await stageData(id); app.replaceChildren(); studying = true;
-  const plan = STEPS.filter(([k]) => (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(["test", "檢核測驗", "clipboard", 10]);
+  const hasClip = !!(s.clips && s.clips.length);
+  const plan = STEPS.filter(([k]) => (k !== "video" || hasClip) && (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(["test", "檢核測驗", "clipboard", 10]);
   const saved = new Set(S.prog[id] || []), mins = plan.reduce((a, p) => a + p[3], 0);
   const ok = new Set(plan.map(([k], i) => saved.has(k) ? i : -1).filter(i => i >= 0));
   const segs = h("div", { class: "segs" }), count = h("button", { class: "lcount", type: "button", "aria-label": "看這一課的流程", onclick: () => cover() }, ic("list", 16), h("span")), body = h("div", { class: "lbody" }), nav = h("div", { class: "stepnav" });
@@ -545,9 +585,10 @@ async function lessonView(app, id) {
     const c = s.clips && s.clips[s.main || 0], line = s.sh && s.sh[0];
     fill(body, 
       h("div", { class: "frame solo" }, c ? thumb(c.yt, true) : null,
-        h("div", { class: "frame-top" }, c ? h("span", { class: "tag" }, c.ch) : h("span"), c && c.end ? h("span", { class: "tag mono" }, ic("play", 11), mmss(c.end - (c.start || 0))) : null),
+        h("div", { class: "frame-top" }, h("span", { class: "tag" }, c ? c.ch : "真人影片準備中"), c && c.end ? h("span", { class: "tag mono" }, ic("play", 11), mmss(c.end - (c.start || 0))) : null),
         line ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, line[0]), h("div", { class: "sub-zh" }, line[1])) : null),
       h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map(t => h("div", { class: "tip" }, ic("check", 15), h("div", null, t)))),
+      hasClip ? null : note("這一課的真人影片還在逐支確認畫面，確認好會自動加進來，不用另外更新。今天先練單字、句型和對話。", "clip"),
       h("section", { class: "sec" }, h("div", { class: "sec-h" }, h("h2", null, "今天的流程"), h("span", { class: "mono muted" }, `${plan.length} 步 · 約 ${mins} 分鐘`)),
         h("div", { class: "list cues" }, plan.map(([k, t, icn, min], i) => h("button", { type: "button", class: ok.has(i) ? "ok" : "", onclick: () => go(i) }, h("span", { class: "cue-n" }, ok.has(i) ? ic("check", 14) : pad(i + 1)), ic(icn, 20), h("span", { class: "grow li-t" }, t), h("span", { class: "mono muted" }, min + " 分"), h("span", { class: "chev" }, ic("right", 16)))))));
     paintNav(); window.scrollTo(0, 0);
@@ -582,7 +623,7 @@ async function lessonView(app, id) {
 }
 const STEP = {
   video(b, s, ok, reg) {
-    if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { class: "li-t" }, "這一課的真人影片正在更換中"), h("div", { class: "muted" }, "動畫影片已經全部拿掉。新的電影、影集片段確認過畫面後會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
+    if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { class: "li-t" }, "這一課的真人影片還在準備"), h("div", { class: "muted" }, "影片要逐支確認畫面後才會放進來，確認好會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
     const main = s.clips[s.main || 0], more = s.clips.filter((c, i) => i !== (s.main || 0));
     const done = new Set(S.vtask && S.vtask[s.id] || []), need = ["w1", "w2"];
     const check = () => { S.vtask = S.vtask || {}; S.vtask[s.id] = [...done]; save(); paintTasks(); if (need.every(k => done.has(k))) ok(); };
@@ -614,7 +655,7 @@ const STEP = {
   },
   words(b, s, ok, reg, dock) {
     let i = 0; const ws = s.w, area = h("div", { class: "col", style: "gap:14px" });
-    b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字和影片主題有關。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
+    b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字都是這個情境會用到的。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
     const card = () => {
       const w = ws[i], res = h("div"), ex = kLine(w[3]);
       const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: "zh reveal", hidden: true }, w[4]);
@@ -749,8 +790,8 @@ function radar(items) {
 
 /* ========== speaking: keyword check for role-play ========== */
 function kwCheck(heard, kw) {
-  const H = norm(heard);
-  return kw.split(",").map(g => { const alts = g.split("/"); return { g: alts[0], ok: alts.some(a => { const A = norm(a); return A.length && A.every(x => H.includes(x)); }) }; });
+  const H = norm(heard), near = x => H.includes(x) || H.includes(x + "s") || H.includes(x + "es") || (x.length > 3 && x.endsWith("s") && H.includes(x.slice(0, -1)));   // "ticket" also counts for "tickets"
+  return kw.split(",").map(g => { const alts = g.split("/"); return { g: alts[0], ok: alts.some(a => { const A = norm(a); return A.length && A.every(near); }) }; });
 }
 
 /* ========== STEP: sentence drill (tap tiles, then say it) ========== */
