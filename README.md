@@ -28,6 +28,7 @@
 - `node tools/test/text.js`：口說比對的文字處理（縮寫、數字、重音符號、複合字）。不需要瀏覽器。
 - `node tools/test/keywords.js`：先執行 `tools/build.py`，再檢查每一個情境對話的示範答案都能通過關鍵字，而且「I do not know」這類空話不會過關。不需要瀏覽器。
 - `node tools/lint.js content/b05.js content/t05.js`：新課文的校對（數量、重複的單字與片語、例句是否含有該字、口說欄位不能有數字或中文）。寫新的一批課文之前，先列出前面每一課的句型（`g.t`），句型不能和前面的課重複。
+- `tools/draft/`：寫草稿時用的四個檢查，都不需要瀏覽器。`free.js "標籤: 字, 字"` 看候選單字有沒有被前面的課用掉；`phfree.js "片語; 片語"` 用去掉標點的方式比對片語（lint 只認完全相同的字串）；`dups.js <b 檔> [t 檔]` 找出和其他課整句重複的例句、跟讀句和對話；`TFILE=<t 檔> node tools/draft/kwcheck.js` 直接對草稿檢查關鍵字與句型快練。
 
 ## 設計
 
