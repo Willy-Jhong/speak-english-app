@@ -222,6 +222,18 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('settings: dark theme applied', await p.evaluate(() => document.documentElement.dataset.theme) === 'dark');
   await p.locator('.seg-ctl button', { hasText: '跟隨手機' }).click(); await p.waitForTimeout(100);
   check('settings: auto theme clears attribute', await p.evaluate(() => !document.documentElement.dataset.theme));
+  // word-card photographs: settings links to the page that credits each one (only when the course has photographs)
+  const nPhotos = await p.evaluate(() => INDEX.tot.photos || 0);
+  check('settings: photo credits are offered only when there are photographs', await p.locator('a[href="#credits"]').count() === (nPhotos ? 1 : 0));
+  if (nPhotos) {
+    await go('credits'); await p.waitForSelector('.credits');
+    const first = await p.evaluate(() => CREDITS[0]);
+    check('credits: every photograph is counted and listed', (await p.locator('#app .sec .eyebrow').innerText()) === nPhotos + ' PHOTOS' && await p.locator('.credits').nth(1).locator('> *').count() === Math.min(nPhotos, 60));
+    check('credits: every licence in use is named', await p.locator('.credits').first().locator('> *').count() === await p.evaluate(() => new Set(CREDITS.map(c => c[3])).size));
+    await p.fill('input[type=text]', first[1]); await p.waitForTimeout(100);
+    check('credits: search finds a word', await p.locator('.credits').nth(1).locator('> *').count() >= 1 && (await p.locator('.credits').nth(1).locator('.li-t').first().innerText()) === first[1]);
+    await shot('credits', true);
+  }
   await go('wordlist'); await p.fill('input[type=text]', 'latte'); await p.waitForTimeout(100);
   check('wordlist: search works', await p.locator('.list > *').count() === 1);
   await go('report'); check('report: log shows a week', await p.locator('.logrow').count() === 7);

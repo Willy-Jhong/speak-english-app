@@ -78,6 +78,10 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
 
 if set(photos) - used_photos: raise SystemExit("photos.json names words that are not in any lesson: " + ", ".join(sorted(set(photos) - used_photos)))
 if photos: print(len(used_photos), "word photos")
+# every picture's credit, for the page that lists them (設定 > 圖片來源): [lesson, word, who made it, licence, where it came from]
+CREDITS = os.path.join(ROOT, "data/photo-credits.json")
+if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], v["by"], v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
@@ -104,6 +108,6 @@ print("library:", len(lib), "clips")
 filler = [["Thank you.", "謝謝。", "Thank you so much!"], ["See you later.", "待會見。", "Bye! See you later."], ["Excuse me.", "不好意思。", "Excuse me, where is the bus stop?"], ["No problem.", "沒問題。", "No problem, I can help."]]
 # totals shown on the course map: only what is really built and verified
 built = [m for m in stages if m.get("file")]
-tot = {"lessons": len(built), "w": sum(m["c"][0] for m in built), "ph": sum(m["c"][1] for m in built), "rp": sum(1 for m in built if m["c"][2]), "clips": len(lib)}
+tot = {"lessons": len(built), "w": sum(m["c"][0] for m in built), "ph": sum(m["c"][1] for m in built), "rp": sum(1 for m in built if m["c"][2]), "clips": len(lib), **({"photos": len(photos)} if photos else {})}
 json.dump({"app": APP_VER, "levels": levels, "stages": stages, "tot": tot, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("index:", len(stages), "stages")

@@ -407,6 +407,11 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 .wbody{display:flex;flex-direction:column;gap:14px;padding:16px 18px 12px}
 .credit{display:flex;flex-wrap:wrap;justify-content:flex-end;font-family:var(--f-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);opacity:.85}
 .credit span+span::before{content:"·";margin:0 6px;opacity:.6}
+/* the page that lists every photograph's credit: the row is the link to the photograph's own page */
+.credits>*>.ic{color:var(--muted)}
+.credits .li-s{display:flex;flex-wrap:wrap;column-gap:8px;overflow-wrap:anywhere}
+.credits .pill{flex:none}
+.credits .nolink{width:16px;flex:none}
 
 /* quiz */
 .q{display:flex;flex-direction:column;gap:12px}
