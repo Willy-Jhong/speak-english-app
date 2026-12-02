@@ -9,10 +9,10 @@ a small town in Taiwan|台灣的一個小鎮
 Kaohsiung, in the south|南部的高雄
 Hualien, on the east coast|東岸的花蓮
 Taipei, but I live in Hsinchu now|台北，但我現在住新竹`},
-{f:"I work ___. How about you?", z:"我在___工作。你呢？", s:`in sales|做業務
-for a tech company|在一家科技公司
-at a bank|在銀行
-in a hospital|在醫院
+{f:"I work ___. How about you?", z:"我___。你呢？", s:`in sales|做業務
+for a tech company|在一家科技公司上班
+at a bank|在銀行上班
+in a hospital|在醫院工作
 from home most days|大部分時間在家工作`}],
 rp:{who:"飛機上坐你旁邊的乘客", sc:"長途飛機上，旁邊的人主動跟你聊天。", t:`Hi there! Is this your first time going to Seattle?|說不是，這是你第二次去|No, it's my second time.|second/two,time
 Oh, nice. Where are you from?|說你來自台灣，住在台北|I'm from Taiwan. I live in Taipei.|taiwan,taipei/live
@@ -44,7 +44,7 @@ vegetarian pasta|素食義大利麵`},
 {f:"Could we get ___?", z:"可以給我們___嗎？", s:`the check|帳單
 some more water|多一點水
 a table by the window|靠窗的位子
-two more plates|再兩個盤子
+two more plates|多兩個盤子
 a box for this|打包盒`}],
 rp:{who:"餐廳服務生", sc:"你和朋友兩個人走進一家餐廳。", t:`Good evening! Do you have a reservation?|說沒有，要兩個人的位子|No, we don't. A table for two, please.|two/2,table
 Right this way. Can I get you something to drink?|點兩杯水和一杯啤酒|Two waters and one beer, please.|water/waters,beer
@@ -59,7 +59,7 @@ this one on sale|這個特價品
 it with tax|含稅`},
 {f:"Do you have ___?", z:"你們有___嗎？", s:`a cheaper one|便宜一點的
 this in black|這款黑色的
-any discounts today|今天有折扣嗎
+any discounts today|今日折扣
 a bigger size|大一點的尺寸
 a gift box|禮盒`}],
 rp:{who:"商店店員", sc:"你在國外的一家小店看到一個喜歡的錢包。", t:`Hi! Can I help you find anything?|說你只是看看，然後問這個錢包多少錢|I'm just looking. How much is this wallet?|how,much
@@ -72,12 +72,12 @@ dr:[{f:"Can I try ___ on?", z:"我可以試穿___嗎？", s:`this jacket|這件�
 these jeans|這件牛仔褲
 the black one|黑色那件
 a smaller size|小一號的
-both of them|兩件都試`},
+both of them|這兩件`},
 {f:"It's too ___.", z:"太___了。", s:`big|大
 tight|緊
 long|長
 short|短
-expensive for me|貴（對我來說）`}],
+expensive|貴`}],
 rp:{who:"服飾店店員", sc:"你在服飾店看到一件喜歡的外套。", t:`Hi! Are you looking for anything special?|說你在找一件冬天的外套|Yes, I'm looking for a winter jacket.|jacket/coat
 How about this one? It's very warm.|問有沒有中號（medium）|I like it. Do you have it in a medium?|medium
 Yes, here you go.|問可以試穿嗎|Can I try it on?|try
@@ -120,7 +120,7 @@ dr:[{f:"Could I have ___?", z:"我可以要___嗎？", s:`a window seat|靠窗�
 an aisle seat|靠走道座位
 a seat near the front|前面一點的座位
 two seats together|兩個連在一起的位子
-an extra bag|多一件行李`},
+a luggage tag|一張行李吊牌`},
 {f:"What time does ___?", z:"___是幾點？", s:`boarding start|開始登機
 the flight leave|班機起飛
 the gate close|登機門關閉
@@ -132,16 +132,16 @@ Please put it on the scale. Window or aisle?|說要靠走道|Aisle, please.|aisl
 Here's your boarding pass. Your gate is B12.|問幾點開始登機|What time does boarding start?|time,boarding/board
 Boarding starts at 9:40. Have a nice flight!|說謝謝|Thank you!|thank/thanks`}},
 {id:9,
-dr:[{f:"I have a reservation under ___.", z:"我用___的名字訂了房。", s:`{fullname}|{fullname}
+dr:[{f:"I have a reservation under ___.", z:"我用___訂了房。", s:`{fullname}|「{fullname}」這個名字
 the name Chen|陳這個姓
 my company's name|我公司的名字
 two names|兩個名字
-this email|這個 email`},
-{f:"Is there ___?", z:"有___嗎？", s:`free Wi-Fi in the room|房間有免費 Wi-Fi
-a gym in the hotel|飯店健身房
-a bus to the airport|去機場的巴士
-a restaurant nearby|附近的餐廳
-a safe in the room|房間保險箱`}],
+this email|這個電子信箱`},
+{f:"Is there ___?", z:"___嗎？", s:`free Wi-Fi in the room|房間裡有免費無線網路
+a gym in the hotel|飯店裡有健身房
+a bus to the airport|有去機場的巴士
+a restaurant nearby|附近有餐廳
+a safe in the room|房間裡有保險箱`}],
 rp:{who:"飯店櫃台人員", sc:"你到了飯店，準備辦入住。", t:`Good evening! Welcome to the Park Hotel. Checking in?|說是，你用自己的名字訂了房|Yes, I have a reservation under {fullname}.|reservation/booking/booked/under
 Let me see... Two nights, a double room?|說對|Yes, that's right.|yes/right/correct
 May I see your passport, please?|說好，這是護照|Sure, here you are.|here/sure
@@ -177,7 +177,7 @@ next Monday|下星期一`}],
 rp:{who:"餐廳接電話的人", sc:"你打電話到餐廳訂位。", t:`Good afternoon, Bella Pasta. How can I help you?|說你打來訂位|Hi, I'm calling to book a table.|book/reserve/reservation,table
 Sure. For what day and time?|說星期六晚上七點|This Saturday at seven, please.|saturday,seven/7
 And how many people?|說四個人|Four people.|four/4
-Can I have your name, please?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat that to check?|{name}/name/repeat/check
+Can I have your name, please?|說你的名字，並請他再說一次確認|It's {name}. Could you repeat the booking, please?|{name}/name/repeat/check/booking
 Of course. A table for four, Saturday at seven, under {name}.|說謝謝，到時候見|Great, thanks. See you then!|thank/thanks/see`}},
 {id:12,
 dr:[{f:"I have ___.", z:"我___。", s:`a headache|頭痛
@@ -189,9 +189,9 @@ a stomachache|胃痛`},
 Monday|星期一
 last week|上週
 this morning|今天早上
-two days ago|兩天前`}],
+last night|昨天晚上`}],
 rp:{who:"醫生", sc:"你在國外不舒服，去診所看醫生。", t:`Hello, what seems to be the problem?|說你喉嚨痛又發燒|I have a sore throat and a fever.|throat/sore,fever
-How long have you had it?|說從兩天前開始|Since two days ago.|two/2,days/ago/since
+How long have you had it?|說已經兩天了|For two days.|two/2,days/day
 Do you have a cough?|說有一點|Yes, a little.|yes/little/bit
 OK. I'll give you some medicine. Are you allergic to anything?|說你沒有過敏|No, I'm not allergic to anything.|no/not,allergic
 Take this three times a day after meals.|確認：一天三次飯後|Three times a day, after meals?|three/3,times/day
@@ -202,7 +202,7 @@ a headache|頭痛
 an upset stomach|腸胃不舒服
 allergies|過敏
 mosquito bites|蚊蟲咬傷`},
-{f:"How often should I ___?", z:"我應該多久___一次？", s:`take it|吃一次
+{f:"How often should I ___?", z:"我應該多久___一次？", s:`take it|吃
 use this cream|擦這個藥膏
 change the bandage|換紗布
 take these pills|吃這些藥丸
@@ -222,7 +222,7 @@ get coffee after work|下班喝咖啡`},
 I already have plans|我已經有約了
 I'm not feeling well|我不太舒服
 I'm busy that day|那天我很忙
-I'll be out of town|我會不在城裡`}],
+I'll be out of town|我那時候人在外地`}],
 rp:{who:"外國同事 Amy", sc:"下班前，你想約同事出去。", t:`Hey, what's up?|問她星期五晚上有沒有空|Hey Amy, are you free on Friday night?|free,friday
 I think so. Why?|約她去吃泰國菜|Do you want to get Thai food together?|thai/food/dinner/eat
 Sounds great! What time?|提議七點|How about seven?|seven/7
@@ -234,7 +234,7 @@ visited my parents|去看我爸媽
 watched a movie|看了一部電影
 stayed home and relaxed|待在家放鬆
 tried a new restaurant|試了一家新餐廳`},
-{f:"I'm really into ___.", z:"我最近很迷___。", s:`cooking|做菜
+{f:"I'm really into ___.", z:"我真的很迷___。", s:`cooking|做菜
 running|跑步
 K-dramas|韓劇
 photography|攝影
@@ -246,10 +246,10 @@ Do you go hiking a lot?|說你很喜歡，大概每個月一次|Yes, I'm really 
 Cool. Maybe I can join you next time!|說好啊，然後反問他週末做什麼|Sure! What did you do this weekend?|what,you
 I just stayed home and watched Netflix.|說聽起來很放鬆|That sounds relaxing.|sounds/nice/relaxing`}},
 {id:16,
-dr:[{f:"It's ___ today, isn't it?", z:"今天好___，對吧？", s:`really hot|熱
-so cold|冷
-pretty windy|風很大
-super humid|好濕
+dr:[{f:"It's ___ today, isn't it?", z:"今天___，對吧？", s:`really hot|真的很熱
+so cold|好冷
+pretty windy|風滿大的
+super humid|超潮濕
 a beautiful day|天氣真好`},
 {f:"How's ___ going?", z:"___還順利嗎？", s:`work|工作
 your new job|新工作
@@ -266,7 +266,7 @@ dr:[{f:"I work for ___.", z:"我在___工作。", s:`a small design company|一�
 a big tech company|一家大型科技公司
 the government|政府機關
 a hospital in Taipei|台北的一家醫院
-myself|我自己（自己當老闆）`},
+a Japanese company|一家日本公司`},
 {f:"I'm in charge of ___.", z:"我負責___。", s:`sales in Asia|亞洲業務
 our social media|社群媒體
 customer service|客服
@@ -290,7 +290,7 @@ bring me another one|再給我一個
 fix it today|今天修好`}],
 rp:{who:"飯店櫃台", sc:"你打電話到飯店櫃台，房間有問題。", t:`Front desk, how may I help you?|說你是 805 房，沒有熱水|Hi, this is room 805. I'm afraid there's no hot water.|805/eight,hot,water
 I'm very sorry about that.|請他派人上來看|Could you please send someone up to check?|send/someone/check
-Of course. Someone will be there in fifteen minutes.|問可不可以快一點，你等一下要出門|Could it be faster? I need to go out soon.|faster/sooner/quick
+Of course. Someone will be there in fifteen minutes.|問可不可以快一點，你等一下要出門|Could they come sooner? I need to go out soon.|sooner/faster/quick
 I'll ask them to come right away.|說謝謝，並問如果修不好能不能換房|Thanks. If it can't be fixed, can I change rooms?|change/move,room/rooms
 Yes, of course. Again, sorry for the trouble.|說沒關係，謝謝幫忙|That's OK. Thanks for your help.|thank/thanks,ok/okay/fine/help`}},
 {id:19,
@@ -307,7 +307,7 @@ cold drinks|冷飲`}],
 rp:{who:"超市店員和收銀員", sc:"你在國外超市買東西。", t:`Hi! Do you need any help?|問雞蛋在哪裡|Yes, where can I find the eggs?|where,eggs/egg
 Aisle five, next to the milk.|問有沒有燕麥奶|Thanks. Do you have any oat milk?|oat,milk
 Yes, it's on the top shelf.|（到了收銀台）說你要結帳|Hi, I'd like to pay for these.|pay
-Do you have a member card?|說沒有|No, I don't.|no/nope/don't have/not have/not yet/none
+Do you have a membership card?|說沒有|No, I don't.|no/nope/don't have/not have/not yet/none
 Do you need a bag? It's ten cents.|說要一個|Yes, one bag, please.|yes/one/1,bag`}},
 {id:20,
 dr:[{f:"I'd rather ___.", z:"我比較想___。", s:`stay in tonight|今晚待在家

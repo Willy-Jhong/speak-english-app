@@ -42,7 +42,7 @@ slide|n.|投影片|I'll go through the slides quickly.|我會很快地把投影�
 outline|n.|大綱|Here's a quick outline of my talk.|這是我今天演講的簡單大綱。
 overview|n.|概覽；概要|Let me start with a short overview.|我先做一個簡短的概要說明。
 takeaway|n.|重點；聽完要帶走的收穫|The main takeaway is simple: start early.|最重要的重點很簡單：及早開始。
-handout|n.|講義|There are handouts at the back of the room.|教室後面有講義。
+handout|n.|講義|There are handouts at the back of the room.|會場後面有講義。
 microphone|n.|麥克風|Is this microphone on?|這支麥克風有開嗎？
 stage fright|n.|怯場|I still get stage fright before every talk.|每次上台前我還是會怯場。
 rehearse|v.|排練；預演|I rehearsed my talk three times last night.|我昨晚把演講排練了三次。
@@ -96,7 +96,7 @@ q:`Costs went up ___ five percent, from one hundred dollars to one hundred and f
 The number of users fell from three million ___ two million.|to|by|in|from ... to ...：to 後面是最後的數字。
 There was a sharp rise ___ food prices last winter.|in|on|by|a rise in + 名詞：什麼東西上漲了，用 in。
 Revenue grew ___ four million to six million dollars.|from|since|between|from ... to ...：把起點和終點都說出來。
-Our market share is up ___ three percent. It was twelve percent, and now it's fifteen.|by|to|from|從十二變成十五，多了三，用 by 說「變了多少」。`},
+Our market share is up ___ three points. It was twelve percent, and now it's fifteen.|by|to|from|從百分之十二變成十五，多了三個百分點（points），用 by 說「變了多少」。`},
 sh:`As you can see, sales rose sharply this spring.|如各位所見，今年春天業績大幅成長。
 How much did they go up?|成長了多少？
 They went up by twenty percent.|成長了兩成。
@@ -217,7 +217,7 @@ experiment|n.|實驗|The experiment took three years.|這個實驗花了三年�
 discovery|n.|發現|It was one of the biggest discoveries of the century.|那是本世紀最重大的發現之一。
 breakthrough|n.|突破|Doctors made a breakthrough in cancer research.|醫生在癌症研究上有了突破。
 technology|n.|科技；技術|Technology changes faster than we do.|科技變得比我們還快。
-cure|n.|治療方法；解藥|There's still no cure for the common cold.|普通感冒到現在還沒有解藥。
+cure|n.|治癒的方法；療法|There's still no cure for the common cold.|一般感冒到現在還沒有根治的方法。
 disease|n.|疾病|Heart disease runs in my family.|我的家族有心臟病史。
 space|n.|太空|Would you travel to space if you could?|如果可以的話，你會去太空旅行嗎？
 decade|n.|十年|A lot can change in a decade.|十年可以改變很多事。
@@ -633,7 +633,7 @@ sp:`比較線上課程和實體課程。各說一個優點和一個缺點，再�
 介紹一門你上過或想上的線上課程。|I enrolled in an online course in photo editing last month. It's self-paced, with a short quiz after each unit. The instructor is neither boring nor too fast. If I submit all the homework, I'll get a certificate. I'd recommend it to anyone.`},
 
 {id:159, goal:"能談人生裡的遺憾和轉捩點：當初沒做的事、如果當初不一樣會怎樣，並學會放下、往前看。",
-w:`chance|n.|機會；機運|I had the chance to study abroad, but I didn't take it.|我曾經有機會出國念書，但是我沒有把握。
+w:`chance|n.|機會；機運|I had the chance to study abroad, but I didn't take it.|我曾經有機會出國念書，但是我沒有把握住。
 hindsight|n.|後見之明；事後回想|In hindsight, I should have said yes.|事後回想，我當時應該答應的。
 turning point|n.|轉捩點|That trip was a turning point in my life.|那趟旅行是我人生的轉捩點。
 courage|n.|勇氣|It takes courage to start over.|重新開始需要勇氣。
@@ -643,7 +643,7 @@ take for granted|phr.|視為理所當然|Don't take your health for granted.|不
 cherish|v.|珍惜|I cherish the time I spent with my grandmother.|我很珍惜和奶奶相處的時光。
 let go|phr.|放下；放手|It's time to let go of the past.|該放下過去了。
 undo|v.|挽回；使恢復原狀|You can't undo what's already done.|已經做了的事是無法挽回的。
-youth|n.|年輕的時候；青春|He spent his youth in a small fishing village.|他在一個小漁村度過年輕的時候。
+youth|n.|年輕的時候；青春|He spent his youth in a small fishing village.|他在一個小漁村度過了青春歲月。
 take back|phr.|收回（說過的話）|I wish I could take back what I said.|我真希望能收回我說過的話。`,
 ph:`If only I had known.|要是我早知道就好了。|She needed help that night. If only I had known.
 What's done is done.|事情做了就做了，後悔也沒用。|Stop blaming yourself. What's done is done.

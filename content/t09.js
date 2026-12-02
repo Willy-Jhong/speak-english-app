@@ -114,7 +114,7 @@ rp:{who:"同事", sc:"午休時間，你和同事在茶水間聊天。他很愛�
 OK, you got me. Want to hear a joke?|說好啊，可是希望不要太冷|Sure, but I hope it's not too corny.|sure/okay/yes/go ahead,corny/bad/cold/lame
 A man walks into a library and orders a burger. The librarian says, "Sir, this is a library." So he whispers, "Sorry. A burger, please."|說這個好笑，你真的笑出來了|That's a good one. I really laughed.|good one/funny/good/hilarious,laughed/laugh/laughing
 Thanks! I'm thinking about trying stand-up comedy.|問他是認真的還是在開玩笑|Are you serious or just kidding?|serious/seriously/really/real,kidding/joking/joke
-Serious this time. There's an open night on Friday.|說他很有幽默感，你會去看|You have a great sense of humor. I'll be there.|sense of humor/humor/funny,be there/come/go/watch/see`}},
+Serious this time. There's an open mic night on Friday.|說他很有幽默感，你會去看|You have a great sense of humor. I'll be there.|sense of humor/humor/funny,be there/come/go/watch/see`}},
 {id:168,
 dr:[{f:"Speaking of ___, I have a question.", z:"說到___，我有個問題。", s:`your new job|你的新工作
 the weekend|這個週末
@@ -152,7 +152,7 @@ dr:[{f:"I'm kind of ___ today.", z:"我今天有點___。", s:`in a hurry|趕時
 under the weather|不舒服
 stressed out|壓力大
 in a bad mood|心情不好
-busy at work|忙不過來`},
+busy at work|忙，工作很多`},
 {f:"I mean, ___.", z:"我的意思是，___。", s:`it wasn't bad|它不算差
 I like it|我喜歡
 we could try|我們可以試試

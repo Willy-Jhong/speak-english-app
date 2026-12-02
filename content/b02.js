@@ -247,7 +247,7 @@ sp:`你在國外機場的換匯櫃台：說你要換多少錢，問匯率和手�
 提款機吃掉了你的提款卡。走進銀行向行員說明，請他幫忙。|Excuse me, I need some help. The ATM took my card, and I didn't get any cash. What do I need to do?`},
 
 {id:28, goal:"能向客服說明網購的問題：沒收到、送錯、有損壞，並要求退款或換貨。",
-w:`online|adj./adv.|在網路上|I bought these shoes online.|我在網路上買了這雙鞋。
+w:`online|adj./adv.|在網路上；線上的|I bought these shoes online.|我在網路上買了這雙鞋。
 package|n.|包裹|My package arrived this morning.|我的包裹今天早上到了。
 shipping|n.|運送；運費|Shipping is free for orders over fifty dollars.|訂單超過五十美元免運費。
 track|v.|追蹤|You can track your order here.|你可以在這裡追蹤訂單。
@@ -390,7 +390,7 @@ sp:`你要約外國同事開會：提議一個日期和時間，並問他有沒�
 {id:32, goal:"能介紹台灣的節日怎麼過，並用英文祝賀別人。",
 w:`holiday|n.|節日；假日|What's your favorite holiday?|你最喜歡哪個節日？
 celebrate|v.|慶祝|How do you celebrate your birthday?|你怎麼慶祝生日？
-festival|n.|節慶|The Lantern Festival is in February.|元宵節在二月。
+festival|n.|節慶|The Lantern Festival is usually in February.|元宵節通常在二月。
 Lunar New Year|n.|農曆新年|Lunar New Year is the biggest holiday in Taiwan.|農曆新年是台灣最大的節日。
 tradition|n.|傳統|It's a family tradition.|這是我們家的傳統。
 gift|n.|禮物|I bought a gift for my mom.|我買了一個禮物給我媽媽。

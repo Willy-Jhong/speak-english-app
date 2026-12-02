@@ -455,7 +455,7 @@ That's good. How long will it take to recover?|那還好。要多久才會康復
 About six weeks, unless there's a problem.|大約六個星期，除非出了什麼狀況。
 Don't worry. You're in good hands at that hospital.|別擔心，在那家醫院你會受到很好的照顧。`,
 sp:`你在國外生病了，要去看醫生。向櫃台說明你的狀況，並問保險和等候時間。|Hello. I've had a high fever since last night, and I'd like to see a doctor. I have travel insurance. Does my insurance cover this visit? And how long is the wait?
-跟外國朋友介紹台灣的健保和看病的方式。|In Taiwan, almost everyone has health insurance. You can see a doctor for a small fee as long as you bring your card. You don't need an appointment unless you want to see a specialist.`},
+跟外國朋友介紹台灣的健保和看病的方式。|In Taiwan, almost everyone has health insurance. You can see a doctor for a small fee as long as you bring your card. You usually don't need an appointment unless you go to a big hospital.`},
 
 {id:114, goal:"能評論一家餐廳：餐點、服務、氣氛和價位，並用不同強度的副詞說出好到什麼程度、差在哪裡。",
 w:`rating|n.|評分；評價|This place has a high rating online.|這家店在網路上評價很高。
@@ -501,7 +501,7 @@ map out|phr.|仔細規劃|Let's map out our route.|我們來規劃一下路線�
 on a budget|phr.|預算有限|We're traveling on a budget.|我們這趟旅行預算有限。
 solo|adj./adv.|單獨的；獨自|I'm planning a solo trip.|我在計畫一趟單獨的旅行。
 wander|v.|閒逛；漫步|I love to wander around old towns.|我喜歡在老城區閒逛。
-off the beaten path|phr.|人少的私房景點|I like places that are off the beaten path.|我喜歡人少的私房景點。
+off the beaten path|phr.|遠離熱門路線的；少有人去的|I like places that are off the beaten path.|我喜歡人少的私房景點。
 detour|n.|繞路；順道去|We took a detour to see the lake.|我們繞路去看那座湖。
 stopover|n.|中途停留|We have a six-hour stopover in Tokyo.|我們在東京中途停留六個小時。
 time zone|n.|時區|Japan is in a different time zone.|日本在不同的時區。`,

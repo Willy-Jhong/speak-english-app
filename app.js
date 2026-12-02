@@ -116,7 +116,8 @@ function vocabStats() { const all = Object.values(S.words); const known = all.fi
 function addWord(key, w, z, x, src) { if (S.words[key]) return false; S.words[key] = { b: 0, due: addDays(today(), 1), w, z, x: x || "", e: 0, n: 0, src: src || "", add: today() }; dayLog().nw++; return true; }
 function wordHit(key, ok) { const v = S.words[key]; if (!v) return; v.n = (v.n || 0) + 1; if (!ok) { v.e = (v.e || 0) + 1; v.b = 0; v.due = today(); v.bad = today(); } }
 const weakWords = () => Object.entries(S.words).filter(([, v]) => (v.e || 0) >= 2 && v.b < 3).sort((a, b) => b[1].e - a[1].e).map(([k]) => k);
-const VTARGET = { "Pre-A1": 300, A1: 600, "A1+": 900, A2: 1300, "A2+": 1800, B1: 2500, "B1+": 3200, B2: 4000, "B2+": 5000, C1: 7000 };
+/* the stage goal: every word in the lessons already finished plus the rest of this level's, so it can always be reached inside the app */
+const vocabTarget = meta => INDEX.stages.reduce((a, s) => a + (S.done[s.id] || s.lv === meta.lv ? (s.c || [12])[0] : 0), 0) || 1;
 function rec(k, ok) { S.skill[k][0] += ok ? 1 : 0; S.skill[k][1]++; }
 function recSpeak(v) { S.skill.speak[0] += v; S.skill.speak[1]++; }
 function pct(k) { const s = S.skill[k]; return s[1] ? Math.round(k === "speak" ? s[0] / s[1] : 100 * s[0] / s[1]) : null; }
@@ -284,7 +285,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 19;
+const APP_VER = 20;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -405,7 +406,7 @@ function welcomeView(app) {
       h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, `${INDEX.stages.length} LESSONS · A1 TO C1`), h("h1", null, "每天一部真人影片，", h("br"), "把英文說出口")),
       h("label", { class: "col", style: "gap:6px" }, h("span", { class: "li-t" }, "你的英文名字"), nf.input, nf.msg),
       h("div", { class: "col", style: "gap:12px" },
-        feat("clip", "只有真人，沒有動畫", "電影、影集和街頭訪問的真實對話。"),
+        feat("clip", "只有真人，沒有動畫", "電影、影集和街頭訪問的真實對話。" + (INDEX.stages.some(s => !s.v) ? `目前 ${INDEX.stages.filter(s => s.v).length} 課有影片，其餘陸續補上。` : "")),
         feat("mic", "每課都要開口", "說完馬上看到哪個字沒說清楚。"),
         feat("layers", "學過的字不會忘", "答錯的字自動排回複習。"))),
     h("div", { class: "col" },
@@ -421,7 +422,7 @@ function coach() {
   if (weak.length) out.push(["warn", "alert", `${weak.length} 個單字常常答錯`, `${weak.slice(0, 4).map(k => S.words[k].w).join("、")}${weak.length > 4 ? "…" : ""}。這些需要再多花一點時間。`, "#weak", "加強"]);
   open.slice(0, 2).forEach(id => { const st = INDEX.stages[id - 1]; out.push(["warn", "bookmark", `第 ${id} 課「${st.t}」`, S.done[id] ? `有跳過的步驟還沒補（完成 ${S.prog[id].length}/${S.done[id].of} 步）。` : `還沒上完，已完成 ${S.prog[id].length} 步。`, "#stage-" + id, "去補完"]); });
   const hasHistory = Object.keys(S.mins).some(d => d < t && S.mins[d] >= 5);
-  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "calendar", "昨天沒有學習", "今天把進度補回來，連續天數才不會中斷。", null]);
+  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "calendar", "昨天沒有學習", mins >= 5 ? "連續天數中斷了，從今天重新開始累積。" : "連續天數中斷了。今天上一課，重新開始累積。", null]);
   const skills = [["vocab", "單字"], ["listen", "聽力"], ["grammar", "文法"], ["phrase", "片語"]].map(([k, n]) => [n, pct(k), S.skill[k][1]]).filter(x => x[2] >= 10 && x[1] < 70).sort((a, b) => a[1] - b[1]);
   if (skills.length) out.push(["", "target", `${skills[0][0]}正確率 ${skills[0][1]}%，目前最弱`, "做題目時放慢，答錯的題目看完說明再往下。", null]);
   const sp = S.skill.speak; if (sp[1] >= 8 && sp[0] / sp[1] < 65) out.push(["", "mic", `跟讀平均 ${Math.round(sp[0] / sp[1])} 分`, "先按 0.7× 慢速聽，再一句一句跟著說。", null]);
@@ -536,7 +537,7 @@ function themeGrid() {
 const stripCell = (href, v, t, icn, kind) => h("a", { href }, h("span", { class: "strip-ic" + (kind ? " " + kind : "") }, ic(icn, 16)), h("span", { class: "num" }, v), h("span", { class: "small" }, t));
 function homeView(app) {
   const meta = INDEX.stages.find(s => s.id === S.stage) || INDEX.stages[INDEX.stages.length - 1], total = INDEX.stages.length, allDone = S.stage > total && released() === total, left = INDEX.stages.filter(s => !S.done[s.id]).length;
-  const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = VTARGET[meta.lv] || 1000;
+  const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = vocabTarget(meta);
   const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0, ahead = doneToday && !steps && !done;
   const hero = h("section", { class: "hero" },
@@ -648,7 +649,7 @@ function quizCard(q, onAnswer) {
     rec(q.skill, ok); if (q.wkey) wordHit(q.wkey, ok); const L = dayLog(); L.q[1]++; if (ok) L.q[0]++; save(); onAnswer(ok);
   } }, h("span", { class: "k" }, "ABCDEF"[k]), h("span", null, v))));
   if (q.audio) setTimeout(() => Speech.say(q.audio), 200);
-  return h("div", { class: "q" }, h("div", { class: "row nw" }, q.audio ? sayBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
+  return h("div", { class: "q" }, h("div", { class: "row nw" }, q.audio ? sayBtn(q.audio) : null, q.audio ? slowBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
 }
 function quizRun(qs, onDone, dock) {
   let i = 0, c = 0, combo = 0; const root = h("div", { class: "col", style: "gap:12px" });
@@ -670,9 +671,16 @@ function quizRun(qs, onDone, dock) {
   };
   show(); return root;
 }
-const wq = (s, w, pool, wkey) => ({ wkey, skill: "vocab", stem: `「${w[0]}」是什麼意思？`, audio: w[0], ans: w[2], opts: shuffle([w[2], ...pick(pool.filter(x => x[2] !== w[2]), 3).map(x => x[2])]) });
-const wqr = (s, w, pool, wkey) => ({ wkey, skill: "vocab", stem: `「${w[2]}」的英文是？`, ans: w[0], opts: shuffle([w[0], ...pick(pool.filter(x => x[0] !== w[0]), 3).map(x => x[0])]) });
-const wql = (s, w, pool, wkey) => ({ wkey, skill: "listen", stem: "聽聽看，是哪個單字？", audio: w[0], ans: w[0], opts: shuffle([w[0], ...pick(pool.filter(x => x[0] !== w[0]), 3).map(x => x[0])]) });
+/* two glosses clash when a meaning of one equals or contains a meaning of the other (曾經 / 一次；曾經, 猶豫 / 猶豫不決): such a word is never offered as a wrong option */
+const zparts = z => z.replace(/（[^）]*）/g, "").split(/[；;]/).map(x => x.trim().replace(/[的地得]$/, "")).filter(Boolean);
+const zclash = (a, b) => { const B = zparts(b); return zparts(a).some(x => B.some(y => x === y || (x.length > 1 && y.length > 1 && (x.includes(y) || y.includes(x))))); };
+/* words that sound the same are never offered against each other either: a listening question could not be answered */
+const ALIKE = [["affect", "effect"], ["fair", "fare"], ["board", "bored"], ["weather", "whether"]];
+const alike = (a, b) => ALIKE.some(g => g.includes(a) && g.includes(b));
+const wrongOpts = (w, pool) => pick(pool.filter(x => x[0] !== w[0] && x[2] !== w[2] && !zclash(x[2], w[2]) && !alike(x[0], w[0])), 3);
+const wq = (s, w, pool, wkey) => ({ wkey, skill: "vocab", stem: `「${w[0]}」是什麼意思？`, audio: w[0], ans: w[2], opts: shuffle([w[2], ...wrongOpts(w, pool).map(x => x[2])]) });
+const wqr = (s, w, pool, wkey) => ({ wkey, skill: "vocab", stem: `「${w[2]}」的英文是？`, ans: w[0], opts: shuffle([w[0], ...wrongOpts(w, pool).map(x => x[0])]) });
+const wql = (s, w, pool, wkey) => ({ wkey, skill: "listen", stem: "聽聽看，是哪個單字？", audio: w[0], ans: w[0], opts: shuffle([w[0], ...pick(pool.filter(x => x[0] !== w[0] && !alike(x[0], w[0])), 3).map(x => x[0])]) });
 const gq = q => ({ skill: "grammar", stem: q[0], ans: q[1], opts: shuffle([q[1], q[2], q[3]]), explain: q[4] });
 const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文怎麼說？`, ans: p[0], opts: shuffle([p[0], ...pick(pool.filter(x => x[0] !== p[0]), 3).map(x => x[0])]) });
 
@@ -1037,7 +1045,7 @@ const PLACE = [
    ["choose", "", "「receipt」是？", "收據", "食譜", "接待處"]],
   [["listen", "Do you have anything to declare?", "在海關聽到這句，意思是？", "你有東西要申報嗎？", "你有要說明的事嗎？", "你有帶行李嗎？"],
    ["choose", "", "This bag is ___ than that one.", "cheaper", "more cheap", "cheapest"],
-   ["choose", "", "朋友說「My flight was delayed for three hours.」，你回：", "Oh no, that must be exhausting.", "Great, have a nice flight!", "Yes, it was three hours ago."],
+   ["choose", "", "朋友說「My flight was delayed for three hours.」，你回：", "Oh no, that sounds exhausting.", "Great, have a nice flight!", "Yes, it was three hours ago."],
    ["choose", "", "「refund」是？", "退款", "重新整理", "拒絕"],
    ["listen", "Could you recommend a good place to eat around here?", "這句話的意思是？", "可以推薦附近好吃的地方嗎？", "這附近可以吃東西嗎？", "你記得這附近哪裡有餐廳嗎？"]],
   [["choose", "", "I've ___ been to Japan. I really want to go.", "never", "ever", "already"],
@@ -1049,7 +1057,7 @@ const PLACE = [
    ["choose", "", "「deadline」是？", "截止期限", "死胡同", "底線價格"],
    ["choose", "", "朋友問「How did the interview go?」最自然的回答：", "Better than I expected, actually.", "It went to the office.", "I go there by MRT."],
    ["listen", "I'm not a big fan of spicy food, to be honest.", "這句話的意思是？", "老實說，我不太愛吃辣。", "我是辣食物的大粉絲。", "老實說，這道菜不夠辣。"],
-   ["choose", "", "She asked me where I ___.", "lived", "do live", "am living"]],
+   ["choose", "", "She asked me where I ___.", "lived", "do live", "living"]],
   [["choose", "", "I wish I ___ more time to travel.", "had", "have", "will have"],
    ["choose", "", "「reluctant」是？", "不情願的", "可靠的", "放鬆的"],
    ["choose", "", "開會時想客氣地表達不同意：", "I see your point, but I'm not sure it'll work.", "You are wrong about this.", "I disagree you."],
@@ -1129,14 +1137,14 @@ function reviewView(app) {
 }
 function weakView(app) {
   const weak = weakWords();
-  const v = h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "加強常錯字"), h("div", { class: "small muted" }, "答錯或忘記 2 次以上、還沒熟記的字。每個字都要按到「記得」才算過。")));
+  const v = h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "加強常錯字"), h("div", { class: "small muted" }, "答錯或忘記 2 次以上、還沒熟記的字。從上一次答錯算起，按滿三次「記得」，這個字才會離開這份清單。")));
   if (!weak.length) v.append(emptyCard("check", "目前沒有常錯的字", "保持下去。"));
   else v.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `${weak.length} 個常錯字`), h("div", { class: "row" }, weak.map(k => h("span", { class: "pill bad" }, `${S.words[k].w}・錯 ${S.words[k].e} 次`)))), srsDeck(weak.slice(0, 30)));
   app.append(v);
 }
 const navRow = (href, icn, kind, t, s, tail) => h("a", { href }, bubIc(icn, kind), h("div", { class: "grow" }, h("div", { class: "li-t" }, t), s ? h("div", { class: "li-s" }, s) : null), tail || null, h("span", { class: "chev" }, ic("right", 18)));
 function wordsView(app) {
-  const vs = vocabStats(), due = dueWords().length, meta = INDEX.stages[Math.min(S.stage, INDEX.stages.length) - 1], target = VTARGET[meta.lv] || 1000;
+  const vs = vocabStats(), due = dueWords().length, meta = INDEX.stages[Math.min(S.stage, INDEX.stages.length) - 1], target = vocabTarget(meta);
   const vt = S.vt, last = vt[vt.length - 1], hist = vhist30();
   const recent = Object.values(S.words).sort((a, b) => (a.add || "") < (b.add || "") ? 1 : (a.add || "") > (b.add || "") ? -1 : 0).slice(0, 12);
   /* a word from the word book as a card: how firmly it is remembered, the word, its meaning; tap to hear it */
@@ -1146,7 +1154,7 @@ function wordsView(app) {
       h("div", { class: "vocab" }, h("div", null, h("div", { class: "big-num" }, vs.known), h("div", { class: "small muted" }, "個已熟記")), h("div", null, spark(hist.vals, "最近 30 天熟記單字數"), h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", { class: "mono" }, hist.days[0].slice(5).replace("-", "/")), h("span", null, "最近 30 天")))),
       h("div", { class: "col", style: "gap:5px" }, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標：熟記 ${target} 字`), h("span", { class: "mono" }, `${Math.round(clamp(vs.known / target * 100, 0, 100))}%`)), h("div", { class: "bar good" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%` }))),
       memBar(),
-      h("div", { class: "small muted" }, "「已熟記」是指隔了 4 天以上再複習還記得，也就是上面的熟記加上牢記。新字要經過幾次複習才會算進去。")),
+      h("div", { class: "small muted" }, "「已熟記」是指隔了 4 天以上再複習還記得，也就是上面的熟記加上牢記。新字要經過幾次複習才會算進去。階段目標是你上過的課，加上這一級其餘課程的單字總數。")),
     h("div", { class: "list" },
       navRow("#review", "clock", due ? "warn" : "good", due ? "複習到期單字" : "今天的複習已完成", due ? "不複習就會開始忘記" : "明天再回來", due ? h("span", { class: "pill sig" }, due) : null),
       navRow("#weak", "alert", vs.weak ? "warn" : "", "加強常錯字", vs.weak ? "答錯 2 次以上的字" : "目前沒有常錯的字", vs.weak ? h("span", { class: "pill sig" }, vs.weak) : null),
@@ -1195,7 +1203,7 @@ function vtestView(app) {
     const lvl = est < 600 ? "Pre-A1／A1" : est < 1300 ? "A1+／A2" : est < 2500 ? "A2+／B1" : est < 4000 ? "B1+／B2" : est < 6000 ? "B2+" : "C1";
     fill(root, h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "eyebrow" }, "估計單字量"), h("div", { class: "result-big" }, "約 " + est.toLocaleString()), h("div", null, `大約相當於 ${lvl} 程度的單字量。`),
       h("div", { class: "col", style: "gap:6px" }, ...VBANDS.map((_, bi) => h("div", { class: "skill", style: "grid-template-columns:86px 1fr 40px" }, h("span", { class: "small" }, `常用度 ${bi + 1} 級`), h("div", { class: "bar good" }, h("i", { style: `width:${right[bi][1] ? right[bi][0] / right[bi][1] * 100 : 0}%` })), h("span", { class: "mono", style: "text-align:right" }, `${right[bi][0]}/${right[bi][1]}`)))),
-      h("div", { class: "small muted" }, "這是用 35 個字抽樣估計的，誤差可能有幾百字。建議每個月測一次看趨勢。"), h("a", { class: "btn primary", href: "#words" }, "回單字頁")));
+      h("div", { class: "small muted" }, "這是用 35 個字抽樣估計的，誤差可能有幾百字到一千字。建議每個月測一次看趨勢。"), h("a", { class: "btn primary", href: "#words" }, "回單字頁")));
   };
   app.append(h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "單字量測驗"), h("div", { class: "small muted" }, "從很常用到很少見的字各抽幾個，選出中文意思。約 8 分鐘。")), root)); show();
 }

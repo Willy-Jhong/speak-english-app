@@ -187,7 +187,7 @@
 "start": 0,
 "title": "Planes, Trains and Automobiles - I Knew I Knew You",
 "ch": "Movieclips",
-"focus": "電影片段：在機場認出對方就是搶走他計程車的人。聽 cab 這個字（美式口語的計程車）。",
+"focus": "電影片段：在機場認出對方就是搶走他計程車的人。聽 cab 這個字，就是口語說的計程車。",
 "end": 83
 },
 {
@@ -205,8 +205,9 @@
 "start": 0,
 "title": "The Terminal - Tom Hanks leaves the airport",
 "ch": "Movieclips",
-"focus": "電影《航站情緣》片段：湯姆漢克斯飾演受困機場的旅客，聽他和機場人員的對話。",
-"end": 231
+"focus": "電影《航站情緣》片段：湯姆漢克斯飾演受困機場的外國旅客。他的角色英文不流利、帶外國口音，學機場人員的說法就好。",
+"end": 231,
+"acc": "MIX"
 }
 ],
 "9": [

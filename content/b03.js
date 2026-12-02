@@ -183,7 +183,7 @@ snack|n.|小吃；點心|Let's get a snack at the night market.|我們去夜市�
 grilled|adj.|烤的|I'd like the grilled chicken.|我要烤雞。
 fried|adj.|炸的；炒的|Fried rice is my favorite.|炒飯是我的最愛。
 steamed|adj.|蒸的|These steamed buns are still hot.|這些包子還熱熱的。
-dumpling|n.|水餃|Ten dumplings, please.|十個水餃，謝謝。
+dumpling|n.|餃子；水餃|Ten dumplings, please.|十個水餃，謝謝。
 skewer|n.|串燒|Two chicken skewers, please.|兩串雞肉串，謝謝。
 sour|adj.|酸的|This sauce is a little sour.|這個醬有一點酸。
 salty|adj.|鹹的|The soup is too salty for me.|這個湯對我來說太鹹了。
