@@ -856,6 +856,8 @@ const STEP = {
           h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow wno" }, no), h("span", { class: "pos" }, w[1])), head, show, mean),
         h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh, rec, res));
       dock.set({ label: i < ws.length - 1 ? "下一個單字" : "做小測驗", next: () => { i++; i < ws.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
+      /* fetch the next word's picture now, so the next card does not open on an empty frame */
+      if (ws[i + 1] && ws[i + 1][5]) new Image().src = "img/w/" + ws[i + 1][5].f;
       setTimeout(() => Speech.say(w[0]), 150);
     };
     const quiz = () => {
