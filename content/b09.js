@@ -10,7 +10,7 @@ spill the beans|phr.|洩漏秘密；說溜嘴|Come on, spill the beans. Who is s
 call it a day|phr.|今天到此為止；收工|It's almost eight. Let's call it a day.|快八點了，我們今天就到這裡吧。
 the last straw|phr.|讓人忍無可忍的最後一件事|When he forgot my birthday, that was the last straw.|他忘了我的生日，那讓我再也受不了了。
 a blessing in disguise|phr.|因禍得福的事|Losing that job was a blessing in disguise.|丟了那份工作反而是因禍得福。
-get cold feet|phr.|臨陣退縮|I wanted to sing on stage, but I always get cold feet.|我想上台唱歌，可是每次都臨陣退縮。
+get cold feet|phr.|臨陣退縮|I want to sing on stage, but I always get cold feet.|我想上台唱歌，可是每次都臨陣退縮。
 see eye to eye|phr.|看法一致|My dad and I don't see eye to eye on money.|我爸和我對錢的看法不一樣。
 hit the books|phr.|用功讀書|I have an exam tomorrow, so I need to hit the books.|我明天有考試，所以得去用功了。
 ring a bell|phr.|聽起來耳熟；有印象|Her name rings a bell, but I can't remember her face.|她的名字聽起來很耳熟，可是我想不起她的臉。`,
@@ -228,11 +228,11 @@ ph:`I'm just kidding.|我只是開玩笑的。|Relax, I'm just kidding.
 Very funny.|真好笑喔。（反話）|You hid my shoes again? Very funny.
 Yeah, right.|最好是啦。|You ran ten kilometers before breakfast? Yeah, right.
 That's a good one.|這個好笑。|Ha! That's a good one. I have to remember it.`,
-g:{t:"講笑話和故事用現在式：A man walks into a bar...", p:"主詞 + 現在式動詞（講的是過去或虛構的事）｜So I'm standing there, and this guy comes up to me...｜He says... / She goes...", e:"英文講笑話幾乎都用現在式：A man walks into a bar and orders a coffee.。朋友之間講自己遇到的趣事時，也常常從過去式切換成現在式，讓聽的人覺得事情好像正在眼前發生：So yesterday I'm waiting for the bus, and this dog sits down next to me.。這時候 says 很常用來引述別人的話，更口語的說法是 goes，例如 And he goes, is this your seat?（然後他就說，這是你的位子嗎？）。重點是一旦開始用現在式，就一路用到笑點。寫正式的文章或報告過去的事時，還是要用過去式。",
+g:{t:"講笑話和故事用現在式：A man walks into a bar...", p:"主詞 + 現在式動詞（講的是過去或虛構的事）｜So I'm standing there, and this guy comes up to me...｜He says... / She goes...", e:"英文講笑話很常用現在式：A man walks into a bar and orders a coffee.。朋友之間講自己遇到的趣事時，也常常從過去式切換成現在式，讓聽的人覺得事情好像正在眼前發生：So yesterday I'm waiting for the bus, and this dog sits down next to me.。這時候 says 很常用來引述別人的話，更口語的說法是 goes，例如 And he goes, is this your seat?（然後他就說，這是你的位子嗎？）。重點是一旦開始用現在式，就一路用到笑點。寫正式的文章或報告過去的事時，還是要用過去式。",
 x:`A man [walks] into a library and asks for a burger.|一個男人走進圖書館，說要點一個漢堡。
 So I'm on the train, and this guy [sits] next to me.|我那時候在火車上，然後有個男的坐到我旁邊。
 And she [goes], are you serious?|然後她就說，你是認真的嗎？`,
-q:`A man walks into a bank and ___ for a pizza.|asks|asked|asking|講笑話時全部用現在式，主詞是單數所以用 asks。
+q:`A man walks into a bank and ___ for a pizza.|asks|asked|asking|這個笑話用現在式開頭（walks），後面也要用現在式，主詞是單數所以用 asks。
 So I'm sitting in a coffee shop, and my boss ___ in and says hi.|walks|walked|walking|故事用現在式開始講，就一路用現在式。
 The waiter looks at me and ___, "We don't serve soup here."|says|said|saying|引述別人的話，現在式用 says。
 In a formal report about last week, you should write: The manager ___ the meeting at nine.|opened|opens|is opening|正式報告過去的事要用過去式，現在式只用在講笑話和口語故事。
@@ -293,7 +293,7 @@ build up|phr.|慢慢鋪陳；逐漸累積|Good storytellers build up the tension
 all of a sudden|phr.|突然之間|All of a sudden, the lights went out.|突然之間，燈全熄了。
 out of nowhere|phr.|不知道從哪裡冒出來；毫無預警地|A dog ran out of nowhere and jumped on me.|一隻狗不知道從哪裡衝出來，撲到我身上。
 to my surprise|phr.|出乎我意料的是|To my surprise, she said yes.|出乎我意料的是，她答應了。
-storyteller|n.|很會說故事的人|My grandfather was a wonderful storyteller.|我爺爺是個很會說故事的人。`,
+storyteller|n.|說故事的人|My grandfather was a wonderful storyteller.|我爺爺是個很會說故事的人。`,
 ph:`You'll never guess what happened.|你絕對猜不到發生了什麼事。|You'll never guess what happened at work today.
 So there I was, ...|當時我就在那裡……|So there I was, alone in the dark.
 To make matters worse, ...|更糟的是……|I missed the bus. To make matters worse, it started to rain.
@@ -320,7 +320,7 @@ sp:`說一個「正要做某件事，結果發生意外」的親身經歷。先�
 w:`casual|adj.|輕鬆隨意的；非正式的|It's a casual dinner, so jeans are fine.|這是一頓輕鬆的晚餐，穿牛仔褲就可以了。
 filler|n.|填充詞；思考時墊檔的字|"Um" and "like" are common fillers in English.|um 和 like 是英文裡常見的填充詞。
 rhythm|n.|節奏|English has a very different rhythm from Chinese.|英文的節奏和中文很不一樣。
-intonation|n.|語調|Your intonation goes up at the end of a question.|問句結尾的語調要上揚。
+intonation|n.|語調|Your intonation goes up at the end of a yes-or-no question.|是非問句結尾的語調要上揚。
 imitate|v.|模仿|I imitate actors to improve my accent.|我模仿演員來改善我的口音。
 mumble|v.|含糊地說；咕噥|Please don't mumble. Nobody can understand you.|請不要含含糊糊地說，沒有人聽得懂。
 figure of speech|n.|比喻的說法；修辭|Don't worry, it's just a figure of speech.|別擔心，那只是一種比喻的說法。
@@ -453,7 +453,7 @@ Traders would come here from all over the empire.|商人會從帝國各地來到
 What happened to it?|後來怎麼了？
 The war destroyed most of it. These ruins are all that's left.|戰爭毀掉了大部分，只剩下這些遺跡。
 Still, the old gate stood the test of time.|不過，那座古城門經得起時間的考驗。`,
-sp:`介紹一個你去過或知道的古蹟。說它是哪個時代的、以前的人在那裡做什麼。|There's an old fort in my city. It was built in the Dutch era, when the island was a colony. Back in the day, ships would arrive every week, and traders would sell sugar and tea there. Today only the ruins are left, but it's an important part of our heritage.
+sp:`介紹一個你去過或知道的古蹟。說它是哪個時代的、以前的人在那裡做什麼。|There's an old fort in my city. It was built in the Dutch era, when the island was a colony. Back in the day, ships would arrive every week, and traders would sell sugar and silk there. Today only the ruins are left, but it's an important part of our heritage.
 說說你小時候家裡固定會做的事，用上「以前常常」的兩種說法。|When I was little, we used to live near my grandparents. Every Sunday, my grandmother would cook a big lunch, and my grandfather would tell us stories about the old days. After lunch, we would play cards for hours. That era of my life was really special.`},
 
 {id:174, goal:"能討論沒有標準答案的兩難問題：說出你會怎麼做、理由是什麼，並用混合假設句說明過去的決定怎麼影響現在。",
@@ -644,11 +644,11 @@ mate|n.|（英式、澳式口語）朋友；老兄|Well done, mate. That was a g
 loo|n.|（英式口語）廁所|Excuse me, could you tell me where the loo is?|不好意思，可以告訴我廁所在哪裡嗎？
 brekkie|n.|（澳式口語）早餐|Let's grab some brekkie at the café on the corner.|我們去轉角那家咖啡店吃個早餐吧。
 arvo|n.|（澳式口語）下午|I'm free this arvo, so let's go to the beach.|我今天下午有空，所以我們去海邊吧。`,
-ph:`No worries.|沒關係；不客氣。|Thanks for waiting. No worries.
+ph:`No worries.|沒關係；不客氣。|You can pay me back later. No worries.
 Fancy a cup of tea?|想喝杯茶嗎？（英式說法）|You look tired. Fancy a cup of tea?
 How are you going?|你好嗎？（澳式問候）|Hey, mate. How are you going?
 Good on you.|做得好；真有你的。|You passed the test? Good on you.`,
-g:{t:"英式和美式的說法差異：have got / Have you got...? / at the weekend", p:"英式 I've got = 美式 I have｜Have you got...? = Do you have...?｜I haven't got = I don't have｜at the weekend = on the weekend", e:"英式和澳式英文有幾個文法習慣和美式不同，聽懂就好，不需要改變自己的說法。最常見的是 have got：英國人說 I've got a car.、Have you got a pen?、I haven't got time.，意思就是美式的 I have a car.、Do you have a pen?、I don't have time.。這裡的 got 沒有「得到」的意思，而且只用在現在式，講過去要用 had。介系詞也有差異：英式說 at the weekend、in hospital，美式說 on the weekend、in the hospital。英式也常用 shall 提議：Shall we go?。兩種說法都正確，重點是同一段話裡保持一致。",
+g:{t:"英式和美式的說法差異：have got / Have you got...? / at the weekend", p:"英式 I've got = 美式 I have｜Have you got...? = Do you have...?｜I haven't got = I don't have｜at the weekend = on the weekend", e:"英式和澳式英文有幾個文法習慣和美式不同，聽懂就好，不需要改變自己的說法。最常見的是 have got：英國人說 I've got a car.、Have you got a pen?、I haven't got time.，意思就是美式的 I have a car.、Do you have a pen?、I don't have time.。美國人口語也會說 I've got，但問句和否定句通常用 Do you have...? 和 I don't have。這裡的 got 沒有「得到」的意思，而且只用在現在式，講過去要用 had。介系詞也有差異：英式說 at the weekend、in hospital，美式說 on the weekend、in the hospital。英式也常用 shall 提議：Shall we go?。兩種說法都正確，重點是同一段話裡保持一致。",
 x:`[I've got] two sisters and a brother.|我有兩個姊妹和一個兄弟。
 [Have you got] a minute?|你有空一下嗎？
 I [haven't got] any cash on me.|我身上沒有現金。`,

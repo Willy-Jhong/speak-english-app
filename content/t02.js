@@ -40,7 +40,7 @@ dr:[{f:"This is my ___.", z:"這是我___。", s:`older sister, Emily|姊姊 Emi
 husband, David|先生 David
 cousin from Canada|從加拿大來的表哥
 best friend, Kevin|最好的朋友 Kevin
-mom and dad|爸媽`},
+daughter, Mia|女兒 Mia`},
 {f:"My ___ lives in Taichung.", z:"我___住在台中。", s:`younger brother|弟弟
 grandmother|奶奶
 best friend|最好的朋友
@@ -299,7 +299,7 @@ coffee shop|咖啡店
 spot for photos|拍照地點`},
 {f:"Is ___ worth visiting?", z:"___值得去嗎？", s:`the old town|舊城區
 the art museum|美術館
-the night tour|夜間導覽
+the night market|夜市
 that famous temple|那座有名的廟
 the castle on the hill|山丘上的城堡`}],
 rp:{who:"倫敦旅遊服務中心的服務人員", sc:"你在倫敦自由行，走進旅遊服務中心問今天可以去哪裡。", t:`Hello! Welcome to London. How can I help?|說你只有一天，問什麼最值得看|I only have one day. What's worth seeing?|worth/see/seeing/visit/best/recommend

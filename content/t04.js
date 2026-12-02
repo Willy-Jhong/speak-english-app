@@ -40,7 +40,7 @@ dr:[{f:"Is it OK if I ___?", z:"我可以___嗎？", s:`take Friday off|星期�
 leave an hour early|提早一個小時走
 work from home tomorrow|明天在家工作
 come in late on Monday|星期一晚一點進公司
-take a longer lunch break|午休休久一點`},
+take a longer lunch break|午休久一點`},
 {f:"Would it be possible to ___?", z:"有可能___嗎？", s:`swap shifts with you|跟你換班
 take annual leave next week|下星期請特休
 change my day off|調整我的休假日
@@ -81,7 +81,7 @@ hold the door open|把門扶著`}],
 rp:{who:"公寓的房東", sc:"你看完一間公寓很喜歡，跟房東談租約的細節。", t:`So, what do you think of the apartment?|說你很喜歡，並問租約多長|I like it. How long is the lease?|lease/contract,long
 It's a one-year lease. When would you like to move in?|說你想下個月一號搬進來|I'd like to move in on the first of next month.|month/next/first
 That works. Do you have any questions?|問公寓有沒有附家具|Is the apartment furnished?|furnished/furniture
-Yes, it has a bed, a sofa, and a washing machine.|說很好，並問要不要先付訂金|Great. Do you want me to pay a deposit first?|deposit/pay/money
+Yes, it has a bed, a sofa, and a washing machine.|說很好，並問要不要先付押金|Great. Do you want me to pay a deposit first?|deposit/pay/money
 Yes, two months' rent. I'll ask my wife to bring the contract.|說好，你會仔細看過再簽名|OK. I'll read it carefully before I sign.|read/look/check,sign/signing/contract`}},
 {id:66,
 dr:[{f:"You must ___.", z:"你一定要___。", s:`bring your passport|帶護照
@@ -184,7 +184,7 @@ dr:[{f:"I like people who ___.", z:"我喜歡___的人。", s:`are honest with m
 make me laugh|會讓我笑
 listen to others|願意聽別人說話
 keep their promises|說到做到
-love trying new things|喜歡嘗試新事物`},
+love trying new things|愛嘗試新事物`},
 {f:"She's a friend who ___.", z:"她是一個___的朋友。", s:`always supports me|總是支持我
 never gets angry|從來不生氣
 tells me the truth|會跟我說實話
@@ -228,13 +228,13 @@ Would you like a nonstop flight or one with a layover?|說你寧願搭直飛的|
 OK. There's a morning flight and a red-eye flight. The red-eye is cheaper.|說你比較想早上出發|I'd prefer to leave in the morning.|morning
 No problem. That's three hundred dollars.|說好，並問行李限額是多少|OK. What's the baggage allowance?|baggage/luggage/bags/bag,allowance/limit/much/many/weight`}},
 {id:75,
-dr:[{f:"I used to ___.", z:"我以前常常___。", s:`post every day|每天發文
-scroll for hours|一滑就是好幾個小時
-check my phone at night|晚上一直看手機
-upload a lot of videos|上傳很多影片
-reply to every comment|回覆每一則留言`},
+dr:[{f:"I used to ___.", z:"我以前___。", s:`post every day|每天都發文
+scroll for hours|常常一滑就是好幾個小時
+check my phone at night|晚上常常看手機
+upload a lot of videos|常常上傳很多影片
+reply to every comment|每一則留言都會回`},
 {f:"I didn't use to ___.", z:"我以前不___。", s:`care about privacy|在意隱私
-take many photos|拍很多照片
+take many photos|太常拍照
 watch short videos|看短影片
 follow any influencers|追蹤任何網紅
 turn off notifications|關掉通知`}],

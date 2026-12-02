@@ -93,7 +93,7 @@ found safe|平安被找到`},
 reopened this morning|在今天早上重新開放
 blocked by a truck|被一輛卡車擋住
 damaged by the storm|被暴風雨損壞
-repaired at last|終於修好了`}],
+fully repaired|完全修好了`}],
 rp:{who:"一起吃早餐的室友 Hannah", sc:"早上你一邊吃早餐一邊看新聞，室友 Hannah 還沒看到今天的消息，問你發生了什麼事。", t:`Morning! Anything interesting in the news?|說市中心昨晚發生火災|There was a fire downtown last night.|fire/accident/burned,downtown/city/last night/night
 Oh no! Was anyone hurt?|說幸好沒有人受傷|Luckily, nobody was injured.|nobody/no one/none/anyone,injured/hurt/safe
 That's a relief. How did it start?|說根據新聞，是從一家餐廳開始的|According to the news, it started in a restaurant.|according/news/report/said,restaurant/kitchen/started
@@ -121,7 +121,7 @@ work on weekends|週末要上班
 get up early|很早起
 enjoy long walks|喜歡散步很久
 drink too much coffee|咖啡喝太多`},
-{f:"I don't ___, and neither does he.", z:"我不___，他也不。", s:`eat meat|吃肉
+{f:"I don't ___, and neither does he.", z:"我不___，他也一樣。", s:`eat meat|吃肉
 like crowds|喜歡人擠人
 watch much TV|常看電視
 drive to work|開車上班
@@ -137,7 +137,7 @@ the wrong password|密碼錯了
 a loose cable|線鬆掉了
 an old battery|電池老化了
 a software bug|軟體的錯誤`},
-{f:"It can't be ___.", z:"這不可能是___。", s:`that expensive|那麼貴
+{f:"It can't be ___.", z:"這不可能是___。", s:`the real price|真正的價格
 the right address|正確的地址
 my fault|我的錯
 a real email|真的電子郵件
@@ -169,7 +169,7 @@ free time|空閒時間
 work experience|工作經驗
 extra cash|多的現金
 good news|好消息`},
-{f:"There are a few ___.", z:"有幾個___。", s:`ways to save|省錢的方法
+{f:"There are a few ___.", z:"有一些___。", s:`ways to save|省錢的方法
 bills to pay|要付的帳單
 things to consider|要考慮的事
 good options|不錯的選擇

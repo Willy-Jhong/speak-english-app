@@ -24,9 +24,9 @@ RAW = """
 6|5Ikl_1f-aYQ|2:41|National Geographic|Not afraid to ask for directions (Brain Games)|真人街頭實驗：向路人問路時會發生什麼事。聽路人實際怎麼報路。
 7|pBCF257vq-I|3:15|Twominute English|Taking a taxi|真人示範搭計程車：上車、說目的地、付車資。注意司機會問的問題。|MIX
 7|OcoatqJqmX0|2:42|Movieclips|Taxi (2004) - Singing & Driving Scene|電影片段：計程車司機和乘客在車上的互動，輕鬆聽語氣和節奏。
-7|JHqs20DmNLc|1:23|Movieclips|Planes, Trains and Automobiles - I Knew I Knew You|電影片段：在機場認出對方就是搶走他計程車的人。聽 cab 這個字（美式口語的計程車）。
+7|JHqs20DmNLc|1:23|Movieclips|Planes, Trains and Automobiles - I Knew I Knew You|電影片段：在機場認出對方就是搶走他計程車的人。聽 cab 這個字，就是口語說的計程車。
 7|Fxi4uYmCrPo|5:38|BBC Learning English|Talking about public transport|英國口音：聊公車、地鐵等大眾運輸，學搭車相關單字。
-8|wieg1g87EtA|3:51|Movieclips|The Terminal - Tom Hanks leaves the airport|電影《航站情緣》片段：湯姆漢克斯飾演受困機場的旅客，聽他和機場人員的對話。
+8|wieg1g87EtA|3:51|Movieclips|The Terminal - Tom Hanks leaves the airport|電影《航站情緣》片段：湯姆漢克斯飾演受困機場的外國旅客。他的角色英文不流利、帶外國口音，學機場人員的說法就好。|MIX
 9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話：報上訂房姓名、辦手續、拿鑰匙。注意櫃台人員會問的問題。
 9|h_bUcNjmuSk|2:42|Movieclips|Home Alone 2 - Merry Christmas, You Filthy Animal (Plaza Hotel)|電影《小鬼當家 2》片段：Kevin 一個人住進紐約大飯店，把飯店人員整得團團轉。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|喜劇短劇：一場很誇張的飯店入住。聽櫃台人員的常用句。

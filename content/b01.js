@@ -246,7 +246,7 @@ How much is it? Keep the change.|多少錢？不用找了。`,
 sp:`上計程車：告訴司機地址、問要多久，說你在趕時間。|Hi, please take me to this address. How long does it take? I'm in a bit of a hurry.
 搭公車時問司機這班車有沒有到台北車站、在哪一站下。|Excuse me, does this bus go to Taipei Main Station? Where should I get off?`},
 
-{id:8, goal:"能在機場辦理報到、托運行李、選座位、找登機門。",
+{id:8, goal:"能在機場辦理報到、託運行李、選座位、找登機門。",
 w:`passport|n.|護照|May I see your passport?|可以看一下您的護照嗎？
 check in|phr.|辦理報到|Where do I check in?|在哪裡辦理報到？
 luggage|n.|行李|How many pieces of luggage?|有幾件行李？
@@ -273,17 +273,17 @@ My flight is ___ by two hours.|delayed|delay|delaying|be delayed = 被延誤。
 I'd like to check ___.|in|on|at|check in = 辦理報到。
 Is it possible ___ get an earlier flight?|to|for|of|Is it possible to + 動詞原形。`},
 sh:`Hi, I'd like to check in. Here's my passport.|嗨，我要辦理報到，這是我的護照。
-Do you have any luggage to check?|有要托運的行李嗎？
+Do you have any luggage to check?|有要託運的行李嗎？
 Just one suitcase. Can I have a window seat?|只有一個行李箱。可以給我靠窗的位子嗎？
 Sure. Here's your boarding pass.|好的，這是您的登機證。
 Boarding starts at 9:30 at gate B12.|9:30 在 B12 登機門開始登機。
 Thank you. Where is security?|謝謝，安檢在哪裡？`,
-sp:`在機場櫃台報到：給護照、托運一件行李、要求座位。|Hi, I'd like to check in for my flight to Tokyo. Here's my passport. I have one bag to check. Could I have an aisle seat?
+sp:`在機場櫃台報到：給護照、託運一件行李、要求座位。|Hi, I'd like to check in for my flight to Tokyo. Here's my passport. I have one bag to check. Could I have an aisle seat?
 聽到班機延誤，問地勤人員新的登機時間。|Excuse me, is the flight to Tokyo delayed? What time does boarding start now?`},
 
 {id:9, goal:"能在飯店入住：報訂房名字、問早餐和 Wi-Fi、提出需求、退房。",
 w:`reservation|n.|預訂|I have a reservation under {fullname}.|我用 {fullname} 的名字訂了房。
-check out|phr.|退房|What time is check-out?|幾點退房？
+check out|phr.|退房|What time do I have to check out?|我幾點要退房？
 room|n.|房間|I'd like a quiet room.|我想要安靜的房間。
 key card|n.|房卡|Here's your key card.|這是您的房卡。
 floor|n.|樓層|Your room is on the 8th floor.|您的房間在八樓。
@@ -363,7 +363,7 @@ number|n.|號碼|What's your phone number?|你的電話號碼是？
 confirm|v.|確認|I'm calling to confirm my booking.|我打來確認我的預訂。
 cancel|v.|取消|I need to cancel my appointment.|我需要取消預約。
 voicemail|n.|語音信箱；語音留言|I left you a voicemail.|我留了語音留言給你。
-tonight|adv.|今晚|Do you have a table for tonight?|今晚有位子嗎？`,
+tonight|adv./n.|今晚|Do you have a table for tonight?|今晚有位子嗎？`,
 ph:`I'm calling to...|我打來是要……|I'm calling to book a table.
 Could I speak to...?|請……聽電話好嗎？|Could I speak to the manager?
 Can I leave a message?|我可以留言嗎？|He's not here? Can I leave a message?
@@ -477,7 +477,7 @@ g:{t:"邀約與回應：Do you want to...? / How about...?", p:"Do you want to +
 x:`[Do you want to] see a movie tonight?|你今晚想看電影嗎？
 [Let's] meet at the station.|我們在車站碰面吧。
 [How about] Saturday afternoon?|星期六下午怎麼樣？`,
-q:`Do you want ___ have lunch together?|to|for|-|Do you want to + 原形。
+q:`Do you want ___ have lunch together?|to|for|at|Do you want to + 原形。
 How about ___ hiking on Sunday?|going|go|to go|How about + 動詞-ing。
 ___ meet at 6:30.|Let's|Let|Lets|Let's = Let us，後接原形。
 Sorry, I can't ___ it on Friday.|make|come|go|can't make it = 沒辦法赴約。
@@ -513,7 +513,7 @@ x:`I [went] to the beach.|我去了海邊。
 We [watched] a movie and [had] dinner.|我們看了電影、吃了晚餐。
 [How was] it? – It [was] fun!|怎麼樣？很好玩！`,
 q:`Last weekend I ___ to Taichung.|went|go|goes|last weekend 用過去式 went。
-___ you do anything fun?|Did|Do|Were|過去式問句用 Did。
+___ you do anything fun last weekend?|Did|Do|Were|last weekend 是過去的時間，問句用 Did。
 A: How was your trip? B: It ___ really relaxing.|was|is|were|問的是過去的事，It 的過去式用 was。
 I'm really ___ jazz music.|into|in|on|be into = 很喜歡。
 We ___ a movie last night.|watched|watch|watching|last night 用過去式 watched。`},
@@ -599,10 +599,10 @@ sp:`向外國朋友介紹你的工作：公司、負責什麼、喜不喜歡。|
 {id:18, goal:"能有禮貌地抱怨與請求協助：房間問題、上錯菜、東西壞了。",
 w:`problem|n.|問題|There's a problem with my room.|我的房間有問題。
 broken|adj.|壞掉的|The air conditioner is broken.|冷氣壞了。
-work|v.|運作|The shower doesn't work.|淋浴間的水不能用。
+work|v.|運作|The shower doesn't work.|蓮蓬頭不能用。
 noisy|adj.|吵的|The room is too noisy.|房間太吵了。
 dirty|adj.|髒的|The towels are dirty.|毛巾是髒的。
-wrong|adj.|錯的|I think this is the wrong order.|我想這個點錯了。
+wrong|adj.|錯的|I think this is the wrong order.|我想這份餐送錯了。
 fix|v.|修理|Could someone fix it?|可以請人來修嗎？
 smell|n./v.|氣味；聞起來|There's a bad smell in the bathroom.|浴室裡有臭味。
 complain|v.|抱怨|I'm sorry to complain, but...|抱歉要抱怨一下，但……
@@ -614,7 +614,7 @@ ph:`Excuse me, there's a problem with...|不好意思，……有問題。|Excus
 Could you send someone?|可以派人來嗎？|Could you send someone to fix it?
 I'm afraid...|恐怕……（委婉帶出壞消息）|I'm afraid this isn't what I ordered.`,
 g:{t:"委婉抱怨：I'm afraid... / Could you...?", p:"I'm afraid + 句子｜Could you please + 動詞?｜I was wondering if...", e:"抱怨時先用 Excuse me / I'm afraid... 軟化語氣，再用 Could you please...? 提出具體要求，比直接說 This is bad 有效又禮貌。",
-x:`[I'm afraid] the shower doesn't work.|恐怕淋浴間的水不能用。
+x:`[I'm afraid] the shower doesn't work.|恐怕蓮蓬頭不能用。
 [Could you please] bring me a new one?|可以請你幫我換一個新的嗎？
 [I was wondering if] I could change rooms.|我在想能不能換房間。`,
 q:`The air conditioner doesn't ___.|work|works|working|doesn't + 原形。
@@ -681,14 +681,14 @@ appreciate|v.|感激|I really appreciate your help.|非常感謝你的幫忙。
 in the end|phr.|最後|In the end, we had a great time.|最後我們玩得很開心。`,
 ph:`What do you think?|你覺得呢？|Let's go on Saturday. What do you think?
 I'd prefer...|我比較想……|I'd prefer to meet in the afternoon.
-That works for me.|那個時間我可以。|Friday at 7? That works for me.
+That works for me.|這樣我可以。|Friday at 7? That works for me.
 I really appreciate it.|非常感謝。|Thanks for helping me. I really appreciate it.`,
 g:{t:"表達偏好與建議", p:"I'd prefer (to)...｜Why don't we...?｜What do you think?", e:"溝通時常要商量：用 Why don't we...? 提議，用 I'd prefer... 說你比較想要的，再問 What do you think? 讓對方表達意見。",
 x:`[Why don't we] meet at the station?|我們何不在車站碰面？
 [I'd prefer] to go in the morning.|我比較想早上去。
 Let's try the new place. [What do you think]?|我們試試那家新店，你覺得呢？`,
 q:`Why don't we ___ a taxi?|take|taking|to take|Why don't we + 原形。
-I'd prefer ___ stay home tonight.|to|for|-|I'd prefer to + 原形。
+I'd prefer ___ stay home tonight.|to|for|of|I'd prefer to + 原形。
 I really ___ your help.|appreciate|appreciated by|thank for|appreciate + 東西。
 That ___ for me.|works|work|working|That works for me = 我可以。
 Let's take the train. What do you ___?|think|thinking|thought|What do you think? = 你覺得呢？`},

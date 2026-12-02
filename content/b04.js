@@ -173,7 +173,7 @@ No, thanks. I asked a moving company to bring a truck.|不用，謝謝。我請�
 Good idea. Is your new place furnished?|好主意。你的新家有附家具嗎？
 Yes, but it's on the fourth floor, and there are only stairs.|有，但是在四樓，而且只有樓梯。
 Wow. Those boxes look heavy. Be careful with your back!|哇，那些箱子看起來很重。小心你的背！`,
-sp:`你看中一間公寓，打電話給房東。問租約多長、什麼時候可以搬進去、訂金怎麼付。|Hi, I'm interested in the apartment. How long is the lease? When can I move in? And do you want me to pay the deposit before I sign the contract?
+sp:`你看中一間公寓，打電話給房東。問租約多長、什麼時候可以搬進去、押金怎麼付。|Hi, I'm interested in the apartment. How long is the lease? When can I move in? And do you want me to pay the deposit before I sign the contract?
 搬家當天，你請朋友幫忙：哪個箱子重、要搬去哪裡、什麼要小心。|Thanks for helping me move! Can you help me carry this box? It's heavy. Please put it in the bedroom. And be careful with that one. It's fragile.`},
 
 {id:66, goal:"能在櫃台辦證件：問要帶什麼文件、怎麼填表、什麼時候可以拿，並聽懂規定。",

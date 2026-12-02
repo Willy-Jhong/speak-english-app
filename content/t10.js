@@ -29,7 +29,7 @@ met a kinder person|遇過更善良的人`},
 learn the rules|學會了規則
 join the team|加入了隊伍
 enter the contest|參加了比賽
-finish the course|修完了課程`}],
+finish the course|跑完了全程`}],
 rp:{who:"同事", sc:"昨天公司請了一位知名講者來演講。今天午餐的時候，同事問你的感想。", t:`So, what did you think of the keynote yesterday?|說那場演講發人深省，你從來沒聽過這麼好的演講|It was thought-provoking. Never have I heard such a good talk.|thought-provoking/thought/inspiring/great/amazing,never/best/heard/ever
 Really? Which part resonated with you the most?|說是開場的故事，它一下子就吸引住你|The opening story. It captivated me right away.|opening/story/beginning/start,captivated/captivate/caught/loved/hooked/attention
 I liked that too. But some of her ideas sounded strange.|說聽起來違反直覺，可是很有說服力|They sounded counterintuitive, but they were compelling.|counterintuitive/strange/surprising/odd,compelling/convincing/persuasive/made sense/good
@@ -104,7 +104,7 @@ dr:[{f:"Set in ___, the film follows a young doctor.", z:"故事發生在___，�
 New York City|紐約市
 the near future|不久的將來
 a busy hospital|一間忙碌的醫院
-a quiet island|一座安靜的小島`},
+a quiet seaside town|一個安靜的海邊小鎮`},
 {f:"Based on ___, the series is hard to forget.", z:"這部影集根據___改編，讓人難以忘懷。", s:`a true story|真實故事
 a famous novel|一本著名的小說
 a comic book|一本漫畫
@@ -128,7 +128,7 @@ test the idea|測試這個想法
 agree on an answer|得出一致的答案`}],
 rp:{who:"同事", sc:"午休的時候，你和同事聊到科技改變得多快。他覺得很多新東西只是一時流行，你有不同的看法。", t:`I still buy paper books. Do you?|說不買了，你現在都用手機看書|Not anymore. I read everything on my phone now.|anymore/no longer/not/stopped,phone/screen/e-book/tablet/online
 That's sad. Bookstores will disappear.|說有些會，但是紙本書會一直存在|Some will, but paper books are here to stay.|some/maybe/a few,here to stay/stay/survive/last/remain
-Maybe. What about electric cars? I think they're just a fashion.|說你不同意，電動車正在變成主流|I disagree. Electric cars are becoming mainstream.|disagree/don't agree/don't think/no,mainstream/popular/common/everywhere/normal
+Maybe. What about electric cars? I think they're just a passing trend.|說你不同意，電動車正在變成主流|I disagree. Electric cars are becoming mainstream.|disagree/don't agree/don't think/no,mainstream/popular/common/everywhere/normal
 But they are still so expensive.|說價格遲早會下降|Sooner or later, the prices will come down.|sooner or later/soon/eventually/in time,prices/price/cost/cheaper,come down/drop/fall/go down/lower
 And self-driving cars? Will we ever see them here?|說它們到現在還沒出現，不過改變即將來臨|They have yet to arrive, but change is on the horizon.|yet/not yet/haven't/still,horizon/coming/soon/change/future`}},
 {id:189,
@@ -297,11 +297,11 @@ taking classes|上課
 practicing alone|自己練習
 watching films in English|看英文電影
 reading out loud|大聲朗讀`},
-{f:"I was tired because I had been ___.", z:"我很累，因為我一直在___。", s:`working since morning|從早上工作到現在
+{f:"I was tired because I had been ___.", z:"我很累，因為我___。", s:`working since morning|從早上就一直在工作
 studying all night|念了一整夜的書
 driving for hours|開了好幾個小時的車
 talking all day|講了一整天的話
-running in the park|在公園跑步`}],
+running in the park|一直在公園跑步`}],
 rp:{who:"語言交換的夥伴", sc:"你參加語言交換活動，夥伴是一位正在學中文的外國人。他覺得中文很難，問你當初是怎麼把英文學起來的。", t:`Your English sounds so natural. Is it your mother tongue?|說不是，你是從零開始學的|No, it isn't. I learned it from scratch.|no/not/isn't,scratch/zero/beginning/nothing/myself
 How long had you been studying before you could speak well?|說你學了大約五年才抓到訣竅|I had been studying for about five years before I got the hang of it.|had been/studying/studied/learning,five/years,hang of it/hang/comfortable/confident/fluent/better
 Five years! Chinese feels daunting to me. I stumble over every tone.|說你以前也很怕出糗|I used to be afraid to make a fool of myself too.|used to/was/before,afraid/scared/worried/shy/nervous,fool/mistakes/embarrassed/embarrass/laugh

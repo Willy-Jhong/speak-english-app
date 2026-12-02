@@ -231,7 +231,7 @@ Thanks! That's a lot to remember.|說他會習慣的，一點一滴都有幫助|
 dr:[{f:"It's a book that ___.", z:"這是一本___的書。", s:`changed my life|改變我人生
 makes you think|讓你思考
 everyone should read|每個人都應該讀
-I can't put down|我放不下
+I can't put down|我看到停不下來
 won a big prize|得過大獎`},
 {f:"I like stories that ___.", z:"我喜歡___的故事。", s:`have happy endings|有快樂結局
 make me laugh|讓我笑

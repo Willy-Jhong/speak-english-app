@@ -107,7 +107,7 @@ sp:`有人突然問你：「如果只能帶一樣東西去無人島，你會帶�
 面試官突然問你一個沒準備的問題：「你最大的缺點是什麼？」不要拐彎抹角，沉著地回答。|That's a fair question. Give me a second to think. If I had to choose one, I'd say I tend to ramble when I'm nervous. I sometimes go off on a tangent instead of getting to the point. So now I pause, take a breath, and say my main idea first. It's not perfect yet, but I'm getting better.`},
 
 {id:184, goal:"能分辨正式和口語的說法，看對象調整用字，並把一句很口語的話改寫成適合電子郵件和正式場合的版本。",
-w:`obtain|v.|取得；獲得（正式）|You can obtain the form at the front desk.|你可以在櫃檯取得這份表格。
+w:`obtain|v.|取得；獲得（正式）|You can obtain the form at the front desk.|你可以在櫃台取得這份表格。
 ensure|v.|確保（正式）|Please ensure that all the doors are locked.|請確保所有的門都已上鎖。
 inform|v.|告知（正式）|Please inform us of any changes.|如有任何變更，請告知我們。
 wording|n.|措辭；用字|The wording of this email is too casual.|這封信的措辭太隨便了。
@@ -222,7 +222,7 @@ foreshadow|v.|預示；埋下伏筆|The opening scene foreshadows the ending.|�
 flashback|n.|倒敘；回憶片段|We learn about his childhood through flashbacks.|我們透過回憶片段了解他的童年。
 coming-of-age|adj.|描寫成長的|It's a coming-of-age story about two brothers.|這是一個關於兩兄弟的成長故事。
 theme|n.|主題|The main theme of the book is forgiveness.|這本書的主題是寬恕。
-critically acclaimed|adj.|備受好評的|It's a critically acclaimed film that few people have seen.|這是一部備受好評、卻很少人看過的電影。
+critically acclaimed|adj.|備受評論家好評的|It's a critically acclaimed film that few people have seen.|這是一部備受影評人好評、卻很少人看過的電影。
 gripping|adj.|扣人心弦的|The first chapter is so gripping that I read it twice.|第一章太扣人心弦了，我讀了兩遍。`,
 ph:`I didn't see that coming.|我完全沒料到會這樣。|I didn't see that coming. The quiet neighbor was the thief.
 It lives up to the hype.|它名不虛傳。|It lives up to the hype. The acting is amazing.
@@ -373,7 +373,7 @@ g:{t:"說出複雜的感受：It's not that..., it's just that... / I can't help
 x:`[It's not that] I'm angry, it's just that I'm tired.|我不是在生氣，只是累了。
 I [can't help worrying] about the future.|我忍不住會擔心未來。
 I [can't help but] feel a little jealous.|我忍不住覺得有點嫉妒。`,
-q:`It's not that I don't care, it's just ___ I have no time.|that|what|because|It's not that..., it's just that...：兩邊都用 that 接句子。
+q:`It's not that I don't care, it's just ___ I have no time.|that|what|which|It's not that..., it's just that...：兩邊都用 that 接句子。
 I can't help ___ about what she said.|thinking|to think|think|I can't help 後面接動詞-ing。
 I can't help but ___ when I see that photo.|smile|smiling|to smile|can't help but 後面接原形動詞。
 It's not ___ I dislike him, it's just that we have nothing in common.|that|what|if|先否定對方可能的誤會：It's not that + 句子。
@@ -646,7 +646,7 @@ shy away from|phr.|（因為害怕而）不敢去做|I used to shy away from pho
 make a fool of myself|phr.|出糗；出洋相|I was afraid to make a fool of myself in class.|我以前很怕在課堂上出糗。
 keep at it|phr.|堅持下去；繼續努力|It's hard at first, but keep at it.|一開始很難，可是要堅持下去。`,
 ph:`It didn't happen overnight.|這不是一夜之間發生的。|It didn't happen overnight. It took me three years.
-Never in a million years.|我做夢也想不到。|Never in a million years did I think I could do this.
+Never in a million years.|做夢也想不到；絕對不可能。|Never in a million years did I think I could do this.
 Little by little, ...|一點一點地，……|Little by little, the words started to make sense.
 If I can do it, so can you.|我做得到，你也可以。|If I can do it, so can you. Just start today.`,
 g:{t:"在那之前一直在做：had been + 動詞-ing", p:"主詞 + had been + 動詞-ing + for / since ...｜had been + 動詞-ing + when / before + 過去式｜How long had you been + 動詞-ing?｜hadn't been + 動詞-ing", e:"說自己的故事時，常常需要說「在某個過去的時間點之前，我已經持續做了一陣子」。這時用 had been + 動詞-ing：I had been studying English for six years before I spoke to a foreigner.（在我第一次跟外國人說話之前，我已經學了六年英文。）第 101 課的 have been + 動詞-ing 是從過去持續到「現在」；這一課的 had been + 動詞-ing 是持續到「過去的某個時間點」。和第 128 課的 had + 過去分詞比較：had studied 強調在那之前「做完了」，had been studying 強調「一直在做」的過程和持續的時間，所以常常搭配 for 和 since。它也常用來解釋過去的狀態：I was tired because I had been working all night.。問句是 How long had you been...?。",

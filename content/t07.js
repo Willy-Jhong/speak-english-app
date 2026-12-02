@@ -88,7 +88,7 @@ dr:[{f:"People here tend to ___.", z:"這裡的人通常___。", s:`eat late at 
 order for the whole table|幫整桌的人點菜
 have dinner early|很早吃晚餐
 drink tea after meals|飯後喝茶
-eat rice every day|每天吃飯`},
+eat rice every day|每天吃米飯`},
 {f:"Not everyone ___.", z:"不是每個人都___。", s:`likes spicy food|喜歡吃辣
 eats meat|吃肉
 can use chopsticks|會用筷子
@@ -164,7 +164,7 @@ Do you have any evidence for that?|說有，一份研究顯示成績下降了|Ye
 Interesting. So should schools ban them?|說事情沒那麼簡單，要看年紀|It's not that simple. It depends on the age.|simple/easy/complex/complicated,depends/depend/age/ages/old
 Fair enough. Can you summarize your view?|總結：小學不行，高中可以|In a nutshell, no phones in elementary school, but yes in high school.|elementary/primary/young/kids/children/little,high school/older/teenagers/teens/senior`}},
 {id:131,
-dr:[{f:"This job will be ___.", z:"這份工作將會被___。", s:`replaced by AI|AI 取代
+dr:[{f:"This job will be ___.", z:"這份工作將會被___。", s:`replaced by AI|人工智慧取代
 done by robots|機器人完成
 changed by technology|科技改變
 taken over by machines|機器接管
@@ -262,7 +262,7 @@ So, are you going to see him again?|說會，他問你星期六有沒有空|Yes.
 {id:137,
 dr:[{f:"It's worth ___.", z:"___是值得的。", s:`the price|這個價錢
 the effort|這番力氣
-every penny|每一分錢
+every penny|花的每一分錢都
 a try|試一試
 the extra cost|多花的錢`},
 {f:"It's not worth ___.", z:"不值得___。", s:`buying a new one|買一個新的
@@ -296,7 +296,7 @@ dr:[{f:"I wish I had ___.", z:"要是我有___就好了。", s:`a bigger kitchen
 a home office|一間居家辦公室
 more natural light|更好的採光
 a small balcony|一個小陽台
-less stuff|少一點東西`},
+more storage space|更多收納空間`},
 {f:"I wish I could ___.", z:"要是我可以___就好了。", s:`work from home|在家工作
 move closer to the station|搬到離車站近一點的地方
 paint the walls|粉刷牆壁

@@ -490,7 +490,7 @@ I know. I'm trying to reduce waste by using reusable cups, too.|我知道。我�
 Do you recycle at home?|你在家會做回收嗎？
 Of course. Every little bit helps.|當然，一點一滴都有幫助。`,
 sp:`說說你平常做哪些環保的事，至少說三件。|I try to protect the environment in small ways. I bring my own bag instead of using plastic ones. I save electricity by turning off the lights. I also recycle bottles and cans. Every little bit helps.
-跟外國朋友說明台灣怎麼倒垃圾和做回收。|In Taiwan, the garbage truck comes every evening and plays music. We bring our trash out ourselves. We sort it first by putting bottles, cans, and paper in different bags. Food waste goes in its own bin.`},
+跟外國朋友說明台灣怎麼倒垃圾和做回收。|In Taiwan, the garbage truck comes most evenings and plays music. We bring our trash out ourselves. We sort it first by putting bottles, cans, and paper in different bags. Food waste goes in its own bin.`},
 
 {id:95, goal:"能聊自己的閱讀習慣、介紹一本書的內容和作者，並用「那本……的書」把話說得更清楚。",
 w:`novel|n.|小說|I'm reading a great novel right now.|我現在在看一本很棒的小說。
@@ -560,7 +560,7 @@ The blue team. I think they'll win in the end.|藍隊。我覺得他們最後會
 I don't think so. Their best player is hurt.|我不這麼認為。他們最好的球員受傷了。
 True, but they'll probably score again soon. Just watch!|也對，不過他們大概很快又會得分，你看著吧！`,
 sp:`你和朋友在看一場比賽。說現在的比數、你支持誰、你覺得誰會贏。|It's two to one right now. I'm rooting for the home team. Their coach is great, and they have the best player. I think they'll definitely win tonight.
-說說你喜歡看的運動：是什麼、通常怎麼看、最難忘的一場比賽。|I love watching baseball. I usually watch the games on TV with my dad. The best match I've ever seen was the championship last year. We beat Japan. What a game!`},
+說說你喜歡看的運動：是什麼、通常怎麼看、最難忘的一場比賽。|I love watching baseball. I usually watch the games on TV with my dad. The best game I've ever seen was the championship last year. We beat Japan. What a game!`},
 
 {id:97, goal:"能規劃一趟露營：要帶什麼、為什麼要帶，並描述大自然的景色和提醒同伴注意安全。",
 w:`tent|n.|帳篷|Can you help me put up the tent?|你可以幫我搭帳篷嗎？
