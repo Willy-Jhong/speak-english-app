@@ -212,11 +212,11 @@ sp:`向外國朋友介紹你們的飲食習慣：主食、大家怎麼吃、最�
 比較你們和另一個國家的飲食習慣，說兩個不同的地方。|People in Taiwan tend to eat out, because street food is cheap and fast. We also tend to share dishes. In the States, most people order their own plate. Not everyone likes sharing, but I love it.`},
 
 {id:127, goal:"能和朋友聊比賽：誰贏了、關鍵的一球、誰表現得好，並評論「當時應該怎麼做」。",
-w:`tournament|n.|錦標賽；巡迴賽|She won her first tournament at sixteen.|她十六歲就贏得第一個錦標賽。
+w:`tournament|n.|錦標賽；（分多輪進行的）比賽|She won her first tournament at sixteen.|她十六歲就贏得第一座錦標賽冠軍。
 league|n.|聯盟|He's the best player in the league.|他是聯盟裡最強的球員。
 playoffs|n.|季後賽|Do you think they'll make the playoffs?|你覺得他們會打進季後賽嗎？
 opponent|n.|對手|Their opponent was much stronger.|他們的對手強多了。
-underdog|n.|不被看好的一方；黑馬|Everyone loves an underdog.|大家都喜歡不被看好的黑馬。
+underdog|n.|不被看好的一方；居於劣勢的一方|Everyone loves an underdog.|大家都喜歡不被看好的那一方。
 comeback|n.|逆轉；東山再起|What a comeback! They were down by twenty.|好精彩的逆轉！他們原本落後二十分。
 rival|n.|勁敵；競爭對手|The two teams have been rivals for years.|這兩隊多年來一直是勁敵。
 defense|n.|防守|Their defense was terrible tonight.|他們今晚的防守糟透了。
