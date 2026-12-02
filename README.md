@@ -11,6 +11,18 @@
 - `tools/icons.js`：由品牌標誌產生 `icons/` 裡的 APP 圖示。
 - 影片皆為 YouTube 上公開且允許內嵌的官方或創作者上傳，只用 YouTube 播放器播放。
 
+## 單字圖片
+
+有圖片的單字會顯示成劇照卡：圖片在上，例句當字幕，單字標成黃色。沒有圖片的單字維持原本的卡，所以可以一批一批加。
+
+- `content/photos.json`：`"課號:單字"` 對到圖檔（`img/w/`）、作者或生成模型、授權。`tools/build.py` 會把它接到單字資料上，檔案或出處缺了就停。
+- `tools/photo.py`（需要 Pillow）：`add` 加入一張可商用授權的照片（裁成 4:3、縮到 960x720、存成 WebP），`list` 列出還沒有圖片的單字，`check` 檢查整組。
+- `tools/genphoto.py`：用圖片生成服務做圖。`plan --sample` 列出樣品批次的提示詞（不會連線）；`run --model 模型 --sample --out 資料夾` 做一批試作來比較模型和畫質，不會動到 `photos.json`；`run --model 模型 --lessons 1-20` 正式生成並寫入 `photos.json`。金鑰只從環境變數 `OPENAI_API_KEY` 讀取，不會寫進任何檔案。可以隨時中斷，下次會從還沒有圖的字接著做；預設一次最多 20 張（`--limit`）。
+- `content/scenes.json`：每個單字的場景描述（英文）。沒寫場景的字，提示詞會直接用例句組成。所有提示詞開頭都是同一段風格說明（寫實照片、圖裡不放文字和品牌、人物不像任何真實人物），整套圖才會一致。
+- `content/photo-gen.jsonl`：每張生成圖片的提示詞、模型、日期和服務回報的用量。`python3 tools/genphoto.py cost --in-price 輸入單價 --out-price 輸出單價`（美元，每百萬 token，以服務的價目表為準）會算出每張圖和整套的費用。
+- AI 生成的圖片在卡片上標示「AI 生成圖片」；照片則標示作者和授權。
+- 圖檔名稱的最後幾個字取自圖片內容，換圖就會換檔名。`sw.js` 因此把單字圖片放在自己的快取裡：每張只下載一次，APP 更新後也不用重新下載，最多保留最近的 600 張。
+
 ## 口說評分
 
 語音辨識會把數字寫成 `7:30`、`8:00`、`$400`、`15th`、`28°`，課文寫的是 seven thirty、eight o'clock、four hundred dollars、fifteenth、twenty-eight degrees。`app.js` 的 `parse()` 會先把兩邊折成同樣的數字再比對，所以寫課文時數字一律寫成英文字。

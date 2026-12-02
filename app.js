@@ -849,7 +849,7 @@ const STEP = {
         h("div", { class: "card flash shot" },
           h("div", { class: "frame wshot" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
             h("div", { class: "frame-top" }, h("span", { class: "tag mono wno" }, no), h("span", { class: "tag mono" }, w[1])), h("div", { class: "subs" }, ex, exZh)),
-          h("div", { class: "wbody" }, head, show, mean, h("div", { class: "credit" }, h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)))),
+          h("div", { class: "wbody" }, head, show, mean, h("div", { class: "credit" }, ph.ai ? h("span", null, "AI 生成圖片") : [h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)]))),
         h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "eyebrow" }, "先聽例句，再跟讀"), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), rec, res)); }
       else fill(area, 
         h("div", { class: "card flash" },
