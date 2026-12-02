@@ -495,7 +495,7 @@ sp:`評論一家你最近去過的餐廳：餐點、服務、氣氛、價位，�
 {id:115, goal:"能規劃一趟自由行：查資料、安排路線和預算、決定先後順序，並說清楚到了之後、出發之前要做什麼。",
 w:`guidebook|n.|旅遊指南|I bought a guidebook for Japan.|我買了一本日本的旅遊指南。
 travel pass|n.|交通周遊券|A three-day travel pass saves a lot of money.|三日周遊券可以省很多錢。
-SIM card|n.|手機網卡|I'll buy a SIM card at the airport.|我會在機場買網卡。
+SIM card|n.|SIM 卡；手機網卡|I'll buy a SIM card at the airport.|我會在機場買網卡。
 research|n./v.|研究；查資料|I did a lot of research before the trip.|出發前我查了很多資料。
 map out|phr.|仔細規劃|Let's map out our route.|我們來規劃一下路線吧。
 on a budget|phr.|預算有限|We're traveling on a budget.|我們這趟旅行預算有限。
