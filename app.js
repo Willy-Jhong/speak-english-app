@@ -285,7 +285,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 21;
+const APP_VER = 22;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -408,7 +408,7 @@ function welcomeView(app) {
       h("div", { class: "col", style: "gap:12px" },
         feat("clip", "只有真人，沒有動畫", "電影、影集和街頭訪問的真實對話。" + (INDEX.stages.some(s => !s.v) ? `目前 ${INDEX.stages.filter(s => s.v).length} 課有影片，其餘陸續補上。` : "")),
         feat("mic", "每課都要開口", "說完馬上看到哪個字沒說清楚。"),
-        feat("layers", "學過的字不會忘", "答錯的字自動排回複習。"))),
+        feat("layers", "學過的字自動安排複習", "隔幾天再出現，答錯的馬上排回來。"))),
     h("div", { class: "col" },
       h("button", { class: "btn primary big", type: "button", onclick: () => go("placement") }, "先測我的程度", h("span", { class: "mono", style: "opacity:.7" }, "5 MIN")),
       h("button", { class: "btn ghost", type: "button", onclick: () => go("home") }, "直接從第 1 課開始"))));
