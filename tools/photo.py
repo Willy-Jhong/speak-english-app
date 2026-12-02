@@ -6,6 +6,7 @@
       --small-ok       accept a picture below 800x600 (it will look soft on a phone)
   python3 tools/photo.py list [lesson]    words without a picture, and the count per lesson
   python3 tools/photo.py check            every entry has its file and credit, every file is in use, nothing is oversized
+  python3 tools/photo.py queries [lesson] what to search for, for the words that still have no picture (--all: every word)
 
 "add" crops the picture to 4:3 around the focus point, scales it down to 960x720 (never up), strips the metadata and
 saves it as WebP in img/w/. It then writes the entry in content/photos.json; run tools/build.py afterwards.
@@ -17,6 +18,10 @@ Only pictures that may be used in a product that is sold: CC0, public domain, CC
 and Pixabay licences. NC (non-commercial) and ND (no derivatives: cropping is a derivative) are refused. --src must say
 where the picture came from (the page address), so the credit can be checked later.
 
+content/photo-queries.txt says what to look for when choosing each word's photograph: a short search phrase for a free
+photo library, written for the sense that the word has in its example sentence ("147:space" is the Earth from orbit,
+not an empty room). One line per word, "word = search phrase", under a "# lesson" line.
+
 Pictures made by an image model are entered by tools/genphoto.py with the licence "AI generated": "by" is then the
 model that made it and "src" points at the line in content/photo-gen.jsonl that holds the prompt. The card credits them
 as an AI-generated picture.
@@ -25,6 +30,7 @@ import argparse, glob, hashlib, io, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS, IMG = os.path.join(ROOT, "content/photos.json"), os.path.join(ROOT, "img/w")
+QUERIES = os.path.join(ROOT, "content/photo-queries.txt")
 W, H = 960, 720
 AI = "AI generated"
 OK_LIC = re.compile(r"^(CC0|Public domain|CC BY( [1-4]\.\d)?|CC BY-SA( [1-4]\.\d)?|Unsplash License|Pexels License|Pixabay Content License|" + AI + r")$")
@@ -42,6 +48,20 @@ def rows():
 def words():
     """{"87:caffeine": (lesson, word)} for every head word in the course."""
     return {k: (v["lesson"], v["word"]) for k, v in rows().items()}
+
+def queries():
+    """({"87:caffeine": "search phrase"}, problems) from content/photo-queries.txt."""
+    out, bad, lesson = {}, [], None
+    if not os.path.exists(QUERIES): return out, bad
+    for n, line in enumerate(open(QUERIES, encoding="utf-8"), 1):
+        line = line.strip(); m = re.fullmatch(r"#\s*(\d+)", line)
+        if m: lesson = int(m[1]); continue
+        if not line or line.startswith("#"): continue
+        word, sep, q = line.partition(" = "); key = f"{lesson}:{word.strip()}"
+        if not sep or not q.strip() or lesson is None: bad.append(f'photo-queries.txt line {n}: expected "word = search phrase" under a "# lesson" line')
+        elif key in out: bad.append(f"photo-queries.txt line {n}: {key} has two lines")
+        else: out[key] = q.strip()
+    return out, bad
 
 def load(): return json.load(open(PHOTOS, encoding="utf-8")) if os.path.exists(PHOTOS) else {}
 
@@ -111,12 +131,25 @@ def check(a):
         if not v.get("by") or not v.get("src"): bad.append(f"{k}: needs who made it (by) and where it came from (src)")
         if not OK_LIC.match(v.get("lic", "")): bad.append(f"{k}: licence \"{v.get('lic')}\" is not on the list")
         if os.path.getsize(p) > 200 * 1024: bad.append(f"{k}: {os.path.getsize(p) // 1024} KB is heavy for a phone; add it again with tools/photo.py")
+    by_src = {}
+    for k, v in photos.items():
+        if v.get("src") and v.get("lic") != AI: by_src.setdefault(v["src"], []).append(k)
+    bad += [f"{' and '.join(ks)}: the same picture ({s}); every word needs its own" for s, ks in by_src.items() if len(ks) > 1]
     used = {v.get("f") for v in photos.values()}
     for f in sorted(os.listdir(IMG)) if os.path.isdir(IMG) else []:
         if f not in used: bad.append(f"img/w/{f}: no entry in content/photos.json")
-    ai = sum(1 for v in photos.values() if v.get("lic") == AI)
-    print("\n".join(bad) if bad else f"{len(photos)} pictures ({ai} AI generated), all in order")
+    qs, qbad = queries(); bad += qbad + [f"photo-queries.txt: {k} is not a head word of that lesson" for k in qs if k not in all_words]
+    ai = sum(1 for v in photos.values() if v.get("lic") == AI); nq = sum(1 for k in all_words if k in qs)
+    print("\n".join(bad) if bad else f"{len(photos)} pictures ({ai} AI generated), all in order; {nq} of {len(all_words)} words have a search phrase")
     sys.exit(1 if bad else 0)
+
+def show_queries(a):
+    (qs, bad), photos, all_words = queries(), load(), words()
+    if bad: sys.exit("\n".join(bad))
+    for k, (lesson, word) in all_words.items():
+        if k in qs and (not a.lesson or lesson == a.lesson) and (a.all or k not in photos): print(f"{k}\t{qs[k]}")
+    none = [k for k in all_words if k not in qs]
+    print(f"{len(all_words) - len(none)} of {len(all_words)} words have a search phrase" + (f"; the first without one is {none[0]}" if none else ""), file=sys.stderr)
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="pictures for word cards"); sub = p.add_subparsers(dest="cmd", required=True)
@@ -124,4 +157,5 @@ if __name__ == "__main__":
     x.add_argument("--focus", default="50,50"); x.add_argument("--at", default=""); x.add_argument("--small-ok", action="store_true"); x.set_defaults(fn=add)
     x = sub.add_parser("list"); x.add_argument("lesson", nargs="?", type=int); x.set_defaults(fn=listing)
     x = sub.add_parser("check"); x.set_defaults(fn=check)
+    x = sub.add_parser("queries"); x.add_argument("lesson", nargs="?", type=int); x.add_argument("--all", action="store_true"); x.set_defaults(fn=show_queries)
     a = p.parse_args(); a.fn(a)

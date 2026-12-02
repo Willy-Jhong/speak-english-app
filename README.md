@@ -16,7 +16,8 @@
 有圖片的單字會顯示成劇照卡：圖片在上，例句當字幕，單字標成黃色。沒有圖片的單字維持原本的卡，所以可以一批一批加。
 
 - `content/photos.json`：`"課號:單字"` 對到圖檔（`img/w/`）、作者或生成模型、授權。`tools/build.py` 會把它接到單字資料上，檔案或出處缺了就停。
-- `tools/photo.py`（需要 Pillow）：`add` 加入一張可商用授權的照片（裁成 4:3、縮到 960x720、存成 WebP），`list` 列出還沒有圖片的單字，`check` 檢查整組。
+- `tools/photo.py`（需要 Pillow）：`add` 加入一張可商用授權的照片（裁成 4:3、縮到 960x720、存成 WebP），`list` 列出還沒有圖片的單字，`check` 檢查整組（檔案、出處、授權、大小，以及有沒有兩個字用了同一張照片）。
+- `content/photo-queries.txt`：每個單字要找什麼畫面，寫成一句給免費圖庫用的英文搜尋關鍵字，2,400 個字都有。寫的是這個字在例句裡的意思（`147:space` 是從軌道看地球，不是空房間）；慣用語用字面的畫面幫助記憶（a piece of cake 是一塊蛋糕）。`python3 tools/photo.py queries [課號]` 列出還沒有圖片的單字和它的關鍵字。這只是找圖的起點，最後選哪一張還是要看過照片再決定。
 - `tools/genphoto.py`：用圖片生成服務做圖。`plan --sample` 列出樣品批次的提示詞（不會連線）；`run --model 模型 --sample --out 資料夾` 做一批試作來比較模型和畫質，不會動到 `photos.json`；`run --model 模型 --lessons 1-20` 正式生成並寫入 `photos.json`。金鑰只從環境變數 `OPENAI_API_KEY` 讀取，不會寫進任何檔案。可以隨時中斷，下次會從還沒有圖的字接著做；預設一次最多 20 張（`--limit`）。
 - `content/scenes.json`：每個單字的場景描述（英文）。沒寫場景的字，提示詞會直接用例句組成。所有提示詞開頭都是同一段風格說明（寫實照片、圖裡不放文字和品牌、人物不像任何真實人物），整套圖才會一致。
 - `content/photo-gen.jsonl`：每張生成圖片的提示詞、模型、日期和服務回報的用量。`python3 tools/genphoto.py cost --in-price 輸入單價 --out-price 輸出單價`（美元，每百萬 token，以服務的價目表為準）會算出每張圖和整套的費用。
