@@ -202,7 +202,7 @@ function applyTheme() {
    Android do not), some refuse to start it, and a muted phone answers and stays silent. So a pressed play button always shows
    that it was pressed, and when the phone gives no answer the learner is told what to check (soundHelp). */
 const Speech = {
-  voices: [], cur: null, began: false, onvoices: null,
+  voices: [], cur: null, began: false, cut: 0, onvoices: null,
   has: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
   load() { try { this.voices = speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } return this.voices; },
   init() { if (this.has) { this.load(); try { speechSynthesis.onvoiceschanged = () => { this.load(); this.onvoices && this.onvoices(); }; } catch (e) { } } },   // many phones hand the list over a moment after the page opens
@@ -215,7 +215,7 @@ const Speech = {
      button, so a phone that does not answer is reported. The promise gives true when the phone started to speak. */
   say(text, o = {}) {
     return new Promise(res => {
-      if (this.cur) this.cur();   // the line before this one is over
+      const had = !!this.cur; if (had) this.cur();   // the line before this one is over
       let done = false, started = false, told = false, timer = null, guard = null, late = null, wait = null;
       const fin = () => { if (done) return; done = true; clearInterval(timer); clearTimeout(guard); clearTimeout(late); clearTimeout(wait); if (this.cur === fin) this.cur = null; o.onend && o.onend(); res(started); };
       if (!this.has) { if (o.tap) soundHelp("none"); return fin(); }
@@ -237,16 +237,22 @@ const Speech = {
         try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { if (o.tap) soundHelp("fail"); return fin(); }
         /* some voices never say that they finished: the line is taken to be over after a generous time. One that never even
            started is taken out of the phone's queue, so that lines do not pile up behind it */
-        guard = setTimeout(() => { const mute = !started; fin(); if (mute) try { speechSynthesis.cancel(); } catch (e) { } }, Math.max(o.tap ? 4600 : 0, 2000 + clean.length * 150));
+        guard = setTimeout(() => { const mute = !started; fin(); if (mute) this.hush(true); }, Math.max(o.tap ? 4600 : 0, 2000 + clean.length * 150));
         if (o.tap) late = setTimeout(() => { if (!started && !done) { told = true; soundHelp("quiet"); } }, 4000);
       };
-      /* A line that cuts another off waits a moment, or some phones drop both. The first line of a visit is never made to
-         wait: a phone only lets a voice start from inside the press itself. Nothing is cancelled when nothing is being said. */
-      let busy = false; try { busy = speechSynthesis.speaking || speechSynthesis.pending; if (busy) speechSynthesis.cancel(); } catch (e) { }
-      if (busy && this.began) wait = setTimeout(go, 90); else go();
+      /* A line that comes right after another was cut off waits a moment, or some phones drop it. The first line of a visit
+         is never made to wait: a phone only lets a voice start from inside the press itself. */
+      const gap = this.hush(had);
+      if (gap && this.began) wait = setTimeout(go, gap); else go();
     });
   },
-  stop() { if (this.cur) this.cur(); try { speechSynthesis.cancel(); } catch (e) { } }
+  /* Stops what the phone is saying, and gives the time (ms) a new line should still wait. Nothing is cancelled when nothing is
+     being said: on some phones a line asked for right after a cancel is never read. had: one of our lines was still open. */
+  hush(had) {
+    try { if (had || speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); this.cut = Date.now(); } } catch (e) { }
+    return Math.max(0, 120 - (Date.now() - this.cut));
+  },
+  stop() { const had = !!this.cur; if (had) this.cur(); if (this.has) this.hush(had); }
 };
 /* a control that started a line stays lit until the line is over, so every press shows */
 function playOn(el, p) { const n = el._p = (el._p || 0) + 1, off = () => { if (el._p === n) el.classList.remove("playing"); }; el.classList.add("playing"); p.then(off, off); return p; }
@@ -507,7 +513,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 29;
+const APP_VER = 30;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {

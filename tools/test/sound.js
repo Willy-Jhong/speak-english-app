@@ -127,6 +127,21 @@ section('play buttons with a voice that answers', async () => {
   check('a line that cuts another off is held back for a moment, then read', early === n + 1 && await spoken(p) === n + 2, `${early - n} then ${await spoken(p) - n}`);
   check('only the newest button is lit', await p.locator('.playing').count() === 1 && await p.locator('[aria-label="慢速播放"].playing').count() === 1);
   await p.waitForTimeout(800);
+  // the voice is only cut off when it is saying something: a line asked for right after a cut is dropped by some phones
+  let cuts = await p.evaluate(() => window.__cancels); n = await spoken(p);
+  await p.locator('[aria-label="播放發音"]').first().click(); await p.waitForTimeout(60);
+  check('a press while nothing is being said cuts nothing off and is read at once', await p.evaluate(() => window.__cancels) === cuts && await spoken(p) === n + 1);
+  await p.waitForTimeout(800);
+  // the voice is stopped (a page or a card is left) and the next line is asked for in the same breath
+  n = await spoken(p); cuts = await p.evaluate(() => window.__cancels);
+  await p.locator('[aria-label="播放發音"]').first().click(); await p.waitForTimeout(100);
+  const sameBreath = await p.evaluate(() => { const k = window.__spoken.length; Speech.stop(); Speech.say('Right after a stop.'); return window.__spoken.length - k; });
+  await p.waitForTimeout(200);
+  check('a line asked for right after the voice was stopped waits a moment, then is read', sameBreath === 0 && await spoken(p) === n + 2 && await p.evaluate(() => window.__cancels) === cuts + 1 && await p.evaluate(() => window.__spoken[window.__spoken.length - 1]) === 'Right after a stop.', `${sameBreath} then ${await spoken(p) - n}`);
+  await p.waitForTimeout(900);   // the line is over
+  cuts = await p.evaluate(() => window.__cancels);
+  await p.evaluate(() => Speech.stop());
+  check('stopping a voice that is saying nothing cuts nothing off', await p.evaluate(() => window.__cancels) === cuts);
   // the subtitle line lights up word by word and its button is lit
   await p.locator('[aria-label="播放示範"]').first().click(); await p.waitForTimeout(150);
   check('a subtitle line lights up while it is read', await p.locator('.kline .kw.on, .sub-en .kw.on').count() >= 1 && await p.locator('[aria-label="播放示範"].playing').count() === 1);

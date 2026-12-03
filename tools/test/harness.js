@@ -44,7 +44,7 @@ function voice(kind) {
       setTimeout(() => { if (cur === u) { cur = null; u.dispatchEvent(new Event('end')); } }, window.__voiceMs || 20);
     }, window.__voiceStart || 5);   // __voiceStart: how long the voice takes to start, __voiceMs: how long a line lasts
   };
-  SS.cancel = function () { cur = null; }; SS.resume = function () { };
+  window.__cancels = 0; SS.cancel = function () { window.__cancels++; cur = null; }; SS.resume = function () { };   // __cancels: how often the page cut the voice off
   Object.defineProperty(SS, 'speaking', { get: () => !!cur, configurable: true }); Object.defineProperty(SS, 'pending', { get: () => false, configurable: true });
 }
 // opts: vw, vh, scale, dark, wait, noSR (false keeps the browser's own speech recognition), ua (another browser's name),
