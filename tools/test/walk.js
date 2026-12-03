@@ -1,7 +1,7 @@
 // End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
 // reviews, every lesson's every step, and a consistency check of the lesson content.
 // usage: node walk.js [dark] [sr] [noshots] [full=61-80 | full=1-20,87-94,101] [nosweep]
-const { open, seed, SP } = require('./harness.js');
+const { open, seed, voice, SP } = require('./harness.js');
 const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
 const args = process.argv.slice(2), dark = args.includes('dark'), sr = args.includes('sr'), noshots = args.includes('noshots');
@@ -13,15 +13,57 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   if (sr) await p.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { this._t = setTimeout(() => { const t = window.__say || ''; if (t) this.onresult && this.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: t }], { isFinal: true })] }); this.onend && this.onend(); }, 250); } stop() { clearTimeout(this._t); this.onend && this.onend(); } };
   });
+  // a stand-in voice: what the page asks the phone to say is written down, so that a play button can be checked without sound
+  await p.addInitScript(voice, 'ok');
+  // every stop checks that nothing lies over a control (each one is brought to the middle of the screen and the point at its
+  // centre is asked what is there), and presses the play buttons on screen to see that each one speaks
+  let tapStops = 0, tapped = 0, played = 0;
+  const taps = async where => {
+    const r = await p.evaluate(() => {
+      const bad = [], sx = scrollX, sy = scrollY, strips = [...document.querySelectorAll('.hscroll')].map(e => [e, e.scrollLeft]);
+      const name = el => ((el.getAttribute && el.getAttribute('aria-label')) || el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 24) || (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || el.tagName;
+      let n = 0;
+      for (const el of document.querySelectorAll('button, a[href], input, select, textarea, summary')) {
+        const cs = getComputedStyle(el);
+        if (el.disabled || el.closest('[hidden]') || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const shut = el.closest('details:not([open])'); if (shut && el.closest('summary') !== shut.querySelector('summary')) continue;   // folded away
+        el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+        const b = el.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
+        if (cs.pointerEvents === 'none') { if (!el.matches('.tile.in')) bad.push(name(el) + ' takes no taps'); continue; }
+        const x = Math.min(Math.max(b.left + b.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(b.top + b.height / 2, 0), innerHeight - 1), hit = document.elementFromPoint(x, y);
+        n++;
+        if (!hit || !(hit === el || el.contains(hit))) bad.push(name(el) + ' is under ' + (hit ? name(hit) : 'nothing'));
+      }
+      strips.forEach(([e, l]) => e.scrollLeft = l); scrollTo(sx, sy);
+      return { bad, n };
+    });
+    tapStops++; tapped += r.n;
+    if (r.bad.length) check('every control can be tapped at ' + where, false, r.bad.slice(0, 6).join(' | '));
+    for (const sel of ['[aria-label="播放發音"]', '[aria-label="播放示範"]', '[aria-label="慢速播放"]']) {
+      const bs = p.locator(sel + ':visible'), n = Math.min(await bs.count(), 3);
+      for (let i = 0; i < n; i++) {
+        const before = await p.evaluate(() => window.__spoken.length);
+        try { await bs.nth(i).click({ timeout: 1500 }); } catch (e) { check('a play button can be pressed at ' + where, false, sel + ' #' + (i + 1) + ': ' + String(e.message).split('\n')[0]); continue; }
+        played++;   // a line that cuts another off is held back for a moment, so the voice is given time to be asked
+        try { await p.waitForFunction(n => window.__spoken.length > n, before, { timeout: 800 }); } catch (e) { check('a play button speaks at ' + where, false, sel + ' #' + (i + 1)); }
+      }
+    }
+  };
   // every stop also checks that no stray value was printed into the page
-  const junk = async where => { const m = (await p.evaluate(() => document.body.innerText)).match(/\bnull\b|\bundefined\b|\bNaN\b|\[object /); if (m) check('no stray text at ' + where, false, m[0]); };
+  const junk = async where => { const m = (await p.evaluate(() => document.body.innerText)).match(/\bnull\b|\bundefined\b|\bNaN\b|\[object /); if (m) check('no stray text at ' + where, false, m[0]); await taps(where); };
   const shot = async (name, full = false) => { await junk(name); if (!noshots) await p.screenshot({ path: OUT + 'w_' + name + '_' + tag + '.png', fullPage: full }); };
   const main = () => p.locator('.stepnav .btn.primary');
   const mainText = async () => (await main().innerText()).trim();
+  // type a sentence into recorder k (the last one when k is not given); the typing row is folded away wherever the browser has a microphone
+  const typeIn = async (text, k) => {
+    const r = k == null ? p.locator('.rec').last() : p.locator('.rec').nth(k);
+    if (!(await r.locator('.typerow').isVisible())) await r.locator('[aria-label="改用打字"]').click();
+    await r.locator('.typerow input').fill(text); await r.locator('.typerow .btn').click();
+  };
   // say a sentence: with the stand-in recogniser press the mic, otherwise type it
   const say = async text => {
     if (sr) { await p.evaluate(t => window.__say = t, text); await p.locator('.mic').last().click(); await p.waitForTimeout(420); }
-    else { await p.locator('.typerow input').last().fill(text); await p.locator('.typerow .btn').last().click(); await p.waitForTimeout(120); }
+    else { await typeIn(text); await p.waitForTimeout(120); }
   };
   const data = id => p.evaluate(id => stageData(id), id);
   const answer = async (st, how = 'right') => {     // answer the question on screen; returns true when the right option could be identified
@@ -155,7 +197,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('talk: done', (await mainText()).startsWith('下一步') && !(await main().isDisabled()), await mainText());
   await main().click(); await p.waitForTimeout(300);
   // speak
-  for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await p.locator('.typerow input').nth(k).fill(st.sp[k][1]); await p.locator('.typerow .btn').nth(k).click(); await p.waitForTimeout(120); } }
+  for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await typeIn(st.sp[k][1], k); await p.waitForTimeout(120); } }
   await shot('speak', true);
   check('speak: done', !(await main().isDisabled()));
   await main().click(); await p.waitForTimeout(300);
@@ -305,7 +347,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
       }
       else if (name === '跟讀') { for (let k = 0; k < st.sh.length; k++) { await say(st.sh[k][0]); if (k < st.sh.length - 1) { await main().click(); await p.waitForTimeout(80); } } }
       else if (name === '情境對話') { for (let k = 0; k < st.rp.t.length; k++) { await say(st.rp.t[k][2]); await p.waitForTimeout(750); } await p.waitForTimeout(300); if (!(await p.locator('.result:has-text("對話完成")').count())) check(`lesson ${id} talk: every model answer accepted`, false); }
-      else if (name === '口說任務') { for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await p.locator('.typerow input').nth(k).fill(st.sp[k][1]); await p.locator('.typerow .btn').nth(k).click(); await p.waitForTimeout(100); } } }
+      else if (name === '口說任務') { for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await typeIn(st.sp[k][1], k); await p.waitForTimeout(100); } } }
       else if (name === '複習舊單字') { for (let k = 0; k < 40 && await p.locator('text=看答案').count(); k++) { await p.click('text=看答案'); await p.waitForTimeout(40); await p.locator('.btn', { hasText: /^記得$/ }).click(); await p.waitForTimeout(60); } }
       else if (name === '檢核測驗') { await p.waitForSelector('.q .stem'); await quiz(20); check(`lesson ${id}: checkpoint passed`, await p.evaluate(id => (S.testScore || {})[id] >= 70, id), await p.evaluate(id => String((S.testScore || {})[id]), id)); }
       else { check(`lesson ${id}: unexpected step`, false, name); return names; }
@@ -392,6 +434,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   const heard = await p.evaluate(() => [["Let's meet at seven thirty sharp.", "let's meet at 7:30 sharp"], ["It's four hundred dollars a month.", "it's $400 a month"], ["It's Tuesday, the fifteenth.", "it's Tuesday the 15th"], ["Twelve thousand Taiwan dollars, please.", "12,000 Taiwan dollars please"], ["We'll arrive on May twenty-first.", "we will arrive on May 21st"], ["I can't connect to the Wi-Fi.", "I cannot connect to the WiFi"]].filter(([t, h]) => scoreSpeech(t, h).score !== 100).map(x => x[0]));
   check('speech: numbers heard as digits still match the written line', heard.length === 0, heard.join(' / '));
   const real = errs.filter(e => !/youtube|ytimg|fonts|ERR_|net::|Failed to load resource/i.test(e));
+  check('controls and play buttons were tried at every stop', tapStops > 40 && tapped > 300 && played > 20, `${tapStops} stops, ${tapped} controls, ${played} play buttons pressed`);
   check('no page errors', real.length === 0, JSON.stringify(real));
   console.log(fails.length ? '\nFAILED ' + fails.length + '\n' + fails.join('\n') : '\nALL PASSED');
   await b.close(); process.exit(fails.length ? 1 : 0);

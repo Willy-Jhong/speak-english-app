@@ -138,7 +138,23 @@ function fitSmall(el, lines = 0, min = 12) {
   requestAnimationFrame(el._fit);
   return el;
 }
-const refitWords = () => document.querySelectorAll(".word,.wcard-w").forEach(el => el._fit && el._fit());
+/* The play mark of a film frame stands in the middle of the room between the tags and the subtitle. A long subtitle on a narrow
+   phone leaves little room: the mark is then set smaller, and before it would cover the subtitle it moves up between the tags,
+   which keep to their own sides. */
+function fitPlay(f) {
+  f._fit = () => {
+    const mk = f.querySelector(".frame-play"), tags = f.querySelector(".frame-top"), sub = f.querySelector(".subs"), fr = f.getBoundingClientRect();
+    if (!mk || !f.isConnected || !fr.height) return;
+    const a = tags ? tags.getBoundingClientRect().bottom - fr.top : 0, b = (sub ? sub.getBoundingClientRect().top : fr.bottom) - fr.top;
+    const size = clamp(Math.floor(b - a - 12), 32, 58), lo = size / 2 + 4, y = clamp((a + b) / 2, lo, Math.max(lo, b - size / 2 - 4)), svg = mk.firstChild;
+    mk.style.cssText = `width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;top:${y}px`;
+    if (svg) { svg.setAttribute("width", Math.round(size * .52)); svg.setAttribute("height", Math.round(size * .52)); }
+    if (tags) [...tags.children].forEach(t => t.style.maxWidth = y - size / 2 < a ? `calc(50% - ${size / 2 + 12}px)` : "");
+  };
+  requestAnimationFrame(f._fit);
+  return f;
+}
+const refitWords = () => document.querySelectorAll(".word,.wcard-w,.frame.tap").forEach(el => el._fit && el._fit());
 window.addEventListener("resize", refitWords);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refitWords);
 
@@ -182,32 +198,60 @@ function applyTheme() {
 }
 
 /* ========== speech out ========== */
+/* The phone's own voice reads the model lines. Not every browser has one (the browsers built into chat and social apps on
+   Android do not), some refuse to start it, and a muted phone answers and stays silent. So a pressed play button always shows
+   that it was pressed, and when the phone gives no answer the learner is told what to check (soundHelp). */
 const Speech = {
-  voices: [],
-  init() { if ("speechSynthesis" in window) { const l = () => this.voices = speechSynthesis.getVoices(); l(); speechSynthesis.onvoiceschanged = l; } },
-  /* o.onword(i) is called as each word starts, so a line can light up like a subtitle */
+  voices: [], cur: null, began: false, onvoices: null,
+  has: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
+  load() { try { this.voices = speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } return this.voices; },
+  init() { if (this.has) { this.load(); try { speechSynthesis.onvoiceschanged = () => { this.load(); this.onvoices && this.onvoices(); }; } catch (e) { } } },   // many phones hand the list over a moment after the page opens
+  /* an American voice when the phone has one, else any English voice, else whatever the phone picks for en-US */
+  voice() {
+    const vs = this.voices.length ? this.voices : this.load(), lang = v => (v.lang || "").replace("_", "-").toLowerCase(), us = vs.filter(v => lang(v) === "en-us");
+    return us.find(v => /Samantha|Google US|Aria|Jenny|Natural/i.test(v.name)) || us[0] || vs.find(v => lang(v).startsWith("en")) || null;
+  },
+  /* o.onword(i) is called as each word starts, so a line can light up like a subtitle. o.tap: the learner pressed a play
+     button, so a phone that does not answer is reported. The promise gives true when the phone started to speak. */
   say(text, o = {}) {
     return new Promise(res => {
-      if (!("speechSynthesis" in window)) return res();
-      speechSynthesis.cancel();
-      const clean = plain(text), u = new SpeechSynthesisUtterance(clean); u.lang = "en-US"; u.rate = clamp((o.rate || 1) * S.settings.rate * .95, .5, 1.5);
-      const prefer = this.voices.filter(v => v.lang === "en-US"); u.voice = prefer.find(v => /Samantha|Google US|Aria|Jenny|Natural/i.test(v.name)) || prefer[0] || null;
-      let done = false, timer = null; const fin = () => { if (!done) { done = true; clearInterval(timer); o.onend && o.onend(); res(); } };
+      if (this.cur) this.cur();   // the line before this one is over
+      let done = false, started = false, told = false, timer = null, guard = null, late = null, wait = null;
+      const fin = () => { if (done) return; done = true; clearInterval(timer); clearTimeout(guard); clearTimeout(late); clearTimeout(wait); if (this.cur === fin) this.cur = null; o.onend && o.onend(); res(started); };
+      if (!this.has) { if (o.tap) soundHelp("none"); return fin(); }
+      this.cur = fin;
+      const clean = plain(text), u = new SpeechSynthesisUtterance(clean), v = this.voice();
+      u.lang = "en-US"; u.rate = clamp((o.rate || 1) * S.settings.rate * .95, .5, 1.5); if (v) u.voice = v;
+      const begin = () => { started = true; this.began = true; clearTimeout(late); if (told) { told = false; soundHelp(""); } };   // a slow voice that does answer takes the warning back
       if (o.onword) {
         const starts = []; clean.replace(/\S+/g, (m, off) => { starts.push(off); return m; });
         let exact = false, k = 0;
-        u.onboundary = e => { if (e.name && e.name !== "word") return; exact = true; clearInterval(timer); let i = 0; while (i < starts.length - 1 && starts[i + 1] <= e.charIndex) i++; o.onword(i); };
+        u.onboundary = e => { begin(); if (done || (e.name && e.name !== "word")) return; exact = true; clearInterval(timer); let i = 0; while (i < starts.length - 1 && starts[i + 1] <= e.charIndex) i++; o.onword(i); };
         /* some voices send no word events: estimate the pace instead */
-        u.onstart = () => { o.onword(0); k = 1; timer = setInterval(() => { if (exact || k >= starts.length) return clearInterval(timer); o.onword(k++); }, 60000 / (170 * u.rate)); };
-      }
-      u.onend = fin; u.onerror = fin;
-      speechSynthesis.speak(u); setTimeout(fin, 2000 + text.length * 150);
+        u.onstart = () => { begin(); if (done) return; o.onword(0); k = 1; timer = setInterval(() => { if (exact || k >= starts.length) return clearInterval(timer); o.onword(k++); }, 60000 / (170 * u.rate)); };
+      } else u.onstart = begin;
+      u.onend = () => { if (!done) begin(); fin(); };   // a voice that says it finished did answer, even if it never said it started
+      u.onerror = e => { if (o.tap && !done && e && e.error !== "canceled" && e.error !== "interrupted") soundHelp("fail"); fin(); };
+      const go = () => {
+        if (done) return;
+        try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { if (o.tap) soundHelp("fail"); return fin(); }
+        /* some voices never say that they finished: the line is taken to be over after a generous time. One that never even
+           started is taken out of the phone's queue, so that lines do not pile up behind it */
+        guard = setTimeout(() => { const mute = !started; fin(); if (mute) try { speechSynthesis.cancel(); } catch (e) { } }, Math.max(o.tap ? 4600 : 0, 2000 + clean.length * 150));
+        if (o.tap) late = setTimeout(() => { if (!started && !done) { told = true; soundHelp("quiet"); } }, 4000);
+      };
+      /* A line that cuts another off waits a moment, or some phones drop both. The first line of a visit is never made to
+         wait: a phone only lets a voice start from inside the press itself. Nothing is cancelled when nothing is being said. */
+      let busy = false; try { busy = speechSynthesis.speaking || speechSynthesis.pending; if (busy) speechSynthesis.cancel(); } catch (e) { }
+      if (busy && this.began) wait = setTimeout(go, 90); else go();
     });
   },
-  stop() { try { speechSynthesis.cancel(); } catch (e) { } }
+  stop() { if (this.cur) this.cur(); try { speechSynthesis.cancel(); } catch (e) { } }
 };
-const sayBtn = (text, o) => h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => Speech.say(text, o) }, ic("speaker", 20));
-const slowBtn = text => h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => Speech.say(text, { rate: .7 }) }, "0.7×");
+/* a control that started a line stays lit until the line is over, so every press shows */
+function playOn(el, p) { const n = el._p = (el._p || 0) + 1, off = () => { if (el._p === n) el.classList.remove("playing"); }; el.classList.add("playing"); p.then(off, off); return p; }
+const sayBtn = (text, o) => { const b = h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => playOn(b, Speech.say(text, Object.assign({}, o, { tap: true }))) }, ic("speaker", 20)); return b; };
+const slowBtn = text => { const b = h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => playOn(b, Speech.say(text, { rate: .7, tap: true })) }, "0.7×"); return b; };
 /* which words of an example line are the head word: "make fun of" → "make fun of", "ghost" → "ghosted", "break down" → "broke down" */
 const HW_IRR = { broke: "break", got: "get", went: "go", ran: "run", fell: "fall", came: "come", found: "find", took: "take", made: "make", gave: "give", told: "tell", lost: "lose", left: "leave", met: "meet", kept: "keep", paid: "pay", said: "say", saw: "see", sold: "sell", spent: "spend", stood: "stand", thought: "think", threw: "throw", wore: "wear", wrote: "write", ate: "eat", drove: "drive", flew: "fly", forgot: "forget", grew: "grow", held: "hold", knew: "know", spoke: "speak", taught: "teach", woke: "wake", won: "win", bought: "buy", brought: "bring", built: "build", caught: "catch", chose: "choose", felt: "feel", heard: "hear", hid: "hide", blew: "blow", stuck: "stick", hung: "hang", laid: "lay", led: "lead", sent: "send", shook: "shake", stole: "steal", swore: "swear", tore: "tear", feet: "foot", men: "man", women: "woman", children: "child", people: "person" };
 function headIdx(en, head) {
@@ -226,42 +270,168 @@ function kLine(en, head) {
   const spans = plain(en).split(/\s+/).map((w, k) => h("span", { class: "kw" + (mark && mark.has(k) ? " hw" : "") }, w));
   const el = h("div", { class: "kline" }, spans.flatMap(s => [s, " "]));
   const clear = () => spans.forEach(s => s.classList.remove("on"));
-  el.play = rate => { clear(); return Speech.say(en, { rate, onword: i => spans.forEach((s, k) => s.classList.toggle("on", k <= i)), onend: () => setTimeout(clear, 450) }); };
+  let run = 0;   // a reading that was cut off by the next one must not put the new one's lights out
+  el.play = (rate, tap) => { const me = ++run; clear(); return Speech.say(en, { rate, tap, onword: i => { if (me === run) spans.forEach((s, k) => s.classList.toggle("on", k <= i)); }, onend: () => setTimeout(() => { if (me === run) clear(); }, 450) }); };
   return el;
 }
-const kBtns = line => [h("button", { class: "icon-btn", type: "button", "aria-label": "播放示範", onclick: () => line.play(1) }, ic("speaker", 20)), h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => line.play(.7) }, "0.7×")];
+/* ---------- when the phone gives no sound ---------- */
+/* the browser built into another app (a link opened inside LINE, Facebook, Instagram ...). On Android these have no voice and no
+   speech recognition, and many keep the microphone to themselves. */
+const inApp = (() => {
+  const ua = navigator.userAgent || "", m = ua.match(/\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|musical_ly|BytedanceWebview|TikTok/);
+  return m ? { "Line/": "LINE", FBAN: "Facebook", FBAV: "Facebook", FB_IAB: "Facebook", Instagram: "Instagram", MicroMessenger: "微信" }[m[0]] || "TikTok" : /; wv\)/.test(ua) ? "其他 APP" : "";
+})();
+/* Shown once on a page, and only after a press. none: this browser has no voice. fail: the voice reported an error.
+   quiet: it never answered. ask: the learner said there is no sound (a muted phone answers as if all were well). "": take it away. */
+let soundTold = false;
+function soundHelp(kind) {
+  if (!kind) { soundTold = false; document.querySelectorAll(".helpbar").forEach(e => e.remove()); return; }
+  if ((soundTold && kind !== "ask") || location.hash === "#sound") return; soundTold = true;
+  document.querySelectorAll(".helpbar").forEach(e => e.remove());
+  const say = { none: ["這個瀏覽器不能播放發音", inApp ? `這是 ${inApp} 的內建瀏覽器，請改用 Chrome 或 Safari 開啟。` : "請改用 Chrome 或 Safari 開啟。"], fail: ["手機唸不出這一句", "手機的朗讀功能回報錯誤，按「檢查」看怎麼處理。"],
+    quiet: ["沒有聽到聲音？", "手機沒有回應朗讀指令，按「檢查」看怎麼處理。"], ask: ["聽不到聲音時", "iPhone 要關掉靜音模式；Android 把媒體音量調大。"] }[kind];
+  const bar = h("div", { class: "helpbar", role: "status" }, bubIc("speaker", "mark"), h("div", { class: "grow" }, h("div", { class: "li-t" }, say[0]), h("div", { class: "li-s" }, say[1])),
+    h("a", { class: "btn sm", href: "#sound" }, "檢查"), h("button", { class: "icon-btn plain", type: "button", "aria-label": "關閉提示", onclick: () => bar.remove() }, ic("x", 18)));
+  document.body.append(bar);
+}
+/* said at the top of the home and welcome pages when this browser will get in the way of a lesson */
+function envNote() {
+  if (!inApp && Speech.has) return null;
+  const url = location.origin + location.pathname, slot = h("div", { class: "row" });
+  const copy = h("button", { class: "btn sm", type: "button", onclick: async () => {
+    try { await navigator.clipboard.writeText(url); toast("已複製，貼到 Chrome 或 Safari 的網址列"); }
+    catch (e) { const box = h("input", { type: "text", readonly: true, value: url, "aria-label": "這個 APP 的網址" }); fill(slot, box); box.focus(); box.select(); }
+  } }, "複製網址");
+  fill(slot, copy, h("a", { class: "btn sm", href: "#sound" }, "檢查聲音與麥克風"));
+  return h("div", { class: "notice envnote" }, ic("alert", 18), h("div", { class: "col grow", style: "gap:8px" },
+    h("div", null, inApp ? `你現在是在 ${inApp} 的內建瀏覽器裡，這裡${Speech.has ? "錄音和語音辨識常常不能用" : "不能播放英文發音，錄音也常常不能用"}。請點畫面角落的選單，選「用瀏覽器開啟」，改用 Chrome 或 Safari。` : "這個瀏覽器不能播放英文發音。請改用 Chrome（Android）或 Safari（iPhone）開啟。"), slot));
+}
+const kBtns = line => { const a = h("button", { class: "icon-btn", type: "button", "aria-label": "播放示範", onclick: () => playOn(a, line.play(1, true)) }, ic("speaker", 20)), b = h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => playOn(b, line.play(.7, true)) }, "0.7×"); return [a, b]; };
 
 /* ========== speech in ========== */
+/* Three ways to answer a speaking task, best first:
+   listen  the browser's speech recognition writes down what was said, and the line is scored;
+   tape    no recognition here, or the phone refused it: the microphone records the learner, who plays the take back and
+           compares it with the model. Typing the sentence still gets it scored;
+   type    no microphone either. */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const canTape = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+let srOff = "", srNet = 0, srNo = 0;   // srOff: why recognition was given up for this visit. srNet, srNo: times in a row its service could not be reached, or said "not allowed"
+const micMode = () => SR && !srOff ? "listen" : canTape ? "tape" : "type";
+/* one microphone at a time: a new take, leaving the page or putting the app away ends the one in progress */
+const Mic = { end: null, stop() { const f = this.end; this.end = null; if (f) try { f(); } catch (e) { } } };
+document.addEventListener("visibilitychange", () => { if (document.hidden) Mic.stop(); });
+const MIC_NO = "麥克風沒有被允許。請到瀏覽器的網站設定把麥克風改成「允許」再試，或先用打字。", MIC_BUSY = "麥克風打不開，可能正被別的 APP 使用。關掉通話或錄音再試，或先用打字。";
+const SR_WHY = { "not-allowed": MIC_NO, "audio-capture": MIC_BUSY, network: "語音辨識需要網路，現在連不上。確認網路後再試，或先用打字。", "no-speech": "沒聽到聲音。靠近手機再說一次。" };
+/* is it the learner who blocked the microphone for this site? (where the browser can say) */
+const micBlocked = async () => { try { return (await navigator.permissions.query({ name: "microphone" })).state === "denied"; } catch (e) { return false; } };
+const micWhy = e => { const n = e && e.name; return n === "NotAllowedError" || n === "SecurityError" ? MIC_NO : n === "NotFoundError" || n === "OverconstrainedError" ? "找不到麥克風，請先用打字。" : MIC_BUSY; };
+/* what a speaking step tells a learner whose browser cannot write down speech */
+const micNote = () => { const m = micMode(); return m === "listen" ? null : note(m === "tape" ? "這個瀏覽器沒有語音辨識，改成錄音：按麥克風錄下自己的聲音，再按「聽我的錄音」和示範比一比。" : "這個瀏覽器不能使用麥克風。你仍然可以聽示範、大聲跟讀，再把句子打出來看分數。iPhone 請用 Safari，Android 請用 Chrome。", "mic"); };
+/* onResult(text): what was heard or typed. opts: label; onTake() after a take was recorded (tape); onMode() when recognition was given up and
+   the recorder changed its way; mode forces a way; noType leaves typing out; test keeps it out of the learning record */
 function recorder(onResult, opts = {}) {
   const label = opts.label || "開始說";
   const live = h("div", { class: "live", "aria-live": "polite" });
   const input = h("input", { type: "text", placeholder: "打字輸入你說的英文", enterkeyhint: "send", autocapitalize: "off", autocomplete: "off", "aria-label": "打字輸入你說的英文" });
   const send = h("button", { class: "btn", type: "button", onclick: () => { const t = input.value.trim(); if (t) { onResult(t); input.value = ""; } } }, "送出");
   input.addEventListener("keydown", e => { if (e.key === "Enter") send.click(); });
-  const typeRow = h("div", { class: "typerow" }, input, send);
-  const box = h("div", { class: "rec" });
-  if (SR) {
-    let r = null, t0 = 0, tick = null;
-    const cap = h("div", { class: "rec-cap" }, label), mic = h("button", { class: "mic", type: "button", "aria-label": label }, ic("mic", 24));
-    const idle = () => { clearInterval(tick); mic.classList.remove("on"); fill(mic, ic("mic", 24)); cap.className = "rec-cap"; cap.textContent = label; r = null; };
-    mic.onclick = () => {
-      if (r) { r.stop(); return; }
-      Speech.stop();
-      r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-      let final = "";
-      r.onresult = e => { let interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript + " "; else interim += e.results[i][0].transcript; } live.textContent = (final + interim).trim(); };
-      r.onerror = e => { live.textContent = e.error === "not-allowed" ? "麥克風沒有被允許。請到瀏覽器設定允許麥克風，或改用打字。" : e.error === "no-speech" ? "沒聽到聲音，再試一次。" : "語音辨識失敗，再試一次或改用打字。"; };
-      r.onend = () => { idle(); const t = final.trim(); if (t) { live.textContent = "你說：" + t; onResult(t); } };
-      try {
-        r.start(); t0 = Date.now(); mic.classList.add("on"); fill(mic, ic("stop", 22)); cap.className = "rec-cap on";
-        const paintT = () => cap.textContent = "REC " + mmss((Date.now() - t0) / 1000); paintT(); tick = setInterval(paintT, 500);
-        live.textContent = "聆聽中，請說英文。說完再按一次。";
-      } catch (e) { idle(); }
+  const typeRow = h("div", { class: "typerow" }, input, send), box = h("div", { class: "rec" });
+  const cap = h("div", { class: "rec-cap" }, label), mic = h("button", { class: "mic", type: "button" });
+  const keys = h("button", { class: "icon-btn", type: "button", "aria-label": "改用打字", onclick: () => { typeRow.hidden = !typeRow.hidden; if (!typeRow.hidden) input.focus(); } }, ic("keyboard", 20));
+  let tick = null;
+  /* the round button and its caption: waiting, or recording with a running clock. A take whose card has left the screen is ended. */
+  const lit = on => {
+    clearInterval(tick); mic.classList.toggle("on", on); fill(mic, ic(on ? "stop" : "mic", on ? 22 : 24)); mic.setAttribute("aria-label", on ? "停止" : label);
+    cap.className = "rec-cap" + (on ? " on" : ""); cap.textContent = label;
+    if (on) { const t0 = Date.now(), paintT = () => { if (!box.isConnected) return Mic.stop(); cap.textContent = "REC " + mmss((Date.now() - t0) / 1000); }; paintT(); tick = setInterval(paintT, 500); }
+  };
+  const row = () => h("div", { class: "rec-row" }, mic, h("div", { class: "rec-meta" }, cap, live), opts.noType ? null : keys), typing = opts.noType ? null : typeRow;
+  const listen = () => {
+    let r = null, hang = null;
+    /* recognition is given up for this visit: this recorder changes to the next way now, the others when they are next built */
+    const giveUp = err => {
+      srOff = err; build();
+      live.textContent = (err === "network" ? "連不上語音辨識的服務" : "這支手機現在不提供語音辨識") + (canTape ? "，改成錄音：按麥克風錄下來，再聽自己的聲音。" : "，請先用打字。");
+      opts.onMode && opts.onMode();
     };
-    box.append(h("div", { class: "rec-row" }, mic, h("div", { class: "rec-meta" }, cap, live), h("button", { class: "icon-btn", type: "button", "aria-label": "改用打字", onclick: () => { typeRow.hidden = !typeRow.hidden; if (!typeRow.hidden) input.focus(); } }, ic("keyboard", 20))), typeRow);
-    typeRow.hidden = true;
-  } else box.append(h("div", { class: "rec-cap" }, label), typeRow, live);
+    const failed = err => {
+      if (err === "aborted") { live.textContent = ""; return; }
+      if (!err) { live.textContent = "沒有聽到內容。再按一次麥克風，說完再按停止。"; return; }
+      if (err === "service-not-allowed" || err === "language-not-supported" || (err === "network" && ++srNet >= 2)) return giveUp(err);
+      live.textContent = SR_WHY[err] || "語音辨識失敗，再試一次或改用打字。";
+      if (err !== "no-speech") typeRow.hidden = false;
+      /* some phones say "not allowed" when it is the recognition service they refuse and not the microphone: after two in a row,
+         unless the learner has blocked the microphone, recording is tried instead */
+      if (err === "not-allowed" && canTape && ++srNo >= 2) micBlocked().then(no => { if (!no && !r && box.isConnected && box.dataset.mode === "listen") giveUp(err); });
+    };
+    mic.onclick = () => {
+      if (r) {
+        const cur = r; try { cur.stop(); } catch (e) { }
+        /* a recogniser that never says it has ended must not leave the button lit: after a while the take is closed by hand */
+        clearTimeout(hang); hang = setTimeout(() => { if (r === cur) cur.force(); }, 5000);
+        return;
+      }
+      Speech.stop(); Mic.stop();
+      const me = r = new SR(); me.lang = "en-US"; me.interimResults = true; me.continuous = false; me.maxAlternatives = 1;
+      let final = "", heard = "", err = "", forced = false, ended = false;
+      const end = () => { try { me.abort(); } catch (e) { } };
+      me.force = () => { forced = true; end(); setTimeout(() => me.onend(), 400); };
+      /* the list is read from its start every time: some phones send a finished piece twice, and some never mark the last one finished */
+      me.onresult = e => { let f = "", m = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (!x || !x[0]) continue; if (x.isFinal) f += x[0].transcript + " "; else m += x[0].transcript; } final = f; heard = (f + m).trim(); live.textContent = heard; };
+      me.onerror = e => { err = (e && e.error) || "error"; };
+      me.onend = () => {
+        if (ended) return; ended = true; clearTimeout(hang);
+        if (r === me) r = null; if (Mic.end === end) Mic.end = null; lit(false);
+        const t = final.trim() || (err === "aborted" && !forced ? "" : heard);
+        if (!t) return failed(forced ? "" : err);
+        srNet = srNo = 0; live.textContent = "你說：" + t; if (box.isConnected) onResult(t);
+      };
+      try { me.start(); } catch (e) { r = null; lit(false); live.textContent = "語音辨識啟動不了。再按一次，或改用打字。"; typeRow.hidden = false; return; }
+      Mic.end = end; lit(true); live.textContent = "聆聽中，請說英文。說完再按一次。";
+    };
+    lit(false); fill(box, row(), typing); typeRow.hidden = true;
+  };
+  const tape = () => {
+    let take = null, asking = false, url = "";
+    const audio = new Audio();
+    const hear = h("button", { class: "btn sm", type: "button", onclick: () => { Speech.stop(); try { audio.currentTime = 0; } catch (e) { } playOn(hear, new Promise(res => { audio.onended = audio.onpause = audio.onerror = res; audio.play().catch(res); })); } }, ic("play", 16), "聽我的錄音");
+    const player = h("div", { class: "row rec-play", hidden: true }, hear, h("span", { class: "small muted" }, "和示範比一比"));
+    mic.onclick = async () => {
+      if (take) return take.stop();
+      if (asking) return; asking = true;
+      Speech.stop(); Mic.stop(); audio.pause(); live.textContent = "正在開啟麥克風…";
+      let stream = null;
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { asking = false; live.textContent = micWhy(e); typeRow.hidden = false; return; }
+      asking = false;
+      const off = () => stream.getTracks().forEach(t => t.stop());
+      if (!box.isConnected) return off();
+      Mic.stop();   // a take that began somewhere else while the phone was asking for permission
+      let mr = null; try { mr = new MediaRecorder(stream); } catch (e) { off(); live.textContent = "這個瀏覽器不能錄音，請先用打字。"; typeRow.hidden = false; return; }
+      const chunks = []; let keep = true, over = false;
+      const me = take = { stop() { try { if (mr.state !== "inactive") return mr.stop(); } catch (e) { } done(); } };
+      const cut = setTimeout(() => me.stop(), 30000);   // a forgotten take ends by itself
+      const end = () => { keep = false; done(); try { if (mr.state !== "inactive") mr.stop(); } catch (e) { } };
+      function done() {   // the take is over, whoever ended it: the microphone is let go at once
+        if (over) return; over = true; clearTimeout(cut); off(); if (take === me) take = null; if (Mic.end === end) Mic.end = null; lit(false); hear.disabled = false;
+        if (!keep) { live.textContent = ""; return; }
+        if (!chunks.length) { live.textContent = "沒有錄到聲音，再試一次。"; return; }
+        if (url) URL.revokeObjectURL(url);
+        const type = mr.mimeType || chunks[0].type; url = URL.createObjectURL(new Blob(chunks, type ? { type } : {})); audio.src = url; player.hidden = false;
+        live.textContent = "錄好了。按「聽我的錄音」，和示範比一比。";
+        if (!opts.test) { dayLog().sp++; save(); }
+        if (box.isConnected && opts.onTake) opts.onTake();
+      }
+      mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = done; mr.onerror = () => { keep = false; done(); live.textContent = "錄音中斷了，再試一次。"; };
+      try { mr.start(); } catch (e) { keep = false; done(); live.textContent = "這個瀏覽器不能錄音，請先用打字。"; typeRow.hidden = false; return; }
+      Mic.end = end; lit(true); hear.disabled = true; live.textContent = "錄音中，請說英文。說完再按一次。";   // the take before this one cannot be played into the new one
+    };
+    lit(false); fill(box, row(), player, typing); typeRow.hidden = true;
+  };
+  const type = () => { fill(box, h("div", { class: "rec-cap" }, label), typeRow, live); typeRow.hidden = false; live.textContent = "這個瀏覽器不能使用麥克風，先用打字。"; };
+  function build() { const m = opts.mode || micMode(); box.dataset.mode = m; (m === "listen" ? listen : m === "tape" ? tape : type)(); }
+  build();
   return box;
 }
 const CONTR = Object.assign(Object.create(null), { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "there's": "there is", "here's": "here is", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "won't": "will not", "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "haven't": "have not", "hasn't": "has not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "he'll": "he will", "she'll": "she will", "they'll": "they will", "it'll": "it will", "i'd": "i would", "you'd": "you would", "we'd": "we would", "he'd": "he would", "she'd": "she would", "they'd": "they would", "mustn't": "must not", "that'll": "that will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "let's": "let us", "where's": "where is", "who's": "who is", "how's": "how is", "gonna": "going to", "wanna": "want to", "gotta": "got to", "kinda": "kind of", "sorta": "sort of", "lemme": "let me", "gimme": "give me", "dunno": "do not know", "hadn't": "had not", "should've": "should have", "could've": "could have", "would've": "would have", "must've": "must have", "might've": "might have", "it'd": "it would", "that'd": "that would", "who'll": "who will", "there'll": "there will", "y'all": "you all", "c'mon": "come on", "ok": "okay" });
@@ -364,18 +534,27 @@ function thumb(yt, big) {
 }
 /* a small picture for a lesson or clip: the video still, or (no verified video yet) the lesson number on its theme's colour grade */
 const still = (yt, tag, theme) => h("div", { class: "lthumb" + (yt ? "" : " none"), style: yt ? null : toneStyle(theme) }, yt ? thumb(yt) : null, tag ? h("span", { class: "n" }, tag) : null, !yt && theme ? h("span", { class: "th" }, ic(THEME_IC[theme] || "bookmark", 14)) : null);
+/* the YouTube player script. A load that fails (no network, a browser that blocks youtube.com) is reported, and the next player tries again */
 let ytReady = null;
 function loadYT() {
   if (ytReady) return ytReady;
-  ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = () => res(window.YT); const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s); });
-  return ytReady;
+  const p = ytReady = new Promise((res, rej) => {
+    if (window.YT && window.YT.Player) return res(window.YT);
+    const s = document.createElement("script"), fail = () => { clearTimeout(t); if (ytReady === p) ytReady = null; s.remove(); rej(new Error("youtube")); }, t = setTimeout(fail, 15000);
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(t); res(window.YT); };
+    s.src = "https://www.youtube.com/iframe_api"; s.onerror = fail; document.head.append(s);
+  });
+  return p;
 }
+const YT_WHY = { 2: "這支影片的設定有誤", 5: "這支影片在這個瀏覽器播放不了", 100: "這支影片已經被移除或改成不公開", 101: "影片的擁有者不讓它在其他網站播放", 150: "影片的擁有者不讓它在其他網站播放", 153: "YouTube 播放器拒絕在這裡播放" };
+const ytLink = (c, cls) => h("a", { class: cls || "ytl", href: `https://www.youtube.com/watch?v=${c.yt}` + (c.start ? `&t=${Math.floor(c.start)}s` : ""), target: "_blank", rel: "noopener" }, "到 YouTube 觀看", ic("out", 15));
 function clipPlayer(clips, onWatched, need = 3) {
   const holder = h("div", { id: "yt-" + Math.random().toString(36).slice(2) });
   const frame = h("div", { class: "video" }, holder);
   const info = h("div", { class: "col", style: "gap:8px" });
+  const trouble = h("div");   // what to do when the picture does not come
   const list = h("div", { class: "cliplist", hidden: clips.length < 2 || null });
-  let player = null, cur = 0; const watched = new Set();
+  let player = null, cur = 0, alive = false, slow = null; const watched = new Set();
   const rateBtns = [[.75, "慢速 0.75×"], [1, "正常 1×"]].map(([r, t]) => h("button", { type: "button", class: r === 1 ? "on" : "", onclick: e => { if (player && player.setPlaybackRate) player.setPlaybackRate(r); rateBtns.forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, t));
   const ctl = h("div", { class: "row", style: "justify-content:space-between" }, h("div", { class: "seg-ctl", role: "group", "aria-label": "播放速度" }, rateBtns),
     h("button", { class: "btn sm", type: "button", onclick: () => { if (player && player.seekTo) { player.seekTo(clips[cur].start || 0, true); player.playVideo(); } } }, ic("refresh", 16), "重看片段"));
@@ -384,45 +563,61 @@ function clipPlayer(clips, onWatched, need = 3) {
   const paintInfo = () => {
     const c = clips[cur];
     fill(info, h("div", { class: "row", style: "gap:8px" }, h("span", { class: "eyebrow" }, (clips.length > 1 ? `CLIP ${cur + 1}/${clips.length} · ` : "") + c.ch), accPill(c.acc)), h("div", { class: "ptitle" }, c.title),
-      c.focus ? h("div", { class: "focus-note" }, ic("ear", 18), h("div", null, h("strong", null, "看點　"), c.focus)) : null);
+      c.focus ? h("div", { class: "focus-note" }, ic("ear", 18), h("div", null, h("strong", null, "看點　"), c.focus)) : null,
+      h("div", { class: "small muted" }, "影片點了沒反應？", ytLink(c)));
   };
   function select(i) {
-    cur = i; paintList(); paintInfo(); const c = clips[i];
+    cur = i; paintList(); paintInfo(); trouble.replaceChildren(); const c = clips[i];
     if (player && player.loadVideoById) player.loadVideoById({ videoId: c.yt, startSeconds: c.start || 0, endSeconds: c.end || undefined });
   }
-  loadYT().then(YT => {
-    const c = clips[0];
-    player = new YT.Player(holder.id, {
-      videoId: c.yt, host: "https://www.youtube-nocookie.com",
-      playerVars: { start: c.start || 0, end: c.end || undefined, cc_load_policy: 1, cc_lang_pref: "en", hl: "zh-TW", playsinline: 1, rel: 0, modestbranding: 1 },
-      events: { onStateChange: e => { if (e.data === 0 || e.data === 1) { if (e.data === 0) { watched.add(cur); paintList(); if (watched.size >= Math.min(need, clips.length)) onWatched(); } studying = true; } } }
+  const warn = msg => fill(trouble, note([msg, "可以先", ytLink(clips[cur]), "，看完再回來繼續。"], "alert"));
+  function boot() {
+    alive = false; player = null; fill(frame, holder); trouble.replaceChildren(); clearTimeout(slow);
+    /* the script came but the picture did not: a slow line, or a browser that keeps YouTube's player out */
+    slow = setTimeout(() => { if (!alive && frame.isConnected) warn("影片還沒載入，可能是網路比較慢，或這個瀏覽器擋住了 YouTube 播放器。"); }, 12000);
+    loadYT().then(YT => {
+      const c = clips[cur], up = () => { if (!alive) { alive = true; clearTimeout(slow); trouble.replaceChildren(); } };
+      player = new YT.Player(holder.id, {
+        videoId: c.yt, host: "https://www.youtube-nocookie.com",
+        playerVars: { start: c.start || 0, end: c.end || undefined, cc_load_policy: 1, cc_lang_pref: "en", hl: "zh-TW", playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: up,
+          onStateChange: e => { up(); if (e.data === 0 || e.data === 1) { if (e.data === 0) { watched.add(cur); paintList(); if (watched.size >= Math.min(need, clips.length)) onWatched(); } studying = true; } },
+          onError: e => { alive = true; clearTimeout(slow); warn(`${YT_WHY[e.data] || "這支影片現在播放不了"}（代碼 ${e.data}）。`); }
+        }
+      });
+    }).catch(() => {
+      clearTimeout(slow);
+      fill(frame, h("div", { class: "vfail" }, h("div", null, "影片播放器載入不了，請確認網路。"), h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn sm", type: "button", onclick: boot }, ic("refresh", 16), "再試一次"), ytLink(clips[cur], "btn sm"))));
     });
-  }).catch(() => fill(frame, note("影片載入失敗，請確認網路連線。", "alert")));
-  paintList(); paintInfo();
-  const root = h("div", { class: "col", style: "gap:12px" }, frame, ctl, info, list);
-  root.stop = () => { try { player && player.pauseVideo(); } catch (e) { } };
+  }
+  paintList(); paintInfo(); boot();
+  const root = h("div", { class: "col", style: "gap:12px" }, frame, ctl, trouble, info, list);
+  root.stop = () => { clearTimeout(slow); try { player && player.pauseVideo(); } catch (e) { } };
   return root;
 }
 
 /* ========== router ========== */
 const TABS = [["home", "home", "今日"], ["map", "map", "課程"], ["words", "book", "單字"], ["lib", "film", "影片庫"], ["report", "chart", "紀錄"]];
-let leave = [];
+let leave = [], wantStep = "";   // wantStep: the step the next lesson opens on (a press on a film frame asks for the video)
 const firstRun = () => !S.ob && !S.placed && S.stage === 1 && !Object.keys(S.done).length && !Object.keys(S.prog).length && !Object.keys(S.words).length;
 function paintChrome() {
   const n = streak(), el = $("#streak"); if (!el) return;
   el.className = "chip" + (n ? " hot" : ""); fill(el, ic("flame", 16), String(n)); el.setAttribute("aria-label", `連續學習 ${n} 天`);
 }
 function route() {
-  leave.forEach(f => { try { f(); } catch (e) { } }); leave = []; Speech.stop(); studying = false;
+  leave.forEach(f => { try { f(); } catch (e) { } }); leave = []; Speech.stop(); Mic.stop(); studying = false;
+  document.querySelectorAll(".helpbar").forEach(e => e.remove()); soundTold = false;
+  const want = wantStep; wantStep = "";
   let v = (location.hash || "#home").slice(1); const app = $("#app"); app.replaceChildren();
   if (v === "home" && firstRun()) v = "welcome";
   const m = v.match(/^stage-(\d+)$/);
-  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "", credits: "" }[v] ?? v);
+  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "", credits: "", sound: "" }[v] ?? v);
   document.body.classList.toggle("focus", !!m || v === "placement" || v === "welcome");
   fill($("#nav"), ...TABS.map(([k, icn, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, ic(icn, 22), h("span", null, t))));
   paintChrome();
-  if (m) return lessonView(app, +m[1]);
-  ({ home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
+  if (m) return lessonView(app, +m[1], want);
+  ({ sound: soundView, home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -447,14 +642,16 @@ function welcomeView(app) {
   const go = hash => { S.ob = 1; S.settings.nameAsked = 1; save(); if (location.hash === "#" + hash) route(); else location.hash = hash; };
   const feat = (icn, t, s) => h("div", { class: "feat" }, bubIc(icn), h("div", null, h("div", { class: "li-t" }, t), h("div", { class: "li-s" }, s)));
   const m = INDEX.stages[0] || {}, en = h("div", { class: "sub-en" }), zh = h("div", { class: "sub-zh" });
-  const paintSub = () => { if (m.k) { en.textContent = personal(m.k[0]); zh.textContent = personal(m.k[1]); } };
+  const paintSub = () => { if (m.k) { en.textContent = personal(m.k[0]); zh.textContent = personal(m.k[1]); refitWords(); } };
   const nf = nameField(paintSub); paintSub();
   app.append(h("div", { class: "welcome view" },
     h("div", { class: "col", style: "gap:16px" },
       h("div", { class: "brand" }, brandMark(), h("b", null, BRAND.en), BRAND.zh),
-      h("div", { class: "frame solo" }, m.v ? thumb(m.v, true) : null,
+      envNote(),
+      (f => m.v ? fitPlay(f) : f)(h(m.v ? "button" : "div", { class: "frame solo" + (m.v ? " tap" : ""), type: m.v ? "button" : null, "aria-label": m.v ? "播放第 1 課的影片" : null, onclick: m.v ? () => { S.ob = 1; S.settings.nameAsked = 1; save(); watch(1); } : null }, m.v ? thumb(m.v, true) : null,
         h("div", { class: "frame-top" }, h("span", { class: "tag mono" }, "LESSON 001"), m.vd ? h("span", { class: "tag mono" }, ic("play", 11), mmss(m.vd)) : null),
-        m.k ? h("div", { class: "subs" }, en, zh) : null),
+        m.v ? playMark() : null,
+        m.k ? h("div", { class: "subs" }, en, zh) : null)),
       h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, `${INDEX.stages.length} LESSONS · A1 TO C1`), h("h1", null, "每天一部真人影片，", h("br"), "把英文說出口")),
       h("label", { class: "col", style: "gap:6px" }, h("span", { class: "li-t" }, "你的英文名字"), nf.input, nf.msg),
       h("div", { class: "col", style: "gap:12px" },
@@ -496,15 +693,21 @@ const THEME_TONE = { 社交: [322, 38], 職場: [218, 42], 旅遊: [202, 55], �
 const toneStyle = t => { const [hue, sat] = THEME_TONE[t] || [218, 30]; return `--p1:hsl(${hue},${sat}%,36%);--p2:hsl(${hue},${sat + 6}%,17%)`; };
 const no3 = id => String(id).padStart(3, "0");
 /* the film frame of a lesson. With a verified video it shows the still; without one it becomes a poster: the theme's colour grade,
-   the lesson number as the picture, and the lesson's key line as the subtitle. o: { yt, ch, dur, line, solo, tag } override what the index knows */
+   the lesson number as the picture, and the lesson's key line as the subtitle. o: { yt, ch, dur, line, solo, tag } override what the index knows.
+   o.play: what a press on the frame does. A frame that plays is a button with a play mark in the middle; without o.play, or without a video, it is a picture. */
 function lessonFrame(meta, o = {}) {
-  const yt = "yt" in o ? o.yt : meta.v, ch = o.ch || meta.vc, dur = "dur" in o ? o.dur : meta.vd, line = o.line || meta.k;
-  return h("div", { class: "frame" + (o.solo ? " solo" : "") + (yt ? "" : " poster"), style: yt ? null : toneStyle(meta.theme) },
+  const yt = "yt" in o ? o.yt : meta.v, ch = o.ch || meta.vc, dur = "dur" in o ? o.dur : meta.vd, line = o.line || meta.k, tap = yt && o.play;
+  const f = h(tap ? "button" : "div", { class: "frame" + (o.solo ? " solo" : "") + (yt ? "" : " poster") + (tap ? " tap" : ""), style: yt ? null : toneStyle(meta.theme), type: tap ? "button" : null, "aria-label": tap ? "播放這一課的影片" : null, onclick: tap || null },
     yt ? thumb(yt, true) : h("span", { class: "poster-no", "aria-hidden": "true" }, no3(meta.id)),
     h("div", { class: "frame-top" }, h("span", { class: "tag" }, yt ? ch : o.tag || "真人影片準備中"),
       yt ? (dur ? h("span", { class: "tag mono" }, ic("play", 11), mmss(dur)) : null) : meta.theme ? h("span", { class: "tag" }, ic(THEME_IC[meta.theme] || "bookmark", 13), meta.theme) : null),
+    tap ? playMark() : null,
     line ? h("div", { class: "subs" }, h("div", { class: "sub-en" }, personal(line[0])), h("div", { class: "sub-zh" }, personal(line[1]))) : null);
+  return tap ? fitPlay(f) : f;
 }
+const playMark = () => h("span", { class: "frame-play", "aria-hidden": "true" }, ic("play", 30));
+/* open a lesson straight on its video */
+const watch = id => { wantStep = "video"; if (location.hash === "#stage-" + id) route(); else location.hash = "stage-" + id; };
 const stat = (v, t, icn, kind) => h("div", { class: "stat" }, bubIc(icn, kind), h("div", null, h("span", { class: "num" }, v), h("span", { class: "small" }, t)));
 const isDone = id => !!S.done[id];
 const vhist30 = () => { const days = Array.from({ length: 30 }, (_, i) => addDays(today(), i - 29)); let prev = 0; return { days, vals: days.map(d => (prev = S.vhist[d] != null ? S.vhist[d] : prev)) }; };
@@ -533,7 +736,7 @@ async function wordRow(key) {
    (a word whose photograph is still to come gets the lesson's colour instead) */
 function wordCard(id, w, still, theme) {
   const known = knownWord(id, w[0]), ph = still && w[5];
-  const el = h("button", { class: "wcard" + (known ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(theme) : null, "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { Speech.say(w[0]); anim(el, "pop"); } },
+  const el = h("button", { class: "wcard" + (known ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(theme) : null, "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { playOn(el, Speech.say(w[0], { tap: true })); anim(el, "pop"); } },
     ph ? h("img", { src: "img/w/" + ph.f, alt: "", loading: "lazy", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }) : null,
     h("span", { class: "wcard-top" }, h("span", { class: "pos" }, w[1]), ic(known ? "check" : "speaker", 14)),
     fitSmall(h("span", { class: "wcard-w" }, w[0]), still ? 2 : 0), h("span", { class: "wcard-z" }, w[2]));
@@ -603,7 +806,7 @@ function homeView(app) {
   const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0, ahead = doneToday && !steps && !done;
   const hero = h("section", { class: "hero" },
-    lessonFrame(meta, allDone ? { tag: "課程完成" } : ready ? {} : { tag: "製作中" }),
+    lessonFrame(meta, allDone ? { tag: "課程完成" } : ready ? { play: () => watch(meta.id) } : { tag: "製作中" }),
     h("div", { class: "hero-body" },
       h("div", { class: "slate" }, h("span", null, lessonNo(meta.id)), h("span", null, meta.lv + " " + (LV[meta.lv] || "")), meta.theme ? h("span", null, meta.theme) : null),
       h("h1", null, allDone ? (left ? "最後一課完成" : `全部 ${total} 課完成`) : meta.t), h("div", { class: "hero-en" }, allDone ? (left ? "Last lesson complete" : "Course complete") : meta.te),
@@ -622,6 +825,7 @@ function homeView(app) {
     wordsSec.hidden = false;
   }).catch(() => { });
   app.append(h("div", { class: "view" },
+    envNote(),
     h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, allDone ? (left ? "你上完最後一課了" : "你完成了全部課程") : !ready ? "新的課程製作中" : done || ahead ? "今天的課完成了" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
     hero, wordsSec,
     h("div", { class: "card today" },
@@ -751,7 +955,7 @@ const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文�
 /* [key, name, icon, minutes] : the minutes add up to the 60-minute daily plan */
 const STEPS = [["words", "單字預習", "aa", 10], ["video", "看影片", "clip", 12], ["phrases", "片語", "quote", 5], ["grammar", "句型", "pattern", 6], ["drill", "句型快練", "bolt", 6], ["shadow", "跟讀", "repeat", 6], ["talk", "情境對話", "chat", 6], ["speak", "口說任務", "wave", 5], ["srs", "複習舊單字", "layers", 4]];
 const starRow = n => h("div", { class: "stars", role: "img", "aria-label": `${n} 顆星` }, [0, 1, 2].map(k => h("span", { class: k < n ? "on" : "" }, ic("star", 38))));
-async function lessonView(app, id) {
+async function lessonView(app, id, want) {
   const meta = INDEX.stages.find(s => s.id === id);
   if (!meta || !meta.file || id > S.stage) {
     document.body.classList.remove("focus");
@@ -797,7 +1001,7 @@ async function lessonView(app, id) {
     if (!ok.has(i)) { ok.add(i); S.prog[id] = [...new Set([...(S.prog[id] || []), plan[i][0]])]; save(); }
     paint(); paintNav();
   };
-  const leaveStep = () => { stopper && stopper(); stopper = null; Speech.stop(); inner = null; };
+  const leaveStep = () => { stopper && stopper(); stopper = null; Speech.stop(); Mic.stop(); inner = null; };
   /* cover: the film frame, what this lesson is for, the cue sheet with what each step holds, then the words and the pattern to preview */
   const cover = () => {
     leaveStep(); cur = -1; over = false; paint();
@@ -807,9 +1011,9 @@ async function lessonView(app, id) {
       drill: s.dr ? `「${s.dr[0].f.replace("___", "…")}」等 ${s.dr.reduce((a, d) => a + d.s.length, 0)} 句` : "", shadow: `${s.sh.length} 句對話，一句一句跟著說`, talk: s.rp ? `對方是${s.rp.who}，${s.rp.t.length} 回合` : "",
       speak: `${s.sp.length} 個任務，用自己的話說`, srs: due ? `${due} 個單字到了複習時間` : "今天沒有到期的單字", test: s.test ? `20 題，涵蓋第 ${s.test[0]} 到 ${s.test[s.test.length - 1]} 課，70 分過關` : ""
     };
-    const chip = w => { const known = knownWord(id, w[0]), el = h("button", { class: "wchip" + (known ? " known" : ""), type: "button", "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { Speech.say(w[0]); anim(el, "pop"); } }, known ? ic("check", 14) : null, w[0]); return el; };
+    const chip = w => { const known = knownWord(id, w[0]), el = h("button", { class: "wchip" + (known ? " known" : ""), type: "button", "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { playOn(el, Speech.say(w[0], { tap: true })); anim(el, "pop"); } }, known ? ic("check", 14) : null, w[0]); return el; };
     fill(body,
-      lessonFrame(meta, { solo: true, yt: c ? c.yt : null, ch: c && c.ch, dur: c && c.end ? c.end - (c.start || 0) : null, line }),
+      lessonFrame(meta, { solo: true, yt: c ? c.yt : null, ch: c && c.ch, dur: c && c.end ? c.end - (c.start || 0) : null, line, play: hasClip ? () => go(plan.findIndex(p => p[0] === "video")) : null }),
       h("div", { class: "col", style: "gap:8px" },
         h("div", { class: "cover-en" }, s.te),
         h("div", { class: "cover-meta" }, h("span", { class: "pill lv" }, s.lv), themePill(s.theme), h("span", { class: "pill" }, ic("clock", 14), `約 ${mins} 分鐘`), h("span", { class: "pill" }, ic("aa", 14), `${s.w.length} 個單字`))),
@@ -850,8 +1054,10 @@ async function lessonView(app, id) {
     if (missing.length) S.prog[id] = S.prog[id] || [];
     window.scrollTo(0, 0);
   };
-  /* a learner who is part-way through goes straight back to where they stopped; a new or finished lesson opens on its cover */
-  paint(); if (ok.size && ok.size < plan.length) go(firstOpen()); else cover();
+  /* a learner who is part-way through goes straight back to where they stopped; a new or finished lesson opens on its cover;
+     a press on the film frame of the home page opens the video itself */
+  const at = want ? plan.findIndex(p => p[0] === want) : -1;
+  paint(); if (at >= 0) go(at); else if (ok.size && ok.size < plan.length) go(firstOpen()); else cover();
 }
 const STEP = {
   video(b, s, ok, reg) {
@@ -887,7 +1093,7 @@ const STEP = {
   },
   words(b, s, ok, reg, dock) {
     let i = 0; const ws = s.w, area = h("div", { class: "col", style: "gap:14px" });
-    b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字都是這個情境會用到的。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
+    b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字都是這個情境會用到的。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。 `, h("button", { class: "linkish", type: "button", onclick: () => soundHelp("ask") }, "聽不到聲音？")), area);
     const card = () => {
       const w = ws[i], ph = w[5], res = h("div"), ex = kLine(w[3], ph ? w[0] : null), no = `WORD ${pad(i + 1)} / ${pad(ws.length)}`;
       const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: (ph ? "sub-zh" : "zh") + " reveal", hidden: true }, w[4]);
@@ -951,13 +1157,15 @@ const STEP = {
   shadow(b, s, ok, reg, dock) {
     let i = 0; const ls = s.sh, said = new Set(), need = Math.min(4, ls.length), area = h("div", { class: "col", style: "gap:14px" });
     b.append(h("div", { class: "small muted" }, "先聽示範，字會跟著聲音亮起來。再按麥克風說出來：綠色是說對的字，紅色波浪線是漏掉或說錯的字。"), area);
-    if (!SR) { b.prepend(note("這個瀏覽器不支援語音辨識。iPhone 請用 Safari 14.5 以上，Android 請用 Chrome。你仍然可以聽示範並大聲跟讀。", "mic")); ok(); }
+    const mn = micNote(); if (mn) b.prepend(mn);
+    if (micMode() === "type") ok();
     const card = () => {
       const l = ls[i], res = h("div"), line = kLine(l[0]), cnt = h("span", { class: "eyebrow" }, `已跟讀 ${said.size} / ${need}`);
+      const heard = () => { said.add(i); cnt.textContent = `已跟讀 ${said.size} / ${need}`; if (said.size >= need) ok(); };
       fill(area, h("div", { class: "dots" }, ls.map((_, k) => h("i", { class: said.has(k) ? "ok" : k === i ? "on" : "" }))),
         h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `LINE ${pad(i + 1)} / ${pad(ls.length)}`), cnt),
           line, h("div", { class: "zh" }, l[1]), h("div", { class: "row", style: "gap:8px" }, kBtns(line)),
-          recorder(t => { fill(res, scoreView(l[0], t)); said.add(i); cnt.textContent = `已跟讀 ${said.size} / ${need}`; if (said.size >= need) ok(); }, { label: "跟讀" }), res));
+          recorder(t => { fill(res, scoreView(l[0], t)); heard(); }, { label: "跟讀", onTake: heard }), res));
       dock.set({ label: "下一句", next: i < ls.length - 1 ? () => { i++; card(); dock.top(area); } : null, prev: i ? () => { i--; card(); dock.top(area); } : null });
       setTimeout(() => line.play(1), 250);
     };
@@ -967,7 +1175,7 @@ const STEP = {
     s.sp.forEach((sp, k) => {
       const out = h("div", { class: "col" }), model = h("div", { class: "exbox", hidden: true }, sayBtn(sp[1]), h("div", null, h("div", { class: "eyebrow" }, "參考答案"), h("div", { class: "ex" }, sp[1])));
       b.append(h("div", { class: "card col" }, h("div", { class: "eyebrow" }, `TASK ${pad(k + 1)} / ${pad(s.sp.length)}`), h("div", { class: "pattern" }, sp[0]),
-        recorder(t => { fill(out, h("div", { class: "exbox" }, h("div", null, h("div", { class: "eyebrow" }, "你說的"), h("div", { class: "ex" }, t))), scoreView(sp[1], t), h("div", { class: "small muted" }, "和參考答案比一比：有沒有用到今天的單字、片語和句型？再用更完整的句子說一次。")); model.hidden = false; ok(); }, { label: "開始回答" }),
+        recorder(t => { fill(out, h("div", { class: "exbox" }, h("div", null, h("div", { class: "eyebrow" }, "你說的"), h("div", { class: "ex" }, t))), scoreView(sp[1], t), h("div", { class: "small muted" }, "和參考答案比一比：有沒有用到今天的單字、片語和句型？再用更完整的句子說一次。")); model.hidden = false; ok(); }, { label: "開始回答", onTake: () => { fill(out, h("div", { class: "small muted" }, "聽聽自己的錄音，再和參考答案比一比：有沒有用到今天的單字、片語和句型？")); model.hidden = false; ok(); } }),
         h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { model.hidden = !model.hidden; ok(); } }, "看參考答案"), out, model));
     });
   },
@@ -1049,7 +1257,7 @@ STEP.drill = function (b, s, ok, reg, dock) {
     const it = items[i], words = it.fill.split(" "), picked = [], tiles = h("div", { class: "tiles" }), slot = h("div", { class: "slot" }), tileEl = {};
     const [pre, post] = it.d.f.split("___"), punct = (post.match(/^[.,!?;:]+/) || [""])[0], rest = post.slice(punct.length).trim();
     const sentence = h("div", { class: "build" }, pre.trim() ? h("span", null, pre.trim()) : null, h("span", { class: "nob" }, slot, punct), rest ? h("span", null, rest) : null);
-    const speakBox = h("div", { class: "col", hidden: true, style: "gap:12px" }), res = h("div");
+    const speakBox = h("div", { class: "col", hidden: true, style: "gap:12px" }), res = h("div"); let taped = false;
     const setDock = off => dock.set({ label: i < items.length - 1 ? "下一句" : "完成快練", off, next: () => { i++; show(); dock.top(area); }, prev: i ? () => { i--; show(); dock.top(area); } : null });
     const paintSlot = () => fill(slot, ...(picked.length ? picked.map(k => h("button", { class: "tile in", type: "button", onclick: () => { if (sentence.classList.contains("done")) return; picked.splice(picked.indexOf(k), 1); tileEl[k].disabled = false; paintSlot(); } }, words[k])) : [h("span", { class: "muted small" }, "點下面的字")]));
     shuffle(words.map((w, k) => k)).forEach(k => tiles.append(tileEl[k] = h("button", { class: "tile", type: "button", "data-k": k, onclick: e => {
@@ -1061,8 +1269,9 @@ STEP.drill = function (b, s, ok, reg, dock) {
     } }, words[k])));
     paintSlot();
     speakBox.append(h("div", { class: "row", style: "gap:8px" }, sayBtn(it.full), slowBtn(it.full), h("span", { class: "small muted" }, "聽一次，再自己說")),
-      recorder(t => { const sv = scoreView(it.full, t); fill(res, sv); const sc = scoreSpeech(it.full, t).score; if (sc >= 60) { passed++; FX.good(); anim(sv, "pop"); if (passed >= need) ok(); } else FX.bad(); }, { label: "大聲說出來" }), res);
-    if (!SR) speakBox.append(h("div", { class: "small muted" }, "這個瀏覽器不支援語音辨識，請跟著示範大聲說，再按下一句。"));
+      recorder(t => { const sv = scoreView(it.full, t); fill(res, sv); const sc = scoreSpeech(it.full, t).score; if (sc >= 60) { passed++; FX.good(); anim(sv, "pop"); if (passed >= need) ok(); } else FX.bad(); },
+        { label: "大聲說出來", onTake: () => { if (taped) return; taped = true; passed++; FX.good(); if (passed >= need) ok(); } }), res);   // a recorded take counts once: nothing here can judge it
+    if (micMode() === "type") speakBox.append(h("div", { class: "small muted" }, "請跟著示範大聲說，再按下一句。"));
     fill(area, dots(), h("div", { class: "card col", style: "gap:12px" }, h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `SENTENCE ${pad(i + 1)} / ${pad(items.length)}`), h("span", { class: "eyebrow" }, `說對 ${passed} / ${need}`)), h("div", { class: "prompt pattern" }, it.zfull), sentence, tiles, speakBox));
     setDock(true);
   };
@@ -1093,10 +1302,10 @@ STEP.talk = function (b, s, ok) {
         tries++; const r = kwCheck(t, kw), miss = r.filter(x => !x.ok);
         if (!miss.length) { if (tries === 1) first++; FX.good(); recSpeak(100); dayLog().sp++; save(); fill(fb, h("span", { class: "pill good pop" }, ic("check", 14), "對方聽懂了")); accept(t); }
         else { FX.bad(); recSpeak(Math.round(100 * (r.length - miss.length) / r.length)); dayLog().sp++; save(); anim(fb, "shake"); fill(fb, note(`還少了重點：${miss.map(x => x.g).join("、")}。再說一次，或按「看示範」。`, "alert")); if (tries >= 2) modelBox.hidden = false; }
-      }, { label: "用英文回答" }),
+      }, { label: "用英文回答", onTake: () => { modelBox.hidden = false; fill(fb, note("聽聽自己的錄音，和示範比一比。說到重點了，就按「用示範句繼續」。", "ear")); } }),
       h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => hint.hidden = false }, ic("bulb", 16), "提示"), h("button", { class: "btn sm", onclick: () => { modelBox.hidden = false; } }, "看示範"), h("button", { class: "btn sm", onclick: () => accept(model) }, "用示範句繼續")),
       hint, modelBox, fb));
-    if (!SR) ok();
+    if (micMode() !== "listen") ok();   // nothing here can check the answer, so the step is not held back
   };
   turn();
 };
@@ -1157,7 +1366,7 @@ function placementView(app) {
       setTimeout(() => { qi++; if (qi < 5) return q(); if (right >= 4) { passed++; band++; qi = 0; right = 0; if (band < PLACE.length) return levelUp(); } result(); }, 450);
     } }, v === "不知道" ? null : h("span", { class: "k" }, "ABC"[k]), h("span", null, v))));
     fill(root, h("div", { class: "qhead" }, h("span", null, `LEVEL ${pad(band + 1)} · Q ${qi + 1} / 5`), h("span", null, `答對 ${right}`)), bar,
-      h("div", { class: "card q" }, type === "listen" ? h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => Speech.say(audio) }, ic("speaker", 16), "再聽一次"), h("button", { class: "btn sm", onclick: () => Speech.say(audio, { rate: .7 }) }, "慢速 0.7×")) : null, h("div", { class: "stem" }, stem), opts));
+      h("div", { class: "card q" }, type === "listen" ? h("div", { class: "row" }, h("button", { class: "btn sm", type: "button", onclick: e => playOn(e.currentTarget, Speech.say(audio, { tap: true })) }, ic("speaker", 16), "再聽一次"), h("button", { class: "btn sm", type: "button", onclick: e => playOn(e.currentTarget, Speech.say(audio, { rate: .7, tap: true })) }, "慢速 0.7×")) : null, h("div", { class: "stem" }, stem), opts));
     if (type === "listen") setTimeout(() => Speech.say(audio), 250);
   };
   const levelUp = () => { fill(root, h("div", { class: "card result pop" }, bubIc("check", "good"), h("div", { class: "eyebrow" }, `LEVEL ${pad(band)} CLEARED`), h("h2", null, `第 ${band} 關通過！`), h("div", { class: "muted" }, "下一關會更難一點。"), h("button", { class: "btn primary big", onclick: q }, "繼續"))); FX.win(); };
@@ -1236,7 +1445,7 @@ function wordsView(app) {
      (a word without one gets its lesson's colour) */
   const bookCard = (k, v, still, ph) => {
     const st = INDEX.stages[parseInt(k) - 1];
-    const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(st && st.theme) : null, "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { Speech.say(v.w); anim(el, "pop"); } },
+    const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(st && st.theme) : null, "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { playOn(el, Speech.say(v.w, { tap: true })); anim(el, "pop"); } },
       ph ? h("img", { src: "img/w/" + ph.f, alt: "", loading: "lazy", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }) : null,
       h("span", { class: "wcard-top" }, h("span", { class: "pos" }, MEM[memOf(v)]), ic(v.b >= 3 ? "check" : "speaker", 14)), fitSmall(h("span", { class: "wcard-w" }, v.w), still ? 2 : 0), h("span", { class: "wcard-z" }, v.z));
     return el;
@@ -1361,7 +1570,7 @@ function meView(app) {
       (() => { const nf = nameField(); return h("label", { style: "flex-wrap:wrap" }, bubIc("users"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "你的英文名字"), h("div", { class: "li-s" }, "課程裡的自我介紹會用這個名字")), h("div", { style: "flex-basis:100%" }, nf.input)); })(),
       h("label", null, bubIc("speaker"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "示範朗讀語速")), rate),
       h("label", null, bubIc("bolt"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "答題音效")), h("input", { type: "checkbox", class: "switch", role: "switch", "aria-label": "答題音效", checked: S.settings.sfx !== false || null, onchange: e => { S.settings.sfx = e.target.checked; save(); if (e.target.checked) FX.good(); } })),
-      h("div", null, bubIc("mic", SR ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "語音辨識"), h("div", { class: "li-s" }, SR ? "這個瀏覽器可以使用" : "這個瀏覽器不支援，請改用打字，或換 Safari／Chrome"))))),
+      h("a", { href: "#sound" }, bubIc("mic", Speech.has && micMode() !== "type" ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "聲音與麥克風檢查"), h("div", { class: "li-s" }, [Speech.has ? "可以播放發音" : "不能播放發音", { listen: "有語音辨識", tape: "用錄音回放", type: "不能使用麥克風" }[micMode()]].join("・"))), h("span", { class: "chev" }, ic("right", 16))))),
     h("section", { class: "sec" }, secH("程度與進度"), h("div", { class: "card col", style: "gap:12px" },
       h("div", null, S.placed ? `上次程度測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, ic("compass", 18), S.placed ? "重新測驗" : "開始測驗"),
       h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && Math.min(S.stage, INDEX.stages.length) <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
@@ -1376,6 +1585,64 @@ function meView(app) {
     INDEX.tot.photos ? h("section", { class: "sec" }, secH("圖片來源"), h("div", { class: "card col small" }, h("div", null, `單字卡上的 ${INDEX.tot.photos} 張照片來自可以商業使用的免費圖庫，著作權屬於原攝影者。每張照片的攝影者、授權方式和原始頁面都列在清單裡。`),
       h("a", { class: "btn sm", href: "#credits", style: "align-self:flex-start" }, ic("photo", 16), "看每張照片的來源"))) : null,
     h("section", { class: "sec" }, secH("重設"), h("div", { class: "card col" }, h("button", { class: "btn", style: "align-self:flex-start", onclick: () => fill(resetBox, h("div", { class: "col" }, note("確定清除所有進度？這個動作無法復原。", "alert"), h("div", { class: "row" }, h("button", { class: "btn rec", onclick: () => { S = DEF(); S.ob = 1; save(); applyTheme(); location.hash = "home"; } }, "確定清除"), h("button", { class: "btn", onclick: () => resetBox.replaceChildren() }, "取消")))) }, ic("trash", 16), "清除所有進度"), resetBox))));
+}
+
+/* ========== sound & microphone check ========== */
+/* one page that shows what this phone and this browser can do, with a try-out for each: the voice, the microphone, the video player */
+function soundView(app) {
+  const LINE = "Nice to meet you.", ua = navigator.userAgent || "";
+  const standalone = !!(window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  const where = inApp ? `${inApp} 的內建瀏覽器` : standalone ? "從主畫面開啟" : "一般瀏覽器";
+  const status = h("div", { class: "list" }), micBox = h("div", { class: "col", style: "gap:12px" }), facts = h("div", { class: "facts-line" });
+  /* good: true = works, false = does not, a text = works another way or is not known yet (said in a plain pill), null = nothing to judge. no: the word for false */
+  const item = (icn, good, t, s, no) => h("div", null, bubIc(icn, good === true ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, t), h("div", { class: "li-s" }, s)), good == null ? null : h("span", { class: "pill" + (good === true ? " good" : good === false ? " bad" : "") }, good === true ? "可以用" : good === false ? no || "不能用" : good));
+  /* painted again after a try-out and when the phone hands over its voices: a phone may refuse speech recognition only once it is asked,
+     and a voice is only known to work once it has answered */
+  const paint = () => {
+    const mode = micMode(), nVoice = Speech.has ? Speech.load().filter(v => /^en/i.test((v.lang || "").replace("_", "-"))).length : 0;
+    fill(status,
+      item("speaker", Speech.has ? (nVoice || Speech.began ? true : "待確認") : false, "播放發音", Speech.has ? (nVoice ? `手機有 ${nVoice} 個英文語音` : Speech.began ? "手機回報唸得出來" : "手機還沒有回報英文語音，按下面的「試聽」確認") : "這個瀏覽器沒有朗讀功能"),
+      item("wave", SR && !srOff ? true : canTape ? "改用錄音" : "改用打字", "語音辨識", SR ? (srOff ? "手機這次拒絕了，課程裡會改用" + (canTape ? "錄音" : "打字") : "說完會寫出聽到的句子，自動打分數") : "這個瀏覽器沒有，課程裡會改用" + (canTape ? "錄音" : "打字")),
+      item("mic", canTape, "錄音", canTape ? "可以錄下自己的聲音再回放" : "這個瀏覽器不能使用麥克風"),
+      item("phone", inApp ? false : null, "開啟方式", inApp ? `${where}。請改用 Chrome 或 Safari 開啟` : where, "不建議"));
+    fill(facts, `v${APP_VER} · ${where} · TTS ${Speech.has ? nVoice + (Speech.began ? " ok" : "") : "no"} · SR ${SR ? (srOff || "yes") : "no"} · REC ${canTape ? "yes" : "no"} · ${window.isSecureContext ? "secure" : "not secure"}`, h("br"), ua);
+    return mode;
+  };
+  const ttsOut = h("div", { class: "li-s", "aria-live": "polite" });
+  const ttsBtn = h("button", { class: "btn", type: "button", style: "align-self:flex-start", disabled: !Speech.has || null, onclick: () => {
+    ttsOut.textContent = `正在請手機唸「${LINE}」`;
+    playOn(ttsBtn, Speech.say(LINE, { tap: true })).then(started => { ttsOut.textContent = started ? "手機回報已經唸完。有聽到就沒問題；沒聽到的話，看下面三點。" : "手機沒有回應朗讀指令，看下面三點。"; paint(); });
+  } }, ic("speaker", 18), "試聽");
+  /* the microphone try-out is the lesson's own recorder, kept out of the learning record */
+  const micCards = () => {
+    const line = kLine(LINE), out = h("div"), eye = h("div", { class: "eyebrow" }), how = h("div", { class: "small muted" });
+    const heard = t => { const r = scoreSpeech(LINE, t); fill(out, h("div", { class: "scorebox" }, h("div", { class: "row" }, h("span", { class: "score " + (r.score >= 85 ? "good" : r.score >= 60 ? "" : "bad") }, r.score, h("small", null, "分")), h("span", { class: "small muted" }, "聽到：" + t)))); };
+    /* while speech recognition is on offer, a second card tries the microphone alone */
+    let spare = canTape && micMode() === "listen" ? h("div", { class: "card col sline" }, h("div", { class: "eyebrow" }, "試錄：錄音回放"), h("div", { class: "small muted" }, "只測麥克風：錄一小段，再聽自己的聲音。語音辨識不能用的時候，課程會改用這個方式。"),
+      recorder(() => { }, { label: "錄一小段", mode: "tape", noType: true, test: true })) : null;
+    /* said again when a try-out made the phone refuse speech recognition: the recorder has then changed to recording by itself */
+    const tell = () => {
+      const mode = paint();
+      eye.textContent = mode === "listen" ? "試說：語音辨識" : mode === "tape" ? "試錄：錄音回放" : "這個瀏覽器只能打字";
+      how.textContent = mode === "listen" ? "按麥克風說這一句，說完再按一次。第一次會問你要不要允許麥克風，請按允許。" : mode === "tape" ? "按麥克風說這一句，再按一次停止，然後按「聽我的錄音」。第一次會問你要不要允許麥克風，請按允許。" : "這個瀏覽器不能使用麥克風。iPhone 請用 Safari，Android 請用 Chrome。";
+      if (spare && mode !== "listen") { spare.remove(); spare = null; }
+    };
+    fill(micBox, h("div", { class: "card col sline" }, eye, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, line, h("div", { class: "row nw", style: "gap:6px" }, kBtns(line))), how,
+      recorder(heard, { label: "說這一句", test: true, onMode: tell }), out), spare);
+    tell();
+  };
+  const first = INDEX.stages.find(x => x.v && x.file && x.id <= Math.max(1, S.stage));
+  const tips = ["iPhone：關掉靜音模式（機身側邊的靜音鍵，新機型在控制中心），再按音量鍵調大。", "Android：播放時按音量鍵，確認調大的是「媒體音量」。還是沒有聲音，就到手機的設定搜尋「文字轉語音」，確認有英文語音。", "從 LINE、Facebook 等 APP 點開連結時，請改用 Chrome 或 Safari 開啟。"];
+  app.append(h("div", { class: "view" }, backLink("#me", "設定"),
+    h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, "SOUND CHECK"), h("h1", null, "聲音與麥克風檢查"), h("div", { class: "small muted" }, "發音、錄音和影片都是用這支手機的瀏覽器功能。這一頁列出現在哪些能用，每一項都可以當場試。")),
+    h("section", { class: "sec" }, secH("這支手機現在的狀況"), status),
+    h("section", { class: "sec" }, secH("試聽發音"), h("div", { class: "card col" }, ttsBtn, ttsOut, h("div", { class: "col", style: "gap:6px" }, tips.map(t => h("div", { class: "tip" }, ic("right", 15), h("div", { class: "small" }, t)))))),
+    h("section", { class: "sec" }, secH("試麥克風"), micBox),
+    first ? h("section", { class: "sec" }, secH("試影片"), h("div", { class: "card col" }, h("div", { class: "small muted" }, "影片用 YouTube 播放器播放，需要網路。播放器載入不了的時候，畫面上會有「到 YouTube 觀看」可以按。"),
+      h("button", { class: "btn", type: "button", style: "align-self:flex-start", onclick: () => watch(first.id) }, ic("clip", 18), `開第 ${first.id} 課的影片`))) : null,
+    h("section", { class: "sec" }, secH("這支手機的資訊"), h("div", { class: "card col" }, h("div", { class: "small muted" }, "有問題時把這一頁截圖下來，就能看出是哪一項不能用。"), facts))));
+  micCards();
+  Speech.onvoices = paint; leave.push(() => Speech.onvoices = null);
 }
 
 /* ========== photo credits: who took each word card's photograph, under which licence, and the page it came from ========== */

@@ -3,6 +3,7 @@
 //   node tools/test/walk.js [dark] [sr] [noshots]   end-to-end walk through the app
 //   node tools/test/sizes.js                        layout check at other screen sizes
 //   node tools/test/fit.js                          every head word fits its card, large and small, without being broken
+//   node tools/test/sound.js                        play buttons, the microphone (a stand-in one), the video player and their fallbacks
 // Optional: put Barlow Condensed / Noto Sans TC woff2 packages under tools/test/fonts/ to preview with the real display faces.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -26,9 +27,32 @@ function still(id) {
   const hue = hsh % 360, h2 = (hue + 150) % 360, x = 20 + hsh % 55, y = 25 + (hsh >> 3) % 40;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 38% 30%)"/><stop offset="1" stop-color="hsl(${h2} 45% 14%)"/></linearGradient><radialGradient id="l" cx="${x}%" cy="${y}%" r="55%"><stop offset="0" stop-color="hsl(${(hue + 30) % 360} 80% 78%)" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#l)"/><g filter="url(#b)"><ellipse cx="${200 + hsh % 240}" cy="250" rx="70" ry="110" fill="hsl(${h2} 30% 12%)" opacity=".9"/><ellipse cx="${330 + (hsh >> 4) % 180}" cy="270" rx="60" ry="100" fill="hsl(${hue} 25% 20%)" opacity=".85"/><circle cx="${90 + (hsh >> 2) % 460}" cy="70" r="26" fill="hsl(${(hue + 40) % 360} 90% 80%)" opacity=".5"/></g></svg>`;
 }
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+// A stand-in for the phone's voice, to be passed to addInitScript with a kind. What the page asks it to say is written down in
+// window.__spoken, and the line gets the events a voice sends: 'ok' starts and ends, 'silent' never answers, 'error' reports a failure.
+function voice(kind) {
+  window.__spoken = []; window.__voice = kind;
+  if (!window.SpeechSynthesis) return;
+  const SS = SpeechSynthesis.prototype; let cur = null;
+  SS.speak = function (u) {
+    window.__spoken.push(u.text); if (window.__voice === 'silent') return;
+    cur = u;
+    setTimeout(() => {
+      if (cur !== u) return;
+      if (window.__voice === 'error') { cur = null; const e = new Event('error'); e.error = 'synthesis-failed'; return u.dispatchEvent(e); }
+      u.dispatchEvent(new Event('start'));
+      setTimeout(() => { if (cur === u) { cur = null; u.dispatchEvent(new Event('end')); } }, window.__voiceMs || 20);
+    }, window.__voiceStart || 5);   // __voiceStart: how long the voice takes to start, __voiceMs: how long a line lasts
+  };
+  SS.cancel = function () { cur = null; }; SS.resume = function () { };
+  Object.defineProperty(SS, 'speaking', { get: () => !!cur, configurable: true }); Object.defineProperty(SS, 'pending', { get: () => false, configurable: true });
+}
+// opts: vw, vh, scale, dark, wait, noSR (false keeps the browser's own speech recognition), ua (another browser's name),
+// args (browser switches, such as a stand-in microphone), grant (permissions given without asking)
 async function open(opts = {}) {
-  const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: opts.vw || 390, height: opts.vh || 844 }, deviceScaleFactor: opts.scale || 2, isMobile: true, hasTouch: true, colorScheme: opts.dark ? 'dark' : 'light', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
+  const b = await chromium.launch(opts.args ? { args: opts.args } : {});
+  const ctx = await b.newContext({ viewport: { width: opts.vw || 390, height: opts.vh || 844 }, deviceScaleFactor: opts.scale || 2, isMobile: true, hasTouch: true, colorScheme: opts.dark ? 'dark' : 'light', userAgent: opts.ua || UA });
+  if (opts.grant) await ctx.grantPermissions(opts.grant, { origin: 'http://localhost:8765' });
   if (opts.noSR !== false) await ctx.addInitScript(() => { delete window.webkitSpeechRecognition; delete window.SpeechRecognition; });
   await ctx.route('http://localhost:8765/**', r => {
     let u = decodeURIComponent(new URL(r.request().url()).pathname); if (u === '/') u = '/index.html';
@@ -57,4 +81,4 @@ function seed() {
   for (let off = -40; off <= 0; off++) { const m = [0, 62, 45, 70, 20, 64, 0, 38, 66, 61, 15, 72, 55, 60][(off + 60) % 14]; if (m) { S.mins[day(off)] = off === 0 ? 24 : m; S.log[day(off)] = { q: [18 + off % 5, 24], sp: 9 + (off + 60) % 6, nw: 12, st: m > 50 ? [((off + 60) % 5) + 1] : [] }; } S.vhist[day(off)] = Math.max(0, Math.round((off + 40) * .4)); }
   localStorage.setItem('speakapp.v2', JSON.stringify(S));
 }
-module.exports = { open, seed, SP };
+module.exports = { open, seed, voice, SP, UA };
