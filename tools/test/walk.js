@@ -48,6 +48,13 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('home hero has subtitle', (await p.locator('.sub-en').innerText()).length > 3);
   await p.waitForSelector('.wcard');
   check('home: the lesson\'s words, this week, coming lessons, level pass, skills and themes are all there', await p.locator('.wcard').count() === 12 && await p.locator('.week-bars .wb').count() === 7 && await p.locator('.ncard').count() === 6 && await p.locator('.pass').count() === 1 && await p.locator('.eq-c').count() === 5 && await p.locator('.tcard').count() >= 10);
+  // a lesson whose words have photographs shows them as a row of stills; one without keeps the text cards
+  const pics1 = await p.evaluate(async () => (await stageData(1)).w.filter(w => w[5]).length);
+  await p.waitForTimeout(400);
+  check('home: the lesson\'s words are stills when they have photographs', pics1 >= 6
+    ? await p.locator('.wgrid.stills .wcard.pic').count() === 12 && await p.locator('.wgrid.stills .wcard.pic img').count() === pics1 && await p.evaluate(() => { const im = document.querySelector('.wcard.pic img'); return im.complete && im.naturalWidth > 0; })
+    : await p.locator('.wcard.pic').count() === 0, pics1 + ' photographs in lesson 1');
+  check('home: no word on a small card is broken or cut off', await p.evaluate(() => [...document.querySelectorAll('.wcard-w')].every(e => e.scrollWidth <= e.clientWidth && e.style.overflowWrap !== 'anywhere')));
   await shot('home_new', true);
 
   /* ---------- lesson 1, start to finish ---------- */
@@ -203,7 +210,18 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await p.evaluate(seed); await p.reload(); await p.waitForTimeout(500);
   await go('review'); await shot('review0');
   let left = await p.evaluate(() => dueWords().length); const due0 = left;
-  for (let k = 0; k < 40 && await p.locator('text=看答案').count(); k++) { await p.click('text=看答案'); await p.waitForTimeout(40); if (k === 0) await shot('review1'); await p.locator('.btn', { hasText: /^記得$/ }).click(); await p.waitForTimeout(60); }
+  // the answer of a word that has a photograph shows the still from its lesson; any other word shows its example in a box
+  let stillsOK = true, stillsSeen = 0;
+  for (let k = 0; k < 40 && await p.locator('text=看答案').count(); k++) {
+    const pic = await p.evaluate(async () => { const w = await wordRow(dueWords()[0]); return !!(w && w[5]); });
+    await p.click('text=看答案'); await p.waitForTimeout(pic ? 250 : 40);
+    const got = await p.evaluate(() => { const im = document.querySelector('.rstill img'); return { still: !!im, loaded: !!im && im.complete && im.naturalWidth > 0, sub: !!document.querySelector('.rstill .sub-en .hw'), box: !!document.querySelector('.reveal .exbox') }; });
+    if (pic ? !(got.loaded && got.sub && !got.box) : got.still) stillsOK = false;
+    stillsSeen += pic;
+    if (k === 0) await shot('review1');
+    await p.locator('.btn', { hasText: /^記得$/ }).click(); await p.waitForTimeout(60);
+  }
+  check('review: a word with a photograph shows its still on the answer side, with the word marked in the example', stillsOK, stillsSeen + ' of ' + due0 + ' due words had photographs');
   check('review: deck cleared', await p.evaluate(() => dueWords().length) === 0, 'was ' + due0);
   await shot('review_end');
   await go('weak'); await shot('weak', true);

@@ -123,7 +123,22 @@ function fitWord(el) {
   if (document.fonts) document.fonts.ready.then(el._fit);
   return el;
 }
-const refitWords = () => document.querySelectorAll(".word").forEach(el => el._fit && el._fit());
+/* The word on a small card (the lesson's words on the home page, the word book): a word that is wider than the card is
+   set smaller, a point at a time, and only a word that still does not fit at the smallest size may break inside.
+   lines: on a still the word may take no more than this many lines, so a long phrase is set smaller too. */
+function fitSmall(el, lines = 0, min = 12) {
+  el._fit = () => {
+    if (!el.isConnected) return;
+    el.style.fontSize = ""; el.style.overflowWrap = "";
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    const big = () => el.scrollWidth > el.clientWidth || (lines && el.offsetHeight > px * 1.08 * lines + 2);
+    while (big() && px > min) el.style.fontSize = (px -= 1) + "px";
+    if (el.scrollWidth > el.clientWidth) el.style.overflowWrap = "anywhere";
+  };
+  requestAnimationFrame(el._fit);
+  return el;
+}
+const refitWords = () => document.querySelectorAll(".word,.wcard-w").forEach(el => el._fit && el._fit());
 window.addEventListener("resize", refitWords);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refitWords);
 
@@ -506,12 +521,22 @@ const inside = m => m.c ? h("div", { class: "inside" },
   h("div", { class: "inside-n" }, h("span", null, ic("aa", 15), `${m.c[0]} 個單字`), h("span", null, ic("quote", 15), `${m.c[1]} 個片語`), m.c[2] ? h("span", null, ic("chat", 15), `${m.c[2]} 回合對話`) : null),
   m.g ? h("div", { class: "inside-g" }, ic("pattern", 15), h("span", null, nb(m.g))) : null) : null;
 const knownWord = (id, w) => { const v = S.words[id + ":" + w]; return !!v && v.b >= 3; };
-/* a word of the lesson as a small card: tap to hear it. A word already in long-term memory carries a tick */
-function wordCard(id, w) {
-  const known = knownWord(id, w[0]);
-  const el = h("button", { class: "wcard" + (known ? " known" : ""), type: "button", "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { Speech.say(w[0]); anim(el, "pop"); } },
+/* who took a word's photograph and under which licence, set small under the picture */
+const photoCredit = ph => h("div", { class: "credit" }, ph.ai ? h("span", null, "AI 生成圖片") : [h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)]);
+/* the lesson's row for a word in the word book ("3:menu"): its example with the Chinese, and its photograph if it has one.
+   A word the learner wrote down from a video ("mine:...") has none. */
+async function wordRow(key) {
+  try { const i = key.indexOf(":"), s = await stageData(+key.slice(0, i)); return s ? s.w.find(w => w[0] === key.slice(i + 1)) || null : null; } catch (e) { return null; }
+}
+/* a word of the lesson as a small card: tap to hear it. A word already in long-term memory carries a tick.
+   still: the lesson has photographs, so its cards are stills, the word and its meaning set as the subtitle
+   (a word whose photograph is still to come gets the lesson's colour instead) */
+function wordCard(id, w, still, theme) {
+  const known = knownWord(id, w[0]), ph = still && w[5];
+  const el = h("button", { class: "wcard" + (known ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(theme) : null, "aria-label": `${w[0]}，${w[2]}。播放發音`, onclick: () => { Speech.say(w[0]); anim(el, "pop"); } },
+    ph ? h("img", { src: "img/w/" + ph.f, alt: "", loading: "lazy", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }) : null,
     h("span", { class: "wcard-top" }, h("span", { class: "pos" }, w[1]), ic(known ? "check" : "speaker", 14)),
-    h("span", { class: "wcard-w" }, w[0]), h("span", { class: "wcard-z" }, w[2]));
+    fitSmall(h("span", { class: "wcard-w" }, w[0]), still ? 2 : 0), h("span", { class: "wcard-z" }, w[2]));
   return el;
 }
 /* this week, Monday first: one bar per day, full height at the 60-minute goal */
@@ -592,7 +617,8 @@ function homeView(app) {
   const wordsSec = h("section", { class: "sec", hidden: true });
   if (ready) stageData(meta.id).then(s => {
     if (!s || !wordsSec.isConnected) return;
-    fill(wordsSec, h("div", { class: "sec-h" }, h("h2", null, allDone ? "最後一課的單字" : "這一課的單字"), h("span", { class: "small muted" }, "點一下聽發音")), h("div", { class: "hscroll wgrid" }, s.w.map(w => wordCard(meta.id, w))));
+    const stills = s.w.filter(w => w[5]).length * 2 >= s.w.length;   /* stills once at least half of the lesson's words have a photograph */
+    fill(wordsSec, h("div", { class: "sec-h" }, h("h2", null, allDone ? "最後一課的單字" : "這一課的單字"), h("span", { class: "small muted" }, "點一下聽發音")), h("div", { class: "hscroll wgrid" + (stills ? " stills" : "") }, s.w.map(w => wordCard(meta.id, w, stills, meta.theme))));
     wordsSec.hidden = false;
   }).catch(() => { });
   app.append(h("div", { class: "view" },
@@ -873,7 +899,7 @@ const STEP = {
         h("div", { class: "card flash shot" },
           h("div", { class: "frame wshot" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
             h("div", { class: "frame-top" }, h("span", { class: "tag mono wno" }, no), h("span", { class: "tag mono" }, w[1])), h("div", { class: "subs" }, ex, exZh)),
-          h("div", { class: "wbody" }, head, show, mean, h("div", { class: "credit" }, ph.ai ? h("span", null, "AI 生成圖片") : [h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)]))),
+          h("div", { class: "wbody" }, head, show, mean, photoCredit(ph))),
         h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "eyebrow" }, "先聽例句，再跟讀"), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), rec, res)); }
       else fill(area, 
         h("div", { class: "card flash" },
@@ -1157,7 +1183,19 @@ function srsDeck(keys, onDone) {
   const show = () => {
     if (!q.length) { fill(root, h("div", { class: "card result" }, bubIc("check", "good"), h("div", { class: "li-t" }, "複習完成"), h("div", { class: "muted" }, `共複習 ${n} 次`))); onDone && onDone(); return; }
     const k = q[0], v = S.words[k];
-    const back = h("div", { class: "col reveal", hidden: true, style: "gap:10px" }, h("div", { class: "mean" }, v.z), v.x ? h("div", { class: "exbox" }, sayBtn(v.x), h("div", { class: "ex" }, v.x)) : null);
+    const exbox = v.x ? h("div", { class: "exbox" }, sayBtn(v.x), h("div", { class: "ex" }, v.x)) : null;
+    const back = h("div", { class: "col reveal", hidden: true, style: "gap:10px" }, h("div", { class: "mean" }, v.z), exbox);
+    /* a word with a photograph: the answer shows the still from its lesson, with the example line as its subtitle */
+    wordRow(k).then(w => {
+      const ph = w && w[5]; if (!ph) return;
+      const ex = kLine(w[3], w[0]); ex.classList.add("sub-en");
+      const pic = h("div", { class: "col rstill" },
+        h("div", { class: "frame wshot" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
+          h("div", { class: "frame-top" }, h("span", { class: "tag mono" }, "例句"), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))),
+          h("div", { class: "subs" }, ex, h("div", { class: "sub-zh" }, w[4]))),
+        photoCredit(ph));
+      if (exbox) exbox.replaceWith(pic); else back.append(pic);
+    });
     const grade = h("div", { class: "row nw", hidden: true }, ...[["忘了", 0, ""], ["模糊", 1, ""], ["記得", 2, " primary"]].map(([t, g, c]) => h("button", { class: "btn" + c, style: "flex:1", onclick: () => {
       n++;
       if (g === 2) { v.b = Math.min(v.b + 1, INT.length - 1); v.due = addDays(today(), INT[v.b]); v.n = (v.n || 0) + 1; q.shift(); rec("vocab", true); }
@@ -1194,7 +1232,7 @@ function wordsView(app) {
   const vt = S.vt, last = vt[vt.length - 1], hist = vhist30();
   const recent = Object.values(S.words).sort((a, b) => (a.add || "") < (b.add || "") ? 1 : (a.add || "") > (b.add || "") ? -1 : 0).slice(0, 12);
   /* a word from the word book as a card: how firmly it is remembered, the word, its meaning; tap to hear it */
-  const bookCard = v => { const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : ""), type: "button", "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { Speech.say(v.w); anim(el, "pop"); } }, h("span", { class: "wcard-top" }, h("span", { class: "pos" }, MEM[memOf(v)]), ic(v.b >= 3 ? "check" : "speaker", 14)), h("span", { class: "wcard-w" }, v.w), h("span", { class: "wcard-z" }, v.z)); return el; };
+  const bookCard = v => { const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : ""), type: "button", "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { Speech.say(v.w); anim(el, "pop"); } }, h("span", { class: "wcard-top" }, h("span", { class: "pos" }, MEM[memOf(v)]), ic(v.b >= 3 ? "check" : "speaker", 14)), fitSmall(h("span", { class: "wcard-w" }, v.w)), h("span", { class: "wcard-z" }, v.z)); return el; };
   app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "VOCABULARY"), h("h1", null, "單字")),
     h("div", { class: "card col", style: "gap:12px" },
       h("div", { class: "vocab" }, h("div", null, h("div", { class: "big-num" }, vs.known), h("div", { class: "small muted" }, "個已熟記")), h("div", null, spark(hist.vals, "最近 30 天熟記單字數"), h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", { class: "mono" }, hist.days[0].slice(5).replace("-", "/")), h("span", null, "最近 30 天")))),
