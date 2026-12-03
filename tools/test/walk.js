@@ -252,6 +252,23 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     check('credits: search finds a word', await p.locator('.credits').nth(1).locator('> *').count() >= 1 && (await p.locator('.credits').nth(1).locator('.li-t').first().innerText()) === first[1]);
     await shot('credits', true);
   }
+  // the word book: the most recent words are a row of stills when at least half of them have photographs
+  await go('words'); await p.waitForSelector('.wgrid .wcard');
+  const rec = await p.evaluate(async () => { const ks = Object.entries(S.words).sort(([, a], [, b]) => (a.add || '') < (b.add || '') ? 1 : (a.add || '') > (b.add || '') ? -1 : 0).slice(0, 12).map(x => x[0]); let n = 0; for (const k of ks) { const w = await wordRow(k); n += !!(w && w[5]); } return { n, of: ks.length }; });
+  check('word book: the most recent words are stills when at least half of them have photographs', rec.n * 2 >= rec.of
+    ? await p.locator('.wgrid.stills .wcard.pic').count() === rec.of && await p.locator('.wgrid.stills .wcard.pic img').count() === rec.n
+    : await p.locator('.wcard.pic').count() === 0 && await p.locator('.wgrid .wcard').count() === rec.of, rec.n + ' of ' + rec.of + ' have photographs');
+  check('word book: no word on a small card is broken or cut off', await p.evaluate(() => [...document.querySelectorAll('.wcard-w')].every(e => e.scrollWidth <= e.clientWidth && e.style.overflowWrap !== 'anywhere')));
+  await shot('wordbook', true);
+  // ... and with the twelve words of lesson 1 as the newest ones (then the learner's record is put back as it was)
+  const kept = await p.evaluate(() => localStorage.getItem('speakapp.v2'));
+  await p.evaluate(async () => { const s = await stageData(1); s.w.forEach(w => { addWord('1:' + w[0], w[0], w[2], w[3], 'stage:1'); S.words['1:' + w[0]].add = '2099-01-01'; }); save(); });
+  await go('home'); await go('words'); await p.waitForSelector('.wgrid .wcard'); await p.waitForTimeout(300);
+  check('word book: the words of a lesson with photographs are stills', pics1 >= 6
+    ? await p.locator('.wgrid.stills .wcard.pic').count() === 12 && await p.locator('.wgrid.stills .wcard.pic img').count() === pics1 && await p.evaluate(() => { const im = document.querySelector('.wgrid.stills .wcard.pic img'); return im.complete && im.naturalWidth > 0; }) && await p.evaluate(() => [...document.querySelectorAll('.wcard-w')].every(e => e.scrollWidth <= e.clientWidth && e.style.overflowWrap !== 'anywhere'))
+    : await p.locator('.wcard.pic').count() === 0, pics1 + ' photographs in lesson 1');
+  await shot('wordbook_stills', true);
+  await p.evaluate(k => localStorage.setItem('speakapp.v2', k), kept); await p.reload(); await p.waitForTimeout(500);
   await go('wordlist'); await p.fill('input[type=text]', 'latte'); await p.waitForTimeout(100);
   check('wordlist: search works', await p.locator('.list > *').count() === 1);
   await go('report'); check('report: log shows a week', await p.locator('.logrow').count() === 7);

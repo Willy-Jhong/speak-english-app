@@ -1230,9 +1230,27 @@ const navRow = (href, icn, kind, t, s, tail) => h("a", { href }, bubIc(icn, kind
 function wordsView(app) {
   const vs = vocabStats(), due = dueWords().length, meta = INDEX.stages[Math.min(S.stage, INDEX.stages.length) - 1], target = vocabTarget(meta);
   const vt = S.vt, last = vt[vt.length - 1], hist = vhist30();
-  const recent = Object.values(S.words).sort((a, b) => (a.add || "") < (b.add || "") ? 1 : (a.add || "") > (b.add || "") ? -1 : 0).slice(0, 12);
-  /* a word from the word book as a card: how firmly it is remembered, the word, its meaning; tap to hear it */
-  const bookCard = v => { const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : ""), type: "button", "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { Speech.say(v.w); anim(el, "pop"); } }, h("span", { class: "wcard-top" }, h("span", { class: "pos" }, MEM[memOf(v)]), ic(v.b >= 3 ? "check" : "speaker", 14)), fitSmall(h("span", { class: "wcard-w" }, v.w)), h("span", { class: "wcard-z" }, v.z)); return el; };
+  const recent = Object.entries(S.words).sort(([, a], [, b]) => (a.add || "") < (b.add || "") ? 1 : (a.add || "") > (b.add || "") ? -1 : 0).slice(0, 12);
+  /* a word from the word book as a card: how firmly it is remembered, the word, its meaning; tap to hear it.
+     still: the strip is set as stills, like the lesson's words on the home page; ph: the word's photograph from its lesson
+     (a word without one gets its lesson's colour) */
+  const bookCard = (k, v, still, ph) => {
+    const st = INDEX.stages[parseInt(k) - 1];
+    const el = h("button", { class: "wcard" + (v.b >= 3 ? " known" : "") + (still ? " pic" : ""), type: "button", style: still && !ph ? toneStyle(st && st.theme) : null, "aria-label": `${v.w}，${v.z}。播放發音`, onclick: () => { Speech.say(v.w); anim(el, "pop"); } },
+      ph ? h("img", { src: "img/w/" + ph.f, alt: "", loading: "lazy", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }) : null,
+      h("span", { class: "wcard-top" }, h("span", { class: "pos" }, MEM[memOf(v)]), ic(v.b >= 3 ? "check" : "speaker", 14)), fitSmall(h("span", { class: "wcard-w" }, v.w), still ? 2 : 0), h("span", { class: "wcard-z" }, v.z));
+    return el;
+  };
+  /* the strip waits for the words' lessons: stills once at least half of these words have a photograph.
+     The lessons are asked for one after another, so that the first call loads a lesson file and the rest find it loaded. */
+  const recentSec = h("section", { class: "sec", hidden: true });
+  if (recent.length) (async () => {
+    const pics = []; for (const [k] of recent) { const w = await wordRow(k); pics.push(w && w[5] || null); }
+    if (!recentSec.isConnected) return;
+    const stills = pics.filter(Boolean).length * 2 >= recent.length;
+    fill(recentSec, secH("最近學的單字", "#wordlist", "全部單字"), h("div", { class: "hscroll wgrid" + (stills ? " stills" : "") }, recent.map(([k, v], i) => bookCard(k, v, stills, stills && pics[i]))));
+    recentSec.hidden = false;
+  })();
   app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "VOCABULARY"), h("h1", null, "單字")),
     h("div", { class: "card col", style: "gap:12px" },
       h("div", { class: "vocab" }, h("div", null, h("div", { class: "big-num" }, vs.known), h("div", { class: "small muted" }, "個已熟記")), h("div", null, spark(hist.vals, "最近 30 天熟記單字數"), h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", { class: "mono" }, hist.days[0].slice(5).replace("-", "/")), h("span", null, "最近 30 天")))),
@@ -1244,7 +1262,7 @@ function wordsView(app) {
       navRow("#weak", "alert", vs.weak ? "warn" : "", "加強常錯字", vs.weak ? "答錯 2 次以上的字" : "目前沒有常錯的字", vs.weak ? h("span", { class: "pill sig" }, vs.weak) : null),
       navRow("#vtest", "aa", "", "單字量測驗", last ? `上次 ${last.d}：約 ${last.est.toLocaleString()} 字` : "估計你認識多少英文單字，約 8 分鐘"),
       navRow("#wordlist", "book", "", "我的單字本", `${vs.all} 個字・${vs.learning} 個學習中`)),
-    recent.length ? h("section", { class: "sec" }, secH("最近學的單字", "#wordlist", "全部單字"), h("div", { class: "hscroll wgrid" }, recent.map(bookCard))) : null,
+    recentSec,
     vt.length ? h("section", { class: "sec" }, secH("單字量測驗紀錄"), h("div", { class: "list" }, ...vt.slice(-6).reverse().map(t => h("div", null, h("span", { class: "mono muted grow" }, t.d), h("span", { class: "num", style: "font-size:20px" }, "約 " + t.est.toLocaleString() + " 字"))))) : null));
 }
 function wordListView(app) {
