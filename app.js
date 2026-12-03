@@ -93,7 +93,9 @@ const ICONS = {
   share: '<path d="M12 15V3.500"/><path d="M8 7l4-3.500L16 7"/><path d="M7 11H5.500a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H17"/>',
   dots: '<circle class="f" cx="12" cy="5" r="1.600"/><circle class="f" cx="12" cy="12" r="1.600"/><circle class="f" cx="12" cy="19" r="1.600"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>'
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>',
+  photo: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.700"/><path d="M3.500 17l5-4.500 3.500 3 3-2.500 5.500 4.500"/>',
+  out: '<path d="M13.500 4.500h6v6"/><path d="M19.500 4.500 11 13"/><path d="M17.500 14v4.500a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1H10"/>'
 };
 function ic(name, size = 20) {
   const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", size); s.setAttribute("height", size); s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
@@ -191,9 +193,22 @@ const Speech = {
 };
 const sayBtn = (text, o) => h("button", { class: "icon-btn", type: "button", "aria-label": "播放發音", onclick: () => Speech.say(text, o) }, ic("speaker", 20));
 const slowBtn = text => h("button", { class: "icon-btn slow", type: "button", "aria-label": "慢速播放", onclick: () => Speech.say(text, { rate: .7 }) }, "0.7×");
+/* which words of an example line are the head word: "make fun of" → "make fun of", "ghost" → "ghosted", "break down" → "broke down" */
+const HW_IRR = { broke: "break", got: "get", went: "go", ran: "run", fell: "fall", came: "come", found: "find", took: "take", made: "make", gave: "give", told: "tell", lost: "lose", left: "leave", met: "meet", kept: "keep", paid: "pay", said: "say", saw: "see", sold: "sell", spent: "spend", stood: "stand", thought: "think", threw: "throw", wore: "wear", wrote: "write", ate: "eat", drove: "drive", flew: "fly", forgot: "forget", grew: "grow", held: "hold", knew: "know", spoke: "speak", taught: "teach", woke: "wake", won: "win", bought: "buy", brought: "bring", built: "build", caught: "catch", chose: "choose", felt: "feel", heard: "hear", hid: "hide", blew: "blow", stuck: "stick", hung: "hang", laid: "lay", led: "lead", sent: "send", shook: "shake", stole: "steal", swore: "swear", tore: "tear", feet: "foot", men: "man", women: "woman", children: "child", people: "person" };
+function headIdx(en, head) {
+  const tok = plain(en).split(/\s+/).map(t => t.toLowerCase().replace(/[^a-z'-]/g, "").replace(/'s$/, "")), parts = head.toLowerCase().replace(/\.\.\.|[^a-z' -]/g, "").split(" ").filter(Boolean);
+  const is = (t, p) => { if (!t) return false; if (t === p || HW_IRR[t] === p) return true; const e = p.slice(0, -1), l = p.slice(-1);
+    return [p + "s", p + "es", p + "d", p + "ed", p + "ing", e + "ing", e + "ed", p + l + "ing", p + l + "ed", e + "ies", e + "ied", p + "ly", p + "r", p + "er"].includes(t) || (p.length > 4 && t.startsWith(p.slice(0, -2)) && t.length - p.length <= 4); };
+  for (let i = 0; i + parts.length <= tok.length; i++) if (parts.every((p, k) => is(tok[i + k], p))) return new Set(parts.map((_, k) => i + k));
+  /* the parts are apart ("turn it down"): mark each one that is not a small word */
+  const small = new Set("a an the of for to on in up at with from out off down away over back be it".split(" ")), out = new Set();
+  parts.forEach(p => { if (!small.has(p)) { const k = tok.findIndex((t, x) => !out.has(x) && is(t, p)); if (k >= 0) out.add(k); } });
+  return out;
+}
 /* a sentence whose words light up while the model voice reads it, like a subtitle */
-function kLine(en) {
-  const spans = plain(en).split(/\s+/).map(w => h("span", { class: "kw" }, w));
+function kLine(en, head) {
+  const mark = head ? headIdx(en, head) : null;
+  const spans = plain(en).split(/\s+/).map((w, k) => h("span", { class: "kw" + (mark && mark.has(k) ? " hw" : "") }, w));
   const el = h("div", { class: "kline" }, spans.flatMap(s => [s, " "]));
   const clear = () => spans.forEach(s => s.classList.remove("on"));
   el.play = rate => { clear(); return Speech.say(en, { rate, onword: i => spans.forEach((s, k) => s.classList.toggle("on", k <= i)), onend: () => setTimeout(clear, 450) }); };
@@ -307,7 +322,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 23;
+const APP_VER = 24;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -387,12 +402,12 @@ function route() {
   let v = (location.hash || "#home").slice(1); const app = $("#app"); app.replaceChildren();
   if (v === "home" && firstRun()) v = "welcome";
   const m = v.match(/^stage-(\d+)$/);
-  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "" }[v] ?? v);
+  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "", credits: "" }[v] ?? v);
   document.body.classList.toggle("focus", !!m || v === "placement" || v === "welcome");
   fill($("#nav"), ...TABS.map(([k, icn, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, ic(icn, 22), h("span", null, t))));
   paintChrome();
   if (m) return lessonView(app, +m[1]);
-  ({ home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
+  ({ home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -848,16 +863,25 @@ const STEP = {
     let i = 0; const ws = s.w, area = h("div", { class: "col", style: "gap:14px" });
     b.append(h("div", { class: "small muted" }, `今天的 ${ws.length} 個單字都是這個情境會用到的。先看、聽、跟讀，最後做小測驗。答錯的字會自動排回來重學。`), area);
     const card = () => {
-      const w = ws[i], res = h("div"), ex = kLine(w[3]);
-      const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: "zh reveal", hidden: true }, w[4]);
-      fill(area, 
+      const w = ws[i], ph = w[5], res = h("div"), ex = kLine(w[3], ph ? w[0] : null), no = `WORD ${pad(i + 1)} / ${pad(ws.length)}`;
+      const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: (ph ? "sub-zh" : "zh") + " reveal", hidden: true }, w[4]);
+      const head = h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, fitWord(h("div", { class: "word" }, w[0])), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0])));
+      const show = h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思");
+      const rec = recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" });
+      /* a word with a photograph is shown as a still: the picture, and its example line as the subtitle with the word marked */
+      if (ph) { ex.classList.add("sub-en"); fill(area,
+        h("div", { class: "card flash shot" },
+          h("div", { class: "frame wshot" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
+            h("div", { class: "frame-top" }, h("span", { class: "tag mono wno" }, no), h("span", { class: "tag mono" }, w[1])), h("div", { class: "subs" }, ex, exZh)),
+          h("div", { class: "wbody" }, head, show, mean, h("div", { class: "credit" }, ph.ai ? h("span", null, "AI 生成圖片") : [h("span", null, "PHOTO"), h("span", null, ph.by), h("span", null, ph.lic)]))),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "eyebrow" }, "先聽例句，再跟讀"), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), rec, res)); }
+      else fill(area, 
         h("div", { class: "card flash" },
-          h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `WORD ${pad(i + 1)} / ${pad(ws.length)}`), h("span", { class: "pos" }, w[1])),
-          h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, fitWord(h("div", { class: "word" }, w[0])), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0]))),
-          h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思"), mean),
-        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh,
-          recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" }), res));
+          h("div", { class: "row nw", style: "justify-content:space-between" }, h("span", { class: "eyebrow wno" }, no), h("span", { class: "pos" }, w[1])), head, show, mean),
+        h("div", { class: "card col sline" }, h("div", { class: "row nw", style: "justify-content:space-between;align-items:flex-start;gap:12px" }, h("div", { class: "grow" }, h("div", { class: "eyebrow" }, "例句"), ex), h("div", { class: "row nw", style: "gap:6px" }, kBtns(ex))), exZh, rec, res));
       dock.set({ label: i < ws.length - 1 ? "下一個單字" : "做小測驗", next: () => { i++; i < ws.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
+      /* fetch the next word's picture now, so the next card does not open on an empty frame */
+      if (ws[i + 1] && ws[i + 1][5]) new Image().src = "img/w/" + ws[i + 1][5].f;
       setTimeout(() => Speech.say(w[0]), 150);
     };
     const quiz = () => {
@@ -1293,7 +1317,40 @@ function meView(app) {
     h("section", { class: "sec" }, secH("版本"), h("div", { class: "card col" }, h("div", { class: "row", style: "align-items:baseline" }, h("span", { class: "num", style: "font-size:30px;line-height:1" }, "v" + APP_VER), verSt), verBtn, h("div", { class: "small muted" }, "APP 打開時會自動檢查新版。按這個按鈕會清掉舊的暫存並重新載入，學習進度不會被刪除。"))),
     h("section", { class: "sec" }, secH("影片來源"), h("div", { class: "card col small" }, h("div", null, "所有影片都是 YouTube 上公開的影片，由官方頻道或創作者本人上傳，在 APP 裡用 YouTube 播放器播放。影片的著作權屬於原作者。"),
       h("div", { class: "row" }, h("a", { href: "https://www.youtube.com/t/terms", target: "_blank", rel: "noopener" }, "YouTube 服務條款"), h("a", { href: "https://policies.google.com/privacy", target: "_blank", rel: "noopener" }, "Google 隱私權政策")))),
+    INDEX.tot.photos ? h("section", { class: "sec" }, secH("圖片來源"), h("div", { class: "card col small" }, h("div", null, `單字卡上的 ${INDEX.tot.photos} 張照片來自可以商業使用的免費圖庫，著作權屬於原攝影者。每張照片的攝影者、授權方式和原始頁面都列在清單裡。`),
+      h("a", { class: "btn sm", href: "#credits", style: "align-self:flex-start" }, ic("photo", 16), "看每張照片的來源"))) : null,
     h("section", { class: "sec" }, secH("重設"), h("div", { class: "card col" }, h("button", { class: "btn", style: "align-self:flex-start", onclick: () => fill(resetBox, h("div", { class: "col" }, note("確定清除所有進度？這個動作無法復原。", "alert"), h("div", { class: "row" }, h("button", { class: "btn rec", onclick: () => { S = DEF(); S.ob = 1; save(); applyTheme(); location.hash = "home"; } }, "確定清除"), h("button", { class: "btn", onclick: () => resetBox.replaceChildren() }, "取消")))) }, ic("trash", 16), "清除所有進度"), resetBox))));
+}
+
+/* ========== photo credits: who took each word card's photograph, under which licence, and the page it came from ========== */
+/* licence as written in content/photos.json -> [short name for the row, address of the licence text] */
+const LIC = { "CC0": ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "Public domain": ["公有領域", null], "Unsplash License": ["Unsplash", "https://unsplash.com/license"], "Pexels License": ["Pexels", "https://www.pexels.com/license/"], "Pixabay Content License": ["Pixabay", "https://pixabay.com/service/license-summary/"], "AI generated": ["AI 生成", null] };
+const licOf = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)$/); return m ? [l, `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/`] : LIC[l] || [l, null]; };
+let CREDITS = null;
+async function creditsView(app) {
+  const view = h("div", { class: "view" }, backLink("#me", "設定"), h("div", null, h("div", { class: "eyebrow" }, "PHOTO CREDITS"), h("h1", null, "圖片來源")));
+  app.append(view);
+  if (!CREDITS) { try { const r = await fetch("data/photo-credits.json?a=" + (INDEX.app || 0), { cache: "no-cache" }); CREDITS = r.ok ? await r.json() : []; } catch (e) { view.append(note("圖片來源載入失敗，請檢查網路。", "alert")); return; } }
+  if (!CREDITS.length) { view.append(emptyCard("photo", "還沒有照片", "單字卡加上照片之後，每張照片的來源會列在這裡。")); return; }
+  const tally = {}; for (const c of CREDITS) tally[c[3]] = (tally[c[3]] || 0) + 1;
+  const licRow = ([l, n]) => { const url = licOf(l)[1], kids = [h("div", { class: "grow li-t" }, l === "Public domain" ? "公有領域（Public domain）" : l === "AI generated" ? "AI 生成的圖片" : l), h("span", { class: "mono muted" }, `${n} 張`)]; return url ? h("a", { href: url, target: "_blank", rel: "noopener" }, kids, ic("out", 16)) : h("div", null, kids, h("span", { class: "nolink" })); };
+  const q = h("input", { type: "text", placeholder: "搜尋單字或攝影者", "aria-label": "搜尋照片來源" }), list = h("div", { class: "list credits" }), more = h("div"), count = h("div", { class: "eyebrow" });
+  let shown = 60;
+  const row = ([id, w, by, lic, src]) => {
+    const web = /^https?:\/\//.test(src), kids = [h("div", { class: "grow" }, h("div", { class: "li-t" }, w), h("div", { class: "li-s" }, h("span", { class: "mono" }, "LESSON " + String(id).padStart(3, "0")), h("span", null, lic === "AI generated" ? by + "（AI 模型）" : by), web || !src || lic === "AI generated" ? null : h("span", null, src))), h("span", { class: "pill" }, licOf(lic)[0])];
+    return web ? h("a", { href: src, target: "_blank", rel: "noopener" }, kids, ic("out", 16)) : h("div", null, kids, h("span", { class: "nolink" }));
+  };
+  const paint = () => {
+    const t = q.value.trim().toLowerCase(), items = t ? CREDITS.filter(c => c[1].toLowerCase().includes(t) || c[2].toLowerCase().includes(t)) : CREDITS;
+    count.textContent = `${items.length} PHOTOS`; list.hidden = !items.length; fill(list, ...items.slice(0, shown).map(row));
+    fill(more, items.length > shown ? h("button", { class: "btn", type: "button", style: "width:100%", onclick: () => { shown += 60; paint(); } }, `再顯示 60 張（還有 ${items.length - shown} 張）`) : null);
+  };
+  q.oninput = () => { shown = 60; paint(); };
+  view.append(h("div", { class: "small" }, `單字卡上有 ${CREDITS.length} 張圖片。照片來自可以商業使用的免費圖庫，放進 APP 前經過裁切和縮小；著作權屬於原攝影者。`),
+    h("section", { class: "sec" }, secH("授權方式"), h("div", { class: "list credits" }, Object.entries(tally).sort((a, b) => b[1] - a[1]).map(licRow)),
+      h("div", { class: "small muted" }, "點授權名稱可以看條款原文。" + (Object.keys(tally).some(l => l.startsWith("CC BY-SA")) ? "標示 CC BY-SA 的照片，裁切後的版本同樣以 CC BY-SA 授權提供。" : ""))),
+    h("section", { class: "sec" }, secH("每一張照片"), q, count, list, more));
+  paint();
 }
 
 /* ========== clip library ========== */

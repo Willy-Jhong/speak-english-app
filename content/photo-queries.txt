@@ -1,0 +1,2803 @@
+# What to look for when choosing a photograph for each head word: a short search phrase for a free photo library.
+# One line per word, "word = search phrase", under the number of its lesson. The phrase shows the sense used in the word's
+# example sentence. tools/photo.py reads this file (queries) and "photo.py check" reports words that have no line.
+
+# 1
+introduce = two people shaking hands greeting
+myself = woman sitting alone in cafe
+originally = tainan old street
+engineer = engineer working at computer
+company = modern office building
+visit = tourist taipei 101
+trip = traveler with suitcase arriving
+actually = quiet residential street
+interesting = friends talking surprised
+enjoy = woman enjoying city view
+weekend = friends picnic in park
+chat = friends chatting over coffee
+
+# 2
+order = customer ordering at cafe counter
+latte = latte art cup
+iced = iced americano glass
+size = coffee cups three sizes
+small = small espresso cup
+large = large takeaway coffee cup
+sugar = sugar cubes and spoon
+milk = pouring milk into coffee
+for here = ceramic coffee cup on cafe table
+to go = takeaway coffee cup in hand street
+pay = contactless card payment
+receipt = paper receipt in hand
+
+# 3
+table = restaurant table for two
+menu = restaurant menu in hands
+recommend = waiter talking to guests
+dish = plated restaurant dish
+starter = appetizer plate to share
+main course = steak dinner plate
+spicy = red chili peppers
+allergic = peanuts in shell
+waiter = waiter carrying plates
+bill = restaurant bill on table
+tip = cash tip on restaurant table
+separately = friends paying with cards restaurant
+
+# 4
+price = price tag on clothes
+cost = counting money wallet
+expensive = luxury shop window
+cheap = street market stall bargains
+discount = discount sign percent off
+sale = sale sign shop window
+cash = banknotes in hand
+credit card = credit card in hand
+change = coins in palm
+bag = paper shopping bag
+look for = woman browsing gift shop
+just looking = woman browsing clothes rack
+
+# 5
+try on = woman trying on jacket mirror
+fitting room = fitting room curtain
+medium = t-shirt size label
+fit = man in fitted suit mirror
+tight = tight jeans
+loose = oversized sweater
+bigger = comparing two shirts sizes
+style = street style outfit
+look good = woman smiling in mirror new dress
+return = returning item at store counter
+exchange = shop assistant handing bag to customer
+another color = t-shirts many colors rack
+
+# 6
+station = taipei mrt station
+straight = long straight road
+turn = car turning at street corner
+left = left arrow road sign
+right = right arrow road sign
+corner = street corner building
+block = city blocks from above
+across from = buildings across the street crosswalk
+next to = shopfronts side by side
+far = road to the horizon
+walk = people walking on sidewalk
+get lost = lost tourist looking at map
+
+# 7
+taxi = yellow taxi taipei
+driver = taxi driver smiling
+address = map address on phone
+airport = airport terminal
+traffic = traffic jam
+fare = taxi meter
+stop = bus stop
+get off = passenger getting off bus
+get on = people boarding bus
+how long = looking at watch waiting
+hurry = man running with briefcase
+seat belt = fastening seat belt
+
+# 8
+passport = passport in hand
+check in = airport check-in counter
+luggage = suitcases at airport
+carry-on = carry-on suitcase cabin
+boarding pass = boarding pass and passport
+gate = airport gate waiting area
+flight = airplane taking off
+window seat = airplane window seat view
+aisle seat = airplane cabin aisle
+delayed = airport departure board delayed
+board = passengers boarding plane
+security = airport security check
+
+# 9
+reservation = guest at hotel reception
+check out = guest leaving hotel with suitcase
+room = hotel room bed
+key card = hotel key card door
+floor = elevator floor buttons
+breakfast = hotel breakfast buffet
+included = laptop in hotel room
+password = typing password on phone
+elevator = elevator doors lobby
+towel = stack of white towels
+late = sleeping late hotel bed
+front desk = hotel front desk bell
+
+# 10
+travel = traveler with backpack mountain view
+abroad = tourist in foreign city
+plan = travel planning notebook map
+country = flags of countries
+local = local street food market
+tourist = crowd of tourists at landmark
+map = paper map in hands
+help = helping tourist with directions
+understand = confused woman
+slowly = snail crawling
+repeat = hand cupping ear listening
+mean = looking up word in dictionary
+
+# 11
+call = woman talking on phone
+book = reserved sign restaurant table
+appointment = appointment planner calendar
+available = empty restaurant table evening
+speak to = receptionist answering phone
+hold on = woman on phone gesturing wait
+message = text message on phone screen
+number = dialing phone number
+confirm = booking confirmation on phone
+cancel = crossing out date on calendar
+voicemail = listening to voicemail phone
+tonight = restaurant at night exterior
+
+# 12
+symptom = doctor talking to patient
+fever = thermometer fever
+headache = woman with headache
+cough = man coughing
+sore throat = woman touching sore throat
+runny nose = child blowing nose
+dizzy = dizzy woman holding head
+pain = man with back pain
+since = desk calendar
+rest = resting on sofa with blanket
+medicine = pills and glass of water
+prescription = doctor writing prescription
+
+# 13
+pharmacy = pharmacy storefront
+pharmacist = pharmacist at counter
+painkiller = painkiller blister pack
+cold = woman with cold and tissue
+allergy = sneezing pollen flowers
+tablet = two white tablets in hand
+side effect = reading medicine leaflet
+sleepy = yawning woman
+before meals = pills beside empty plate
+after meals = pill and water after dinner
+stomachache = holding stomach in pain
+bandage = bandage on finger
+
+# 14
+invite = dinner invitation friends
+free = blank calendar day
+busy = busy woman at desk with phone
+join = friends welcoming at table
+party = friends celebrating party
+sounds good = thumbs up smile
+maybe = woman shrugging unsure
+another time = woman checking planner
+meet = friends meeting on street
+o'clock = wall clock seven o'clock
+promise = pinky promise
+can't make it = woman apologizing on phone
+
+# 15
+hobby = watercolor painting hobby desk
+free time = reading book in hammock
+into = photographer with camera
+hiking = hiking mountain trail
+movie = movie theater audience
+relax = relaxing on sofa at home
+went = yilan taiwan rice fields
+had = friends laughing at dinner
+fun = friends having fun amusement park
+boring = bored woman yawning
+usually = playing badminton
+sport = sports balls equipment
+
+# 16
+small talk = coworkers chatting coffee break
+lovely = sunny park blue sky
+humid = condensation on window
+crazy = scooter traffic taipei
+lately = two friends talking in cafe
+weather = sky with sun and clouds
+anyway = woman waving goodbye
+catch up = old friends hugging reunion
+by the way = friends walking and talking
+same here = friends toasting glasses
+take care = hug goodbye
+rainy = rainy street umbrellas
+
+# 17
+job = office worker at desk
+work for = bank employee at counter
+in charge of = team leader presenting
+colleague = colleagues smiling in office
+boss = serious manager at desk
+office = modern office interior
+customer = shop assistant serving customer
+meeting = business meeting table
+overtime = working late in office at night
+salary = cash in envelope
+stressful = stressed office worker
+full-time = office workers morning commute
+
+# 18
+problem = hotel guest complaining at reception
+broken = repairman air conditioner
+work = shower head
+noisy = covering ears from noise
+dirty = dirty towels laundry
+wrong = customer confused by wrong order
+fix = plumber fixing sink
+smell = woman holding nose bad smell
+complain = customer complaining to staff
+manager = restaurant manager talking to customer
+refund = returning cash with receipt
+apologize = staff bowing apology
+
+# 19
+aisle = supermarket aisle
+shelf = supermarket top shelf
+fresh = fresh fish on ice market
+frozen = frozen food supermarket freezer
+bottle = bottle of water
+pack = pack of chewing gum
+checkout = supermarket checkout
+cashier = cashier smiling
+membership card = loyalty card in wallet
+heat up = microwave heating food
+out of stock = empty supermarket shelves
+total = cash register display
+
+# 20
+schedule = weekly planner full
+arrange = two people checking calendars
+reason = woman explaining with hands
+suggest = colleague suggesting idea in meeting
+decide = woman choosing between two dresses
+prefer = cup of tea and cup of coffee
+explain = teacher explaining at whiteboard
+agree = business people handshake agreement
+sure = woman with raised eyebrow doubt
+important = boardroom presentation
+appreciate = thank you card
+in the end = friends cheering at sunset
+
+# 21
+on time = station clock and train
+early = empty office early morning
+quarter = clock quarter past six
+half past = clock half past seven
+noon = clock tower at noon
+midnight = city street at midnight
+alarm = alarm clock on bedside table
+oversleep = man asleep next to alarm clock
+miss = man running after bus
+wait = woman waiting at station exit
+around = checking wristwatch in the evening
+reschedule = writing in planner with pen
+
+# 22
+hometown = small town street taiwan
+capital = taipei skyline
+island = island aerial view
+north = compass pointing north
+south = kenting beach taiwan
+famous = tainan street food
+culture = traditional temple taiwan
+language = hello in different languages
+grow up = children playing by the sea
+night market = taiwan night market
+friendly = friendly market vendor smiling
+crowded = crowded shopping street
+
+# 23
+parents = mother and father portrait
+grandparents = grandparents with grandchild
+husband = husband hugging wife
+wife = couple portrait at home
+daughter = father with young daughter
+cousin = young cousins together
+relative = big family gathering dinner
+married = wedding couple
+single = woman with coffee by window
+only child = parents with one child
+get along = sisters laughing together
+look like = father and son portrait
+
+# 24
+apartment = small apartment interior
+rent = apartment for rent sign
+landlord = landlord handing keys to tenant
+roommate = roommates in shared apartment
+deposit = cash and house keys
+furniture = furnished living room
+bedroom = bedroom interior
+balcony = laundry drying on balcony
+air conditioner = air conditioner on wall
+washing machine = washing machine laundry room
+utilities = utility bills and calculator
+move in = moving boxes new apartment
+
+# 25
+ticket = train ticket in hand
+one-way = train station ticket machine
+round-trip = two train tickets
+platform = train platform
+reserved seat = train seats interior
+transfer = passengers changing trains station
+depart = train leaving station
+arrive = train arriving at station
+express = taiwan high speed train
+timetable = train departure board
+car = train carriage door number
+direct = airport express train
+
+# 26
+takeout = takeout food boxes
+delivery = food delivery rider scooter
+deliver = courier handing food bag at door
+pick up = customer picking up order at counter
+ready = paper bag order on counter
+delivery fee = food delivery app on phone
+extra = dipping sauce cups
+without = burger close up
+sauce = sauce bowl and spoon
+utensils = disposable wooden cutlery
+missing = takeaway drinks carrier
+on the way = delivery scooter on road
+
+# 27
+bank = bank building entrance
+exchange rate = currency exchange rate board
+currency = banknotes different currencies
+coin = coins close up
+ATM = atm machine
+withdraw = withdrawing cash from atm
+account = bank clerk helping customer
+fee = receipt and calculator
+PIN = entering pin on keypad
+amount = counting banknotes
+sign = signing document with pen
+ID = id card in hand
+
+# 28
+online = online shopping laptop credit card
+package = package at front door
+shipping = delivery van parcels
+track = tracking parcel on phone
+item = shoes on display in shop
+damaged = damaged cardboard box
+replacement = unboxing new product
+customer service = customer service agent headset
+review = five star rating on phone
+coupon = discount coupon
+receive = receiving parcel from courier
+send back = packing box to return
+
+# 29
+chores = couple cleaning home together
+laundry = laundry basket clothes
+dishes = washing dishes in sink
+trash = taking out trash bag
+vacuum = vacuuming living room
+sweep = sweeping floor with broom
+mop = mopping kitchen floor
+tidy up = tidying living room
+mess = messy room
+fold = folding clothes
+take turns = couple cooking together
+water = watering plants
+
+# 30
+daily = woman jogging in the morning
+routine = brushing teeth morning
+errand = woman carrying groceries on street
+neighbor = neighbors talking at doorway
+borrow = handing umbrella to friend
+lend = handing a pen
+remind = sticky note reminder
+forget = keys left on table
+remember = man thinking trying to remember
+already = checklist all checked
+still = office worker late evening desk lamp
+together = family dinner together
+
+# 31
+date = calendar date close up
+calendar = calendar on phone
+weekday = commuters weekday morning
+deadline = deadline marked on calendar
+due = stack of reports on desk
+the day after tomorrow = packing suitcase
+postpone = crossed out meeting in planner
+move = moving sticky note on calendar
+in advance = booking tickets online laptop
+last-minute = rushing woman checking phone
+double-check = checking time on watch and phone
+fully booked = busy full restaurant
+
+# 32
+holiday = family holiday celebration
+celebrate = birthday cake candles celebration
+festival = lantern festival taiwan
+Lunar New Year = lunar new year decorations
+tradition = family making dumplings
+gift = wrapped gift box
+red envelope = red envelope chinese new year
+fireworks = fireworks night sky
+lantern = sky lanterns pingxi
+wish = blowing out birthday candles
+decorate = hanging red spring couplets
+day off = relaxing in hammock
+
+# 33
+battery = low battery phone
+charge = charging phone cable
+screen = cracked phone screen
+signal = holding phone up searching signal
+connect = wifi router
+download = downloading app on phone
+update = software update phone screen
+install = progress bar on laptop
+log in = login screen laptop
+restart = pressing phone power button
+turn off = phone turned off on table
+settings = phone settings screen
+
+# 34
+treat = friend paying the bill restaurant
+split = friends splitting bill phone calculator
+share = friends sharing pizza
+hungry = hungry man looking at food
+full = empty plates after meal
+delicious = steaming bowl of soup
+taste = chef tasting with spoon
+portion = huge portion plate of food
+leftovers = leftovers in takeaway container
+dessert = dessert cake on plate
+refill = pouring coffee refill
+vegetarian = vegetarian bowl vegetables
+
+# 35
+ago = old photographs album
+happen = dropped phone cracked on ground
+forgot = man checking empty pockets
+lost = lost keys on ground
+found = cozy coffee shop interior
+bought = new jacket and shopping bag
+met = two friends greeting at train station
+saw = couple at cinema with popcorn
+took = train along coast taiwan
+stayed = staying home on sofa with blanket
+terrible = storm heavy rain street
+finally = woman celebrating at laptop
+
+# 36
+tall = tall basketball player
+slim = slim woman standing
+curly = woman with long curly hair
+beard = man with beard
+glasses = reading glasses on book
+wear = man wearing blue shirt
+outgoing = woman laughing with group of friends
+shy = shy child hiding behind parent
+funny = friends laughing at joke
+kind = helping elderly person
+patient = teacher helping student
+hard-working = student studying hard in library
+
+# 37
+comedy = couple laughing watching tv
+horror = scared couple watching movie
+series = streaming series on tv living room
+episode = watching laptop in bed at night
+season = tv remote streaming menu
+plot = screenplay script pages
+character = actor in costume
+actor = actor on film set
+ending = cinema screen end credits
+subtitles = tv screen with subtitles
+spoiler = finger on lips shh
+trailer = watching video on phone
+
+# 38
+band = rock band on stage
+singer = singer with microphone
+lyrics = handwritten song lyrics notebook
+album = vinyl record album
+concert = concert crowd
+live music = live band in bar
+stage = concert stage lights
+fan = fans cheering at concert
+sold out = sold out sign
+instrument = musical instruments guitar violin
+playlist = music playlist phone headphones
+perform = musicians performing on stage
+
+# 39
+sightseeing = tourists sightseeing kyoto
+attraction = tourist attraction landmark crowd
+museum = museum gallery interior
+guide = tour guide with group
+tour = walking tour group in city
+entrance = main entrance gate
+admission = museum ticket counter
+view = view from mountain top
+worth = hikers at scenic viewpoint
+souvenir = souvenir shop
+line = long queue of people
+must-see = longshan temple taipei
+
+# 40
+experience = hot air balloon ride
+memory = looking at printed travel photos
+opinion = woman speaking in group discussion
+describe = woman describing with hand gestures
+compare = comparing two phones
+difference = red apple and green apple
+similar = identical twins
+special = celebration balloons special day
+common = red pen correcting paper
+especially = thai food dishes
+both = holding two ice creams
+else = waiter taking order notepad
+
+# 41
+liquid = small liquid bottles in clear bag
+laptop = laptop computer
+tray = airport security tray
+belt = leather belt
+pocket = hand in jeans pocket
+remove = taking off jacket
+empty = empty water bottle
+scan = scanning boarding pass at gate
+terminal = airport terminal building
+departure = airport departure board
+boarding time = boarding pass close up
+final call = passengers rushing to gate
+
+# 42
+flight attendant = flight attendant serving passengers
+blanket = cozy blanket
+pillow = travel neck pillow
+headphones = headphones
+overhead bin = airplane overhead bin luggage
+tray table = airplane tray table meal
+fasten = fasten seat belt sign airplane
+take off = airplane taking off runway
+land = airplane landing
+turbulence = airplane wing storm clouds
+lavatory = airplane lavatory door
+switch seats = passengers talking in airplane seats
+
+# 43
+immigration = passport control queue
+customs = customs sign airport
+officer = immigration officer checking passport
+purpose = passport stamps page
+vacation = beach vacation
+business = business traveler with suitcase
+visa = visa in passport
+declare = nothing to declare customs channel
+form = filling out form with pen
+fingerprint = fingerprint scanner
+arrival card = immigration form and passport
+return ticket = airline ticket and passport
+
+# 44
+hostel = hostel dorm bunk beds
+guesthouse = guesthouse by the sea
+double room = hotel room double bed
+twin room = hotel room twin beds
+per night = hotel booking on phone
+location = map pin location
+convenient = subway entrance city
+downtown = downtown city street
+facilities = hotel swimming pool
+private = private hotel bathroom
+shared = shared kitchen hostel
+cancellation = cancelling booking on phone
+
+# 45
+baggage claim = baggage claim carousel
+suitcase = black suitcase
+baggage tag = luggage tag on suitcase
+lost and found = lost and found sign
+report = traveler at airport service desk
+connecting flight = running through airport
+rebook = airline agent helping passenger
+compensation = airline customer service desk
+voucher = gift voucher
+contact = business card contact details
+overnight = sleeping at airport at night
+stuck = stranded passengers sitting on airport floor
+
+# 46
+stall = street food stall
+vendor = street food vendor
+snack = night market snacks
+grilled = grilled chicken
+fried = fried rice
+steamed = steamed buns bamboo steamer
+dumpling = plate of dumplings
+skewer = chicken skewers on grill
+sour = lemon slices
+salty = salt shaker pouring salt
+bite = taking a bite of food
+sample = free food sample tasting
+
+# 47
+bargain = bargaining at market stall
+handmade = handmade bags craft market
+postcard = postcards rack
+magnet = souvenir fridge magnets
+keychain = souvenir keychain
+deal = handshake at market
+offer = handing money to seller
+final price = seller showing calculator
+wrap = gift wrapping in shop
+fragile = fragile sticker on box
+quality = leather stitching close up
+cash only = cash only sign
+
+# 48
+driver's license = driver license card
+insurance = signing car rental agreement
+automatic = automatic gear shift
+gas station = gas station
+fill up = filling car with fuel
+tank = fuel gauge full
+parking lot = parking lot cars
+GPS = car gps navigation screen
+drop off = returning rental car keys
+scratch = scratch on car door
+highway = highway traffic
+toll = highway toll booth
+
+# 49
+group = small tour group
+itinerary = travel itinerary and map
+meeting point = hotel lobby
+half-day = walking tour in the morning
+full-day = tour group lunch outdoors
+sign up = signing up on clipboard
+landmark = famous tower landmark
+scenery = coastal road scenery
+sunset = sunset from hill
+ferry = ferry boat harbor
+cable car = cable car mountain
+on foot = walking old town street
+
+# 50
+journey = long train journey window
+destination = map pin destination
+adventure = kayaking adventure
+explore = exploring city streets with camera
+backpacker = backpackers at hostel
+budget = travel budget notebook and cash
+peak season = crowded beach summer
+jet lag = tired traveler yawning hotel bed
+time difference = world clocks on wall
+unpack = open suitcase on bed
+homesick = sad woman looking out window
+unforgettable = travelers watching sunrise mountains
+
+# 51
+emergency = emergency room entrance
+ambulance = ambulance
+clinic = clinic waiting room
+hospital = hospital building
+hurt = injured knee
+ankle = ankle close up
+sprain = bandaged sprained ankle
+swollen = ice pack on swollen foot
+bleed = bleeding finger cut
+X-ray = doctor looking at x-ray
+food poisoning = stomach pain after eating
+throw up = nauseous woman in bathroom
+
+# 52
+modern = tokyo modern skyline
+traditional = traditional market
+lively = lively street at night
+peaceful = peaceful countryside
+safe = well lit street at night
+dangerous = danger no swimming sign
+comfortable = comfortable sofa
+spacious = spacious living room
+affordable = cheap street food meal
+popular = busy cafe full of students
+worse = heavy traffic jam in rain
+the same as = two identical cups
+
+# 53
+stranger = strangers passing on street
+favor = man asking passerby for help
+bother = tapping shoulder excuse me
+mind = empty seat next to person
+give me a hand = helping carry heavy bag
+hold = hands holding box
+keep an eye on = bag on cafe chair
+save a seat = jacket on chair saving seat
+restroom = restroom sign
+directions = giving directions pointing
+nearest = atm sign on street
+reach = reaching for top shelf
+
+# 54
+email = email on laptop
+text = texting on phone
+add = adding friend on phone
+social media = social media apps on phone
+username = profile screen on phone
+QR code = scanning qr code with phone
+keep in touch = friends exchanging contacts on phones
+follow = follow button social media
+group chat = group chat messages on phone
+selfie = friends taking selfie
+send = sending photo on phone
+spell = writing name on paper
+
+# 55
+recipe = recipe book in kitchen
+ingredient = cooking ingredients on table
+chop = chopping onions
+slice = slicing tomatoes
+boil = boiling water in pot
+stir-fry = stir fry vegetables in wok
+bake = baking tray in oven
+mix = whisking eggs in bowl
+pour = pouring sauce over rice
+pan = frying pan with oil
+pot = cooking pot of noodles
+oven = roast chicken in oven
+
+# 56
+forecast = weather forecast on phone
+sunny = sunny blue sky
+cloudy = cloudy sky
+windy = windy beach hair blowing
+typhoon = typhoon storm waves
+temperature = outdoor thermometer
+degrees = thermometer thirty degrees
+chilly = woman wrapped in scarf at night
+freezing = shivering person cold
+umbrella = umbrella in rain
+raincoat = scooter rider in raincoat
+sunscreen = applying sunscreen
+
+# 57
+event = outdoor event crowd
+show = theater stage show
+game = baseball game
+stadium = stadium
+box office = box office ticket window
+row = rows of theater seats
+section = stadium seating sections
+e-ticket = e-ticket qr code on phone
+at the door = ticket check at entrance
+adult = two adults and a child
+senior = senior couple smiling
+refundable = tickets in hand at counter
+
+# 58
+exhibition = art exhibition visitors
+gallery = art gallery room
+painting = old painting in museum
+sculpture = sculpture in museum
+artist = artist painting in studio
+ancient = ancient temple
+history = history museum exhibits
+audio guide = museum audio guide headphones
+locker = lockers
+flash = camera flash
+opening hours = opening hours sign
+gift shop = museum gift shop
+
+# 59
+steal = thief stealing bag
+thief = thief running away
+pickpocket = pickpocket wallet back pocket
+police station = police station
+embassy = embassy building with flag
+wallet = leather wallet
+locked out = locked hotel room door
+break down = car broken down on roadside
+flat tire = flat tire
+urgent = emergency siren light
+panic = panicked woman searching bag
+calm down = woman taking a deep breath
+
+# 60
+improve = student studying english notebook
+practice = practicing speaking in front of mirror
+confident = confident woman presenting
+nervous = nervous speaker before presentation
+mistake = eraser correcting mistake
+fluent = international friends talking
+accent = friends from different countries chatting
+pronounce = english teacher pronunciation class
+conversation = long conversation two people cafe
+native speaker = english teacher talking with student
+progress = growth chart in notebook
+goal = dart in bullseye
+
+# 61
+future = young woman looking at city horizon
+dream = woman opening her own cafe
+hope = waving goodbye at airport
+save up = piggy bank coins
+career = designer at work in studio
+retire = retired couple relaxing
+settle down = house in small town
+someday = world map with travel pins
+graduate from = graduation cap and gown
+achieve = runner crossing finish line
+promotion = boss congratulating employee handshake
+choice = fork in the road two paths
+
+# 62
+task = task list sticky notes desk
+project = team working at whiteboard
+presentation = presenting slides in meeting room
+client = meeting client handshake office
+department = open plan office employees
+attend = people attending meeting
+reply = typing email on laptop
+deal with = service desk talking to customer
+responsible = project manager leading team
+team = team of coworkers in office
+lunch break = office workers lunch break
+commute = commuters on train
+
+# 63
+sick leave = sick in bed with tea
+annual leave = beach chair vacation
+shift = night shift worker
+cover = coworkers at shop counter
+swap = work schedule rota board
+permission = manager signing form
+approve = approved stamp on document
+request = leave request form
+personal = personal diary notebook
+notice = resignation letter on desk
+hand over = handing folder to colleague
+supervisor = supervisor talking with worker
+
+# 64
+dentist = dentist with patient
+toothache = woman with toothache
+cavity = dentist examining teeth with mirror
+filling = dental treatment tools
+gum = brushing teeth close up
+floss = dental floss
+cleaning = dental cleaning
+checkup = doctor checkup stethoscope
+blood test = blood test sample
+blood pressure = measuring blood pressure
+result = doctor showing test results
+numb = man touching cheek after dentist
+
+# 65
+lease = lease agreement and keys
+tenant = tenant receiving keys
+contract = reading contract before signing
+move out = empty apartment with boxes
+moving company = movers carrying furniture
+heavy = lifting heavy box
+carry = carrying box up stairs
+throw away = throwing cardboard box in trash
+truck = moving truck
+renew = handshake over contract
+furnished = furnished studio apartment
+stairs = apartment building stairs
+
+# 66
+document = documents in folder
+apply for = passport application form
+fill out = hand filling out form
+signature = signature on paper
+copy = photocopier
+original = certificate with seal
+required = passport photos
+expire = expired passport
+valid = approved visa stamp
+stamp = rubber stamp on document
+counter = service counter government office
+take a number = queue number ticket
+
+# 67
+warranty = warranty card
+repair = phone repair shop
+covered = technician inspecting broken phone
+cracked = cracked glass
+leak = leaking washing machine water on floor
+part = electronic spare parts
+repair estimate = repair shop invoice clipboard
+technician = technician repairing appliance
+serial number = serial number label on device
+proof of purchase = receipt and product box
+overheat = overheating laptop
+turn on = pressing power button on tv remote
+
+# 68
+healthy = healthy salad bowl
+diet = diet meal plan vegetables
+balanced = balanced meal plate
+protein = eggs
+vitamin = oranges
+calorie = slice of chocolate cake
+junk food = burger and fries
+oily = greasy fried food
+low-fat = glass of milk
+sugar-free = bottles of unsweetened drinks
+cut down on = refusing cup of coffee
+skip = rushing out without breakfast
+
+# 69
+gym = gym interior
+work out = woman working out in gym
+exercise = people exercising in park
+trainer = personal trainer coaching
+treadmill = running on treadmill
+lift weights = man lifting weights
+stretch = runner stretching
+warm up = group warm up exercise
+muscle = arm muscles
+lose weight = feet on bathroom scale
+in shape = woman swimming laps
+sweat = sweating runner
+
+# 70
+to-do list = to-do list notebook
+priority = sticky notes priority board
+organized = organized desk
+on track = project progress board
+get things done = productive morning desk laptop coffee
+sort out = sorting paperwork
+habit = reading in bed
+put off = procrastinating at desk with phone
+stress = head in hands at desk
+manage = planner and clock time management
+efficient = chefs working in busy kitchen
+waste = hourglass sand
+
+# 71
+advice = friend giving advice
+worry = worried woman
+upset = upset woman reading phone
+situation = serious conversation at table
+honest = hand on heart
+solution = puzzle piece fitting
+option = two doors choice
+instead = train passing highway traffic
+give up = tired runner sitting down
+trust = holding hands trust
+regret = regretful man head in hand
+make sense = confused man scratching head
+
+# 72
+close friend = best friends hugging
+personality = cheerful man laughing portrait
+reliable = friend helping move boxes
+generous = volunteer sharing food
+easygoing = relaxed man smiling on sofa
+talkative = woman talking a lot with friends
+selfish = child not sharing toys
+have in common = two friends playing guitars
+hang out = friends hanging out
+argue = couple arguing
+make up = friends hugging after argument
+support = friends comforting
+
+# 73
+temple = taiwan temple
+hot spring = beitou hot spring
+population = crowded taipei street
+convenience store = convenience store taiwan
+bubble tea = bubble tea
+scooter = scooters taiwan
+high-speed rail = taiwan high speed rail station
+be known for = shilin night market
+be made of = wooden table
+worship = people praying with incense temple
+coast = east coast taiwan
+earthquake = earthquake cracked road
+
+# 74
+layover = waiting in airport lounge
+nonstop = airplane in the sky
+economy class = economy class seats
+baggage allowance = weighing suitcase at airport
+red-eye flight = airplane cabin at night
+travel agency = travel agency office
+confirmation number = booking confirmation email
+flexible = choosing dates on calendar
+low season = empty beach
+route = route on map
+day trip = picnic by the coast
+accommodation = cozy hotel room
+
+# 75
+post = taking photo of lunch with phone
+comment = comments on phone screen
+upload = uploading video on laptop
+profile = profile photo on phone
+go viral = video views trending on phone
+tag = friends looking at photo on phone
+scroll = scrolling phone in bed
+notification = notifications on phone screen
+addicted = using phone late at night
+privacy = padlock on laptop keyboard
+influencer = influencer filming herself
+delete = deleting app on phone
+
+# 76
+app = food ordering app on phone
+file = computer files on desktop
+folder = folders on computer screen
+browser = web browser on laptop
+click = hand clicking mouse
+link = hyperlink on screen
+attachment = email attachment paperclip
+back up = external hard drive backup
+crash = frustrated man at frozen computer
+error message = error message on screen
+storage = phone storage full
+search = search bar on screen
+
+# 77
+suddenly = candles in dark room power outage
+at first = skeptical man arms crossed
+luckily = four leaf clover
+unfortunately = closed sign on shop door
+surprised = surprised woman
+embarrassed = embarrassed woman covering face
+scared = scared woman hiding
+realize = shocked commuter on train
+by accident = spilled coffee on desk
+turn out = rainbow after rain
+eventually = travelers arriving at hotel at night
+the other day = two men chatting on street
+
+# 78
+forgive = couple hugging forgiveness
+fault = broken vase on floor
+blame = pointing finger blame
+make an excuse = late employee explaining to boss
+on purpose = spilled drink on table
+misunderstanding = two people confused talking
+feelings = comforting sad friend
+rude = man ignoring friend on phone
+sincere = man apologizing with flowers
+accept = shaking hands smiling
+admit = man raising hand
+careless = dropped ice cream on ground
+
+# 79
+bartender = bartender making drink
+cocktail = fruit cocktail
+draft beer = draft beer tap
+red wine = glass of red wine
+soft drink = glass of cola with ice
+non-alcoholic = mocktail
+sparkling water = glass of sparkling water
+on the rocks = whiskey on the rocks
+happy hour = happy hour bar sign
+round = tray of beers
+cheers = cheers toast glasses
+tab = bar bill
+
+# 80
+communicate = colleagues talking in meeting
+topic = group discussion at table
+discuss = team discussing plan
+translate = translation app on phone
+in other words = explaining on whiteboard
+clear = teacher pointing at whiteboard
+vocabulary = vocabulary flashcards
+grammar = english grammar book
+expression = english phrases notebook
+look up = looking up word on phone
+level = language class test
+challenge = rock climbing
+
+# 81
+ever = japan street mount fuji
+never = surfer on wave
+once = raised index finger one
+twice = two cinema tickets
+several = passport with many stamps
+try = trying exotic food
+ride = riding a horse
+climb = climbing mountain
+win = winner celebrating with trophy
+prize = first prize medal
+roller coaster = roller coaster
+so far = globe and passport
+
+# 82
+amazing = amazing mountain view
+awful = tourists in heavy rain
+disaster = tourist with broken suitcase
+highlight = night market crowd lights
+sunrise = sunrise over mountains
+waterfall = waterfall
+beach = beach
+village = fishing village
+road trip = road trip coastal highway car
+culture shock = tourist confused in foreign market
+carsick = winding mountain road
+once in a lifetime = skydiving
+
+# 83
+excited = excited fans at concert
+bored = bored man on sofa
+disappointed = disappointed woman
+proud = proud parents at graduation
+jealous = jealous woman looking at friend
+lonely = lonely man on city bench
+relieved = relieved student after exam
+annoyed = annoyed woman covering ears
+confused = confused student reading
+mood = happy woman smiling in sunshine
+cheer up = cheering up sad friend
+cry = woman crying watching movie
+
+# 84
+anymore = vegetarian plate no meat
+quit = leaving office with box
+smoke = cigarette smoke
+stay up late = awake late at night with laptop
+early bird = woman jogging at sunrise
+night owl = working at night desk lamp
+lifestyle = healthy lifestyle yoga fruit
+get used to = walking in rain smiling umbrella
+these days = busy woman multitasking
+back then = vintage telephone old photos
+screen time = child with tablet
+regularly = fitness calendar marked
+
+# 85
+childhood = happy children playing
+kid = shy kid
+elementary school = elementary school classroom
+toy = red toy car
+cartoon = kids watching tv in the morning
+playground = playground
+hide-and-seek = child hiding behind tree
+naughty = naughty boy making mess
+strict = stern mother pointing finger
+pocket money = child with coins piggy bank
+nickname = school friends laughing
+neighborhood = quiet neighborhood street
+
+# 86
+printer = office printer
+meeting room = empty meeting room
+break room = office break room coffee
+coworker = coworkers having lunch
+intern = young intern at office
+assistant = assistant with notebook
+dress code = business attire suits
+gossip = coworkers whispering
+teamwork = teamwork hands together
+helpful = colleague helping at computer
+professional = professional businesswoman
+feedback = manager giving feedback
+
+# 87
+exhausted = exhausted man on sofa in work clothes
+insomnia = awake in bed insomnia
+fall asleep = falling asleep in bed
+nap = nap on sofa afternoon
+nightmare = woman waking from nightmare
+snore = man snoring wife covering ears
+anxious = anxious woman biting nails
+burned out = burned out employee head on desk
+meditate = meditating in the morning
+awake = eyes open in bed at night
+caffeine = cup of coffee at night
+bedtime = bedside lamp and clock
+
+# 88
+cuisine = thai food table
+curry = bowl of curry
+sushi = sushi platter
+pasta = pasta with tomato sauce
+noodles = beef noodle soup
+seafood = fresh seafood platter
+bitter = dark tea in cup
+sweet = sweet cake with icing
+crispy = crispy fried chicken
+raw = raw fish sashimi
+flavor = ice cream flavors
+authentic = italian restaurant pizza oven
+
+# 89
+buy one get one free = buy one get one free sign
+half price = half price sign
+percent off = 30 percent off sale sign
+clearance = clearance sale rack
+limited = limited offer sign
+brand = supermarket shelves different brands
+installment = paying at card terminal
+reward points = loyalty app on phone
+cashback = credit card and cash
+save = putting coin in savings jar
+spend = woman with many shopping bags
+regular price = price tags original price
+
+# 90
+just = closing laptop finished work
+yet = untouched plate of food
+for the first time = first time trying sushi
+bucket list = northern lights
+skill = chef knife skills cooking
+brave = bungee jump
+risk = rock climber on cliff
+comfort zone = woman public speaking
+lesson = writing in journal reflection
+fail = failed exam paper
+succeed = arms raised on mountain summit
+recently = adult swimming lesson
+
+# 91
+possible = passenger asking flight attendant
+allow = no pets allowed sign
+go ahead = opening a window
+feel free = teacher welcoming questions
+politely = polite woman asking
+turn down = turning volume knob
+volume = volume buttons remote
+interrupt = knocking on meeting room door
+quiet = quiet library
+charger = phone charger
+a moment = waiter gesturing one moment
+certainly = waiter serving with a smile
+
+# 92
+gift card = gift card
+wrapping paper = wrapping paper rolls
+thoughtful = handmade gift surprise
+grateful = grateful hug thank you
+thank-you card = thank you card handwritten
+anniversary = anniversary dinner couple
+housewarming = housewarming party
+bouquet = bouquet of roses
+chocolate = box of chocolates
+perfume = perfume bottle
+pick out = choosing gift in shop
+owe = coworkers high five
+
+# 93
+countryside = countryside farmhouse
+suburb = suburban houses
+fresh air = woman breathing fresh air in nature
+cost of living = grocery receipt and wallet
+public transportation = city bus and metro
+skyscraper = skyscrapers
+farm = small farm
+field = rice fields
+pace = old man cycling in village
+rush hour = packed subway rush hour
+community = community gathering neighbors
+nightlife = nightlife neon street
+
+# 94
+environment = plastic pollution on beach
+recycle = recycling bottles
+pollution = air pollution smog city
+plastic = plastic bags
+reusable = reusable coffee cup
+garbage truck = garbage truck
+recycling bin = recycling bins
+energy = solar panels
+electricity = turning off light switch
+climate change = melting glacier
+protect = sea turtle in ocean
+reduce = food waste
+
+# 95
+novel = reading a novel
+author = author signing book
+chapter = open book chapter page
+bookstore = bookstore
+library = library shelves
+e-book = e-book reader
+fiction = fiction bookshelf
+bestseller = bestseller display in bookstore
+title = book covers titles
+biography = stack of biographies
+comic book = manga shelves in bookstore
+bookworm = girl reading surrounded by books
+
+# 96
+match = soccer match
+score = soccer player scoring goal
+player = baseball player
+coach = coach shouting on sideline
+referee = referee with whistle
+championship = team lifting trophy
+tie = scoreboard tie
+beat = winning team celebrating
+lose = disappointed sports fans
+root for = fans cheering team
+baseball = baseball game taiwan
+halftime = players resting at halftime
+
+# 97
+tent = tent camping
+campfire = friends around campfire
+sleeping bag = sleeping bag
+flashlight = flashlight in the dark
+campsite = campsite
+nature = nature landscape
+forest = forest path
+lake = lake
+mosquito = mosquito on skin
+bug spray = applying insect repellent
+trail = mountain trail
+set up = setting up tent
+
+# 98
+decision = woman thinking about decision
+pros and cons = pros and cons list notebook
+advantage = thumbs up
+disadvantage = thumbs down
+make up my mind = woman undecided in shop
+hesitate = hesitating at door
+consider = man thinking at laptop
+think it over = thinking by window with coffee
+whether = crossroads signpost
+choose = choosing between two shoes
+on the fence = sitting on a fence
+gut feeling = woman eyes closed hand on chest
+
+# 99
+ambition = businesswoman looking up at skyscrapers
+motivation = runner tying shoes in the morning
+step by step = climbing stairs
+come true = keys to new house
+long-term = planting tree seedling
+obstacle = hurdles race
+passion = musician playing passionately
+effort = student studying late
+opportunity = open door with light
+imagine = house by the beach
+lottery = lottery tickets
+work toward = climber heading to summit
+
+# 100
+overall = friends new year celebration
+in general = busy city skyline
+for instance = outdoor activities kayak
+however = empty wallet
+although = friends laughing in rain
+as a result = student receiving good grade
+on the other hand = balance scales
+summary = notes with highlighter
+main point = highlighting text with marker
+detail = magnifying glass detail
+intermediate = language class students
+advanced = mountain summit top
+
+# 101
+interview = job interview
+résumé = resume on desk
+strength = woman presenting confidently
+weakness = nervous candidate at interview
+qualification = framed diploma certificate
+candidate = candidates waiting for interview
+hire = handshake after job interview
+position = we are hiring sign
+background = interviewer reading resume
+leadership = leader guiding team meeting
+benefits = happy employees in office lounge
+team player = team rowing boat
+
+# 102
+agenda = meeting agenda paper
+minutes = taking notes in meeting
+attendee = conference attendees badges
+brainstorm = brainstorm sticky notes wall
+action item = checklist on clipboard in meeting
+follow up = businesswoman on phone at desk
+wrap up = people leaving meeting room
+on the same page = team looking at same document
+point out = pointing at chart
+bring up = raising hand in meeting
+move on = presenter with slide clicker
+proposal = business proposal document
+
+# 103
+subject line = writing email on laptop close up
+recipient = sending email on phone
+forward = email app on phone
+inbox = full email inbox on screen
+spam = spam folder email
+draft = writing draft notebook and laptop
+formal = business people in suits meeting
+informal = casual team meeting on sofa
+regards = signing a letter
+typo = correcting text with red pen
+get back to = replying to message on phone
+proofread = proofreading document
+
+# 104
+representative = call center representative
+hotline = call center headsets
+inquiry = information desk
+tracking number = shipping label barcode on parcel
+defective = broken headphones
+verify = verification code on phone
+on hold = woman waiting on phone bored
+process = office worker processing paperwork
+policy = return policy sign in store
+inconvenience = out of order sign
+satisfied = customer satisfaction survey
+in stock = warehouse shelves with boxes
+
+# 105
+gadget = gadgets on desk
+device = phone tablet laptop devices
+feature = smartphone camera lens
+launch = product launch event stage
+wireless = wireless earbuds
+battery life = full battery phone screen
+touchscreen = finger touching tablet screen
+upgrade = old and new laptop
+user-friendly = elderly woman using tablet smiling
+compatible = phone connected to laptop cable
+smartwatch = smartwatch on wrist
+innovative = product design studio prototype
+
+# 106
+headline = newspaper headlines
+breaking news = tv news studio
+journalist = journalist interviewing with microphone
+article = reading newspaper article
+source = fact checking with laptop and notes
+according to = report with charts
+government = government building
+election = ballot box voting
+accident = car accident
+injured = paramedics helping injured person
+announce = press conference microphones
+rumor = whispering in ear
+
+# 107
+point of view = two people discussing viewpoints
+personally = working from home laptop
+frankly = serious talk over coffee
+to be honest = sincere conversation friends
+strongly = speaker with passionate gesture
+in favor of = raised hands voting
+perspective = city from above
+issue = serious meeting concerned faces
+controversial = debate two speakers
+argument = debate speaker making a point
+fair = handshake after game
+reasonable = shopper checking price tag
+
+# 108
+disagree = two people disagreeing
+exactly = snapping fingers
+absolutely = woman saying yes excited
+totally = friend nodding understanding
+compromise = meeting halfway handshake
+neither = two people shaking heads
+either = two brothers sitting by pool
+partly = half finished puzzle
+objection = hand raised stop
+common ground = people reaching agreement at table
+convince = salesperson persuading customer
+respect = bowing respect
+
+# 109
+cause = investigating broken machine
+solve = solved rubik's cube
+figure out = mechanic examining engine
+come up with = light bulb idea
+alternative = detour sign
+prevent = wet floor sign
+identify = inspecting with magnifying glass
+approach = chess strategy
+handle = calm manager taking charge
+look into = researching documents and laptop
+backup plan = spare tire
+temporary = duct tape repair
+
+# 110
+cooperate = two teams collaborating
+performance = performance review meeting
+productive = focused worker with headphones
+workload = pile of paperwork on desk
+multitask = woman multitasking phone and laptop
+prioritize = numbered to-do list
+work-life balance = father playing with child after work
+attitude = smiling positive employee
+punctual = arriving on time checking watch
+network = networking event business cards
+initiative = volunteer raising hand first
+due to = typhoon flooded street
+
+# 111
+invest = stock market app on phone
+interest = growing stacks of coins
+loan = signing loan papers car keys
+debt = bills and credit cards stress
+mortgage = house model keys and contract
+income = payslip
+expense = receipts and budget notebook
+afford = man looking at car in showroom
+stock = stock market chart screen
+tax = tax form and calculator
+pay off = cutting up credit card
+financial = financial advisor meeting
+
+# 112
+education = students in classroom
+bachelor's degree = graduation diploma
+major = college students on campus
+tuition = university building
+scholarship = student receiving award certificate
+semester = student with class timetable
+lecture = lecture hall
+assignment = student writing assignment on laptop
+grade = exam paper with A grade
+professor = professor at blackboard
+cram school = evening class students taiwan
+knowledge = old library books
+
+# 113
+health insurance = health insurance card
+claim = insurance claim form
+surgery = surgeons in operating room
+emergency room = hospital emergency room
+specialist = specialist doctor consultation
+treatment = physiotherapy treatment
+diagnosis = doctor explaining diagnosis
+recover = patient walking with crutches
+medical bill = medical bill and stethoscope
+vaccine = vaccine injection
+nurse = nurse taking temperature
+injury = bandaged arm
+
+# 114
+rating = restaurant rating stars on phone
+atmosphere = cozy restaurant interior
+service = waiter serving table
+tender = sliced tender beef
+juicy = juicy roast chicken
+bland = plain soup bowl
+greasy = greasy fries
+overpriced = expensive drinks bar bill
+overrated = long queue outside trendy restaurant
+texture = noodles close up with chopsticks
+hidden gem = small noodle shop in alley
+value for money = lunch set meal tray
+
+# 115
+guidebook = travel guidebook japan
+travel pass = transit pass card
+SIM card = sim card
+research = researching trip with laptop and notes
+map out = drawing route on map
+on a budget = budget traveler street food
+solo = solo traveler
+wander = wandering old town alley
+off the beaten path = remote village path
+detour = road beside lake
+stopover = waiting at tokyo airport
+time zone = time zone clocks
+
+# 116
+etiquette = formal table setting
+manners = family dinner table
+offend = offended woman
+gesture = hand gesture
+taboo = finger on lips
+stereotype = tourist with camera and hat
+greet = bowing greeting japan
+personal space = people keeping distance in queue
+eye contact = eye contact conversation
+shake hands = business handshake
+behavior = man shouting on phone in public
+open-minded = traveler eating with locals
+
+# 117
+genre = shelf of movies
+sequel = film reels
+director = film director on set
+cast = actors on red carpet
+acting = actors rehearsing on stage
+soundtrack = orchestra recording film music
+special effects = green screen film set
+scene = film clapperboard
+predictable = bored viewer in cinema
+masterpiece = film award trophy
+binge-watch = binge watching tv with snacks
+documentary = diver filming underwater
+
+# 118
+next door = two front doors side by side
+upstairs = apartment staircase going up
+downstairs = bakery on ground floor
+hallway = bike in apartment hallway
+security guard = security guard at building
+renovation = home renovation workers
+loud = loud party speakers
+bark = dog barking
+parking space = parking space
+resident = apartment building residents
+disturb = do not disturb sign
+considerate = holding door open for neighbor
+
+# 119
+traffic jam = cars stuck in traffic jam
+housing = apartment buildings city
+crime = police car
+construction = road construction
+pedestrian = pedestrians crossing street
+sidewalk = scooters parked on sidewalk taiwan
+bike lane = bike lane
+crosswalk = zebra crossing
+speed limit = speed limit 50 sign
+fine = parking ticket on windshield
+intersection = intersection from above
+subway = subway train
+
+# 120
+in addition = stack of bills
+therefore = staying home rainy window
+despite = dancing in the rain
+even though = city view from balcony evening
+meanwhile = cooking while setting the table
+in contrast = quiet small town street
+to some extent = glass half full
+obviously = man pointing at sign
+apparently = store closing sign
+basically = two options in hands
+in conclusion = speaker finishing presentation applause
+generally speaking = friendly locals smiling
+
+# 121
+mention = woman telling friend news
+insist = man insisting in argument
+warn = boss warning employee
+deny = man shaking head hands up
+overhear = eavesdropping behind door
+exaggerate = fisherman showing size with hands
+secret = locked diary
+truth = serious face to face talk
+spread = colleagues gathered around phone
+supposedly = wedding invitation
+pass on = handing note to colleague
+word for word = transcribing notes from recording
+
+# 122
+long weekend = car packed for weekend getaway
+hectic = busy chaotic office
+awkward = silent people in elevator
+payday = payday circled on calendar
+bonus = bonus check
+raise = employee talking to boss in office
+business trip = business traveler at airport with laptop
+cafeteria = office cafeteria
+microwave = microwave oven
+vending machine = vending machine
+farewell party = office farewell party cake
+carpool = coworkers carpooling in car
+
+# 123
+praise = boss applauding team
+criticism = listening to criticism
+constructive = mentor reviewing work with employee
+specific = pointing at detail on blueprint
+vague = foggy road
+concise = simple presentation slide
+thorough = inspector with checklist
+impressive = audience applauding presentation
+revise = editing document with pen
+encourage = coach encouraging pat on back
+blunt = boss talking directly to employee
+structure = outline diagram on whiteboard
+
+# 124
+persuade = daughter persuading father
+pushy = pushy salesman
+stubborn = stubborn old man arms crossed
+reluctant = reluctant woman hesitating
+skeptical = skeptical man looking at laptop
+tempting = tempting dessert display
+doubt = doubtful man thinking
+guarantee = guarantee seal
+downside = shocked at price tag
+give in = parent giving child candy
+talk into = friends going to gym together
+second thoughts = woman hesitating with suitcase
+
+# 125
+effect = closed small shops street
+affect = shopper looking at prices in supermarket
+consequence = dominoes falling
+impact = teenagers on phones
+factor = calculator cost planning
+shortage = overworked nurse
+inflation = rising grocery prices
+birth rate = newborn baby in hospital
+trend = rising chart
+economy = financial district city
+wage = factory workers
+decline = falling chart
+
+# 126
+chopsticks = chopsticks lifting noodles
+broth = simmering broth pot
+staple = bowl of rice
+side dish = small side dishes on table
+hot pot = hot pot
+street food = taiwan street food
+savory = savory snacks
+chewy = thick noodles
+homemade = homemade dumplings
+comfort food = bowl of hot soup at home
+host = host serving guests dinner
+slurp = slurping ramen
+
+# 127
+tournament = tennis tournament
+league = basketball league game
+playoffs = basketball playoffs crowd
+opponent = tennis opponents at net
+underdog = small team celebrating upset
+comeback = team celebrating comeback win
+rival = rival teams facing off
+defense = basketball defense
+foul = soccer foul tackle
+penalty = penalty kick
+rookie = young baseball player
+medal = gold medal
+
+# 128
+coverage = travel insurance document
+stolen = thief taking wallet from bag
+theft = cut bike lock
+police report = filing police report
+reimburse = taxi receipts expenses
+valuables = hotel safe
+incident = writing incident report
+witness = witness talking to police
+purse = purse handbag
+scam = fake tickets
+stitches = stitches on hand
+out of pocket = paying cash at clinic
+
+# 129
+run out of = empty milk carton in fridge
+show up = late guest arriving at party
+find out = checking schedule on phone
+run into = bumping into friend on street
+end up = walking home at night
+get over = woman at sunrise moving on
+call off = cancelled concert in rain
+keep up with = many shows on streaming screen
+let down = disappointed friend
+count on = helping hand climbing
+get rid of = box of old clothes to donate
+come across = browsing recipes on tablet
+
+# 130
+debate = debate
+fact = fact check newspaper magnifier
+evidence = forensic evidence
+example = teacher giving example on board
+bias = uneven balance scale
+summarize = bullet points on whiteboard
+clarify = explaining clearly to colleague
+assume = man deep in thought
+relevant = highlighted key paragraph
+complex = complex maze
+majority = show of hands majority
+besides = tired woman yawning at night
+
+# 131
+artificial intelligence = artificial intelligence robot hand
+automate = factory robots assembly line
+replace = robot arm working in factory
+robot = restaurant delivery robot
+data = data center servers
+repetitive = assembly line worker
+creativity = creative designer sketching
+adapt = elderly person learning smartphone
+threat = worker looking at robot
+take over = self checkout machines
+rely on = people on phones in subway
+tool = tools on workbench
+
+# 132
+mental health = mental health counseling
+anxiety = anxious student before exam
+depressed = depressed man sitting alone
+overwhelmed = overwhelmed by paperwork
+therapist = therapist session
+cope = deep breathing calm
+struggle = student struggling to focus
+open up = man opening up to friend
+reach out = reaching out hand
+drained = drained worker slumped on train
+self-care = bath with candles self care
+vent = venting to friend on phone
+
+# 133
+global warming = cracked dry earth under sun
+emissions = factory smoke emissions
+fossil fuel = coal power plant
+renewable energy = wind turbines
+solar panel = solar panels on roof
+drought = dry riverbed drought
+flood = flooded street
+heat wave = heat wave city sun
+sea level = sea reaching coastal houses
+melt = melting ice
+extreme = storm lightning
+planet = planet earth from space
+
+# 134
+custom = giving red envelope to child
+ceremony = wedding ceremony
+ancestor = ancestor worship altar
+firecracker = firecrackers
+reunion = family reunion dinner lunar new year
+symbol = whole fish dish new year
+superstition = lucky charm
+generation = three generations family
+legend = dragon dance
+mooncake = mooncakes
+pass down = grandmother teaching cooking
+pray = praying at temple
+
+# 135
+procrastinate = student distracted not studying
+distraction = phone distraction while working
+time-consuming = answering many emails
+squeeze in = packed schedule calendar
+timer = kitchen timer
+time management = calendar and clock planning
+behind schedule = rushing to meet deadline in office
+set aside = morning study desk with coffee
+concentrate = studying with noise cancelling headphones
+focus = archer aiming
+realistic = planning with notebook
+stick to = running in the rain
+
+# 136
+relationship = couple holding hands
+crush = shy glance at classmate
+ask out = man asking woman out with flowers
+break up = couple breaking up
+propose = marriage proposal
+engaged = engagement ring on hand
+romantic = romantic candlelight dinner
+blind date = nervous first date in cafe
+dating app = dating app on phone
+first impression = first meeting handshake smile
+fall in love = couple in love on beach
+red flag = red flag
+
+# 137
+impulse buy = buying jacket in shop
+luxury = luxury handbag
+savings = bank passbook savings
+splurge = fancy birthday dinner
+frugal = counting coins in coin purse
+secondhand = secondhand bike
+overspend = empty wallet and shopping bags
+necessity = basic groceries bread milk
+purchase = handing over shopping bag
+value = value meal set
+rip-off = shocked at bill
+pricey = expensive price tag
+
+# 138
+video game = playing video games
+console = game console
+controller = game controller
+multiplayer = friends playing video games together
+esports = esports tournament arena
+streamer = game streamer setup
+strategy = strategy board game
+graphics = gaming monitor
+addictive = gamer late at night
+level up = gamer celebrating win
+lag = frustrated gamer
+teammate = gaming team with headsets
+
+# 139
+minimalist = minimalist room
+declutter = decluttering closet
+cramped = tiny cramped apartment
+cozy = cozy living room
+houseplant = houseplants
+natural light = sunlit room window
+rug = soft rug in bedroom
+curtain = closing curtains
+couch = asleep on couch
+home office = home office desk
+homebody = woman reading at home with tea
+housework = ironing clothes
+
+# 140
+pronunciation = language teacher showing pronunciation
+context = highlighting sentence in book
+tone = angry text message on phone
+slang = teenagers chatting
+idiom = dictionary page
+milestone = milestone marker on road
+rephrase = explaining again with hands
+body language = crossed arms body language
+respond = ignoring message on phone
+bilingual = children reading books in two languages
+language barrier = tourist and local communicating with gestures
+consistent = daily marks on calendar
+
+# 141
+negotiate = business negotiation at table
+counteroffer = businessmen exchanging documents
+terms = contract terms close up with pen
+concession = negotiators nodding in agreement
+leverage = confident negotiator
+walk away = businessman leaving meeting
+supplier = supplier warehouse pallets
+quote = price quotation document
+bulk order = pallets of boxes in warehouse
+meet halfway = two people meeting on bridge
+non-negotiable = fixed date marked on calendar
+upfront = advance payment check
+
+# 142
+audience = audience at presentation
+slide = presentation slide on screen
+outline = outline notes on paper
+overview = speaker starting presentation
+takeaway = audience taking notes
+handout = handouts on table
+microphone = microphone
+stage fright = nervous speaker backstage
+rehearse = rehearsing presentation in empty room
+attention = audience listening attentively
+briefly = speaker with stopwatch
+on behalf of = speaker thanking audience
+
+# 143
+chart = sales chart on screen
+figure = spreadsheet numbers
+percentage = pie chart
+peak = line graph peak
+drop = downward arrow chart
+steady = flat line chart
+sharp = steep rising graph
+slight = small increase bar chart
+double = two stacks of coins one double
+average = average line on chart
+roughly = pie chart half
+revenue = revenue growth bar chart
+
+# 144
+motivate = coach motivating team
+inspire = inspiring speaker and audience
+vision = leader looking at city through window
+mentor = mentor and young employee
+morale = tired team in office
+decisive = leader making decision in meeting
+micromanage = boss looking over employee shoulder
+role model = senior employee teaching juniors
+accountable = manager speaking to team seriously
+take charge = woman leading project team
+look up to = little sister looking up at big sister
+give credit = manager applauding employee
+
+# 145
+startup = startup office team
+entrepreneur = young entrepreneur with laptop
+founder = garage startup
+investor = pitch to investors
+funding = investment handshake money
+pitch = startup pitch presentation
+profit = profit chart and coins
+break even = balance scale with coins
+competitor = competing stores side by side
+market = crowd of shoppers in store
+side hustle = baker packing cakes for orders
+go bankrupt = closed shop for lease sign
+
+# 146
+inequality = slum next to skyscrapers
+poverty = poor village
+homeless = homeless shelter beds
+discrimination = older job applicant at interview
+welfare = food distribution line
+unemployment = job seekers queue
+elderly = daughter caring for elderly mother
+wealthy = mansion and luxury car
+volunteer = volunteers at food bank
+charity = charity donation box
+donate = hands giving clothes donation
+awareness = awareness ribbon campaign
+
+# 147
+scientist = scientist in laboratory
+experiment = laboratory experiment test tubes
+discovery = scientist looking through microscope
+breakthrough = scientists celebrating in lab
+technology = circuit board close up
+cure = researcher holding vial
+disease = doctor with heart model
+space = earth from orbit
+decade = old and new phones side by side
+century = century old building
+lifespan = elderly couple walking
+science fiction = futuristic city
+
+# 148
+willpower = refusing dessert
+discipline = early morning training
+temptation = reaching for cookie jar
+trigger = stress eating snacks at desk
+incentive = gold star reward sticker
+craving = late night snack from fridge
+mindset = athlete focused before race
+resolution = new year resolutions list
+streak = habit tracker calendar
+brain = brain model
+patience = fisherman waiting
+slip up = eating cake on a diet
+
+# 149
+indirect = woman avoiding answer looking away
+tactful = polite refusal with smile
+diplomatic = diplomats shaking hands
+soften = gentle smile in conversation
+hint = pointing at gift in shop window
+imply = raised eyebrow accusing look
+sensitive = family serious talk at table
+perhaps = designer choosing color swatches
+sugarcoat = sugar coated candy
+white lie = crossed fingers behind back
+straightforward = direct eye contact talk
+harsh = angry boss shouting
+
+# 150
+expertise = expert craftsman at work
+outcome = team celebrating result
+target = sales target board
+implement = team setting up new software in office
+crucial = relay baton handoff
+essential = keys wallet phone essentials
+emphasize = speaker emphasizing point with finger
+in terms of = comparing costs with calculator
+feasible = architects reviewing plan
+timeline = project timeline chart
+insight = analyzing survey results
+input = team sharing ideas in meeting
+
+# 151
+fall out = friends not talking back to back
+tension = tense meeting room
+resolve = talking it over handshake
+grudge = man looking away resentful
+accuse = couple accusing argument
+defensive = defensive man hands up
+confront = confronting face to face
+frustrated = frustrated woman at laptop
+empathy = comforting hand on shoulder
+overreact = angry driver shouting
+escalate = heated argument shouting
+back down = tug of war
+
+# 152
+law = law books and gavel
+legal = parking allowed sign
+illegal = prohibited sign
+regulation = food safety inspector
+ban = paper straws
+court = courtroom
+lawyer = lawyer with client
+guilty = judge gavel verdict
+arrest = police arrest handcuffs
+sue = lawsuit legal documents
+obey = cars stopped at red light
+loophole = hole in fence
+
+# 153
+portrait = portrait painting of old woman
+landscape = landscape painting
+abstract = abstract painting
+sketch = pencil sketch on napkin
+design = designer chair
+logo = designer drawing logo
+layout = page layout design
+pattern = patterned scarf
+shape = unusual building architecture
+vivid = vivid colorful painting
+eye-catching = colorful poster wall
+elegant = elegant dress
+
+# 154
+recession = closed businesses street
+growth = plant growing from coins
+consumer = shoppers in mall
+demand = long queue outside shop
+supply = egg cartons in supermarket
+layoff = laid off workers leaving building
+paycheck = paycheck
+household = family doing budget at home
+middle class = suburban family house
+cut back = cooking at home
+make ends meet = counting coins and bills at table
+sky-high = expensive apartment tower
+
+# 155
+sustainable = train through green landscape
+eco-friendly = eco hotel bamboo
+carbon footprint = footprint in grass
+overtourism = overcrowded tourist street
+wildlife = wild deer
+national park = hiking in national park
+single-use = single use plastic cups
+off-season = quiet tourist town in winter
+preserve = restoring old building
+litter = litter on trail
+homestay = homestay family dinner
+tourist trap = crowded souvenir stalls
+
+# 156
+chef = chef cooking
+server = server carrying tray
+lunch rush = busy restaurant at lunch
+hygiene = chef washing hands
+inspection = health inspector in kitchen
+signature dish = chef plating dish
+understaffed = overworked waiter in busy restaurant
+word of mouth = friends recommending restaurant
+franchise = chain restaurant storefront
+catering = catering buffet wedding
+close down = closed cafe sign
+no-show = empty reserved table
+
+# 157
+immigrant = immigrant family old photo
+expat = expats social gathering
+citizenship = citizenship ceremony
+work permit = work permit document
+adjust = newcomer in rainy city
+fit in = new student joining group
+belong = group of friends embracing
+settle in = unpacking boxes in new home
+identity = traditional dress portrait
+roots = tree roots
+outsider = person standing apart from group
+relocate = moving abroad with suitcases at airport
+
+# 158
+online course = online course on laptop
+tutor = tutor with student
+instructor = instructor teaching class
+quiz = quiz on tablet
+certificate = certificate of completion
+enroll = enrolling online form
+fall behind = runner falling behind
+self-paced = studying at home relaxed
+interactive = interactive touchscreen learning
+in person = classroom lesson in person
+participate = students participating in discussion
+submit = submitting homework online
+
+# 159
+chance = study abroad brochure
+hindsight = looking in rear view mirror
+turning point = traveler at crossroads
+courage = jumping off cliff into water
+pursue = artist in studio following dream
+sacrifice = parents working hard for children
+take for granted = glass of clean water
+cherish = holding grandmother's hands
+let go = releasing balloon
+undo = eraser and pencil
+youth = young man in fishing village
+take back = regretful man after argument
+
+# 160
+objective = scientist recording results
+coherent = organized notes outline
+convey = emotional photograph exhibition
+interpret = people discussing chart
+subtle = two similar color swatches
+precise = precision caliper measuring
+accurate = accurate measuring scale
+justify = salesman explaining price
+illustrate = explaining with drawing
+nevertheless = climbers continuing in bad weather
+take into account = checking weather before trip
+critical thinking = students debating in classroom
+
+# 161
+a piece of cake = slice of cake on plate
+break the ice = cracked ice
+under the weather = sick under blanket by rainy window
+once in a blue moon = blue moon night sky
+spill the beans = spilled beans
+call it a day = leaving office at sunset
+the last straw = camel with heavy load
+a blessing in disguise = sun breaking through storm clouds
+get cold feet = bare feet in snow
+see eye to eye = two people face to face
+hit the books = student with stack of books
+ring a bell = hand ringing bell
+
+# 162
+go the extra mile = runner on long road
+cut corners = scissors cutting corner of paper
+back to square one = hopscotch chalk squares
+learn the ropes = sailing ropes knots
+a long shot = basketball long shot
+throw in the towel = towel on boxing ring
+up in the air = juggling balls in the air
+on thin ice = cracked thin ice on lake
+call the shots = boss giving orders
+miss the boat = ferry leaving dock
+bite the bullet = nervous patient in dentist chair
+get out of hand = wild crowded party
+
+# 163
+chill = relaxing at home watching movie
+vibe = cozy cafe with string lights
+cringe = woman cringing at phone
+legit = busy noodle shop
+ghost = phone with no reply
+flex = showing off luxury watch
+bail = cancelling plans by text
+bummer = disappointed friends in rain
+low-key = smiling while packing for trip
+awesome = crowd cheering at show
+screw up = facepalm
+freak out = woman freaking out
+
+# 164
+sitcom = family laughing watching tv
+catchphrase = comedian with microphone on stage
+running joke = burnt food in kitchen
+inside joke = two friends laughing secretly
+rerun = old tv set
+nosy = neighbor peeking through blinds
+clumsy = spilled coffee on shirt
+eavesdrop = ear against wall listening
+weird = puzzled woman
+literally = asleep in meeting
+make fun of = friends teasing and laughing
+crack up = woman laughing hard
+
+# 165
+betray = broken trust friends apart
+confess = tearful woman confessing
+suspicious = abandoned bag at station
+alibi = police interview room
+revenge = angry man clenched fist
+innocent = woman in court
+victim = crime scene tape
+twist = shocked audience in cinema
+heartbroken = heartbroken woman crying
+whisper = woman whispering close up
+stare = man staring
+storm out = slamming door leaving
+
+# 166
+applause = audience applause
+autograph = signing autograph
+celebrity = celebrity photographers red carpet
+household name = fans holding posters
+spotlight = spotlight on stage
+anecdote = talk show guest telling story
+behind the scenes = film crew behind the scenes
+premiere = movie premiere red carpet
+promote = book signing event
+award = award trophy ceremony
+humble = humble smile bowing thanks
+big break = young actress at audition
+
+# 167
+pun = dad telling joke at dinner table
+sarcasm = woman rolling eyes
+irony = fire truck at fire station
+witty = woman making friends laugh
+sense of humor = man laughing heartily
+stand-up = stand-up comedian in club
+keep a straight face = trying not to laugh
+punchline = comedian and laughing audience
+prank = office prank sticky notes
+tease = siblings teasing
+hilarious = friends laughing at phone video
+corny = cheesy grin thumbs up
+
+# 168
+podcast = podcast microphone
+subscribe = subscribe button
+listener = listening with headphones on train
+transcript = reading text with headphones on
+earbuds = earbuds in gym bag
+narrator = voice actor in recording studio
+tune in = radio dial
+in-depth = long interview two chairs microphones
+release = new episode notification on phone
+sponsor = sponsor banner at event
+on the go = walking in city with headphones
+hooked = man absorbed in laptop at night
+
+# 169
+backstory = old family photographs
+suspense = audience on edge of seat
+climax = car chase
+cliffhanger = person hanging from cliff
+opening line = first page of book
+moral = grandfather reading to child
+set the scene = cold rainy night street
+build up = storm clouds gathering
+all of a sudden = sudden lightning strike
+out of nowhere = dog jumping on person
+to my surprise = surprise party reaction
+storyteller = grandfather telling story to children
+
+# 170
+casual = casual dinner friends in jeans
+filler = woman thinking while speaking
+rhythm = drummer hands
+intonation = voice recording waveform
+imitate = actor practicing in mirror
+mumble = man with hand over mouth
+figure of speech = open poetry book
+pause = pause button
+tongue-tied = nervous speechless man
+colloquial = friends chatting casually on street
+get by = tourist ordering with phrasebook
+slip of the tongue = woman hand over mouth oops
+
+# 171
+hoax = photo editing on screen
+fake news = fake news newspaper
+clickbait = sensational headline on phone
+fact-check = comparing news sources on laptop
+misleading = misleading chart
+credible = reading trusted newspaper
+algorithm = code on screen
+misinformation = sharing rumor on phone
+anonymous = anonymous silhouette interview
+one-sided = scale with one side loaded
+out of context = cropped photo frame
+echo chamber = mirror reflections of person
+
+# 172
+globalization = container ship at port
+trade = shipping containers
+tariff = imported cars at port
+outsource = overseas call center
+multinational = corporate headquarters with flags
+manufacture = phone factory assembly
+labor = factory workers sewing
+border = border checkpoint trucks
+diversity = diverse group of people
+domestic = small domestic airport
+overseas = working abroad office skyline
+standard of living = modern family home
+
+# 173
+empire = roman colosseum ruins
+dynasty = ming dynasty vase
+colony = anping fort tainan
+revolution = revolution monument
+war = war memorial
+invade = ancient city walls
+independence = independence day flags celebration
+civilization = egyptian pyramids
+ruler = king statue
+heritage = world heritage old town
+era = old black and white street photo
+ruins = temple ruins
+
+# 174
+ethical = laboratory mice
+dilemma = man torn between two choices
+conscience = returning lost wallet
+principle = woman standing firm
+integrity = trustworthy leader portrait
+cheat = student cheating in exam
+bribe = refusing envelope of money
+whistleblower = whistle
+loyalty = loyal dog
+gray area = gray fog
+at stake = poker chips
+turn a blind eye = covering eyes
+
+# 175
+freedom = woman arms open on mountain
+happiness = happy family laughing
+fulfillment = teacher with happy students
+justice = lady justice statue
+fate = fortune sticks at temple
+wisdom = wise old man portrait
+define = dictionary definition
+concept = hourglass
+human nature = shoppers rushing at sale
+society = crowd of people in city
+belief = praying hands
+in the long run = long road ahead
+
+# 176
+upbringing = parents teaching child
+driven = determined businesswoman working late
+overcome = climber reaching the top
+accomplishment = marathon finisher with medal
+setback = fallen runner getting up
+legacy = grandfather and grandchild planting tree
+open-ended = journalist listening in interview
+off the record = voice recorder switched off
+perseverance = tired long distance runner
+give back = volunteer teaching children
+look back = looking at old photos
+self-taught = learning coding at home
+
+# 177
+phishing = phishing email warning
+hacker = hacker at computer
+malware = malware warning on screen
+virus = computer virus alert
+encrypt = lock icon on phone
+vulnerable = old cracked phone
+fraud = credit card fraud online
+impersonate = fake social media profile
+two-step verification = verification code on phone and laptop
+breach = broken padlock data
+pop-up = pop-up ads on screen
+log out = public computer in library
+
+# 178
+clinical trial = clinical trial volunteers
+transplant = surgeons with organ transport box
+gene = dna double helix
+immune system = white blood cells microscope
+antibiotic = antibiotic capsules
+chronic = woman with chronic back pain
+tumor = doctor examining scan
+infection = cleaning a wound
+screening = medical screening scan
+organ = anatomical heart model
+dose = measuring medicine dose
+placebo = two identical pills
+
+# 179
+dialect = grandparents talking at home
+flat = london flat building
+lift = lift out of order sign
+queue = queue outside bakery
+rubbish = rubbish bins london
+petrol = petrol station uk
+fortnight = two weeks marked on calendar
+reckon = man looking at cloudy sky
+mate = friends at pub watching football
+loo = toilet sign uk
+brekkie = australian cafe breakfast
+arvo = afternoon beach australia
+
+# 180
+nuance = shades of paint color
+spontaneous = friends laughing spontaneously on street
+improvise = jazz musician improvising
+paraphrase = rewriting notes in own words
+eloquent = wedding speech toast
+plateau = plateau landscape
+immerse = student with host family
+exposure = language exchange meetup
+second nature = cyclist riding effortlessly
+think on your feet = debater answering quickly
+self-conscious = shy woman covering mouth
+get your point across = speaker explaining to nodding audience
+
+# 181
+rebuttal = debater responding at podium
+premise = building foundation construction
+flaw = crack in wall
+contradict = signs pointing opposite directions
+jump to conclusions = man jumping across gap
+stance = nuclear power plant
+refute = presenting data chart in debate
+fallacy = rich man looking sad
+play devil's advocate = colleague challenging idea in meeting
+burden of proof = evidence folder in courtroom
+undermine = falling block tower
+hold water = leaking bucket
+
+# 182
+keynote = keynote speaker on conference stage
+thought-provoking = man deep in thought at lecture
+compelling = persuasive speaker and engaged audience
+captivate = captivated audience listening
+resonate = young audience nodding
+eye-opening = amazed audience looking at screen
+groundbreaking = research laboratory team
+counterintuitive = napping at office desk
+food for thought = woman thinking with coffee
+call to action = speaker pointing at audience
+stage presence = charismatic speaker on stage
+standing ovation = standing ovation
+
+# 183
+off the cuff = speaker without notes at microphone
+impromptu = impromptu speech at office party
+on the spot = quick decision pointing
+go blank = student with blank stare in class
+ramble = nervous speaker talking
+composed = calm woman answering questions
+wing it = unprepared presenter smiling
+think out loud = thinking aloud at whiteboard
+buy time = looking at watch stalling
+tangent = side road branching off
+get to the point = arrow hitting target
+beat around the bush = winding path around bushes
+
+# 184
+obtain = getting form at front desk
+ensure = checking locked door
+inform = notice board announcement
+wording = editing email text carefully
+regarding = customer service email on laptop
+prior to = arriving early in meeting room
+sufficient = clock running out of time
+commence = ribbon cutting ceremony
+refrain from = no phones sign in theater
+furthermore = modern computer system in office
+approximately = repair workshop
+at your earliest convenience = office phone on desk
+
+# 185
+rhetorical question = speaker asking audience a question
+appeal = advertisement billboard
+urge = get out the vote campaign
+pledge = planting a tree
+empower = girls learning in classroom
+slogan = banner with slogan
+momentum = growing crowd march
+win over = speaker making audience laugh
+take a stand = students anti bullying campaign
+speak up = raising hand speaking up in meeting
+rally = town rally crowd
+drive home = hammer hitting nail
+
+# 186
+jargon = technical manual text
+in layman's terms = explaining laptop to grandmother
+hands-on = hands-on workshop training
+state-of-the-art = modern laboratory equipment
+best practice = procedure checklist
+benchmark = comparison chart
+stakeholder = stakeholders meeting at table
+compliance = compliance officer with documents
+bottleneck = traffic merging lanes bottleneck
+track record = shelf of trophies
+rule of thumb = thumb close up
+learning curve = frustrated learning new software
+
+# 187
+protagonist = actress in leading role film
+villain = movie villain in shadow
+dialogue = two actors talking in scene
+metaphor = storm at sea
+adaptation = book and film reel
+portray = actress crying in scene
+foreshadow = dark clouds on horizon
+flashback = old sepia childhood photo
+coming-of-age = two teenage brothers
+theme = book club discussion
+critically acclaimed = film festival award
+gripping = reader absorbed in book
+
+# 188
+emerging = new technology lab
+obsolete = old paper map
+disrupt = streaming on tablet beside old tv
+mainstream = electric car charging
+phase out = old city buses in depot
+catch on = family video call on laptop
+skyrocket = rocket launch
+tipping point = seesaw tipping
+on the horizon = ship on horizon at sunrise
+inevitable = tide reaching sandcastle
+unprecedented = megacity from above
+here to stay = remote work video call at home
+
+# 189
+norm = leaving tip at restaurant
+faux pas = shoes at front door
+hospitality = host welcoming guest with tea
+hierarchy = boss at head of meeting table
+lose face = embarrassed manager in front of team
+read between the lines = reading letter closely
+stand out = red coat in crowd
+outspoken = woman speaking out in meeting
+reserved = reserved woman quiet smile
+unspoken rule = pouring tea for elders
+lost in translation = confused tourists with menu
+bridge the gap = people from different cultures sharing food
+
+# 190
+sophisticated = elegant woman giving speech
+command = fluent presenter at conference
+proficient = interpreter with headset
+versatile = musician with several instruments
+connotation = cheap price tag
+infer = reading facial expression
+a way with words = poet writing in notebook
+lost for words = speechless woman opening gift
+in my element = happy teacher in classroom
+hold my own = confident woman in business meeting
+polish = editing presentation on laptop
+grasp = student aha moment
+
+# 191
+nostalgic = old cassette tapes
+bittersweet = graduation friends hugging in tears
+ambivalent = woman torn looking at map
+resent = resentful teenager arms crossed
+uneasy = uneasy woman looking over shoulder
+dread = anxious man waiting outside door
+devastated = devastated woman in grief
+on edge = tense student before exam
+bottle up = man holding back emotions
+put on a brave face = forced smile
+a lump in my throat = tearful goodbye at station
+a weight off my shoulders = relieved man exhaling
+
+# 192
+subsidy = electric scooter charging
+reform = parliament debate
+legislation = parliament voting
+pension = elderly man counting coins
+campaign = clean air campaign march
+referendum = referendum ballot
+petition = signing petition on clipboard
+allocate = budget pie chart
+infrastructure = bridge and highway construction
+safety net = safety net construction
+red tape = documents tied with red tape
+crack down on = police checkpoint at night
+
+# 193
+surveillance = surveillance cameras
+consent = accept terms checkbox on phone
+oversight = inspector monitoring screens
+autonomy = patient discussing with doctor
+deepfake = face video editing on screens
+safeguard = parent supervising child with tablet
+trade-off = weighing two options on scale
+manipulate = puppet strings
+monopoly = search engine on laptop
+plagiarism = student copying from another
+copyright = copyright symbol
+opt out = unsubscribe email button
+
+# 194
+aspiration = climbing career ladder
+pivot = career change crossroads sign
+sabbatical = writer in cabin with laptop
+resign = handing resignation letter to boss
+freelance = freelancer in cafe with laptop
+portfolio = design portfolio
+headhunter = recruiter on phone call
+glass ceiling = businesswoman under glass ceiling
+stepping stone = stepping stones across river
+foot in the door = foot in doorway
+fall back on = piggy bank safety cushion
+take the plunge = diving into pool
+
+# 195
+aesthetic = clean white room aesthetic
+canvas = artist with large canvas
+curator = curator explaining exhibition
+evoke = rain on window
+capture = photographer capturing moment
+contemporary = contemporary art museum
+timeless = little black dress
+profound = moved viewer in tears at cinema
+striking = bold red painting in gallery
+craftsmanship = craftsman hands woodworking
+fleeting = cherry blossoms falling
+mundane = washing dishes in sunlight
+
+# 196
+probe = reporter asking questions with microphone
+candid = candid interview smiling
+rapport = talk show host laughing with guest
+dodge = politician avoiding reporters
+evasive = man avoiding eye contact
+shed light on = flashlight beam in dark
+touch on = interviewer with notes
+set the record straight = press statement microphones
+in retrospect = man reflecting by window
+defining moment = athlete after losing game
+off-limits = no entry sign
+open book = open book
+
+# 197
+chit-chat = colleagues chatting before meeting
+banter = coworkers joking and laughing
+rant = angry man complaining on phone
+digress = storyteller distracted
+butt in = interrupting conversation
+chime in = joining group conversation
+change the subject = awkward conversation at dinner
+get a word in = talkative friend and silent friend
+strike up a conversation = strangers talking at party
+on the same wavelength = friends high five
+lose track of time = friends talking late in cafe
+talk my ear off = bored listener on phone
+
+# 198
+get-together = small gathering of friends at home
+drop by = friend visiting at front door
+drift apart = two boats drifting apart
+likewise = two friends waving goodbye smiling
+out of the blue = surprised woman answering phone
+see off = family waving at airport
+hit the road = car on highway at sunset
+pick up where we left off = old friends reunion laughing
+overstay my welcome = guest leaving at door at night
+tied up = busy desk with phone
+long overdue = friends reunion dinner
+cross paths = paths crossing in park
+
+# 199
+mother tongue = mother talking to baby
+from scratch = blank notebook first page
+trial and error = crumpled paper drafts
+rewarding = teacher hugging children
+daunting = looking up at huge mountain
+stumble = stumbling on path
+rusty = rusty bicycle
+brush up on = reviewing grammar book
+get the hang of = learning to ride a bike
+shy away from = avoiding phone call
+make a fool of myself = embarrassed student in class
+keep at it = practicing piano every day
+
+# 200
+dedication = studying at desk at night
+commitment = marathon training
+hard-earned = resting in hammock after work
+embark = ship leaving harbor
+reminisce = old friends looking at yearbook
+toast = raising glasses toast
+raise the bar = high jump bar
+pay it forward = helping a stranger
+come full circle = teacher in old classroom
+pat on the back = pat on the back
+icing on the cake = icing a cake
+broaden my horizons = traveler looking at wide horizon

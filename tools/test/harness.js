@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const R = path.join(__dirname, '..', '..'), FONTS = path.join(__dirname, 'fonts'), SP = path.join(os.tmpdir(), 'speak-app-test') + path.sep;
 fs.mkdirSync(SP + 'shots', { recursive: true });
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const FONT_CSS = (() => {
   let css = '';
   try {

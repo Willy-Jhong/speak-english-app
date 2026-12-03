@@ -21,6 +21,13 @@ for i, (lv, name, block) in enumerate(LEVELS):
         th, t, te = l.split("|"); sid = i*20+j+1; stages.append({"id": sid, "lv": lv, "t": t, "te": te, "theme": th})
 
 clips = json.load(open(os.path.join(ROOT, "content/clips.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/clips.json")) else {}
+# pictures for word cards: content/photos.json maps "lesson:word" to {f: file in img/w, by: photographer or image model, lic: licence, at: optional object-position}.
+# A picture made by an image model (lic "AI generated") reaches the app as {f, ai: 1}: the card credits it as AI-generated instead of naming an author.
+photos = json.load(open(os.path.join(ROOT, "content/photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/photos.json")) else {}
+for k, v in photos.items():
+    if not os.path.exists(os.path.join(ROOT, "img/w", v["f"])): raise SystemExit(f"photo {k}: img/w/{v['f']} is missing")
+    if not v.get("by") or not v.get("lic"): raise SystemExit(f"photo {k}: needs who made it (by) and the licence (lic)")
+used_photos = set()
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
 MINUTES = {"words": 10, "video": 12, "phrases": 5, "grammar": 6, "drill": 6, "shadow": 6, "talk": 6, "speak": 5, "srs": 4, "test": 10}
 def loadjs(f): return json.loads(subprocess.check_output(["node", "-e", f"process.stdout.write(JSON.stringify(require({json.dumps(f)})))"]))
@@ -44,6 +51,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
               "w": rows(s["w"], 5, w+" w"), "ph": rows(s["ph"], 3, w+" ph"),
               "g": {"t": s["g"]["t"], "p": s["g"]["p"], "e": s["g"]["e"], "x": rows(s["g"]["x"], 2, w+" gx"), "q": rows(s["g"]["q"], 5, w+" gq")},
               "sh": rows(s["sh"], 2, w+" sh"), "sp": rows(s["sp"], 2, w+" sp")}
+        for r in st["w"]:
+            k = f"{sid}:{r[0]}"
+            if k in photos: v = photos[k]; r.append({"f": v["f"], **({"ai": 1} if v["lic"] == "AI generated" else {"by": v["by"], "lic": v["lic"]}), **({"at": v["at"]} if v.get("at") else {})}); used_photos.add(k)
         if s.get("test"): st["test"] = s["test"]
         if sid in TALK: st.update(TALK[sid])
         st["main"] = 0  # clips are ordered with the lesson's main video first
@@ -66,6 +76,12 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
             if c.get("end"): m["vd"] = c["end"] - c.get("start", 0)
     print(fn, len(out), "stages,", sum(len(s["clips"]) for s in out), "clips")
 
+if set(photos) - used_photos: raise SystemExit("photos.json names words that are not in any lesson: " + ", ".join(sorted(set(photos) - used_photos)))
+if photos: print(len(used_photos), "word photos")
+# every picture's credit, for the page that lists them (設定 > 圖片來源): [lesson, word, who made it, licence, where it came from]
+CREDITS = os.path.join(ROOT, "data/photo-credits.json")
+if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], v["by"], v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
@@ -92,6 +108,6 @@ print("library:", len(lib), "clips")
 filler = [["Thank you.", "謝謝。", "Thank you so much!"], ["See you later.", "待會見。", "Bye! See you later."], ["Excuse me.", "不好意思。", "Excuse me, where is the bus stop?"], ["No problem.", "沒問題。", "No problem, I can help."]]
 # totals shown on the course map: only what is really built and verified
 built = [m for m in stages if m.get("file")]
-tot = {"lessons": len(built), "w": sum(m["c"][0] for m in built), "ph": sum(m["c"][1] for m in built), "rp": sum(1 for m in built if m["c"][2]), "clips": len(lib)}
+tot = {"lessons": len(built), "w": sum(m["c"][0] for m in built), "ph": sum(m["c"][1] for m in built), "rp": sum(1 for m in built if m["c"][2]), "clips": len(lib), **({"photos": len(photos)} if photos else {})}
 json.dump({"app": APP_VER, "levels": levels, "stages": stages, "tot": tot, "fillerPhrases": filler}, open(os.path.join(ROOT, "data/index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("index:", len(stages), "stages")
