@@ -105,6 +105,28 @@ function svgEl(tag, at) { const e = document.createElementNS(NS, tag); for (cons
 const bubIc = (name, kind) => h("span", { class: "bub-ic" + (kind ? " " + kind : "") }, ic(name, 20));
 const note = (text, icon = "info") => h("div", { class: "notice" }, ic(icon, 18), h("div", null, text));
 
+/* The head word of a card is set large and never breaks inside a word. When its longest word does not fit beside the
+   buttons, or a phrase would run to a third line, it is set smaller in steps. If the smallest size still does not fit
+   (a long word on a narrow phone, or the display face failed to load), the word takes the whole line and the buttons
+   move under it. Sizes are measured, not guessed from the letter count, and measured again when a face finishes loading
+   or the screen changes width. tools/test/fit.js sets every head word of the course this way. */
+function fitWord(el) {
+  el._fit = () => {
+    const row = el.parentElement; if (!el.isConnected || !row) return;
+    let px = 46;
+    const wide = () => el.scrollWidth > el.clientWidth, big = () => wide() || el.offsetHeight > px * 2.2;
+    const shrink = min => { el.style.fontSize = ""; px = parseFloat(getComputedStyle(el).fontSize); while (big() && px > min) el.style.fontSize = (px -= 2) + "px"; };
+    el.style.overflowWrap = ""; row.classList.remove("stack"); shrink(30);
+    if (big()) { row.classList.add("stack"); shrink(22); if (wide()) el.style.overflowWrap = "anywhere"; }
+  };
+  requestAnimationFrame(el._fit);
+  if (document.fonts) document.fonts.ready.then(el._fit);
+  return el;
+}
+const refitWords = () => document.querySelectorAll(".word").forEach(el => el._fit && el._fit());
+window.addEventListener("resize", refitWords);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refitWords);
+
 /* ========== state ========== */
 const KEY = "speakapp.v2";
 const DEF = () => ({ v: 3, stage: 1, done: {}, words: {}, mins: {}, prog: {}, log: {}, vt: [], vhist: {}, skill: { vocab: [0, 0], grammar: [0, 0], phrase: [0, 0], listen: [0, 0], speak: [0, 0] }, settings: { rate: 1, theme: "auto" }, updated: 0 });
@@ -300,7 +322,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 22;
+const APP_VER = 23;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -843,7 +865,7 @@ const STEP = {
     const card = () => {
       const w = ws[i], ph = w[5], res = h("div"), ex = kLine(w[3], ph ? w[0] : null), no = `WORD ${pad(i + 1)} / ${pad(ws.length)}`;
       const mean = h("div", { class: "mean reveal", hidden: true }, w[2]), exZh = h("div", { class: (ph ? "sub-zh" : "zh") + " reveal", hidden: true }, w[4]);
-      const head = h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, w[0]), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0])));
+      const head = h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, fitWord(h("div", { class: "word" }, w[0])), h("div", { class: "row nw", style: "gap:6px" }, sayBtn(w[0]), slowBtn(w[0])));
       const show = h("button", { class: "btn ink", type: "button", onclick: e => { mean.hidden = false; exZh.hidden = false; e.currentTarget.remove(); } }, "看意思");
       const rec = recorder(t => fill(res, scoreView(w[3], t)), { label: "跟讀這一句" });
       /* a word with a photograph is shown as a still: the picture, and its example line as the subtitle with the word marked */
@@ -1145,7 +1167,7 @@ function srsDeck(keys, onDone) {
     } }, t)));
     const reveal = h("button", { class: "btn ink big", onclick: () => { back.hidden = false; grade.hidden = false; reveal.hidden = true; } }, "看答案");
     fill(root, h("div", { class: "card flash" }, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, `REVIEW · 剩 ${q.length} 個`), v.e ? h("span", { class: "pill bad" }, `錯過 ${v.e} 次`) : null),
-      h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, v.w), sayBtn(v.w)), back), reveal, grade);
+      h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, fitWord(h("div", { class: "word" }, v.w)), sayBtn(v.w)), back), reveal, grade);
     setTimeout(() => Speech.say(v.w), 150);
   };
   show(); return root;
@@ -1217,7 +1239,7 @@ function vtestView(app) {
     if (i >= qs.length) return end();
     const q = qs[i];
     fill(root, h("div", { class: "qhead" }, h("span", null, `Q ${pad(i + 1)} / ${pad(qs.length)}`), h("span", null, "不會就按「不知道」")), h("div", { class: "bar" }, h("i", { style: `width:${i / qs.length * 100}%` })),
-      h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, h("div", { class: "word" }, q.w[0]), sayBtn(q.w[0])),
+      h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "row nw", style: "justify-content:space-between;gap:12px" }, fitWord(h("div", { class: "word" }, q.w[0])), sayBtn(q.w[0])),
         h("div", { class: "opts" }, ...q.opts.map((o, k) => h("button", { class: "opt", type: "button", onclick: () => { right[q.bi][1]++; if (o === q.w[1]) right[q.bi][0]++; i++; show(); } }, h("span", { class: "k" }, "ABCD"[k]), h("span", null, o))),
           h("button", { class: "opt idk", type: "button", onclick: () => { right[q.bi][1]++; i++; show(); } }, "不知道"))));
   };
