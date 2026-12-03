@@ -1,4 +1,15 @@
 {
-  "87:caffeine": {"f": "087-caffeine.jpg", "by": "Rachel Michetti", "lic": "CC0", "at": "50% 42%", "src": "scikit-image sample data (coffee), courtesy of Pikolo Espresso Bar"},
-  "147:space": {"f": "147-space.webp", "by": "NASA / Hubble", "lic": "Public domain", "src": "Hubble eXtreme Deep Field, hubblesite.org"}
+  "3:menu": {"f": "003-menu-02e88f.webp", "by": "Parth Patel", "lic": "Pexels License", "src": "https://www.pexels.com/photo/person-holding-menu-in-cozy-restaurant-setting-37593672/"},
+  "8:luggage": {"f": "008-luggage-b9f758.webp", "by": "Jahra Tasfia Reza", "lic": "Pexels License", "src": "https://www.pexels.com/photo/colorful-suitcases-stacked-in-a-travel-setting-34629931/"},
+  "14:maybe": {"f": "014-maybe-b8e72a.webp", "by": "Polina Zimmerman", "lic": "Pexels License", "src": "https://www.pexels.com/photo/clueless-woman-in-white-dress-shirt-3958872/"},
+  "27:withdraw": {"f": "027-withdraw-5a41a4.webp", "by": "RDNE Stock project", "lic": "Pexels License", "src": "https://www.pexels.com/photo/person-deposits-money-on-an-atm-5699385/"},
+  "45:stuck": {"f": "045-stuck-0bc36e.webp", "by": "Jan van der Wolf", "lic": "Pexels License", "src": "https://www.pexels.com/photo/man-in-suit-sitting-on-bench-in-terminal-14805998/"},
+  "87:caffeine": {"f": "087-caffeine-ee418c.webp", "by": "Khoa Võ", "lic": "Pexels License", "src": "https://www.pexels.com/photo/wet-cup-in-rainy-evening-4024217/"},
+  "87:exhausted": {"f": "087-exhausted-1afa5b.webp", "by": "Ron Lach", "lic": "Pexels License", "src": "https://www.pexels.com/photo/a-man-sleeping-on-a-sofa-8069673/"},
+  "104:on hold": {"f": "104-on-hold-2e13ed.webp", "by": "cottonbro studio", "lic": "Pexels License", "src": "https://www.pexels.com/photo/woman-talking-on-the-phone-6964154/"},
+  "126:chopsticks": {"f": "126-chopsticks-7602b2.webp", "by": "Cats Coming", "lic": "Pexels License", "src": "https://www.pexels.com/photo/pasta-dish-1395319/"},
+  "147:breakthrough": {"f": "147-breakthrough-bd38fe.webp", "by": "Yaroslav Shuraev", "lic": "Pexels License", "src": "https://www.pexels.com/photo/women-wearing-laboratory-gowns-doing-high-five-while-facing-each-other-8514948/"},
+  "147:space": {"f": "147-space-ede74c.webp", "by": "SpaceX", "lic": "CC0", "src": "https://www.pexels.com/photo/white-outer-space-satellite-586056/"},
+  "168:hooked": {"f": "168-hooked-a927da.webp", "by": "VAZHNIK", "lic": "Pexels License", "src": "https://www.pexels.com/photo/a-man-using-a-laptop-while-working-at-home-7864379/"},
+  "189:stand out": {"f": "189-stand-out-856f13.webp", "by": "Valeria Boltneva", "lic": "Pexels License", "src": "https://www.pexels.com/photo/selective-focus-photography-of-woman-wearing-a-scarf-1579933/"}
 }
