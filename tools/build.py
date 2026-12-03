@@ -1,5 +1,5 @@
 """Build data/index.json and data/stages-XXX-YYY.json from content/bNN.js + tools/titles.py + content/clips.json."""
-import json, os, subprocess, sys, glob
+import json, os, re, subprocess, sys, glob, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_VER = int(__import__("re").search(r"const APP_VER = (\d+)", open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()).group(1))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -24,6 +24,11 @@ clips = json.load(open(os.path.join(ROOT, "content/clips.json"), encoding="utf-8
 # pictures for word cards: content/photos.json maps "lesson:word" to {f: file in img/w, by: photographer or image model, lic: licence, at: optional object-position}.
 # A picture made by an image model (lic "AI generated") reaches the app as {f, ai: 1}: the card credits it as AI-generated instead of naming an author.
 photos = json.load(open(os.path.join(ROOT, "content/photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/photos.json")) else {}
+def credit_name(s):
+    """A photographer's name as the app shows it: the display name from the photo site without pictographs, flags,
+    invisible marks or stray spaces ("Polina \u2800" -> "Polina"). photos.json keeps the name as the site gives it."""
+    t = "".join(" " if unicodedata.category(c) in ("So", "Sk", "Cf", "Co", "Cn", "Cs", "Cc", "Zs") or 0xFE00 <= ord(c) <= 0xFE0F else c for c in unicodedata.normalize("NFC", s))
+    return re.sub(r"\s+", " ", t).strip(" -|·,") or s.strip()
 for k, v in photos.items():
     if not os.path.exists(os.path.join(ROOT, "img/w", v["f"])): raise SystemExit(f"photo {k}: img/w/{v['f']} is missing")
     if not v.get("by") or not v.get("lic"): raise SystemExit(f"photo {k}: needs who made it (by) and the licence (lic)")
@@ -53,7 +58,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
               "sh": rows(s["sh"], 2, w+" sh"), "sp": rows(s["sp"], 2, w+" sp")}
         for r in st["w"]:
             k = f"{sid}:{r[0]}"
-            if k in photos: v = photos[k]; r.append({"f": v["f"], **({"ai": 1} if v["lic"] == "AI generated" else {"by": v["by"], "lic": v["lic"]}), **({"at": v["at"]} if v.get("at") else {})}); used_photos.add(k)
+            if k in photos: v = photos[k]; r.append({"f": v["f"], **({"ai": 1} if v["lic"] == "AI generated" else {"by": credit_name(v["by"]), "lic": v["lic"]}), **({"at": v["at"]} if v.get("at") else {})}); used_photos.add(k)
         if s.get("test"): st["test"] = s["test"]
         if sid in TALK: st.update(TALK[sid])
         st["main"] = 0  # clips are ordered with the lesson's main video first
@@ -80,7 +85,7 @@ if set(photos) - used_photos: raise SystemExit("photos.json names words that are
 if photos: print(len(used_photos), "word photos")
 # every picture's credit, for the page that lists them (設定 > 圖片來源): [lesson, word, who made it, licence, where it came from]
 CREDITS = os.path.join(ROOT, "data/photo-credits.json")
-if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], v["by"], v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], credit_name(v["by"]), v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
