@@ -2,7 +2,7 @@
 // stands in for YouTube stills, and keeps every request local, so it runs without network access.
 //   node tools/test/walk.js [dark] [sr] [noshots]   end-to-end walk through the app
 //   node tools/test/sizes.js                        layout check at other screen sizes
-//   node tools/test/fit.js                          every head word fits its card without being broken
+//   node tools/test/fit.js                          every head word fits its card, large and small, without being broken
 // Optional: put Barlow Condensed / Noto Sans TC woff2 packages under tools/test/fonts/ to preview with the real display faces.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
