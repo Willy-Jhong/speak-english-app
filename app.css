@@ -389,7 +389,10 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 
 /* words */
 .flash{display:flex;flex-direction:column;gap:14px;padding:20px 18px}
-.word{font-family:var(--f-display);font-size:46px;font-weight:700;line-height:1;letter-spacing:.01em;overflow-wrap:anywhere}
+/* the head word: never broken inside a word. fitWord() in app.js sets a long one smaller until it fits beside the buttons,
+   and gives it the whole line (.stack on its row, buttons underneath) when even the smallest size does not fit */
+.word{font-family:var(--f-display);font-size:46px;font-weight:700;line-height:1;letter-spacing:.01em;flex:1;min-width:0}
+.row.stack{flex-wrap:wrap}.row.stack>.word{flex-basis:100%}
 .pos{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
 .mean{font-family:var(--f-title);font-size:24px;font-weight:900;line-height:1.25}
 .ex{font-size:17px;line-height:1.45}
