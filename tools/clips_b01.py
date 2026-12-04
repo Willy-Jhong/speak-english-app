@@ -26,7 +26,7 @@ RAW = """
 7|Fxi4uYmCrPo|5:38|BBC Learning English|Talking about public transport|英國口音：BBC Real Easy English 的 Neil 和 Georgie 聊每天怎麼上班。Georgie 走路到車站再搭 the Tube（倫敦地鐵），中間換一次車；Neil 住得離車站比較遠，要先搭公車。兩人覺得地鐵班次多、很方便，但尖峰時間很擠（crowded、packed）；公車常因為修路而誤點。其中一位還說搭過從布拉格到莫斯科的火車，坐了大約三天。最後複習 reliable、unreliable、frequent、delayed。
 8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|加拿大口音：老師 Bob 在多倫多皮爾森機場第三航廈，教在機場會用到的單字和說法。語速偏快，聽大意就好。
 8|0W6PymVdXVw|5:41|BBC Learning English|I enjoy flying but airports are stressful (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊搭飛機和機場的經驗。
-9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。場景是紐約的飯店。語速偏快，聽大意就好。
+9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。場景是紐約的飯店。語速偏快，聽大意就好。這支只有自動產生的英文字幕，以聽為主。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|美國喜劇短劇（SNL）：男人到飯店辦入住，櫃台人員一直推銷飯店設施。聽 May I have the last name on the reservation, please?|US
 9|VZI6xr_7ZlY|1:37|Test-English|Checking into a hotel (A2 listening)|英國口音聽力練習：飯店入住的對話。
 10|6xl8PD9gbF8|4:43|Easy Languages|Have you ever lived abroad?|多倫多街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。|CA
