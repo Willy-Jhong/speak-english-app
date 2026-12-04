@@ -92,14 +92,14 @@ CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Lear
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
   "NASA":"talk","NASA Johnson":"talk","Nobel Prize":"talk","Steve Kaufmann - lingosteve":"talk","PBS NewsHour":"news","60 Minutes":"news","DW News":"news",
-  "Big Think":"talk","Stanford Graduate School of Business":"talk","Talks at Google":"talk","Google Zeitgeist":"talk","BBC Global":"talk","Erin Meyer":"talk"}
+  "Big Think":"talk","Big Think+":"talk","Big Think Clips":"talk","Stanford Graduate School of Business":"talk","Talks at Google":"talk","Google Zeitgeist":"talk","BBC Global":"talk","Erin Meyer":"talk"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 # teachers whose own pages and films do not say where they are from, and channels whose speakers and guests come from many places
 # (TED, TEDx, The Moth, talk shows), and public bodies and broadcasters whose films do not say where each speaker is from:
 # their films carry no accent unless a film's own line names one
 UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","TED","TEDx Talks","The Moth","The Late Show with Stephen Colbert",
   "Department of Conservation","BBC Scotland","Steve Kaufmann - lingosteve","NASA","NASA Johnson","English Language Partners New Zealand","Nobel Prize",
-  "Stanford Graduate School of Business","Big Think","Talks at Google","DW News","BBC Global","Google Zeitgeist","Erin Meyer")
+  "Stanford Graduate School of Business","Big Think","Big Think+","Big Think Clips","Talks at Google","DW News","BBC Global","Google Zeitgeist","Erin Meyer")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
