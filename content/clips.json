@@ -81,7 +81,7 @@
 "start": 0,
 "title": "Julie & Julia - I Love to Eat",
 "ch": "Movieclips",
-"focus": "電影片段：丈夫問 Julia 真正喜歡做什麼，她提到想學做帽子、打橋牌。聽 What is it that you really like to do?",
+"focus": "電影片段：女主角不知道在國外要做什麼，身邊的人問她真正喜歡做什麼，她提到 hat making lessons 和 bridge lessons。聽 What is it that you really like to do?",
 "end": 220
 },
 {
@@ -664,7 +664,7 @@
 "start": 0,
 "title": "Monica deep cleaned Joey's apartment",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Monica 花了兩天整理 Joey 的公寓，Joey 卻看不太出差別。聽 it looks the same。",
+"focus": "影集《六人行》片段：Monica 花了兩天整理 Joey 的公寓，朋友們卻看不太出差別。聽 it looks the same。",
 "end": 62
 }
 ],
@@ -1018,7 +1018,7 @@
 "start": 0,
 "title": "Julie & Julia - A Quick Learner",
 "ch": "Movieclips",
-"focus": "電影片段：烹飪課第一堂學煮蛋，Julia 想學更進階的，老師提到另一個專業班。聽 today we will begin by learning to boil eggs。",
+"focus": "電影片段：烹飪課第一堂學煮蛋，女主角想學 something a little more advanced，老師提到另一個給 professional 的班。聽 today we will begin by learning to boil eggs。",
 "end": 185
 },
 {
@@ -1220,14 +1220,6 @@
 "ch": "ABC Education",
 "focus": "澳洲街訪：路人介紹自己最愛的食物。想想你會怎麼介紹台灣小吃。",
 "end": 68
-},
-{
-"yt": "cVnfI_-GGEM",
-"start": 0,
-"title": "What are foreigners doing in Taipei? (Street interview)",
-"ch": "Jay Chen",
-"focus": "台北街頭訪問。來自烏克蘭、法國、土庫曼等地的人用英文聊在台灣的生活：覺得台灣人 very friendly、喜歡夜市，也說到語言不通和租房子的困難。受訪者大多不是以英文為母語。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
-"end": 494
 }
 ],
 "74": [
@@ -1313,7 +1305,7 @@
 "start": 0,
 "title": "Joey's London hat",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Joey 在倫敦買了觀光客的帽子，Chandler 覺得很丟臉。聽 they're all tourists。",
+"focus": "影集《六人行》片段：Joey 在倫敦買了觀光客的帽子，朋友覺得很丟臉（don't you think you've embarrassed me enough for one day）。聽 they're all tourists。",
 "end": 67
 }
 ],
@@ -2334,7 +2326,7 @@
 "start": 0,
 "title": "How to make hard choices (Ruth Chang)",
 "ch": "TED",
-"focus": "TED 演講。講者是哲學家，從自己大學畢業時 couldn't decide between two careers, philosophy and law 講起，說明困難的選擇不是因為我們笨，而是兩個選項 neither is better than the other overall，最後說 hard choices are not a curse but a godsend。",
+"focus": "TED 演講。講者是哲學家，先請聽眾想一個自己將面對的困難選擇，也談到自己大學畢業時 couldn't decide between two careers, philosophy and law，說明困難的選擇不是因為我們笨，而是兩個選項 neither is better than the other overall，最後說 hard choices are not a curse but a godsend。",
 "end": 882
 }
 ],
@@ -2365,7 +2357,7 @@
 "start": 0,
 "title": "The secret ingredients of great hospitality (Will Guidara)",
 "ch": "TED",
-"focus": "TED 演講。講者經營紐約餐廳 Eleven Madison Park，說一桌客人聊到在紐約還沒吃到 hot dog，他就跑出去買了一份熱狗送上桌，由此談 unreasonable hospitality：把普通的交易變成難忘的體驗。",
+"focus": "TED 演講。講者曾經營紐約餐廳 Eleven Madison Park 將近十年，說一桌客人聊到在紐約還沒吃到 hot dog，他就跑出去買了一份熱狗送上桌，由此談 unreasonable hospitality：把普通的交易變成難忘的體驗。",
 "end": 834
 }
 ],
@@ -2405,7 +2397,7 @@
 "start": 0,
 "title": "Returning a faulty product (Meet the Changs, ep 2)",
 "ch": "SBS On Demand",
-"focus": "澳洲口音：SBS 的英文教學短劇。家裡剛買的冰箱壞了，一家人打給客服、上網找 chat bot，學到 proof of purchase（購買證明，例如 receipt），以及店家可以給 a repair, refund or a replacement，最後他們說 I would like a replacement please。",
+"focus": "澳洲口音：SBS 的英文教學短劇。家裡剛買的冰箱壞了，一家人打給客服、上網找 chat bot，學到 proof of purchase（購買證明，例如 receipt），以及店家可以給 a repair, refund or a replacement，爸爸的英文還在學（fridge no work、receipt 唸不好），家人幫他改成完整的句子 It is faulty and stopped working. Can I exchange it?，學改過的那一句就好。最後他們說 I would like a replacement please。澳洲口音指的是主持人和鄰居。",
 "end": 375,
 "acc": "AU",
 "cat": "tv"
@@ -2427,7 +2419,7 @@
 "start": 0,
 "title": "Young Sheldon: first day of high school",
 "ch": "TBS",
-"focus": "美國口音：影集《Young Sheldon》片段。天才小男孩第一天上高中，媽媽在車上和他聊天，勸他拿掉領結（how about we lose the bowtie?），他則說 perhaps I'll start a fad。媽媽講話帶一點美國南方口音。",
+"focus": "美國口音：影集《Young Sheldon》片段。天才小男孩第一天上高中，媽媽在車上想和他聊天，到了學校勸他拿掉領結（Look around, honey. None of the other kids are wearing one），他則說 perhaps I'll start a fad。",
 "end": 169,
 "acc": "US",
 "cat": "tv"
