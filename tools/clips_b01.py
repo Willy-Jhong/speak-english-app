@@ -6,7 +6,7 @@ RAW = """
 1|vGvDCmuDKKE|3:27|Movieclips|Lost in Translation - Bob and Charlotte Meet|電影片段：東京飯店酒吧裡，兩個陌生人第一次聊天，互相問對方為什麼來東京。聽 What are you doing here?
 1|vdtqSaJO-iM|6:07|Paramount Movies|Forrest Gump - Life is Like a Box of Chocolates|電影名場面：阿甘在公車站主動跟旁邊的陌生人說話。聽 My name's Forrest, Forrest Gump.
 1|zJMCctR8ivc|2:40|Movieclips|Wonder (2017) - Two Things About Yourself|電影片段：老師請全班每人說兩件關於自己的事，老師先示範，再換同學輪流說。
-1|KysPzRkN9uw|2:01|ABC Education|Small talk (Ep. 10)|澳洲口音：兩位同事星期一早上閒聊，從 Did you have a good weekend? 聊到其中一位剛換新工作、搬回爸媽家住。
+1|KysPzRkN9uw|2:01|ABC Education|Small talk (Ep. 10)|澳洲口音：兩位同事星期一閒聊，從 Did you have a good weekend? 聊到其中一位剛換新工作、搬回爸媽家住。
 1|4zXys7i8Zrc|8:52|Learn English with Bob the Canadian|Small talk to use at work, with friends and strangers|加拿大口音：老師 Bob 介紹什麼是 small talk，以及在工作、朋友、陌生人之間可以聊什麼。
 2|bqTTG8yRjYo|4:43|SBS On Demand|Let's learn English in a coffee shop|澳洲 SBS 節目：在咖啡店學英文的實地拍攝。
 2|-tyLUDONB1g|1:15|Friends|Joey uses free coffee to pick up women|影集《六人行》片段：Joey 在咖啡店拿免費咖啡去搭訕。
