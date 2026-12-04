@@ -2444,6 +2444,113 @@
 "acc": "UK"
 }
 ],
+"182": [
+{
+"yt": "eIho2S0ZahI",
+"start": 0,
+"title": "How to speak so that people want to listen (Julian Treasure)",
+"ch": "TED",
+"focus": "英國口音：TED 演講。講者先列出讓人不想聽的 seven deadly sins of speaking（gossip、judging、negativity、complaining 等），再用 HAIL 四個字母（honesty、authenticity、integrity、love）說明怎麼讓話有力量，最後示範聲音的音域、速度和停頓。講者提到 complaining 是 the national art of the U.K.。",
+"end": 599,
+"acc": "UK"
+},
+{
+"yt": "fXVoT7VMCpM",
+"start": 0,
+"title": "How to give a presentation in English",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 以企業講師的經驗教怎麼把英文簡報講得更好，包括緊張時不要用聲音代替字、顧及 audience 熟不熟悉你用的說法。",
+"end": 691
+}
+],
+"178": [
+{
+"yt": "ONs9FCY74p0",
+"start": 0,
+"title": "Can we cure genetic diseases by rewriting DNA? (David R. Liu)",
+"ch": "TED",
+"focus": "TED 演講。講者從 three billion letters of DNA 講起，說明一個字母的改變（point mutations）就可能造成遺傳疾病，再介紹他的團隊開發的 base editing，能直接把一個鹼基對換成另一個，也提到要 thoughtfully, safely and ethically 地使用。",
+"end": 973
+},
+{
+"yt": "IW22_OnpS5Y",
+"start": 0,
+"title": "Learn medical vocabulary in English",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 把醫療用字分成 injuries、illnesses、diseases 三類來教，也講到 remedy 和治療。",
+"end": 428,
+"acc": "CA"
+}
+],
+"152": [
+{
+"yt": "YnuQwMp0oxU",
+"start": 0,
+"title": "Think like a lawyer (Adam Lange, TEDxGrinnellCollege)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者是律師，說別人問他法律問題時，最誠實的答案常常是 I don't know，因為各州法律不同、又一直在改。他介紹法學院教的 IRAC（Issue, Rule, Analysis, Conclusion），以及看兩邊論點、用類比比較案例等思考方式。",
+"end": 774
+}
+],
+"168": [
+{
+"yt": "srh0mdmmQoo",
+"start": 0,
+"title": "Why audio storytelling is an integral part of humanity (Amanda Cupido, TEDxTorontoMetU)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者是多倫多一家廣播電台的節目總監，請聽眾閉上眼睛想像一片花田，說明聲音故事為什麼讓人投入，從 golden age of radio 談到自己小時候錄下 a mix tape of conversations. Basically, a podcast，再談 podcast 主持人和聽眾之間的信任感。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 1100
+}
+],
+"173": [
+{
+"yt": "Dh5sPiuaO9Y",
+"start": 0,
+"title": "Hunting for Peru's lost civilizations -- with satellites (Sarah Parcak)",
+"ch": "TED",
+"focus": "TED 演講。考古學家講者從 1911 年 Hiram Bingham 發現 Machu Picchu 的故事講起，說明她要用衛星影像找出秘魯還沒被發現的古代遺址，也談到遺址被盜挖（looting）的問題，最後說 Make sure to hold on to your alpacas.。",
+"end": 420
+},
+{
+"yt": "KHimUkNBDiQ",
+"start": 0,
+"title": "What are your favourite famous sites? (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊英國的地標，從 Royal Albert Hall 聊到 Big Ben，練習介紹一個有名的地方。",
+"end": 419,
+"acc": "UK"
+}
+],
+"166": [
+{
+"yt": "vK2t27FNJmU",
+"start": 0,
+"title": "Sarah Parcak: space archeologist (The Late Show)",
+"ch": "The Late Show with Stephen Colbert",
+"focus": "脫口秀訪談。主持人 Stephen 訪問用衛星找古蹟的考古學家 Sarah Parcak，她說自己的工作像 Indiana Jones 和 Google Earth 的結合，展示衛星影像裡看出的古羅馬劇場和埃及古城 Tanis，主持人一路追問、開玩笑，可以學訪談怎麼接話。字幕是電視台的即時字幕，有些地方會出錯，以聽為主。",
+"end": 465,
+"cat": "talk"
+}
+],
+"188": [
+{
+"yt": "IjbTiRbeNpM",
+"start": 0,
+"title": "How AI can bring on a second Industrial Revolution (Kevin Kelly)",
+"ch": "TED",
+"focus": "TED 演講。講者說科技有可以預測的大方向，例如 telephones were inevitable, but the iPhone was not，接著談他認為未來 20 年最重要的趨勢：讓東西越來越聰明的 cognifying，也就是 AI，以及它會怎麼改變工作。",
+"end": 825
+},
+{
+"yt": "0anZBvnj6LM",
+"start": 0,
+"title": "Future in English: how to talk about the future",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Martin 教談未來的各種說法，從今晚的計畫到 Who will win the next World Cup? 這種預測。",
+"end": 927,
+"acc": "UK"
+}
+],
 "42": [
 {
 "yt": "vFToTZHlS_A",
@@ -2556,17 +2663,6 @@
 "acc": "UK"
 }
 ],
-"173": [
-{
-"yt": "KHimUkNBDiQ",
-"start": 0,
-"title": "What are your favourite famous sites? (Real Easy English)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人聊英國的地標，從 Royal Albert Hall 聊到 Big Ben，練習介紹一個有名的地方。",
-"end": 419,
-"acc": "UK"
-}
-],
 "179": [
 {
 "yt": "pOHTr-MxtGM",
@@ -2608,17 +2704,6 @@
 "ch": "Oxford Online English",
 "focus": "英國口音：老師 Mike 教怎麼清楚地介紹自己的工作：Where do you work? What do you have to do in your job? 這類問題怎麼回答。",
 "end": 630,
-"acc": "UK"
-}
-],
-"188": [
-{
-"yt": "0anZBvnj6LM",
-"start": 0,
-"title": "Future in English: how to talk about the future",
-"ch": "Oxford Online English",
-"focus": "英國口音：老師 Martin 教談未來的各種說法，從今晚的計畫到 Who will win the next World Cup? 這種預測。",
-"end": 927,
 "acc": "UK"
 }
 ],
@@ -2693,27 +2778,6 @@
 "focus": "英國口音：老師 Benjamin 教國際貿易的用字，例如 imports、exports 和 tariffs，說明各國怎麼保護自己的產業。",
 "end": 966,
 "acc": "UK"
-}
-],
-"178": [
-{
-"yt": "IW22_OnpS5Y",
-"start": 0,
-"title": "Learn medical vocabulary in English",
-"ch": "Adam’s English Lessons · engVid",
-"focus": "加拿大口音：老師 Adam 把醫療用字分成 injuries、illnesses、diseases 三類來教，也講到 remedy 和治療。",
-"end": 428,
-"acc": "CA"
-}
-],
-"182": [
-{
-"yt": "fXVoT7VMCpM",
-"start": 0,
-"title": "How to give a presentation in English",
-"ch": "Learn English with Rebecca · engVid",
-"focus": "老師 Rebecca 以企業講師的經驗教怎麼把英文簡報講得更好，包括緊張時不要用聲音代替字、顧及 audience 熟不熟悉你用的說法。",
-"end": 691
 }
 ],
 "192": [
