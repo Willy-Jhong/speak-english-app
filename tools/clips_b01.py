@@ -6,8 +6,8 @@ RAW = """
 1|vGvDCmuDKKE|3:27|Movieclips|Lost in Translation - Bob and Charlotte Meet|電影片段：東京飯店酒吧裡，兩個陌生人第一次聊天，互相問對方為什麼來東京。聽 What are you doing here?
 1|vdtqSaJO-iM|6:07|Paramount Movies|Forrest Gump - Life is Like a Box of Chocolates|電影名場面：阿甘在公車站主動跟旁邊的陌生人說話。聽 My name's Forrest, Forrest Gump.
 1|zJMCctR8ivc|2:40|Movieclips|Wonder (2017) - Two Things About Yourself|電影片段：老師請全班每人說兩件關於自己的事，老師先示範，再換同學輪流說。
-1|KysPzRkN9uw|2:01|ABC Education|Small talk (Ep. 10)|澳洲口音：兩位同事星期一閒聊，從 Did you have a good weekend? 聊到其中一位剛換新工作、搬回爸媽家住。
-1|4zXys7i8Zrc|8:52|Learn English with Bob the Canadian|Small talk to use at work, with friends and strangers|加拿大口音：老師 Bob 介紹什麼是 small talk，以及在工作、朋友、陌生人之間可以聊什麼。
+1|KysPzRkN9uw|2:01|ABC Education|Small talk (Ep. 10)|兩位同事星期一閒聊。開場：Happy Monday.、Did you have a good weekend? 一位剛到職一星期（How're you settling in with everything? 適應得怎麼樣；It's been a steep learning curve. 要學的很多），又搬回爸媽家住，爸媽 over the moon（高興極了）。另一位兩個月前換了部門，有加薪（pay rise）。結束閒聊：Well, it was good talking to you, but I better get back to work. heaps（很多）是澳洲的口語，uni（大學）是澳洲和英國的口語，pay rise 在美國說 raise。
+1|4zXys7i8Zrc|8:52|Learn English with Bob the Canadian|Small talk to use at work, with friends and strangers|老師 Bob 講 small talk（閒聊），分三種對象。陌生人（排隊、候診時）：聊天氣（Isn't it gorgeous out today?）或眼前的事（Have you been waiting here long?）。同事：運動（Did you see that game last night?）、新聞、週末（How was your weekend?、Do you have any plans for this coming weekend?）、電影、吃的（Have you been to the new restaurant downtown?）。朋友和家人可以聊得深一點：家人（How are your mom and dad doing?）、旅行（How was your trip to Paris?）、對方的興趣。語速偏快，先聽懂每一段的問句就好。
 2|bqTTG8yRjYo|4:43|SBS On Demand|Let's learn English in a coffee shop|澳洲 SBS 節目：在咖啡店學英文的實地拍攝。
 2|-tyLUDONB1g|1:15|Friends|Joey uses free coffee to pick up women|影集《六人行》片段：Joey 在咖啡店拿免費咖啡去搭訕。
 2|vvz8SPg6CEw|3:44|TBS|Friends - Joey tries to hide his new job as a waiter|影集《六人行》片段：Joey 付不出咖啡錢，店員 Gunther 問他要不要來店裡工作。聽 If you want, you can work here.
@@ -15,7 +15,7 @@ RAW = """
 3|TSQ770iqDgY|3:40|Movieclips|Julie & Julia - I Love to Eat|電影片段：女主角不知道在國外要做什麼，身邊的人問她真正喜歡做什麼，她提到 hat making lessons 和 bridge lessons。聽 What is it that you really like to do?
 3|oAY6lKuG_qs|1:44|Easy Languages|Brits reveal their favourite food|英國街訪：路人說自己最愛吃的食物。
 4|HyQPUuGVXwM|2:35|STARZPLAY|Pretty Woman - Big Mistake, Huge!|電影名場面：前一天被店員趕出去，隔天她提著大包小包回來找那位店員。聽 Can I help you? 和 How much is this?
-4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|加拿大口音：老師 Bob 帶你逛購物中心，邊走邊教英文。語速偏快，聽大意就好。
+4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|老師 Bob 在加拿大的購物中心邊走邊介紹：入口的地圖和 You Are Here 標示、kiosk（走道上的小攤位）、clothing store、shoe store、bookstore、food court（美食街）、electronics store、hair salon、movie theatre、jewelry store、public library、bank machine（提款機）。他說平常只說 mall，不太說 shopping mall；這是北美的說法，在英國叫 shopping centre。bank machine 是加拿大的說法，別的地方多半說 ATM 或 cash machine；圖書館的招牌有英法兩種文字，因為加拿大是雙語國家。語速偏快，聽大意就好。
 4|ArlsU2_cUbg|2:42|Movieclips|Notting Hill - Can I Have Your Autograph?|英國電影片段：書店老闆發現客人把書藏起來，客氣地請他放回去或買下，接著招呼另一位客人。|UK
 5|2mnL9jPVzsk|7:41|BBC Learning English|Talking about clothes shopping (Easy English Conversations 19)|四位主持人輪流演在店裡買衣服的短對話，句子很短，可以跟著說。重點句：How does this hat look?、It's a bit big.、Do you have this in a smaller size?、Do you have this in blue?、I'll take it. 東西是複數（shoes、gloves、trousers、socks）時改用 these 和 them：How do these shoes look?、Do you have them in a smaller size? 中間有兩段填空練習，暫停先自己說。trousers 是英式說法，美式說 pants。
 5|-rDTRuCOs9g|2:54|HBO|The Devil Wears Prada - The Cerulean Sweater|電影名場面：時尚雜誌總編在挑衣服的會議上，談一件藍色毛衣背後的故事。
@@ -24,7 +24,7 @@ RAW = """
 7|pBCF257vq-I|3:15|Twominute English|Taking a taxi|真人演出的搭計程車對話。|MIX
 7|OcoatqJqmX0|2:42|Movieclips|Taxi (2004) - Singing & Driving Scene|電影片段：計程車司機教一位警察開車，叫他別想太多、放輕鬆。聽 relax 和 clear your mind。
 7|Fxi4uYmCrPo|5:38|BBC Learning English|Talking about public transport|英國口音：BBC Real Easy English 的 Neil 和 Georgie 聊每天怎麼上班。Georgie 走路到車站再搭 the Tube（倫敦地鐵），中間換一次車；Neil 住得離車站比較遠，要先搭公車。兩人覺得地鐵班次多、很方便，但尖峰時間很擠（crowded、packed）；公車常因為修路而誤點。其中一位還說搭過從布拉格到莫斯科的火車，坐了大約三天。最後複習 reliable、unreliable、frequent、delayed。
-8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|加拿大口音：老師 Bob 在多倫多皮爾森機場第三航廈，教在機場會用到的單字和說法。語速偏快，聽大意就好。
+8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|老師 Bob 在多倫多皮爾森機場第三航廈教機場的用字：terminal（航廈）、parking garage（停車場，他提到英國叫 car park）、drop off 和 pick up（送機和接機）、arrivals 和 departures（入境和出境）、看板上的 on time、boarding、delayed、canceled、board（登機）和 deplane（下飛機）、ticket、boarding pass、ID、check in、check your bags（託運行李）、baggage claim（行李提領處）、carry-on（隨身行李）、personal item、go through security（過安檢）、gate（登機門）。他說 disembark 是比較舊的說法，其實 disembark 現在還是很常用，尤其在英國，deplane 主要是北美的說法；line up（排隊）在英國說 queue。片中有三段贊助商（線上家教平台）的廣告，可以略過。語速偏快，聽大意就好。
 8|0W6PymVdXVw|5:41|BBC Learning English|I enjoy flying but airports are stressful (Real Easy English)|Becca 和 Neil 聊機場。先照順序講搭飛機的流程：check in（報到，現在多半在網路上辦）、拿 boarding pass（登機證）、go through security（過安檢）、在 boarding gate（登機門）等。再聊各自的經驗：Neil 在愛爾蘭沒趕上從 Cork 到 Dublin 的火車，結果 missed a flight（沒趕上班機）；Becca 有一次差點沒趕上，是最後一個登機的。Neil 喜歡機場但不喜歡搭飛機，Becca 剛好相反。最後複習 check in、check-in desk、boarding pass、go through security、boarding gate、catch a flight、miss a flight。這一課是入門程度，片中的句子比課文長，先聽懂流程的這幾個字就好。
 9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。場景是紐約的飯店。語速偏快，聽大意就好。這支只有自動產生的英文字幕，以聽為主。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|美國喜劇短劇（SNL）：男人到飯店辦入住，櫃台人員一直推銷飯店設施。聽 May I have the last name on the reservation, please?|US
@@ -38,13 +38,13 @@ RAW = """
 14|qV3Hp7Ecpok|2:54|Learn English with Cambridge|Accepting or rejecting invitations|接受和拒絕邀約：老師 George 用他和朋友 Max 的短劇示範。婉拒可以說 I'd love to, but I'm hanging out with Mack that day. 後面加 Thanks for inviting me though. 更客氣。答應可以說 Sounds good. 再問 Whereabouts?（在哪裡）和 What time? 臨時不能去就說 Sorry, I don't think I can make it. Something's come up.（臨時有事）。注意：他把 I'm hanging out… 這種句子叫做 future continuous，這個名稱講錯了。它是現在進行式（be + 動詞-ing），用來說已經約好的計畫。
 14|mXRbIvhYq8E|1:14|British Council|How to turn down an invitation|英國口音：怎麼有禮貌地拒絕邀約。
 15|kTf0V4HyFtM|4:53|BBC Learning English|Talk about what you did last weekend (Easy English Conversations 13)|四位主持人互相問上週末做了什麼，全部用過去式。重點句：What did you do at the weekend?、I went hiking.、What else did you do?、I made a cake.、How was your weekend?、It was great. 注意動詞的過去式：go 變 went、eat 變 ate、make 變 made、have 變 had，read 的過去式拼法一樣。後半有複習題（What did Tim do at the weekend? He went hiking.）。at the weekend 是英式說法，美式說 on the weekend。
-15|r-lgnMTwzZM|1:11|ABC Education|What's your favourite hobby?|澳洲口音：大家說自己最喜歡的興趣。
+15|r-lgnMTwzZM|1:11|ABC Education|What's your favourite hobby?|澳洲街訪：路人說自己最喜歡的興趣：fishing、going to the gym、seeing friends、reading、playing tennis、gardening，也說了原因（Cuz it's really relaxing.）。有幾位受訪者的母語不是英文，句子不一定合文法，例如 Listening music 少了 to（應該是 listening to music）。聽懂意思就好，不要照著說。
 15|s8YxQkCCwAc|4:49|BBC Learning English|Talking about creativity (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊創作和手作。
 16|sMg4vj6ugSs|3:19|BBC Learning English|Describing the weather where you are (Ep. 8)|主持人輪流問對方在哪裡、在做什麼、天氣怎麼樣，句子很短。重點句：Where are you?、What are you doing?、How's the weather? 回答：It's hot and sunny.、It's raining.、It's snowing.、It's windy and cold.、It's cloudy and cold. 後半看圖回答 How's the weather in this picture? 可以暫停先自己說。
 16|Yi-DOie4zc4|5:59|BBC|12 ways to make small talk (How to with John Wilson)|紐約紀實節目：主持人邊拍街頭邊旁白，用好笑的方式介紹怎麼閒聊，例如聊天氣、聊寵物。|US|tv
 16|HRjIzEmaKVs|2:39|BBC Learning English|What does 'small talk' mean?|英國口音：BBC 節目解釋 small talk 是什麼意思。
-16|_N2Q2_TtG0o|8:06|Learn English with Bob the Canadian|Weather talk|加拿大口音：老師 Bob 在戶外教天氣的說法。
-16|9QzSVPhLKsM|7:19|Learn English with Bob the Canadian|10 questions you must know for good conversations|加拿大口音：老師 Bob 介紹 10 個讓對話聊得下去的問句。語速偏快，聽大意就好。
+16|_N2Q2_TtG0o|8:06|Learn English with Bob the Canadian|Weather talk|老師 Bob 在戶外教天氣的說法，每一種都用過去、現在、未來各說一次（Yesterday it was sunny. Today it is sunny. Tomorrow it is going to be sunny.）。氣溫由熱到冷：hot、warm、cool、cold、freezing。雨由小到大：spitting（只飄幾滴）、drizzling（毛毛雨）、raining、pouring（傾盆大雨）。雲：cloudy、overcast（陰天）、partly cloudy。雪：drifting snow（被風吹成堆的雪）、packing snow（可以捏成雪球的濕雪，加拿大的說法）。風：breeze（微風）、windy。霧：foggy、The fog rolled in.、as thick as pea soup（霧很濃）、Visibility is low.（能見度低）。強風一般說 a strong wind，片中說的 a hard wind 比較少見。
+16|9QzSVPhLKsM|7:19|Learn English with Bob the Canadian|10 questions you must know for good conversations|老師 Bob 教 10 個讓對話接得下去的問句：Would you do it again?（對方做了刺激的事）、What happened next? 或 What did you do next?、How are you feeling today?（對方之前生病或運動後）、How was the weather?、When did you get back?（對方剛旅行回來）、Was it worth it?（對方花錢買了票）、What made you decide to…?、Who did you go with?、Have things settled down now?（對方說最近很忙；settle down 是恢復正常）、Do you have any regrets?（對方做了大決定）。每個問句他都說了什麼時候用，可以暫停跟著說。語速偏快。
 17|O6h8qq5rBi0|5:18|BBC Learning English|Talking about the office (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊辦公室和上班。
 17|CQDJKdmpxOI|5:57|British Council|How to talk about your job|英國口音：British Council 教怎麼介紹自己的工作。
 17|1uRBxyPqkh0|1:11|Rotten Tomatoes Coming Soon|The Intern - Better Late Than Never|電影片段：年輕的老闆幫 70 歲的實習生設定 Facebook 個人檔案、拍大頭照。聽 better late than never。
