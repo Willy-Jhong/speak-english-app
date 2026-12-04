@@ -1,6 +1,6 @@
 41|DUqdQjkvElo|11:46|Oxford Online English|Airport English - At the Airport|英國口音真人對話：從機場報到開始，一步步走過搭機的流程。|UK
-41|ZgBPFyzsqFg|2:43|Movieclips|The Pink Panther - Airport Security|喜劇電影片段：過機場安檢時，安檢人員要檢查包包和口袋。聽 I'll have to hand check it。
-42|hUapoBLmu3s|7:13|Speak English With Vanessa|Travel English: Using transportation|美國口音：搭乘交通工具時好用的英文。
+41|ZgBPFyzsqFg|2:43|Movieclips|The Pink Panther - Airport Security|喜劇電影片段：過機場安檢時被要求檢查包包和口袋。主角故意講很重的假法國腔，只要聽安檢人員的問句，例如 I'll have to hand check it。
+7|hUapoBLmu3s|7:13|Speak English With Vanessa|Travel English: Using transportation|美國口音：搭乘交通工具時好用的英文。
 44|MYX7RVOf3Yc|12:44|Learn English with Bob the Canadian|Let's learn English at a hotel|加拿大口音：老師 Bob 到飯店教英文。
 44|y4rVYbfbhcE|7:47|Speak English With Vanessa|Travel English: Going to a hotel|美國口音：住飯店時好用的英文。
 45|61Pgo-puryk|6:01|Speak English With Vanessa|Travel English: In the airport|美國口音：在機場和搭飛機時好用的英文。
@@ -10,8 +10,7 @@
 47|d8BR6hsvzoY|5:09|Oxford Online English|Clothes shopping in English|英國口音真人對話：買衣服時的英文。|UK
 48|EvkosIXDsAk|6:27|Learn English with Bob the Canadian|Let's learn English at the gas station|加拿大口音：老師 Bob 到加油站教英文。
 48|hDGK1BCeP74|9:19|Learn English with Bob the Canadian|How to talk about buying a car, a house and paying for education|加拿大口音：老師 Bob 談人生三筆大花費：買車、買房、讀書，教相關的單字和說法。
-50|hjIFw2Ic__s|5:06|Easy Languages|Travel destinations (Easy English 32)|英國街訪：路人聊最喜歡的旅遊地點。檢核：暫停後說說你最想去哪裡、為什麼。
-50|v8ecvyglvJ8|9:43|Easy English|Conversations in English for tourists (Easy English 233)|英國街訪：觀光客常用的英文對話。檢核：你聽得懂幾成？
+50|hjIFw2Ic__s|5:06|Easy Languages|Travel destinations (Easy English 32)|美國街訪：路人聊最喜歡的旅遊地點。檢核：暫停後說說你最想去哪裡、為什麼。|US
 51|KXwxTXzjyyk|12:29|Speak English With Vanessa|English speaking practice: 8 conversations for daily life|美國口音：Vanessa 和先生 Dan 示範八段日常對話，你可以跟著練習回答。
 52|bGxdYW_6rjQ|5:42|BBC Learning English|What are the pros and cons of living in a city? (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊住在城市的好處和壞處。
 52|Z6pHAPhiQqM|7:17|BBC Learning English|Do you like to relax in the countryside? (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊喜不喜歡到鄉下放鬆。

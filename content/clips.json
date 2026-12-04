@@ -126,7 +126,7 @@
 "start": 0,
 "title": "Talking about clothes shopping (Easy English Conversations 19)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人聊買衣服的習慣。",
+"focus": "英國口音：BBC 主持人演出聊買衣服習慣的短對話。",
 "end": 461
 },
 {
@@ -181,6 +181,14 @@
 "ch": "BBC Learning English",
 "focus": "英國口音：BBC 節目聊大眾運輸。",
 "end": 338
+},
+{
+"yt": "hUapoBLmu3s",
+"start": 0,
+"title": "Travel English: Using transportation",
+"ch": "Speak English With Vanessa",
+"focus": "美國口音：搭乘交通工具時好用的英文。",
+"end": 433
 }
 ],
 "8": [
@@ -234,8 +242,9 @@
 "start": 0,
 "title": "Have you ever lived abroad?",
 "ch": "Easy Languages",
-"focus": "英國街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。",
-"end": 283
+"focus": "多倫多街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。",
+"end": 283,
+"acc": "CA"
 },
 {
 "yt": "MyWav72LcRg",
@@ -258,8 +267,9 @@
 "start": 0,
 "title": "What language do you speak?",
 "ch": "Easy Languages",
-"focus": "英國街訪：路人說自己會說哪些語言。",
-"end": 251
+"focus": "多倫多 Kensington Market 街訪：路人說自己會說哪些語言。",
+"end": 251,
+"acc": "CA"
 }
 ],
 "11": [
@@ -306,7 +316,7 @@
 "start": 0,
 "title": "Talk about what you did last weekend (Easy English Conversations 13)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人聊上週末做了什麼。",
+"focus": "英國口音：BBC 主持人演出聊上週末做了什麼的短對話。",
 "end": 293
 },
 {
@@ -483,7 +493,7 @@
 "start": 0,
 "title": "Learn to talk about the time (Easy English Conversations 11)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人示範問時間和說時間。",
+"focus": "英國口音：BBC 主持人演出問時間和說時間的短對話。",
 "end": 358
 },
 {
@@ -491,7 +501,7 @@
 "start": 0,
 "title": "How to talk about your daily routine (Easy English Conversations 4)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人聊每天的作息。",
+"focus": "英國口音：BBC 主持人演出聊每天作息的短對話。",
 "end": 297
 }
 ],
@@ -501,7 +511,7 @@
 "start": 0,
 "title": "How to talk about your home town (Easy English Conversations 3)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人介紹自己的家鄉。",
+"focus": "英國口音：BBC 主持人演出介紹家鄉的短對話。",
 "end": 306
 },
 {
@@ -509,7 +519,7 @@
 "start": 0,
 "title": "Saying where you're from (Easy English Conversations 2)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人說自己從哪裡來。",
+"focus": "英國口音：BBC 主持人演出說自己從哪裡來的短對話。",
 "end": 302
 },
 {
@@ -520,6 +530,14 @@
 "focus": "紐約街訪：路人說喜歡紐約的哪些地方。想想你會怎麼介紹你的家鄉。",
 "end": 176,
 "acc": "US"
+},
+{
+"yt": "c3BuBqR3clk",
+"start": 0,
+"title": "Why do Brits love living in the UK? (Easy English 164)",
+"ch": "Easy English",
+"focus": "英國街訪：問路人住在英國最好的是什麼。",
+"end": 517
 }
 ],
 "23": [
@@ -646,8 +664,9 @@
 "start": 0,
 "title": "If you won the lottery (Easy English 26)",
 "ch": "Easy Languages",
-"focus": "英國街訪：問路人如果中了樂透要做什麼。",
-"end": 307
+"focus": "美國街訪（華盛頓特區旁的 Alexandria）：問路人如果中了樂透要做什麼。",
+"end": 307,
+"acc": "US"
 }
 ],
 "31": [
@@ -694,7 +713,7 @@
 "start": 0,
 "title": "How to talk about activities (Easy English Conversations 6)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人聊做過的活動。",
+"focus": "英國口音：BBC 主持人演出聊做過哪些活動的短對話。",
 "end": 165
 },
 {
@@ -712,7 +731,7 @@
 "start": 0,
 "title": "How to describe people in English (Easy English Conversations 17)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人示範怎麼描述別人。",
+"focus": "英國口音：BBC 主持人演出描述別人的短對話。",
 "end": 465
 },
 {
@@ -720,7 +739,7 @@
 "start": 0,
 "title": "How to talk about personality in English (Easy English Conversations 16)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人示範怎麼描述個性。",
+"focus": "英國口音：BBC 主持人演出描述個性的短對話。",
 "end": 339
 }
 ],
@@ -757,7 +776,7 @@
 "start": 0,
 "title": "How to talk about likes and dislikes (Easy English Conversations 7)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人示範說喜歡和不喜歡。",
+"focus": "英國口音：BBC 主持人演出說喜歡和不喜歡的短對話。",
 "end": 251
 }
 ],
@@ -791,14 +810,6 @@
 ],
 "41": [
 {
-"yt": "ZgBPFyzsqFg",
-"start": 0,
-"title": "The Pink Panther - Airport Security",
-"ch": "Movieclips",
-"focus": "喜劇電影片段：過機場安檢時，安檢人員要檢查包包和口袋。聽 I'll have to hand check it。",
-"end": 163
-},
-{
 "yt": "DUqdQjkvElo",
 "start": 0,
 "title": "Airport English - At the Airport",
@@ -806,16 +817,14 @@
 "focus": "英國口音真人對話：從機場報到開始，一步步走過搭機的流程。",
 "end": 706,
 "acc": "UK"
-}
-],
-"42": [
+},
 {
-"yt": "hUapoBLmu3s",
+"yt": "ZgBPFyzsqFg",
 "start": 0,
-"title": "Travel English: Using transportation",
-"ch": "Speak English With Vanessa",
-"focus": "美國口音：搭乘交通工具時好用的英文。",
-"end": 433
+"title": "The Pink Panther - Airport Security",
+"ch": "Movieclips",
+"focus": "喜劇電影片段：過機場安檢時被要求檢查包包和口袋。主角故意講很重的假法國腔，只要聽安檢人員的問句，例如 I'll have to hand check it。",
+"end": 163
 }
 ],
 "44": [
@@ -907,16 +916,9 @@
 "start": 0,
 "title": "Travel destinations (Easy English 32)",
 "ch": "Easy Languages",
-"focus": "英國街訪：路人聊最喜歡的旅遊地點。檢核：暫停後說說你最想去哪裡、為什麼。",
-"end": 306
-},
-{
-"yt": "v8ecvyglvJ8",
-"start": 0,
-"title": "Conversations in English for tourists (Easy English 233)",
-"ch": "Easy English",
-"focus": "英國街訪：觀光客常用的英文對話。檢核：你聽得懂幾成？",
-"end": 583
+"focus": "美國街訪：路人聊最喜歡的旅遊地點。檢核：暫停後說說你最想去哪裡、為什麼。",
+"end": 306,
+"acc": "US"
 }
 ],
 "51": [
@@ -1100,7 +1102,15 @@
 "end": 296
 }
 ],
-"66": [
+"95": [
+{
+"yt": "5xiYuZJU4n4",
+"start": 0,
+"title": "Friends - Rachel and Phoebe take a literature class",
+"ch": "TBS",
+"focus": "影集《六人行》片段：Rachel 和 Phoebe 上文學課，被問到書的內容。",
+"end": 219
+},
 {
 "yt": "R7-hD4EW4Tw",
 "start": 0,
@@ -1108,18 +1118,14 @@
 "ch": "Learn English with Bob the Canadian",
 "focus": "加拿大口音：老師 Bob 帶你到圖書館教英文。",
 "end": 461
-}
-],
-"67": [
+},
 {
-"yt": "T_6wZj_w5gg",
+"yt": "613Oc0Q87Lk",
 "start": 0,
-"title": "Why won't this smoke alarm stop beeping?",
-"ch": "Kim's Convenience",
-"focus": "加拿大影集《金氏便利》片段：換了新的偵測器還是一直嗶嗶叫，最後發現是一氧化碳偵測器的電池該換了。聽 It's the battery.",
-"end": 84,
-"acc": "CA",
-"cat": "tv"
+"title": "Friends - Joey and Rachel spoil their books",
+"ch": "TBS",
+"focus": "影集《六人行》片段：Joey 和 Rachel 交換看書，Joey 忍不住一直想爆雷。",
+"end": 135
 }
 ],
 "68": [
@@ -1165,8 +1171,9 @@
 "start": 0,
 "title": "The meaning of life (Easy English 28)",
 "ch": "Easy Languages",
-"focus": "英國街訪：問路人人生的意義是什麼。檢核：暫停後說說你的想法。",
-"end": 329
+"focus": "美國街訪（史密森尼航太博物館）：問路人人生的意義是什麼。檢核：暫停後說說你的想法。",
+"end": 329,
+"acc": "US"
 }
 ],
 "71": [
@@ -1290,18 +1297,8 @@
 "start": 0,
 "title": "How to talk about your feelings (Easy English Conversations 14)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人示範說出自己的心情。",
+"focus": "英國口音：BBC 主持人演出說出自己心情的短對話。",
 "end": 305
-}
-],
-"84": [
-{
-"yt": "c3BuBqR3clk",
-"start": 0,
-"title": "Why do Brits love living in the UK? (Easy English 164)",
-"ch": "Easy English",
-"focus": "英國街訪：問路人住在英國最好的是什麼。",
-"end": 517
 }
 ],
 "85": [
@@ -1411,24 +1408,6 @@
 "end": 633
 }
 ],
-"95": [
-{
-"yt": "5xiYuZJU4n4",
-"start": 0,
-"title": "Friends - Rachel and Phoebe take a literature class",
-"ch": "TBS",
-"focus": "影集《六人行》片段：Rachel 和 Phoebe 上文學課，被問到書的內容。",
-"end": 219
-},
-{
-"yt": "613Oc0Q87Lk",
-"start": 0,
-"title": "Friends - Joey and Rachel spoil their books",
-"ch": "TBS",
-"focus": "影集《六人行》片段：Joey 和 Rachel 交換看書，Joey 忍不住一直想爆雷。",
-"end": 135
-}
-],
 "96": [
 {
 "yt": "s9qD-9-JsSs",
@@ -1458,16 +1437,6 @@
 "focus": "英國口音真人對話：怎麼提出建議。",
 "end": 615,
 "acc": "UK"
-}
-],
-"99": [
-{
-"yt": "1vUTq-Pd4Vs",
-"start": 0,
-"title": "Talking about ability (Easy English Conversations 9)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC 兩位主持人聊自己會做什麼。",
-"end": 228
 }
 ],
 "100": [
@@ -1520,16 +1489,6 @@
 "end": 320
 }
 ],
-"105": [
-{
-"yt": "ya0uliWzUTI",
-"start": 0,
-"title": "Steve Jobs - It Needs to Say Hello",
-"ch": "Movieclips",
-"focus": "電影片段：新電腦發表會快開始了，團隊討論展示出問題時該怎麼辦。",
-"end": 110
-}
-],
 "106": [
 {
 "yt": "Tefu_NvcC0k",
@@ -1546,16 +1505,6 @@
 "ch": "BBC Learning English",
 "focus": "英國口音：BBC News Review 主持人解說一則健康新聞。",
 "end": 423
-}
-],
-"107": [
-{
-"yt": "zMEjTw82zDc",
-"start": 0,
-"title": "Save the Last Dance - Truman Capote Debate",
-"ch": "Movieclips",
-"focus": "電影片段：轉學生第一天上課，老師在課堂上請學生說說對一本書的看法。",
-"end": 162
 }
 ],
 "108": [
@@ -1845,6 +1794,108 @@
 "end": 585
 }
 ],
+"132": [
+{
+"yt": "fLB70DZdqIE",
+"start": 0,
+"title": "Don't worry! Talk about your worries (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊讓自己擔心的事。",
+"end": 284
+}
+],
+"133": [
+{
+"yt": "zKAYAnLsoUk",
+"start": 0,
+"title": "How to Talk About the Environment in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：談環境問題、原因和可以怎麼做。",
+"end": 924,
+"acc": "UK"
+}
+],
+"134": [
+{
+"yt": "YjK1sFzs65A",
+"start": 0,
+"title": "What is BONFIRE NIGHT? British Traditions & Culture",
+"ch": "English Like A Native",
+"focus": "英國口音：介紹英國 11 月 5 日的 Bonfire Night：由來和大家怎麼過。想想你會怎麼介紹台灣的節日。",
+"end": 193,
+"acc": "UK"
+}
+],
+"139": [
+{
+"yt": "kzkEGEjkb30",
+"start": 0,
+"title": "Talking About Your Home - How to Describe Your Home in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：描述你住的房子：空間、房間和你喜歡的地方。",
+"end": 614,
+"acc": "UK"
+},
+{
+"yt": "WHYMGNbPv2U",
+"start": 0,
+"title": "Let's Learn English Around the House and Home",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 在自己家裡走一圈，介紹房子各處的說法。",
+"end": 612
+}
+],
+"141": [
+{
+"yt": "-3mFnAk9sbw",
+"start": 0,
+"title": "How to Negotiate in English - Business English Lesson",
+"ch": "Oxford Online English",
+"focus": "英國口音：談判時怎麼提出條件、還價和讓步。",
+"end": 1133,
+"acc": "UK"
+},
+{
+"yt": "ZHenb2_eOTU",
+"start": 0,
+"title": "Professional & Business English: Negotiating Vocabulary",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 講解談判的過程和相關單字。",
+"end": 770,
+"acc": "CA"
+}
+],
+"142": [
+{
+"yt": "fzIxD1jXn44",
+"start": 0,
+"title": "Presentations in English - How to Give a Presentation",
+"ch": "Oxford Online English",
+"focus": "英國口音：用英文做簡報的說法，從怎麼開場、介紹自己和主題開始。",
+"end": 1006,
+"acc": "UK"
+}
+],
+"143": [
+{
+"yt": "e4kYvMEQU3w",
+"start": 0,
+"title": "Describe Trends in Business English",
+"ch": "Oxford Online English",
+"focus": "英國口音：說明銷售和市場數字的變化：上升、下降、持平。",
+"end": 925,
+"acc": "UK"
+},
+{
+"yt": "L0Mr-O9AGmw",
+"start": 0,
+"title": "Presenting business information using charts and graphs (Business of English #8)",
+"ch": "ABC Australia",
+"focus": "澳洲 ABC 節目：真人演出用圖表做簡報，例如 sales rose steadily、peaked in May。",
+"end": 613,
+"acc": "AU"
+}
+],
 "26": [
 {
 "yt": "M7BWHPtV1qM",
@@ -1879,8 +1930,9 @@
 "start": 0,
 "title": "Travel English: How to go through customs at the airport",
 "ch": "Adam’s English Lessons · engVid",
-"focus": "老師 Adam 說明在美國機場過海關時會被問什麼、怎麼回答。",
-"end": 502
+"focus": "加拿大口音：老師 Adam 說明在美國機場過海關時會被問什麼、怎麼回答。",
+"end": 502,
+"acc": "CA"
 },
 {
 "yt": "R4gfJqrR5R0",
@@ -2005,6 +2057,83 @@
 "ch": "Learn English with Bob the Canadian",
 "focus": "加拿大口音：老師 Bob 用自己和太太去尼加拉瀑布的週末，示範怎麼把一件事說得有趣。",
 "end": 480
+}
+],
+"42": [
+{
+"yt": "vFToTZHlS_A",
+"start": 0,
+"title": "TRAVEL ENGLISH: Vocabulary & expressions for your flight",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 講解在飛機上會聽到空服員說的話，包括起飛前和降落前的廣播。",
+"end": 510,
+"acc": "CA"
+}
+],
+"67": [
+{
+"yt": "FxIOl6juGRw",
+"start": 0,
+"title": "Free English Class! Topic: Fixing and Repairing (Lesson Only)",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 教修理東西時會用到的單字和說法。",
+"end": 1645
+}
+],
+"84": [
+{
+"yt": "yZeCWdZeKUk",
+"start": 0,
+"title": "How to Talk about the Past with \"Used To\" and \"Would\"",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 講解怎麼用 used to 和 would 說以前常做的事，並舉例。",
+"end": 312
+},
+{
+"yt": "DXCnjLXhiX0",
+"start": 0,
+"title": "Learn How to Describe Your Childhood in English!",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 一邊看自己小時候的照片，一邊示範怎麼聊童年。",
+"end": 419
+}
+],
+"99": [
+{
+"yt": "OSeuRUouSDo",
+"start": 0,
+"title": "Everyday English: Goals and dreams",
+"ch": "ABC Education",
+"focus": "澳洲口音：ABC 節目兩位主持人 Sarah 和 Jack 聊今年的目標和夢想，例如學小提琴、學西班牙文。",
+"end": 241
+}
+],
+"105": [
+{
+"yt": "AFfnSiXMsIA",
+"start": 0,
+"title": "English Lesson - Technology - Smartphones, Radios, Televisions, and More!",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 介紹手機、收音機、電視等科技產品的說法。",
+"end": 1969
+}
+],
+"107": [
+{
+"yt": "LmDOQbwwlhw",
+"start": 0,
+"title": "How to Express Your Opinion in English",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 教表達看法的說法。",
+"end": 533
+},
+{
+"yt": "GnzXc66n0T0",
+"start": 0,
+"title": "How to express your opinion in English",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 教在對話、討論或報告裡表達看法的說法。",
+"end": 238
 }
 ]
 }

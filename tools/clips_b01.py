@@ -17,7 +17,7 @@ RAW = """
 4|HyQPUuGVXwM|2:35|STARZPLAY|Pretty Woman - Big Mistake, Huge!|電影名場面：前一天被店員趕出去，隔天她提著大包小包回來找那位店員。聽 Can I help you? 和 How much is this?
 4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|加拿大口音：老師 Bob 帶你逛購物中心，邊走邊教英文。
 4|ArlsU2_cUbg|2:42|Movieclips|Notting Hill - Can I Have Your Autograph?|英國電影片段：書店老闆發現客人把書藏起來，客氣地請他放回去或買下，接著招呼另一位客人。|UK
-5|2mnL9jPVzsk|7:41|BBC Learning English|Talking about clothes shopping (Easy English Conversations 19)|英國口音：BBC 兩位主持人聊買衣服的習慣。
+5|2mnL9jPVzsk|7:41|BBC Learning English|Talking about clothes shopping (Easy English Conversations 19)|英國口音：BBC 主持人演出聊買衣服習慣的短對話。
 5|-rDTRuCOs9g|2:54|HBO|The Devil Wears Prada - The Cerulean Sweater|電影名場面：時尚雜誌總編在挑衣服的會議上，談一件藍色毛衣背後的故事。
 6|SHXPpsIJTb0|3:58|BBC Learning English|Asking for and giving directions (Easy English Conversations 5)|英國口音：BBC 主持人示範問路和報路的對話。
 6|5Ikl_1f-aYQ|2:41|National Geographic|Not afraid to ask for directions (Brain Games)|真人街頭實驗（國家地理 Brain Games）：向路人問路時會發生什麼事。
@@ -29,15 +29,15 @@ RAW = """
 9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|美國喜劇短劇（SNL）：男人到飯店辦入住，櫃台人員一直推銷飯店設施。聽 May I have the last name on the reservation, please?|US
 9|VZI6xr_7ZlY|1:37|Test-English|Checking into a hotel (A2 listening)|英國口音聽力練習：飯店入住的對話。
-10|6xl8PD9gbF8|4:43|Easy Languages|Have you ever lived abroad?|英國街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。
+10|6xl8PD9gbF8|4:43|Easy Languages|Have you ever lived abroad?|多倫多街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。|CA
 10|MyWav72LcRg|4:56|BBC Learning English|Talking about visiting places (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊去過和想去的地方。
 10|vx_r_9Z7DrY|5:37|BBC Learning English|What are you doing this summer? (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊這個夏天的計畫。
-10|RpIQnLllZx0|4:11|Easy Languages|What language do you speak?|英國街訪：路人說自己會說哪些語言。
+10|RpIQnLllZx0|4:11|Easy Languages|What language do you speak?|多倫多 Kensington Market 街訪：路人說自己會說哪些語言。|CA
 11|ka-dwb-O-uE|5:13|english-at-home.com|Making an appointment (telephone English)|英國老師教用電話預約的英文。
 12|Pr9ruvxA3K4|3:42|Movieclips|Patch Adams - You Treat a Person|電影片段：醫學生被控無照行醫，在醫學委員會面前說明他認為醫生該怎麼對待病人。
 14|qV3Hp7Ecpok|2:54|Learn English with Cambridge|Accepting or rejecting invitations|英國老師教怎麼接受和拒絕邀約。
 14|mXRbIvhYq8E|1:14|British Council|How to turn down an invitation|英國口音：怎麼有禮貌地拒絕邀約。
-15|kTf0V4HyFtM|4:53|BBC Learning English|Talk about what you did last weekend (Easy English Conversations 13)|英國口音：BBC 兩位主持人聊上週末做了什麼。
+15|kTf0V4HyFtM|4:53|BBC Learning English|Talk about what you did last weekend (Easy English Conversations 13)|英國口音：BBC 主持人演出聊上週末做了什麼的短對話。
 15|r-lgnMTwzZM|1:11|ABC Education|What's your favourite hobby?|澳洲口音：大家說自己最喜歡的興趣。
 15|s8YxQkCCwAc|4:49|BBC Learning English|Talking about creativity (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊創作和手作。
 16|sMg4vj6ugSs|3:19|BBC Learning English|Describing the weather where you are (Ep. 8)|英國口音：BBC 節目教怎麼描述你那裡的天氣。
@@ -70,8 +70,8 @@ for line in [l for l in RAW.strip().split("\n") if l.strip()]:
     if len(p) > 7 and p[7]: c["cat"] = p[7]
     out.setdefault(sid, []).append(c)
 # 主影片（每課第一支）優先放短的實際對話，長的教學片放後面
-FIRST = {"8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "41": "ZgBPFyzsqFg", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
-         "78": "0VWJp4w9z-Q", "94": "3FP-RbqWB_s", "108": "_I0N-w7QEHc"}
+FIRST = {"8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
+         "78": "0VWJp4w9z-Q", "94": "3FP-RbqWB_s", "95": "5xiYuZJU4n4", "108": "_I0N-w7QEHc"}
 for _k, _y in FIRST.items():
     if _k in out: out[_k].sort(key=lambda c: c["yt"] != _y)
 assert all(1 <= int(k) <= 200 for k in out)
