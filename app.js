@@ -525,7 +525,7 @@ async function stageData(id) {
 const released = () => INDEX.stages.filter(s => s.file).length;
 const lessonNo = id => "LESSON " + String(id).padStart(3, "0");
 const ACC = { US: "美式", UK: "英式", AU: "澳洲", NZ: "紐西蘭", CA: "加拿大", IE: "愛爾蘭", SC: "蘇格蘭", IN: "印度", MIX: "多種口音" };
-const CAT = { movie: "電影", tv: "影集", talk: "演講與訪談", street: "街訪", accent: "口音課", lesson: "真人教學", vlog: "生活紀錄" };
+const CAT = { movie: "電影", tv: "影集", talk: "演講與訪談", news: "新聞報導", street: "街訪", accent: "口音課", lesson: "真人教學", vlog: "生活紀錄" };
 const LVL = { A1: "入門・初級", A2: "基礎", B1: "中級", B2: "中高級", C1: "高級" };
 const accPill = a => a ? h("span", { class: "pill" }, h("span", { class: "mono" }, a === "MIX" ? "MIX" : a), ACC[a] || "") : null;
 
