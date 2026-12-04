@@ -1288,6 +1288,16 @@
 "ch": "ABC Education",
 "focus": "澳洲街訪：路人介紹自己最愛的食物。想想你會怎麼介紹台灣小吃。",
 "end": 68
+},
+{
+"yt": "cVnfI_-GGEM",
+"start": 0,
+"title": "What are foreigners doing in Taiwan? Street interview in Taipei",
+"ch": "Jay Chen",
+"focus": "台北街訪：主持人問在台灣的外國人過得怎麼樣。一位來自土庫曼的英文老師說找房子很貴，租的房間 no kitchen，所以要學著每天在外面吃，也說這裡的人 very friendly very polite；一位法國女生說她十年前在台灣讀過書，這次回來覺得城市變了很多，但夜市還是 very authentic。受訪者的母語都不是英文，句子聽內容就好。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 493,
+"acc": "MIX",
+"cat": "street"
 }
 ],
 "74": [
@@ -1760,6 +1770,16 @@
 "focus": "英國口音：看醫生、住院和比較不同醫療制度時會用到的說法。",
 "end": 977,
 "acc": "UK"
+},
+{
+"yt": "HBYdNnyUZEE",
+"start": 0,
+"title": "Melbourne's shortage of outer suburb GPs has pushed medical clinics to their limits",
+"ch": "ABC News (Australia)",
+"focus": "澳洲新聞報導（2022 年）：墨爾本外圍郊區缺家庭醫師，一位 75 歲已經退休的醫師只好回診所上班，診所原本有八位醫師，現在只剩一位全職醫師要照顧將近 6,000 位病人。診所說醫師寧願去市中心工作，因為收費比較高；醫師公會呼籲政府多投資家庭醫師。以上是報導當時的內容。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 170,
+"acc": "AU",
+"cat": "news"
 }
 ],
 "114": [
@@ -1948,6 +1968,16 @@
 "ch": "Learn English with Bob the Canadian",
 "focus": "加拿大口音：老師 Bob 一邊試吃加拿大人常吃的零食，一邊教形容食物的單字。",
 "end": 621
+},
+{
+"yt": "LJWUD19sWsE",
+"start": 0,
+"title": "The woman who taught the West how to cook Indian food",
+"ch": "BBC News",
+"focus": "英國新聞專題：在德里長大的 Madhur Jaffrey 四十年前在 BBC 主持印度料理節目，教英國人在家做 rogan josh 這類北印度菜。她說想讓大家知道 indian food is not hot hot or hottest；節目播出後，隔天全城都在做同一道菜，超市也開始賣香料。片中有她當年節目的畫面。這支只有自動產生的英文字幕，有些地方會出錯（她的名字被拼錯），以聽為主。",
+"end": 260,
+"acc": "MIX",
+"cat": "news"
 }
 ],
 "127": [
@@ -2343,6 +2373,15 @@
 "focus": "英國口音：怎麼回答 tell me about yourself，介紹自己的背景和經歷。",
 "end": 752,
 "acc": "UK"
+},
+{
+"yt": "4eOynrI2eTM",
+"start": 0,
+"title": "Katie Couric on how to conduct a good interview",
+"ch": "Katie Couric",
+"focus": "美國新聞主播 Katie Couric 和製作人聊怎麼做好一場訪問：要當 a gracious host，讓對方放鬆；要依訪問對象調整語氣；問題不要問成只能回答 yes or no 的，也要事先想好追問；最重要的是 listening，對方回答後要能抓住值得深入的地方。這支是 2009 年的影片。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 308,
+"cat": "talk"
 }
 ],
 "177": [
@@ -3436,6 +3475,87 @@
 "end": 491
 }
 ],
+"144": [
+{
+"yt": "jTkYnT22G84",
+"start": 0,
+"title": "English for working in a team",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Martin 示範團隊合作的對話：分派工作、照進度走，例如大家同意要 keep to the deadline（守住期限）。",
+"end": 855,
+"acc": "UK"
+},
+{
+"yt": "u0DMaydBOxk",
+"start": 0,
+"title": "Five C's of leadership with Indra Nooyi",
+"ch": "PepsiCo",
+"focus": "百事公司（PepsiCo）當時的執行長 Indra Nooyi 在一場研討會上回答未來的領導者需要什麼，介紹她的 five C's：competency、courage and confidence、communication skills、consistency 和 compass。她也說自己剛到美國時說話太快，在商學院第一次上溝通課沒有通過，重修後才學會放慢。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 187,
+"cat": "talk"
+}
+],
+"184": [
+{
+"yt": "hdKYl8Tg_FQ",
+"start": 0,
+"title": "Formal English and informal English (BBC English Masterclass)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC 老師 Sian 比較正式和口語的說法，例如 Hey, how's it going? 和 Good afternoon, how are you?",
+"end": 248,
+"acc": "UK"
+},
+{
+"yt": "9Pgg-sTY2vo",
+"start": 0,
+"title": "Shashi Tharoor on Indian English: are you using these common English words incorrectly?",
+"ch": "Brut India",
+"focus": "印度口音：訪問者稱 Shashi Tharoor 是 the english teacher to the nation，請他談印度人常犯的英文錯誤。他說 presently 的意思是「很快」不是「現在」、revert 是「回到原本的狀態」，也說這些說法是 victorian english which stuck with us。最後他提醒大家 people should lighten up a bit，多讀書，不要死背字典。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 360,
+"acc": "IN",
+"cat": "talk"
+}
+],
+"198": [
+{
+"yt": "ce8u2OFrrXM",
+"start": 0,
+"title": "Conversation skills: how to end a conversation politely",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 教一個三步驟的方法，讓你隨時都能有禮貌地結束一段對話。",
+"end": 198
+},
+{
+"yt": "zrk16SHdITA",
+"start": 0,
+"title": "Sudha Murty: Acceptance brings you near to contentment (interview)",
+"ch": "PINKVILLA",
+"focus": "專訪作家 Sudha Murty：記者問她為什麼被稱讚時會不好意思，她說 your work should speak for you。她談知足，說 it is nothing to do with money nothing to do with honors，只要盡了全力就會感到滿足；也說自己 I grew up in a village，小時候唯一的娛樂就是讀書。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 703,
+"cat": "talk"
+}
+],
+"199": [
+{
+"yt": "LhIpEV5Y7fM",
+"start": 0,
+"title": "3 questions about your English learning",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 問三個關於學英文的問題，例如 What is the hardest thing that you've ever had to do while learning English? 和 What do you do to stay motivated? 正好用來練習說自己的學習故事。",
+"end": 264,
+"acc": "CA"
+},
+{
+"yt": "nAEKNUt6t6s",
+"start": 0,
+"title": "Conversations with non-native English speakers (Easy English 219)",
+"ch": "Easy English",
+"focus": "德國街訪（Münster）：主持人和母語不是英文的德國人聊天，問他們 how do you learn English。有人說自己用 YouTube 學英文，有人說在學校學、也看很多英文電影，有人在國際公司上班常要說英文，還有人在坦尚尼亞住過一年，同時學了英文和 Swahili。受訪者的母語不是英文，句子聽內容就好。中間有一段會員方案的宣傳，可以跳過。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 744,
+"acc": "MIX",
+"cat": "street"
+}
+],
 "84": [
 {
 "yt": "yZeCWdZeKUk",
@@ -3494,17 +3614,6 @@
 "acc": "UK"
 }
 ],
-"144": [
-{
-"yt": "jTkYnT22G84",
-"start": 0,
-"title": "English for working in a team",
-"ch": "Oxford Online English",
-"focus": "英國口音：老師 Martin 示範團隊合作的對話：分派工作、照進度走，例如大家同意要 keep to the deadline（守住期限）。",
-"end": 855,
-"acc": "UK"
-}
-],
 "145": [
 {
 "yt": "tpPT3fjN0Zg",
@@ -3537,17 +3646,6 @@
 "acc": "UK"
 }
 ],
-"184": [
-{
-"yt": "hdKYl8Tg_FQ",
-"start": 0,
-"title": "Formal English and informal English (BBC English Masterclass)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC 老師 Sian 比較正式和口語的說法，例如 Hey, how's it going? 和 Good afternoon, how are you?",
-"end": 248,
-"acc": "UK"
-}
-],
 "186": [
 {
 "yt": "235MNImhIko",
@@ -3577,16 +3675,6 @@
 "focus": "英國口音：兩位老師一開場就演出冷場（We’ve got nothing to talk about!），接著示範怎麼開啟話題、把對話聊下去。",
 "end": 846,
 "acc": "UK"
-}
-],
-"198": [
-{
-"yt": "ce8u2OFrrXM",
-"start": 0,
-"title": "Conversation skills: how to end a conversation politely",
-"ch": "Learn English with Rebecca · engVid",
-"focus": "老師 Rebecca 教一個三步驟的方法，讓你隨時都能有禮貌地結束一段對話。",
-"end": 198
 }
 ],
 "66": [
@@ -3641,17 +3729,6 @@
 "focus": "英國口音：老師用一個要說服別人的情境示範 12 種說服技巧，包括 rhetorical question、訴諸情緒（emotive）和引用 facts and statistics。",
 "end": 549,
 "acc": "UK"
-}
-],
-"199": [
-{
-"yt": "LhIpEV5Y7fM",
-"start": 0,
-"title": "3 questions about your English learning",
-"ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 問三個關於學英文的問題，例如 What is the hardest thing that you've ever had to do while learning English? 和 What do you do to stay motivated? 正好用來練習說自己的學習故事。",
-"end": 264,
-"acc": "CA"
 }
 ],
 "165": [
