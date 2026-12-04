@@ -29,7 +29,7 @@
 "start": 0,
 "title": "Small talk (Ep. 10)",
 "ch": "ABC Education",
-"focus": "澳洲口音：閒聊（small talk）的主題短片。",
+"focus": "澳洲口音：兩位同事星期一閒聊，從 Did you have a good weekend? 聊到其中一位剛換新工作、搬回爸媽家住。",
 "end": 121
 },
 {
@@ -568,6 +568,15 @@
 "ch": "LINC Videos - English in Vancouver",
 "focus": "真人演出：打電話問租房子的對話。",
 "end": 150
+},
+{
+"yt": "vKTCzjgkzrQ",
+"start": 0,
+"title": "Renting a house or apartment in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Kasia 示範打電話給房仲問房子、看房，再談押金（deposit）和租約；房仲會問 are you looking for a furnished place?",
+"end": 770,
+"acc": "UK"
 }
 ],
 "25": [
@@ -622,6 +631,15 @@
 "ch": "ABC Education",
 "focus": "澳洲口音：到店裡要求退款的短片。",
 "end": 120
+},
+{
+"yt": "eKbdUv4nj_8",
+"start": 0,
+"title": "Talking about online shopping",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Rich 示範兩人聊網購經驗，好的和不好的都有；其中一段是東西出問題後公司 sent me a refund。",
+"end": 1232,
+"acc": "UK"
 }
 ],
 "29": [
@@ -927,7 +945,7 @@
 "start": 0,
 "title": "English speaking practice: 8 conversations for daily life",
 "ch": "Speak English With Vanessa",
-"focus": "美國口音：Vanessa 和先生 Dan 示範八段日常對話，你可以跟著練習回答。",
+"focus": "美國口音：Vanessa 和先生 Dan 示範八段日常對話，其中一段是問身體狀況：How are you feeling today? 回答 I have a headache, and I'm really tired.",
 "end": 749
 }
 ],
@@ -1319,6 +1337,15 @@
 "ch": "Friends",
 "focus": "影集《六人行》片段：半夜睡不著，一直吵醒身邊的人。聽 I just can't sleep.",
 "end": 65
+},
+{
+"yt": "ztrtZ0en8dw",
+"start": 0,
+"title": "How to talk about stress in English",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 從開學第一天大家都 stressed out 講起，教怎麼說自己的壓力。",
+"end": 454,
+"acc": "CA"
 }
 ],
 "88": [
@@ -1360,6 +1387,15 @@
 "ch": "Friends",
 "focus": "影集《六人行》片段：Joey 拜託 Chandler 打電話幫他爭取試鏡。聽 You got to get me an audition 和 I would owe you so much.",
 "end": 75
+},
+{
+"yt": "hO98Bjn87KM",
+"start": 0,
+"title": "How to ask for a favour in English",
+"ch": "British Council",
+"focus": "英國口音：同事之間開口請對方幫忙的短劇，聽 Would you be able to work on it this afternoon? 這類客氣的請求和對方的回應。",
+"end": 252,
+"acc": "UK"
 }
 ],
 "92": [
@@ -1370,6 +1406,14 @@
 "ch": "TBS",
 "focus": "影集《六人行》片段：Joey 不知道送女生什麼禮物，買了一支附時鐘的筆，被朋友吐槽。聽 it is so hard to shop for girls。",
 "end": 143
+},
+{
+"yt": "vJFv4xji68A",
+"start": 0,
+"title": "Learn to talk about gifts and presents",
+"ch": "English with Emma · engVid",
+"focus": "老師 Emma 教送禮常用的字，以及收到禮物時說的 Thank you so much. 和 You shouldn't have.",
+"end": 845
 }
 ],
 "93": [
@@ -1416,6 +1460,15 @@
 "ch": "Friends",
 "focus": "影集《六人行》片段：Chandler 假裝在看球賽，好逃掉幫忙。聽 I'm just pretending to watch the game.",
 "end": 44
+},
+{
+"yt": "sZ9ioZA9KFI",
+"start": 0,
+"title": "How to talk about football (soccer) in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Marie 示範聊足球：支持哪一隊、比賽比數，還有一場 5-5 的 10-goal draw。",
+"end": 1029,
+"acc": "UK"
 }
 ],
 "97": [
@@ -1804,6 +1857,15 @@
 "ch": "BBC Learning English",
 "focus": "英國口音：BBC Real Easy English 兩位主持人聊讓自己擔心的事。",
 "end": 284
+},
+{
+"yt": "qfQ61oYIbxY",
+"start": 0,
+"title": "Are you in a good or bad mood? (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊心情好壞，從早上很 grumpy 聊起。",
+"end": 336,
+"acc": "UK"
 }
 ],
 "133": [
@@ -1896,6 +1958,204 @@
 "focus": "澳洲 ABC 節目：真人演出用圖表做簡報，例如 sales rose steadily、peaked in May。",
 "end": 613,
 "acc": "AU"
+}
+],
+"81": [
+{
+"yt": "rZS5qlCGCIY",
+"start": 0,
+"title": "How to talk about the past in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：怎麼聊過去的經驗，包括 Have you ever been skydiving? 這種問有沒有做過某件事的問句。",
+"end": 923,
+"acc": "UK"
+},
+{
+"yt": "XySNOXSiBMo",
+"start": 0,
+"title": "Learn English tenses: the present perfect",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 講解現在完成式，說「做過某件事」時會用到。",
+"end": 373
+}
+],
+"135": [
+{
+"yt": "iYau-AdqpFg",
+"start": 0,
+"title": "Learn some English phrases about time",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 教跟時間有關的說法，例如 time off。",
+"end": 497,
+"acc": "CA"
+}
+],
+"137": [
+{
+"yt": "Jd4yiK3kFVM",
+"start": 0,
+"title": "Let's learn English at the shopping plaza / strip mall",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 走過一整排商店，介紹每家店賣什麼。",
+"end": 764,
+"acc": "CA"
+}
+],
+"149": [
+{
+"yt": "SX5BN9XhwyE",
+"start": 0,
+"title": "Improve your spoken English with vague language",
+"ch": "Oxford Online English",
+"focus": "英國口音：用比較模糊、不那麼直接的說法讓口語更自然。",
+"end": 894,
+"acc": "UK"
+}
+],
+"151": [
+{
+"yt": "ccwhI-jsibk",
+"start": 0,
+"title": "Learn how to argue in English",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 演出幾段爭執的情境，教吵架時會用的說法。",
+"end": 488,
+"acc": "CA"
+},
+{
+"yt": "2fbTXucw5sg",
+"start": 0,
+"title": "How to disagree politely in English",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 教怎麼有禮貌地表示不同意，也提醒哪些說法太直接、像在罵人。",
+"end": 184,
+"acc": "CA"
+}
+],
+"153": [
+{
+"yt": "ihIQ8_-49Fo",
+"start": 0,
+"title": "How to describe a picture in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：怎麼描述一張圖片裡看到的東西，考試和日常都用得到。",
+"end": 931,
+"acc": "UK"
+}
+],
+"154": [
+{
+"yt": "91kCarRIu70",
+"start": 0,
+"title": "Learn over 20 common English phrases about money",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 教 20 多個跟錢有關的說法，例如 money to burn。",
+"end": 593,
+"acc": "CA"
+}
+],
+"161": [
+{
+"yt": "lDH7jPlEWXI",
+"start": 0,
+"title": "Business English phrases and idioms every businessperson should know",
+"ch": "Oxford Online English",
+"focus": "英國口音：辦公室生活常聽到的詞彙、片語和慣用語。",
+"end": 936,
+"acc": "UK"
+},
+{
+"yt": "Ld5njFUBXGk",
+"start": 0,
+"title": "Let's learn English idioms outside",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 在鄉間小路上教慣用語，例如 nip it in the bud。",
+"end": 724,
+"acc": "CA"
+}
+],
+"163": [
+{
+"yt": "gutKBwuG2bw",
+"start": 0,
+"title": "English slang: 12 words you need to know",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 介紹 12 個常聽到的新俚語，例如 sus。",
+"end": 720,
+"acc": "CA"
+}
+],
+"170": [
+{
+"yt": "VCbfZRwSC7U",
+"start": 0,
+"title": "4 tips for natural English conversation responses",
+"ch": "Oxford Online English",
+"focus": "英國口音：別人說話時怎麼自然地回應，例如聽到驚訝的消息時說 Seriously?",
+"end": 592,
+"acc": "UK"
+},
+{
+"yt": "peNAVhITEZY",
+"start": 0,
+"title": "How to be confident and natural in English conversation",
+"ch": "Oxford Online English",
+"focus": "英國口音：在一群人聊天時怎麼加入、怎麼參與對話。",
+"end": 849,
+"acc": "UK"
+}
+],
+"171": [
+{
+"yt": "8X5B93C6OKI",
+"start": 0,
+"title": "Fake News: Fact and Fiction - Episode 1: The meaning of 'fake news'",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC 兩位主持人 Hugo 和 Sam 解釋 fake news 是什麼。",
+"end": 522,
+"acc": "UK"
+}
+],
+"176": [
+{
+"yt": "rc-M4PtgYug",
+"start": 0,
+"title": "How to answer 'Tell me about yourself'",
+"ch": "Oxford Online English",
+"focus": "英國口音：怎麼回答 tell me about yourself，介紹自己的背景和經歷。",
+"end": 752,
+"acc": "UK"
+}
+],
+"177": [
+{
+"yt": "kKwyHevGVJ0",
+"start": 0,
+"title": "I hate scams! (An English lesson)",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 談詐騙，教相關的單字和怎麼保護自己。",
+"end": 408,
+"acc": "CA"
+}
+],
+"180": [
+{
+"yt": "KaA_mxga3PQ",
+"start": 0,
+"title": "Speak English fluently - 5 steps to improve your English fluency",
+"ch": "Oxford Online English",
+"focus": "英國口音：讓英文說得更流利的五個步驟。",
+"end": 811,
+"acc": "UK"
+},
+{
+"yt": "gL6DT-PdLoQ",
+"start": 0,
+"title": "Talking about confidence (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊自信。",
+"end": 345,
+"acc": "UK"
 }
 ],
 "26": [
@@ -1999,16 +2259,6 @@
 "focus": "美國口音：Vanessa 聊大家使用手機和科技產品的習慣。",
 "end": 874,
 "acc": "US"
-}
-],
-"81": [
-{
-"yt": "XySNOXSiBMo",
-"start": 0,
-"title": "Learn English tenses: the present perfect",
-"ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 講解現在完成式，說「做過某件事」時會用到。",
-"end": 373
 }
 ],
 "86": [
@@ -2116,8 +2366,297 @@
 "start": 0,
 "title": "How to express your opinion in English",
 "ch": "Learn English with Rebecca · engVid",
-"focus": "加拿大口音：老師 Rebecca 教在對話、討論或報告裡表達看法的說法。",
-"end": 238,
+"focus": "老師 Rebecca 教在對話、討論或報告裡表達看法的說法。",
+"end": 238
+}
+],
+"105": [
+{
+"yt": "th4_mJLxNe8",
+"start": 0,
+"title": "Talking about smartphones in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Lori 示範買新手機的對話，說出最在意的功能，例如 the number one priority is good battery life，也問手機有什麼功能。",
+"end": 932,
+"acc": "UK"
+}
+],
+"138": [
+{
+"yt": "oGEa-b4sn2Q",
+"start": 0,
+"title": "Talking about games (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊喜歡和不喜歡玩的遊戲，例如 board games or card games，還聊到作弊（cheat）。這支聊的是桌遊、紙牌和問答遊戲，沒有講到電玩，不過說自己喜歡玩什麼、和誰玩的句子一樣用得上。",
+"end": 339,
+"acc": "UK"
+}
+],
+"144": [
+{
+"yt": "jTkYnT22G84",
+"start": 0,
+"title": "English for working in a team",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Martin 示範團隊合作的對話：分派工作、照進度走，例如大家同意要 keep to the deadline（守住期限）。",
+"end": 855,
+"acc": "UK"
+}
+],
+"145": [
+{
+"yt": "tpPT3fjN0Zg",
+"start": 0,
+"title": "Describing business strategy, markets and products",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Liam 用一場電話會議示範談行銷策略：市占率下滑、進入新市場、推出新產品和保持競爭力。",
+"end": 766,
+"acc": "UK"
+}
+],
+"159": [
+{
+"yt": "PxR14JwJZt0",
+"start": 0,
+"title": "Easy English conversation: regrets",
+"ch": "English with Emma · engVid",
+"focus": "老師 Emma 教怎麼談遺憾，用 I shouldn't have… 和 I wish I had done something different. 這類句子說當初沒做或做錯的事。",
+"end": 1138
+}
+],
+"162": [
+{
+"yt": "UBGRKBj9hOg",
+"start": 0,
+"title": "24 phrasal verbs for business",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Kasia 用兩段工作對話示範 24 個商務常用的片語動詞，例如 sort out 就是找出解決辦法。",
+"end": 739,
+"acc": "UK"
+}
+],
+"173": [
+{
+"yt": "KHimUkNBDiQ",
+"start": 0,
+"title": "What are your favourite famous sites? (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊英國的地標，從 Royal Albert Hall 聊到 Big Ben，練習介紹一個有名的地方。",
+"end": 419,
+"acc": "UK"
+}
+],
+"179": [
+{
+"yt": "pOHTr-MxtGM",
+"start": 0,
+"title": "One language, three accents: UK vs. USA vs. AUS English pronunciation",
+"ch": "English with Lucy",
+"focus": "英式、美式、澳式口音：Lucy 和兩位來賓比較 Australian English、American English 和 British English 的發音差別。這支講的是發音不是用字，但能幫你聽懂三種口音。",
+"end": 994,
+"acc": "MIX"
+}
+],
+"181": [
+{
+"yt": "fQcga26aoL8",
+"start": 0,
+"title": "How to agree or disagree in English",
+"ch": "British Council",
+"focus": "英國口音：同事討論設計稿的短劇，一位說 I'm not convinced by that idea.，另一位提出理由反駁，聽怎麼有禮貌地表示不同意。",
+"end": 263,
+"acc": "UK"
+}
+],
+"184": [
+{
+"yt": "hdKYl8Tg_FQ",
+"start": 0,
+"title": "Formal English and informal English (BBC English Masterclass)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC 老師 Sian 比較正式和口語的說法，例如 Hey, how's it going? 和 Good afternoon, how are you?",
+"end": 248,
+"acc": "UK"
+}
+],
+"186": [
+{
+"yt": "235MNImhIko",
+"start": 0,
+"title": "Talking about your job in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Mike 教怎麼清楚地介紹自己的工作：Where do you work? What do you have to do in your job? 這類問題怎麼回答。",
+"end": 630,
+"acc": "UK"
+}
+],
+"188": [
+{
+"yt": "0anZBvnj6LM",
+"start": 0,
+"title": "Future in English: how to talk about the future",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Martin 教談未來的各種說法，從今晚的計畫到 Who will win the next World Cup? 這種預測。",
+"end": 927,
+"acc": "UK"
+}
+],
+"191": [
+{
+"yt": "udWXxCOGgs8",
+"start": 0,
+"title": "How to talk about emotions in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Liam 教怎麼說各種情緒，包括正面和負面的感受、強烈和輕微的情緒。",
+"end": 859,
+"acc": "UK"
+}
+],
+"197": [
+{
+"yt": "_C1zOPtNhko",
+"start": 0,
+"title": "How to make small talk in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Oli 用幾段對話示範常見的閒聊話題，以及能讓話題接下去的問題。",
+"end": 906,
+"acc": "UK"
+},
+{
+"yt": "grhzf6Vl0Ts",
+"start": 0,
+"title": "Learn English conversation: how to have a conversation in English",
+"ch": "Oxford Online English",
+"focus": "英國口音：兩位老師一開場就演出冷場（We’ve got nothing to talk about!），接著示範怎麼開啟話題、把對話聊下去。",
+"end": 846,
+"acc": "UK"
+}
+],
+"198": [
+{
+"yt": "ce8u2OFrrXM",
+"start": 0,
+"title": "Conversation skills: how to end a conversation politely",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 教一個三步驟的方法，讓你隨時都能有禮貌地結束一段對話。",
+"end": 198
+}
+],
+"66": [
+{
+"yt": "1DxDW8kasHM",
+"start": 0,
+"title": "Real English vocabulary: at the bank",
+"ch": "English with Alex · engVid",
+"focus": "加拿大口音：老師 Alex 教在銀行櫃台辦事的說法，從進門要 get in line 開始，到 bank teller、make a deposit。場景是銀行不是公家機關，不過在櫃台排隊、辦手續的說法一樣用得上。",
+"end": 521,
+"acc": "CA"
+}
+],
+"116": [
+{
+"yt": "4-8AlriF908",
+"start": 0,
+"title": "Good manners: what to say and do (polite English)",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 談 cross-cultural skills，也就是到不同文化裡該注意的禮貌，哪些話題在某些地方會被當成 rude。",
+"end": 890
+}
+],
+"172": [
+{
+"yt": "UCa4ytQKGlA",
+"start": 0,
+"title": "Vocabulary of international trade",
+"ch": "Business English Benjamin · engVid",
+"focus": "英國口音：老師 Benjamin 教國際貿易的用字，例如 imports、exports 和 tariffs，說明各國怎麼保護自己的產業。",
+"end": 966,
+"acc": "UK"
+}
+],
+"178": [
+{
+"yt": "IW22_OnpS5Y",
+"start": 0,
+"title": "Learn medical vocabulary in English",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 把醫療用字分成 injuries、illnesses、diseases 三類來教，也講到 remedy 和治療。",
+"end": 428,
+"acc": "CA"
+}
+],
+"182": [
+{
+"yt": "fXVoT7VMCpM",
+"start": 0,
+"title": "How to give a presentation in English",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 以企業講師的經驗教怎麼把英文簡報講得更好，包括緊張時不要用聲音代替字、顧及 audience 熟不熟悉你用的說法。",
+"end": 691
+}
+],
+"192": [
+{
+"yt": "h2jBsmGKwLs",
+"start": 0,
+"title": "Vocabulary: talking about politics in English",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 教看新聞會遇到的政治用字，例如 left-wing、right-wing、centrist、Liberal、Conservative，只教英文不談立場。",
+"end": 514,
+"acc": "CA"
+}
+],
+"193": [
+{
+"yt": "ZX5nTV8lwr0",
+"start": 0,
+"title": "How surveillance tech erodes your privacy (Jen Golbeck)",
+"ch": "TED",
+"focus": "美國口音：TED 演講，講者從全美超過 100,000 台自動車牌辨識攝影機講起，談數據、隱私（privacy）和監控。這是一場說服式的演講，內容是講者自己的主張，可以聽她怎麼舉例、怎麼說服聽眾。",
+"end": 659,
+"acc": "US"
+}
+],
+"194": [
+{
+"yt": "sFp5LPJ69EI",
+"start": 0,
+"title": "Professional English: how to talk about your career",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 教 24 個談職涯的字，例如被 promoted、自己決定 resign 換公司。",
+"end": 670
+}
+],
+"157": [
+{
+"yt": "x5Hgf6YdCL4",
+"start": 0,
+"title": "Living alone and moving abroad (teatime with English with Lucy)",
+"ch": "Those Two Brits",
+"focus": "英國口音：Lucy 和兩位朋友喝茶閒聊，從 I don't like living alone 聊到能不能 live and work remotely all over the world、想搬到哪個國家。",
+"end": 531,
+"acc": "UK"
+}
+],
+"185": [
+{
+"yt": "9bHHHUzh8Zw",
+"start": 0,
+"title": "English conversation skills: 12 methods to persuade and convince people",
+"ch": "Business English Benjamin · engVid",
+"focus": "英國口音：老師用一個要說服別人的情境示範 12 種說服技巧，包括 rhetorical question、訴諸情緒（emotive）和引用 facts and statistics。",
+"end": 549,
+"acc": "UK"
+}
+],
+"199": [
+{
+"yt": "LhIpEV5Y7fM",
+"start": 0,
+"title": "3 questions about your English learning",
+"ch": "Learn English with Bob the Canadian",
+"focus": "加拿大口音：老師 Bob 問三個關於學英文的問題，例如 What is the hardest thing that you've ever had to do while learning English? 和 What do you do to stay motivated? 正好用來練習說自己的學習故事。",
+"end": 264,
 "acc": "CA"
 }
 ]
