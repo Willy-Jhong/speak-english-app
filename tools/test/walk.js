@@ -378,7 +378,9 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   if (bare) {
     await p.evaluate(id => { S.stage = id; save(); }, bare);
     await go('home');
-    check(`home: a lesson without a video says so (lesson ${bare})`, (await p.locator('.hero .frame .tag').first().innerText()) === '真人影片準備中' && (await p.locator('.today-h h1').innerText()) === '今天上這一課' && (await p.locator('.cue-cap').innerText()).includes('48'), await p.locator('.cue-cap').innerText());
+    /* without the 12-minute film step a lesson takes 48 minutes, and 58 when it is a checkpoint lesson with its 10-minute test */
+    const bareMin = await p.evaluate(id => INDEX.stages[id - 1].theme === '檢核' ? 58 : 48, bare);
+    check(`home: a lesson without a video says so (lesson ${bare})`, (await p.locator('.hero .frame .tag').first().innerText()) === '真人影片準備中' && (await p.locator('.today-h h1').innerText()) === '今天上這一課' && (await p.locator('.cue-cap').innerText()).includes(`約 ${bareMin} 分鐘`), await p.locator('.cue-cap').innerText());
     await shot('home_novideo', true);
     await go('stage-' + bare);
     check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));

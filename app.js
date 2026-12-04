@@ -1091,11 +1091,11 @@ const STEP = {
       paintAdded();
       fill(tasks, 
         task("w1", vlong ? "第一次：這支超過 15 分鐘，不用一次看完。開著英文字幕先看前 10 分鐘，抓大意就好。" : "第一次：開著英文字幕看完，先抓大意。", done.has("w1") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w1"); check(); } }, "我看完了")),
-        task("w2", long ? "第二次：這支比較長，不用整支重看。挑一段兩三分鐘的對話，按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。" : "第二次：按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
+        task("w2", long ? "第二次：這支比較長，不用整支重看。挑兩三分鐘的一段，按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。" : "第二次：按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
         task("w3", "記下 3 個影片裡聽到、但還不熟的單字，會排進你的複習。", h("div", { class: "col", style: "gap:8px" }, en, zh, h("div", { class: "row" }, addBtn), added)));
     }
     paintTasks();
-    b.append(cp, h("div", { class: "small muted" }, "字幕會自動開啟英文。" + (vlong ? "這支比較長，先看前 10 分鐘抓大意，再挑一小段用慢速跟著說，後面的有空再看。" : long ? "先完整看一次抓大意，再挑一小段用慢速跟著說。" : "第一次先享受劇情，第二次用慢速專心聽關鍵句、跟著說。")), h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
+    b.append(cp, h("div", { class: "small muted" }, "字幕會自動開啟英文。" + (vlong ? "這支比較長，先看前 10 分鐘抓大意，再挑一小段用慢速跟著說，後面的有空再看。" : long ? "先完整看一次抓大意，再挑一小段用慢速跟著說。" : "第一次先看完抓大意，第二次用慢速專心聽關鍵句、跟著說。")), h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
     if (more.length) {
       const holder = h("div", { class: "brief-in" });
       b.append(h("details", { class: "brief" }, h("summary", null, bubIc("film"), h("span", null, `延伸影片（選看，${more.length} 部）`), h("span", { class: "chev" }, ic("right", 18))), holder));
