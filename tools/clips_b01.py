@@ -15,18 +15,18 @@ RAW = """
 3|TSQ770iqDgY|3:40|Movieclips|Julie & Julia - I Love to Eat|電影片段：女主角不知道在國外要做什麼，身邊的人問她真正喜歡做什麼，她提到 hat making lessons 和 bridge lessons。聽 What is it that you really like to do?
 3|oAY6lKuG_qs|1:44|Easy Languages|Brits reveal their favourite food|英國街訪：路人說自己最愛吃的食物。
 4|HyQPUuGVXwM|2:35|STARZPLAY|Pretty Woman - Big Mistake, Huge!|電影名場面：前一天被店員趕出去，隔天她提著大包小包回來找那位店員。聽 Can I help you? 和 How much is this?
-4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|加拿大口音：老師 Bob 帶你逛購物中心，邊走邊教英文。
+4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|加拿大口音：老師 Bob 帶你逛購物中心，邊走邊教英文。語速偏快，聽大意就好。
 4|ArlsU2_cUbg|2:42|Movieclips|Notting Hill - Can I Have Your Autograph?|英國電影片段：書店老闆發現客人把書藏起來，客氣地請他放回去或買下，接著招呼另一位客人。|UK
 5|2mnL9jPVzsk|7:41|BBC Learning English|Talking about clothes shopping (Easy English Conversations 19)|英國口音：BBC 主持人演出聊買衣服習慣的短對話。
 5|-rDTRuCOs9g|2:54|HBO|The Devil Wears Prada - The Cerulean Sweater|電影名場面：時尚雜誌總編在挑衣服的會議上，談一件藍色毛衣背後的故事。
 6|SHXPpsIJTb0|3:58|BBC Learning English|Asking for and giving directions (Easy English Conversations 5)|英國口音：BBC 主持人示範問路和報路的對話。
-6|5Ikl_1f-aYQ|2:41|National Geographic|Not afraid to ask for directions (Brain Games)|真人街頭實驗（國家地理 Brain Games）：向路人問路時會發生什麼事。
+6|5Ikl_1f-aYQ|2:41|National Geographic|Not afraid to ask for directions (Brain Games)|真人街頭實驗（國家地理 Brain Games）：向路人問路時會發生什麼事。語速偏快，聽大意就好。
 7|pBCF257vq-I|3:15|Twominute English|Taking a taxi|真人演出的搭計程車對話。|MIX
 7|OcoatqJqmX0|2:42|Movieclips|Taxi (2004) - Singing & Driving Scene|電影片段：計程車司機教一位警察開車，叫他別想太多、放輕鬆。聽 relax 和 clear your mind。
 7|Fxi4uYmCrPo|5:38|BBC Learning English|Talking about public transport|英國口音：BBC 節目聊大眾運輸。
-8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|加拿大口音：老師 Bob 在多倫多皮爾森機場第三航廈，教在機場會用到的單字和說法。
+8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|加拿大口音：老師 Bob 在多倫多皮爾森機場第三航廈，教在機場會用到的單字和說法。語速偏快，聽大意就好。
 8|0W6PymVdXVw|5:41|BBC Learning English|I enjoy flying but airports are stressful (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊搭飛機和機場的經驗。
-9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。
+9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話。語速偏快，聽大意就好。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|美國喜劇短劇（SNL）：男人到飯店辦入住，櫃台人員一直推銷飯店設施。聽 May I have the last name on the reservation, please?|US
 9|VZI6xr_7ZlY|1:37|Test-English|Checking into a hotel (A2 listening)|英國口音聽力練習：飯店入住的對話。
 10|6xl8PD9gbF8|4:43|Easy Languages|Have you ever lived abroad?|多倫多街訪：問路人有沒有在國外住過。檢核：暫停後用自己的話回答同一個問題。|CA
@@ -44,7 +44,7 @@ RAW = """
 16|Yi-DOie4zc4|5:59|BBC|12 ways to make small talk (How to with John Wilson)|紐約紀實節目：主持人邊拍街頭邊旁白，用好笑的方式介紹怎麼閒聊，例如聊天氣、聊寵物。|US|tv
 16|HRjIzEmaKVs|2:39|BBC Learning English|What does 'small talk' mean?|英國口音：BBC 節目解釋 small talk 是什麼意思。
 16|_N2Q2_TtG0o|8:06|Learn English with Bob the Canadian|Weather talk|加拿大口音：老師 Bob 在戶外教天氣的說法。
-16|9QzSVPhLKsM|7:19|Learn English with Bob the Canadian|10 questions you must know for good conversations|加拿大口音：老師 Bob 介紹 10 個讓對話聊得下去的問句。
+16|9QzSVPhLKsM|7:19|Learn English with Bob the Canadian|10 questions you must know for good conversations|加拿大口音：老師 Bob 介紹 10 個讓對話聊得下去的問句。語速偏快，聽大意就好。
 17|O6h8qq5rBi0|5:18|BBC Learning English|Talking about the office (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊辦公室和上班。
 17|CQDJKdmpxOI|5:57|British Council|How to talk about your job|英國口音：British Council 教怎麼介紹自己的工作。
 17|1uRBxyPqkh0|1:11|Rotten Tomatoes Coming Soon|The Intern - Better Late Than Never|電影片段：年輕的老闆幫 70 歲的實習生設定 Facebook 個人檔案、拍大頭照。聽 better late than never。
@@ -53,7 +53,7 @@ RAW = """
 18|hdIXrF34Bz0|2:09|Movieclips|Five Easy Pieces - Hold the Chicken|電影名場面：客人想換配菜，服務生說不能換，兩人來回爭論。這是「不禮貌」的示範，想想換成你會怎麼說。聽 I'd like a plain omelette.
 19|NG-de6quWkE|5:19|Learn English with Bob the Canadian|Let's learn English at the grocery store|加拿大口音：老師 Bob 帶你逛超市，邊走邊教英文。
 19|1QCwbh9Yk0M|2:10|ISSofBC ELL|Grocery shopping|真人演出：在超市買東西的對話。
-20|yUdhPFXRFmM|11:32|Easy English|What are your plans today? (Easy English 205)|英國街訪：問路人今天有什麼計畫。檢核：暫停後先用自己的話回答同一個問題。
+20|yUdhPFXRFmM|11:32|Easy English|What are your plans today? (Easy English 205)|英國街訪：問路人今天有什麼計畫。檢核：暫停後先用自己的話回答同一個問題。語速偏快，聽大意就好。
 20|G2xWg2ckKHI|3:34|Easy Languages|Easy English 8 - What are you doing today?|英國街訪：問路人今天要做什麼。
 """
 import glob
