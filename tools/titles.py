@@ -178,7 +178,7 @@ LEVELS = [
 職場|人物訪談|Interviewing People
 科技|網路安全|Online Safety
 健康|醫學新知|Medical Advances
-文化|各地口音：英、澳、美|Accents Around the World
+文化|英式與美式英文|British & American English
 檢核|第十八次檢核：中高級進階總複習|Checkpoint: B2+ Review"""),
  ("C1", "高級：流利與自信", """社交|辯論技巧|Debating
 娛樂|經典演講|Great Talks

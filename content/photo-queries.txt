@@ -2505,8 +2505,8 @@ fortnight = two weeks marked on calendar
 reckon = man looking at cloudy sky
 mate = friends at pub watching football
 loo = toilet sign uk
-brekkie = australian cafe breakfast
-arvo = afternoon beach australia
+pub = british pub
+football = men playing football
 
 # 180
 nuance = shades of paint color
