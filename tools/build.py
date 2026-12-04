@@ -88,7 +88,7 @@ CREDITS = os.path.join(ROOT, "data/photo-credits.json")
 if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], credit_name(v["by"]), v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
-CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
   "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
@@ -102,6 +102,8 @@ PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San
 # teachers whose own pages and films do not say where they are from, and channels whose speakers and guests come from many places
 # (TED, TEDx, The Moth, talk shows), and public bodies and broadcasters whose films do not say where each speaker is from:
 # their films carry no accent unless a film's own line names one
+# (Oxford Online English is a school in England whose presenters include British and American teachers: a film is labelled only when its own line names an accent;
+#  LinguaTV.com's hotel film is set in New York and its page names no accent)
 # (the home programmes of national broadcasters keep a default: CBS and PBS are American, BBC News, Good Morning Britain and The Repair Shop are British;
 #  a film whose main speakers are from elsewhere names its own accent on its line)
 UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","TED","TEDx Talks","The Moth","The Late Show with Stephen Colbert",
@@ -110,7 +112,8 @@ UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","
   "Indeed","Jetting Julia","The British Museum","Electric Teeth","walking stories","Ash Potter","Suman Mpm",
   "PepsiCo","Katie Couric","Brut India","PINKVILLA","Eater",
   "Planes, Trains, Everything.","Courtney's Craziness","vagabrothers","Dr. Tracey Marks","Harvard Business Review","Aeilea Media",
-  "Tom the Taxi Driver","HiHo Kids","World Friends","Speak Confident English","Oxford English Now")
+  "Tom the Taxi Driver","HiHo Kids","World Friends","Speak Confident English","Oxford English Now",
+  "Oxford Online English","LinguaTV.com")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
