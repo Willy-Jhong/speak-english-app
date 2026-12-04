@@ -477,7 +477,7 @@
 "start": 0,
 "title": "Let's learn English at the grocery store",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 帶你逛超市，邊走邊教英文。",
+"focus": "老師 Bob 帶你逛他家附近的超市，一區一區介紹：produce section（蔬果區）、deli section（熟食區，賣切片的火腿和肉）、bakery section（麵包區）、dairy section（乳製品區）、frozen food section（冷凍食品區），中間一排一排的走道叫 aisles。他也教 shopping cart（購物車）和 I need to go grocery shopping.（我要去買菜）。注意：他說英文不太說 supermarket、都說 grocery store，這是北美的情形；在英國 supermarket 是最平常的說法，購物車叫 trolley。",
 "end": 319
 },
 {
@@ -604,7 +604,7 @@
 "start": 0,
 "title": "Renting an apartment",
 "ch": "LINC Videos - English in Vancouver",
-"focus": "真人演出：打電話問租房子的對話。",
+"focus": "真人演出：Tomoko 當面問公寓的管理員有沒有房子要出租，再跟著去看房。聽她問的問題：Do you have an apartment for rent?、How many bedrooms are there?、how much is the rent?、Are the utilities included in the rent?（房租有沒有含水電）、when is the apartment available? 想租的時候她說 Can I put my name down?（可以登記我的名字嗎）。管理員問 Do you have references?（有沒有可以替你擔保的人），她給了工作主管的電話。片中的房租是拍片當時的價錢。",
 "end": 150
 },
 {
@@ -720,6 +720,14 @@
 "ch": "Friends",
 "focus": "影集《六人行》片段：Monica 花了兩天整理 Joey 的公寓，朋友們卻看不太出差別。聽 it looks the same。",
 "end": 62
+},
+{
+"yt": "aiUGN3TDvw4",
+"start": 0,
+"title": "How to talk about activities (Easy English Conversations 6)",
+"ch": "BBC Learning English",
+"focus": "主持人互相問 What are you doing? 用現在進行式回答正在做的事：I'm exercising.、I'm eating breakfast.、I'm going to work.、I'm studying Spanish. 後半改問別人在做什麼：What is Tim doing? He's watching TV.、What is Georgie doing? She's sleeping. 句子很短，可以跟著說。",
+"end": 165
 }
 ],
 "30": [
@@ -757,7 +765,7 @@
 "start": 0,
 "title": "Learn how to talk about smartphones in English",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 教談論智慧型手機的說法。",
+"focus": "老師 Bob 拿著自己的手機介紹各部分和相關的說法：現在大家多半只說 phone，也說 cell phone、mobile phone、smartphone；data plan（上網方案）、unlock（解鎖）、fingerprint scanner（指紋辨識）、power button（電源鍵）、screen、front-facing camera 和 rear-facing camera（前後鏡頭）、set your phone to vibrate（調成震動）、mute（靜音）、SIM card、port（充電孔）、icons 和 app、home screen（主畫面）、earbuds（耳塞式耳機）、take a selfie（自拍）。注意：他說 PIN 好像是 personal information number，他自己也說不確定；PIN 是 personal identification number（個人識別碼）。這支介紹的是手機的各部分；手機壞了怎麼求助的說法在課文裡。",
 "end": 434
 },
 {
@@ -781,19 +789,11 @@
 ],
 "35": [
 {
-"yt": "aiUGN3TDvw4",
-"start": 0,
-"title": "How to talk about activities (Easy English Conversations 6)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC 主持人演出聊做過哪些活動的短對話。",
-"end": 165
-},
-{
 "yt": "eK5Tsornvng",
 "start": 0,
 "title": "Talking about mistakes (Real Easy English)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人聊自己犯過的錯。",
+"focus": "Neil 和 Beth 聊自己犯過的錯，都用過去式說。Beth 最近把行李箱忘在火車上（I left my suitcase on the train by mistake.），發現後跑回月台，車站的人幫她把火車留住。Neil 以前在布拉格教英文，辭職後大約一個星期就後悔了，回去找老闆，老闆說位子已經給別人，還好最後他還是留下來了。聽過去式的問和答：Did you get it back? I did. 他們也聊 regret（後悔）：Neil 後悔小時候太早放棄學鋼琴。最後複習 make a mistake、by mistake、regret、learn from your mistakes。",
 "end": 346
 }
 ],
@@ -876,7 +876,7 @@
 "start": 0,
 "title": "Travel and tourism vocabulary in Niagara Falls",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 在尼加拉瀑布教旅遊和觀光的單字。",
+"focus": "加拿大口音：老師 Bob 在尼加拉瀑布教旅遊和觀光的單字。注意：他說尼加拉瀑布有兩個瀑布，其實還有一個比較小的 Bridal Veil Falls，一共三個。",
 "end": 665
 },
 {
@@ -904,7 +904,7 @@
 "start": 0,
 "title": "Airport English - At the Airport",
 "ch": "Oxford Online English",
-"focus": "真人對話：從機場報到開始，一步步走過搭機的流程。",
+"focus": "在機場和飛機上：老師 Justin 用一段段短劇帶你走完整個流程。報到（Have you checked in online already?、Do you have any bags to check in?，想換位子說 Could I change my seat?）；出狀況（行李 overweight 超重、班機 delayed 延誤、cancelled 取消，問 When’s the next available flight?）；安檢（Do you have any liquids?、Please place laptops in a separate tray.）；起飛前（overhead locker 是頭上的置物櫃，還有 Raise your window blind.）；入境（What is the purpose of your visit?、I’m here on business.）。片中說班機延誤太久時航空公司通常會給旅館券或餐券，這要看各地的規定和航空公司，不一定有。",
 "end": 706
 },
 {
@@ -922,7 +922,7 @@
 "start": 0,
 "title": "Let's learn English at a hotel",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 到飯店教英文。",
+"focus": "老師 Bob 實際入住加拿大的一家飯店，邊走邊教。櫃檯：I have a reservation under…（我用某某名字訂了房），櫃檯要 photo ID 和 credit card，再給 key card（房卡）和 wi-fi password。房間：two queen sized beds、closet、dresser、microwave、coffeemaker，還有 the view（窗外的景色）和 room service（客房送餐）。其他設施：fitness room、pool、vending machine、bank machine（提款機，也叫 ATM）。他說加拿大把浴室叫 washroom。注意兩處：他說 ATM 是 automatic teller machine，一般寫成 automated teller machine；樓層的算法他說要再查，其實加拿大和美國把大廳那一層算一樓，英國叫 ground floor，再上一層才是 first floor。片子有 12 分多鐘，可以分兩次看。",
 "end": 764
 },
 {
@@ -960,7 +960,7 @@
 "start": 0,
 "title": "Let's learn English at the market",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 逛市集，邊走邊教英文。",
+"focus": "老師 Bob 在他太太 Jen 賣花的 farmers market（農夫市集）教市集的說法：vendors（攤商）和 customers（顧客）；攤位叫 booth 或 stall，賣吃的小攤也叫 stand；遮陽的棚子叫 canopies；蔬果叫 produce；in season 是當季的；還有 baked goods（烘焙的點心）、honey、maple syrup、jam。最後是 organic（有機）和 local（在地生產）。注意兩處：他說 flea market 就是沒有農夫的市集，其實 flea market 是賣二手貨和舊東西的市集（跳蚤市場）；他說 organic 是不用除草劑和殺蟲劑，這是簡化的說法，有機是指不用化學合成的農藥和肥料，各國有各自的認證標準。",
 "end": 315
 },
 {
@@ -1124,7 +1124,7 @@
 "start": 0,
 "title": "Talking about the weather in English",
 "ch": "Oxford Online English",
-"focus": "真人對話：聊天氣。",
+"focus": "天氣的說法：老師 Michael 一個人講解，帶你過英國典型的一天，天氣一直變。冷：a bit chilly（有點涼）、freezing（很冷）、bundle up（穿暖一點）。雨：drizzling（毛毛雨）、spitting（只飄幾滴）、chucking it down（下大雨）、soaked（濕透）、damp（有點濕）。天色：overcast（陰天）、a storm brewing（暴風雨快來了）、thunder 和 lightning、gale（強風）。熱：baking hot、a scorcher、boiling。氣象預報：frost（霜）、sleet（雨夾雪）、blizzard（暴風雪）、slush（半融的雪）、below freezing（零度以下）。說法很多，先記住 chilly、freezing、drizzling、boiling 幾個就好；chucking it down、spitting 是英國的口語說法。",
 "end": 489
 },
 {
@@ -1448,7 +1448,7 @@
 "start": 0,
 "title": "Saying sorry in English",
 "ch": "Oxford Online English",
-"focus": "真人對話：Oxford Online English 的老師 Oli 用一段段短劇示範不同程度的道歉。I apologise 和 Please accept my apologies 比較正式，常用在工作場合；公司寄來的信常用 We regret to inform you that…。最簡單的說法是 I'm sorry，幾乎什麼場合都能用；撒了別人一身咖啡時說 Please let me pay for the shirt. 提出賠償；加上 really、very 語氣更強。I'm sorry 也能用來客氣地表達不同意或表示同情。撞壞別人的車時可以說 It's my fault. 承擔責任。Excuse me 和 I beg your pardon 是比較正式、老派的道歉說法；發現自己錯怪別人時可以說 I owe you an apology。最後示範錯過會議時怎麼說：I sincerely apologise. It won't happen again.",
+"focus": "真人對話：Oxford Online English 的老師 Oli 用一段段短劇示範不同程度的道歉。I apologise 和 Please accept my apologies 比較正式，常用在工作場合；公司寄來的信常用 We regret to inform you that…。最簡單的說法是 I'm sorry，幾乎什麼場合都能用；撒了別人一身咖啡時說 Please let me pay for the shirt. 提出賠償；加上 really、very 語氣更強。I'm sorry 也能用來客氣地表達不同意或表示同情。撞壞別人的車時可以說 It's my fault. 承擔責任。I beg your pardon 是比較正式、老派的說法；片中說用 Excuse me 道歉也比較老派，這是英國的情形，在美國不小心碰到人或要借過時說 Excuse me 很平常。發現自己錯怪別人時可以說 I owe you an apology。最後示範錯過會議時怎麼說：I sincerely apologise. It won't happen again.",
 "end": 731
 },
 {
@@ -1878,7 +1878,7 @@
 "start": 0,
 "title": "Naps: good for your brain? (BBC News Review)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC News Review 主持人看新聞標題、解釋新聞內容。",
+"focus": "英國口音：BBC News Review 主持人看新聞標題、解釋新聞內容。這是 2023 年的報導。",
 "end": 355
 },
 {
@@ -1961,7 +1961,7 @@
 "start": 0,
 "title": "How to talk about your studies in English",
 "ch": "Oxford Online English",
-"focus": "介紹自己在哪裡讀書、讀什麼，面試或考口說時也用得到。",
+"focus": "介紹自己在哪裡讀書、讀什麼，面試或考口說時也用得到。注意：片中說英國的 Year 1 是 4 到 5 歲，其實英格蘭的 Year 1 是 5 到 6 歲，4 到 5 歲讀的是 Reception。",
 "end": 740
 },
 {
@@ -2010,7 +2010,7 @@
 "start": 0,
 "title": "How to describe food in English - Two English teachers try food from around the world",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 和 Brent 試吃來自不同國家的食物，邊吃邊形容味道和口感。",
+"focus": "老師 Bob 和住在美國的老師 Brent 試吃各國的零食和飲料，邊吃邊形容。口感：crunchy（脆）、crispy、crumbly（一碰就碎）、flaky（酥、會掉屑）、sticky（黏）、smooth and creamy、stale（放太久不新鮮）。味道：a hint of sweetness（一點點甜）、cheesy、sharp（味道很衝）、lightly salted、spicy（可以是香料味重，不一定是辣）、tart（酸）、subtle（淡淡的）、aftertaste（餘味）。飲料：fizzy（有氣）、flat（沒氣了）。其他說法：a sweet tooth（愛吃甜）、not my cup of tea（不合我的口味）、a keeper（值得再買）、best by date（賞味期限）。注意兩處：片中說美國的可樂用 fake sugar，指的是玉米做的高果糖糖漿，不是代糖；macaron（法式杏仁小圓餅）和 macaroon（椰子小餅）是兩種點心，片中說北美很多人把前者也唸成 macaroons。片子有 15 分鐘，可以分兩次看。",
 "end": 930
 },
 {
@@ -2028,7 +2028,7 @@
 "start": 0,
 "title": "English travel vocabulary: Planning a trip",
 "ch": "Adam’s English Lessons · engVid",
-"focus": "加拿大口音：老師 Adam 介紹安排旅行時會用到的單字。",
+"focus": "加拿大口音：老師 Adam 介紹安排旅行時會用到的單字。注意：他說 accommodation 不加 s 意思不同，這是北美的說法；英式英文說住宿就用不加 s 的 accommodation。",
 "end": 428,
 "acc": "CA"
 },
@@ -2105,7 +2105,7 @@
 "start": 0,
 "title": "Reported speech in English",
 "ch": "English with Lucy",
-"focus": "英國口音：Lucy 講解怎麼轉述別人說的話。",
+"focus": "英國口音：Lucy 講解怎麼轉述別人說的話。開頭和結尾有她講義和課程的介紹，可以略過。",
 "end": 457,
 "acc": "UK"
 },
@@ -2143,7 +2143,7 @@
 "start": 0,
 "title": "How to give and receive feedback in English",
 "ch": "Oxford Online English",
-"focus": "在工作上怎麼給正面和負面的回饋，以及怎麼回應別人的回饋。",
+"focus": "在工作上給回饋：老師 Marie 用四段對話教。稱讚：I really liked how you handled the meeting、I admired the way you…、Keep up the good work! 直接的批評：it needs a lot of work、go back to the drawing board（重頭來過）、don’t cut corners（不要偷工減料），句子多半用 you need to… 開頭。委婉的批評不用 you 開頭：There have been some complaints about…、It’s advisable to…。回應回饋：I’m aware of that、I’ll see what I can do.、I have to disagree with you. 注意：片中說 I’ll cut to the chase 是要開始批評的訊號；這句話的意思是「直接講重點」，不一定是壞消息。開頭有網站的介紹和開字幕的說明，可以略過。",
 "end": 761
 },
 {
@@ -2288,7 +2288,7 @@
 "start": 0,
 "title": "How to talk about the environment in English",
 "ch": "Oxford Online English",
-"focus": "談環境問題、原因和可以怎麼做。",
+"focus": "談環境問題、原因和可以怎麼做。對話裡關於暖化和海平面的數字是角色隨口說的，不是精確的科學數字。",
 "end": 924
 },
 {
@@ -2308,7 +2308,7 @@
 "start": 0,
 "title": "What is Bonfire Night? British traditions and culture",
 "ch": "English Like A Native",
-"focus": "英國口音：介紹英國 11 月 5 日的 Bonfire Night：由來和大家怎麼過。想想你會怎麼介紹台灣的節日。",
+"focus": "英國口音：介紹英國 11 月 5 日的 Bonfire Night：由來和大家怎麼過。想想你會怎麼介紹台灣的節日。字幕把 nerve-racking（讓人很緊張的）寫成 nerve-wrecking。",
 "end": 193,
 "acc": "UK"
 },
@@ -2356,7 +2356,7 @@
 "start": 0,
 "title": "How to negotiate in English - Business English lesson",
 "ch": "Oxford Online English",
-"focus": "談判時怎麼提出條件、還價和讓步。",
+"focus": "商務談判：老師 Gina 和 Daniel 演服飾批發商的採購和製造商的代表，談一筆訂單，分五段。先表明立場（I suggest starting small and scaling up later.、What kind of volumes are we looking at?）。再談條件（If we commit to a longer contract, can you offer us a better price?，還有 assuming、supposing、as long as）。談不攏時直接說（We’re not willing to absorb those costs.、I have to draw a line here.），僵住了就提議 Shall we take a five-minute break? 接著提新方案（Here’s my solution、I’ll make another offer）。最後整理結論和下一步（Let’s go through the main points、We’ll put this in writing.）。注意：片中說 draw up 只用在合約和法律文件，其實 draw up a list、draw up a plan 也很常見。開頭有網站的介紹，可以略過。",
 "end": 1133
 },
 {
@@ -2384,7 +2384,7 @@
 "start": 0,
 "title": "Presentations in English - How to give a presentation",
 "ch": "Oxford Online English",
-"focus": "用英文做簡報的說法，從怎麼開場、介紹自己和主題開始。",
+"focus": "用英文做簡報：老師 Gina 分四部分講。開場先介紹自己和主題（For those who don’t know me, my name’s…；I’ll begin by… and then I’ll… Finally, I’ll…）。再講三個抓住聽眾的方法：從聽眾的問題說起、講一個讓人意外的數字、說一個小故事。接著是 signposting language（告訴聽眾講到哪裡的話，例如 Next, I’d like to move on and discuss…、To wrap up…）。最後是出狀況時怎麼說（Where was I?、Let me rephrase that.），遇到難回答的問題可以 delay、deflect、dismiss（晚點再答、反問聽眾、說明和主題無關）。注意：片中說「先說你要講什麼、講、再說你講了什麼」出自 Dale Carnegie，這是常見的說法，出處其實不確定。",
 "end": 1006
 }
 ],
@@ -2461,7 +2461,7 @@
 "start": 0,
 "title": "Let's learn English at the shopping plaza / strip mall",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 走過一整排商店，介紹每家店賣什麼。",
+"focus": "老師 Bob 走過一整排商店（strip mall，也叫 plaza），介紹每一種店：nail salon（美甲店）、fish and chips 店、clothing store、fast food restaurant（可以 eat in 內用，也可以 takeout 外帶或走 drive through）、pizza shop（也叫 pizzeria）、ice cream shop、big box store（大型量販店）、grocery store（也叫 supermarket）、animal hospital 和 vet（獸醫）、pet store、drugstore（也叫 pharmacy）、bank、gas station。其他的字：vacant（空著、可以出租）、rent 和 lease（租）、braces（牙套）、empties（喝完可以退瓶的空瓶罐）、withdraw 和 deposit（提款和存款）。注意：他說 The Beer Store 是政府開的，其實它是幾家啤酒公司合開的民營連鎖店，安大略省政府開的酒類專賣店叫 LCBO。這支介紹的是店的種類；消費習慣的說法在課文裡。",
 "end": 764,
 "acc": "CA"
 },
@@ -2589,7 +2589,7 @@
 "start": 0,
 "title": "English slang: 12 words you need to know",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 介紹 12 個常聽到的新俚語，例如 sus。",
+"focus": "加拿大口音：老師 Bob 介紹 12 個常聽到的新俚語，例如 sus。片中有三段贊助商的廣告，可以略過。",
 "end": 720,
 "acc": "CA"
 }
@@ -2744,7 +2744,7 @@
 "start": 0,
 "title": "Travel English: How to go through customs at the airport",
 "ch": "Adam’s English Lessons · engVid",
-"focus": "加拿大口音：老師 Adam 說明在美國機場過海關時會被問什麼、怎麼回答。",
+"focus": "加拿大口音：老師 Adam 說明在美國機場過海關時會被問什麼、怎麼回答。注意：他說可以帶 1 萬美元現金、旅行支票不算，其實美國沒有金額上限，只是現金和旅行支票合計超過 1 萬美元要申報。入境要填的表格是拍片當時的做法，以出發前官方網站的說明為準。",
 "end": 502,
 "acc": "CA"
 },
@@ -2764,7 +2764,7 @@
 "start": 0,
 "title": "Tour of London - Buy tickets, take a taxi and more",
 "ch": "Oxford Online English",
-"focus": "跟著主持人逛倫敦，學買票、參觀博物館、跟計程車司機說話等觀光時的英文。",
+"focus": "跟著主持人逛倫敦，學買票、參觀博物館、跟計程車司機說話等觀光時的英文。片中說的觀光客排名是 2018 年的，票價也是拍片當時的。",
 "end": 905
 }
 ],
@@ -3499,7 +3499,7 @@
 "start": 0,
 "title": "Professional English: how to talk about your career",
 "ch": "Learn English with Rebecca · engVid",
-"focus": "老師 Rebecca 教 24 個談職涯的字，例如被 promoted、自己決定 resign 換公司。",
+"focus": "老師 Rebecca 教 24 個談職涯的字，例如被 promoted、自己決定 resign 換公司。注意：這些字各地用法不同。她說 laid off 多半是暫時的，現在美國說 laid off 通常就是被裁員，英國的 made redundant 也是正式裁員；retrench 主要是南非、澳洲、新加坡等地在用；retire 就是退休不再工作，不一定是法律規定的年齡。",
 "end": 670
 },
 {
@@ -3927,7 +3927,7 @@
 "start": 0,
 "title": "How to express your opinion in English",
 "ch": "Learn English with Bob the Canadian",
-"focus": "加拿大口音：老師 Bob 教表達看法的說法。",
+"focus": "老師 Bob 聽了大約三個星期身邊的人怎麼說話，整理出表達看法最常用的說法：I think、I feel like、in my opinion、the way I see it、here's what I think、as far as I'm concerned、if you ask me、for me、to be honest。給別人建議用 if I were you；轉述聽來的消息用 they say；覺得不會發生就說 I doubt it. 注意：I'm pretty sure 的意思是「我相當確定」（但不是百分之百），片中說是因為讀過資料才這樣說，講得比較窄。",
 "end": 533
 },
 {
@@ -4057,7 +4057,7 @@
 "start": 0,
 "title": "English conversation skills: 12 methods to persuade and convince people",
 "ch": "Business English Benjamin · engVid",
-"focus": "英國口音：老師用一個要說服別人的情境示範 12 種說服技巧，包括 rhetorical question、訴諸情緒（emotive）和引用 facts and statistics。",
+"focus": "英國口音：老師用一個要說服別人的情境示範 12 種說服技巧，包括 rhetorical question、訴諸情緒（emotive）和引用 facts and statistics。他把法國格言說成 Equality, liberty, fraternity，一般的順序是 liberty, equality, fraternity。片中的例子（威脅找主管、編數字）是誇張的示範，不是建議你照做。",
 "end": 549,
 "acc": "UK"
 }

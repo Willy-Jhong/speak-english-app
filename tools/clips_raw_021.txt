@@ -7,7 +7,7 @@
 22|AmlF6xq2SaQ|2:56|Easy Languages|What do you like about New York? (Easy English 11)|紐約街訪：路人說喜歡紐約的哪些地方。想想你會怎麼介紹你的家鄉。|US
 23|wXFQ-ibAIIM|4:22|BBC|My Family - When your mum and dad visit your first flat|英國影集《My Family》片段：爸媽第一次去兒子的新公寓。聽 let me give you the grand tour。|UK|tv
 23|M_HGq2smydM|4:26|BBC Learning English|How English speakers talk about brothers and sisters (Real Easy English)|英國口音：BBC 節目聊英文母語者怎麼談兄弟姊妹。
-24|aGR1pB4wrUs|2:30|LINC Videos - English in Vancouver|Renting an apartment|真人演出：打電話問租房子的對話。
+24|aGR1pB4wrUs|2:30|LINC Videos - English in Vancouver|Renting an apartment|真人演出：Tomoko 當面問公寓的管理員有沒有房子要出租，再跟著去看房。聽她問的問題：Do you have an apartment for rent?、How many bedrooms are there?、how much is the rent?、Are the utilities included in the rent?（房租有沒有含水電）、when is the apartment available? 想租的時候她說 Can I put my name down?（可以登記我的名字嗎）。管理員問 Do you have references?（有沒有可以替你擔保的人），她給了工作主管的電話。片中的房租是拍片當時的價錢。
 25|sh5o0ac1Sbk|1:59|LINC Videos - English in Vancouver|Buying airline tickets|真人演出：在櫃台買機票的對話。買其他交通票時的說法很類似。
 25|QnxESeRB2j4|10:37|Learn English with Bob the Canadian|An English lesson about travel and tourism|加拿大口音：老師 Bob 教旅行和觀光的單字。語速偏快，聽大意就好。
 27|7Lh1tMsRw3U|7:38|Learn English with Bob the Canadian|Learn how to speak English at the bank|加拿大口音：老師 Bob 教去銀行時常用的單字和說法。
@@ -20,17 +20,17 @@
 30|DDjWTWHHkpk|4:51|Easy Languages|Talking to people in London (Easy English 4)|倫敦街訪：跟路人聊天。檢核：暫停後用自己的話回答同樣的問題。
 30|kf0yY5ZBz6A|5:07|Easy Languages|If you won the lottery (Easy English 26)|美國街訪（華盛頓特區旁的 Alexandria）：問路人如果中了樂透要做什麼。語速偏快，聽大意就好。|US
 31|TL61VKkme14|5:51|BBC Learning English|Talking about meetings (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊開會。
-33|_N-kluNgr90|7:14|Learn English with Bob the Canadian|Learn how to talk about smartphones in English|加拿大口音：老師 Bob 教談論智慧型手機的說法。
+33|_N-kluNgr90|7:14|Learn English with Bob the Canadian|Learn how to talk about smartphones in English|老師 Bob 拿著自己的手機介紹各部分和相關的說法：現在大家多半只說 phone，也說 cell phone、mobile phone、smartphone；data plan（上網方案）、unlock（解鎖）、fingerprint scanner（指紋辨識）、power button（電源鍵）、screen、front-facing camera 和 rear-facing camera（前後鏡頭）、set your phone to vibrate（調成震動）、mute（靜音）、SIM card、port（充電孔）、icons 和 app、home screen（主畫面）、earbuds（耳塞式耳機）、take a selfie（自拍）。注意：他說 PIN 好像是 personal information number，他自己也說不確定；PIN 是 personal identification number（個人識別碼）。這支介紹的是手機的各部分；手機壞了怎麼求助的說法在課文裡。
 33|u40ZKHC98k0|5:42|Learn English with Bob the Canadian|Learn English phone phrases|加拿大口音：老師 Bob 教講電話和手機的常用說法。語速偏快，聽大意就好。
 34|lkbr5qnYSUU|5:10|Friends|When half the friends can't afford dinner|影集《六人行》片段：朋友們吃飯慶祝，結帳時有人覺得平分不公平，說出錢不夠的心裡話。聽 We'll each just pay for what we had.
-35|aiUGN3TDvw4|2:45|BBC Learning English|How to talk about activities (Easy English Conversations 6)|英國口音：BBC 主持人演出聊做過哪些活動的短對話。
-35|eK5Tsornvng|5:46|BBC Learning English|Talking about mistakes (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊自己犯過的錯。
+29|aiUGN3TDvw4|2:45|BBC Learning English|How to talk about activities (Easy English Conversations 6)|主持人互相問 What are you doing? 用現在進行式回答正在做的事：I'm exercising.、I'm eating breakfast.、I'm going to work.、I'm studying Spanish. 後半改問別人在做什麼：What is Tim doing? He's watching TV.、What is Georgie doing? She's sleeping. 句子很短，可以跟著說。
+35|eK5Tsornvng|5:46|BBC Learning English|Talking about mistakes (Real Easy English)|Neil 和 Beth 聊自己犯過的錯，都用過去式說。Beth 最近把行李箱忘在火車上（I left my suitcase on the train by mistake.），發現後跑回月台，車站的人幫她把火車留住。Neil 以前在布拉格教英文，辭職後大約一個星期就後悔了，回去找老闆，老闆說位子已經給別人，還好最後他還是留下來了。聽過去式的問和答：Did you get it back? I did. 他們也聊 regret（後悔）：Neil 後悔小時候太早放棄學鋼琴。最後複習 make a mistake、by mistake、regret、learn from your mistakes。
 36|9OzIMC6XCiE|7:45|BBC Learning English|How to describe people in English (Easy English Conversations 17)|英國口音：BBC 主持人演出描述別人的短對話。
 36|osDr7To4Ml4|5:39|BBC Learning English|How to talk about personality in English (Easy English Conversations 16)|英國口音：BBC 主持人演出描述個性的短對話。
 37|bnEC32jJbDU|4:36|Learn English with Cambridge|How to talk about films in English|英國老師教怎麼聊電影。
 37|I4G9TjlbdtM|6:40|BBC Learning English|Films at home or at the cinema? (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊在家看電影還是去電影院看。
 38|Sf9zHsl8M3Q|1:02|ABC Education|What style of music do you like?|澳洲街訪：路人說自己喜歡哪種音樂。||street
 38|wUF33157hYI|4:11|BBC Learning English|How to talk about likes and dislikes (Easy English Conversations 7)|英國口音：BBC 主持人演出說喜歡和不喜歡的短對話。
-39|9MkngoRI2Lk|11:05|Learn English with Bob the Canadian|Travel and tourism vocabulary in Niagara Falls|加拿大口音：老師 Bob 在尼加拉瀑布教旅遊和觀光的單字。
+39|9MkngoRI2Lk|11:05|Learn English with Bob the Canadian|Travel and tourism vocabulary in Niagara Falls|加拿大口音：老師 Bob 在尼加拉瀑布教旅遊和觀光的單字。注意：他說尼加拉瀑布有兩個瀑布，其實還有一個比較小的 Bridal Veil Falls，一共三個。
 39|Ikc7jHLgHBo|8:30|Learn English with Bob the Canadian|An English lesson about the country of Canada|加拿大口音：老師 Bob 介紹加拿大這個國家。想想你會怎麼介紹台灣。
 40|MdXLiYviPPg|4:39|Easy Languages|What is an English stereotype? (Easy English 42)|英國街訪：問路人對英國人有什麼刻板印象。檢核：試著說出你自己的看法。
