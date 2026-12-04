@@ -90,14 +90,14 @@ elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
-  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK"}
+  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
   "NASA":"talk","NASA Johnson":"talk","Nobel Prize":"talk","Steve Kaufmann - lingosteve":"talk","PBS NewsHour":"news","60 Minutes":"news","DW News":"news","WRAL":"news","Quartz":"news","Forbes":"talk","Girl Gone London":"talk","CBS Sunday Morning":"news","What Would You Do?":"street",
   "Big Think":"talk","Big Think+":"talk","Big Think Clips":"talk","Stanford Graduate School of Business":"talk","Talks at Google":"talk","Google Zeitgeist":"talk","BBC Global":"talk","Erin Meyer":"talk",
   "Global News":"news","ABC News In-depth":"news","The British Museum":"talk","Jetting Julia":"vlog","Ash Potter":"street","walking stories":"street","Suman Mpm":"street",
   "ABC News (Australia)":"news","BBC News":"news","PepsiCo":"talk","Katie Couric":"talk","Brut India":"talk","PINKVILLA":"talk","Eater":"vlog",
   "Planes, Trains, Everything.":"vlog","Courtney's Craziness":"talk","vagabrothers":"vlog","Good Morning Britain":"talk","Harvard Business Review":"talk","The Beesleys":"vlog","Aeilea Media":"talk",
-  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk"}
+  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 # teachers whose own pages and films do not say where they are from, and channels whose speakers and guests come from many places
 # (TED, TEDx, The Moth, talk shows), and public bodies and broadcasters whose films do not say where each speaker is from:
