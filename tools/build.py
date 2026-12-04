@@ -113,7 +113,8 @@ UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","
   "PepsiCo","Katie Couric","Brut India","PINKVILLA","Eater",
   "Planes, Trains, Everything.","Courtney's Craziness","vagabrothers","Dr. Tracey Marks","Harvard Business Review","Aeilea Media",
   "Tom the Taxi Driver","HiHo Kids","World Friends","Speak Confident English","Oxford English Now",
-  "Oxford Online English","LinguaTV.com")
+  "Oxford Online English","LinguaTV.com",
+  "British Council LearnEnglish Teens","Learn English with EnglishClass101.com","Breathe English Education")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
