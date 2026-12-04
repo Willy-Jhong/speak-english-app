@@ -1703,7 +1703,7 @@ async function libView(app) {
     fill(top, h("div", { class: "col" }, cp, c.stage ? h("a", { class: "btn sm", style: "align-self:flex-start", href: "#stage-" + c.stage }, `這支影片出自第 ${c.stage} 課`, ic("right", 16)) : null)); paint(); window.scrollTo(0, 0);
   }
   function paint() {
-    countEl.textContent = `共 ${LIB.length} 支真人影片，你看過 ${seen()} 支。全部是 YouTube 上官方或創作者本人公開的影片。選口音可以專門聽美式、英式、澳洲等不同說法。`;
+    countEl.textContent = `共 ${LIB.length} 支真人影片，你看過 ${seen()} 支。全部是 YouTube 上官方或創作者本人公開的影片。選口音可以專門聽美式或英式。`;
     /* each row of chips scrolls sideways and is rebuilt on every paint: keep it where the learner left it, then bring the picked chip fully into view */
     const kept = [...filters.children].map(r => r.lastChild.scrollLeft);
     for (const k of ["acc", "cat", "lv"]) if (f[k] && !LIB.some(c => c[k] === f[k])) f[k] = "";   // a remembered choice that no film has any more
