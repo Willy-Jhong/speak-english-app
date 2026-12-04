@@ -70,7 +70,7 @@ for line in [l for l in RAW.strip().split("\n") if l.strip()]:
     if len(p) > 7 and p[7]: c["cat"] = p[7]
     out.setdefault(sid, []).append(c)
 # 主影片（每課第一支）優先放短的實際對話，長的教學片放後面
-FIRST = {"173": "Dh5sPiuaO9Y", "188": "IjbTiRbeNpM", "178": "ONs9FCY74p0", "182": "eIho2S0ZahI", "8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
+FIRST = {"157": "x5Hgf6YdCL4", "194": "sFp5LPJ69EI", "162": "kmxoPFPvveQ", "147": "9KGKlp3J-N4", "140": "uh-9Rl05qpg", "200": "mn9q8pwJxsI", "173": "Dh5sPiuaO9Y", "188": "IjbTiRbeNpM", "178": "ONs9FCY74p0", "182": "eIho2S0ZahI", "8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
          "78": "0VWJp4w9z-Q", "94": "3FP-RbqWB_s", "95": "5xiYuZJU4n4", "108": "_I0N-w7QEHc"}
 for _k, _y in FIRST.items():
     if _k in out: out[_k].sort(key=lambda c: c["yt"] != _y)
