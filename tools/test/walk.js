@@ -214,6 +214,15 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('home: next lesson is 2', (await p.locator('.slate').innerText()).includes('002'));
   /* a finished lesson reopens on its cover; a half-done one resumes where it stopped */
   await go('stage-1'); check('finished lesson reopens on cover', await p.locator('.cues button.ok').count() === 9 && (await mainText()).includes('從頭再練一次'), await mainText());
+  /* a film added after the lesson was finished: the coach points at it, the lesson opens on the film, and the reminder goes once it is watched */
+  await p.evaluate(() => { S.prog[1] = S.prog[1].filter(k => k !== 'video'); S.done[1] = { ...S.done[1], steps: 8, of: 8 }; save(); });
+  await go('home');
+  const lateFilm = p.locator('a.coach', { hasText: '補上了真人影片' });
+  check('coach: a film added to a finished lesson is pointed out', await lateFilm.count() === 1 && (await lateFilm.getAttribute('href')) === '#stage-1' && (await lateFilm.innerText()).includes('第 1 課'), await p.locator('.coach').allInnerTexts().then(a => a.join(' | ').slice(0, 200)));
+  await shot('coach_late', true);
+  if (await lateFilm.count() === 1) { await lateFilm.click(); await p.waitForTimeout(500); check('coach: that lesson opens on the film', (await p.locator('.step-h h2').innerText()) === '看影片', await p.locator('.step-h h2').innerText().catch(() => 'no step')); }
+  await p.evaluate(() => { S.prog[1] = [...S.prog[1], 'video']; S.done[1] = { ...S.done[1], steps: 9, of: 9 }; save(); });
+  await go('home'); check('coach: the reminder goes once the film is watched', await p.locator('a.coach', { hasText: '補上了真人影片' }).count() === 0);
   await go('stage-2'); await main().click(); await p.waitForTimeout(300); await p.locator('.stepnav [data-skip]').click(); await p.waitForTimeout(300);
   await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80);
   await go('home'); await go('stage-2'); check('half-done lesson resumes at first open step', (await p.locator('.step-h h2').innerText()) === '單字預習', await p.locator('.step-h h2').innerText());

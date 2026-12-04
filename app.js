@@ -676,6 +676,10 @@ function coach() {
   if (due) out.push(["warn", "clock", `${due} 個單字到了複習時間`, `不複習就會開始忘記。先花 ${Math.max(3, Math.ceil(due / 4))} 分鐘複習。`, "#review", "去複習"]);
   if (weak.length) out.push(["warn", "alert", `${weak.length} 個單字常常答錯`, `${weak.slice(0, 4).map(k => S.words[k].w).join("、")}${weak.length > 4 ? "…" : ""}。這些需要再多花一點時間。`, "#weak", "加強"]);
   open.slice(0, 2).forEach(id => { const st = INDEX.stages[id - 1]; out.push(["warn", "bookmark", `第 ${id} 課「${st.t}」`, S.done[id] ? `有跳過的步驟還沒補（完成 ${S.prog[id].length}/${S.done[id].of} 步）。` : `還沒上完，已完成 ${S.prog[id].length} 步。`, "#stage-" + id, "去補完"]); });
+  /* a film that was added to a lesson after the learner had finished it: the video step is new to them and nothing else would say so.
+     The lesson then opens straight on that step, because it is the only one left open. */
+  const late = INDEX.stages.filter(st => st.v && S.done[st.id] && (S.prog[st.id] || []).length && !S.prog[st.id].includes("video") && !open.includes(st.id)).map(st => st.id);
+  if (late.length) out.push(["", "clip", late.length > 1 ? `${late.length} 課補上了真人影片` : `第 ${late[0]} 課補上了真人影片`, late.length > 1 ? `都是你上完之後才加進來的，先從第 ${late[0]} 課看起。` : "是你上完這一課之後才加進來的，回去看一下。", "#stage-" + late[0], "去看"]);
   const hasHistory = Object.keys(S.mins).some(d => d < t && S.mins[d] >= 5);
   if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "calendar", "昨天沒有學習", mins >= 5 ? "連續天數中斷了，從今天重新開始累積。" : "連續天數中斷了。今天上一課，重新開始累積。", null]);
   const skills = [["vocab", "單字"], ["listen", "聽力"], ["grammar", "文法"], ["phrase", "片語"]].map(([k, n]) => [n, pct(k), S.skill[k][1]]).filter(x => x[2] >= 10 && x[1] < 70).sort((a, b) => a[1] - b[1]);
