@@ -13,6 +13,38 @@ def rows(s, n, where):
         out.append(p)
     return out
 
+def _w(s): return sum(1 if ord(c) > 0x2E7F else 0.55 for c in s)   # width in Chinese characters; Latin letters are about half as wide
+def teaser(f, limit=50):
+    """The lesson cover's one line about the main film: the first sentence of its hint, cut at a clause when it runs long.
+    The whole hint is shown beside the film; printed whole on the cover it buried the lesson's goal under a wall of text."""
+    f = re.sub(r"^(英國|美國|加拿大|澳洲|愛爾蘭|蘇格蘭|印度)口音：?", "", f.strip())   # the film's card carries the accent
+    parts = f.split("。"); s = parts[0]
+    nxt = parts[1].strip() if len(parts) > 1 else ""
+    kind = lambda t: re.search(r"(報導|新聞|片段|訪談|專訪|演講|短片|節目|街訪|說故事)$", t)   # words that only name the kind of film
+    # a first sentence that only names the kind of film ("CBC 新聞報導。") takes the next one with it
+    if nxt and not re.match(r"(檢核|練習|注意)：", nxt) and (_w(s) < 9 or (_w(s) < 16 and kind(s))): s = s + "。" + nxt
+    if _w(s) > limit: s = re.sub(r"（[^（）]{11,}）", "", s)   # a long aside in brackets goes first
+    if _w(s) > limit:
+        depth, marks, soft = 0, [], []
+        for i, c in enumerate(s):
+            if c in "（(": depth += 1
+            elif c in "）)": depth = max(0, depth - 1)
+            elif depth == 0 and c in "：；，": marks.append(i)
+            elif depth == 0 and c == "、": soft.append(i)
+        marks.append(len(s))
+        fit = [i for i in marks if 10 <= _w(s[:i]) <= limit]
+        cut = fit[-1] if fit else None
+        if cut is None or (_w(s[:cut]) < 20 and kind(s[:cut])):   # nothing fits, or only the kind of film does: one clause more may run a little over
+            more = [i for i in marks if (cut is None or i > cut) and 20 <= _w(s[:i]) <= limit + 12] or [i for i in soft if 20 <= _w(s[:i]) <= limit][-1:]
+            cut = more[0] if more else cut if cut is not None else marks[0]
+        s = s[:cut]
+    if _w(s) > limit + 14:   # still long, with no clause to stop at: stop at the last pause that fits, or at the width itself
+        k = max((i for i, c in enumerate(s) if c in "、，；： " and 10 <= _w(s[:i]) <= limit), default=0)
+        if not k: return next(s[:j] for j in range(len(s), 0, -1) if _w(s[:j]) <= limit).rstrip() + "…"
+        s = s[:k]
+    s = re.sub(r"[，；：]?(例如|像是|包括|比如)$", "", s.rstrip("，；：、 ")).rstrip("，；：、 ")
+    return (s if s[-1:] in ".?!" else s + "。") if s else ""
+
 levels, stages = [], []
 for i, (lv, name, block) in enumerate(LEVELS):
     lines = block.strip().split("\n"); assert len(lines) == 20, lv
@@ -62,8 +94,10 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
         if s.get("test"): st["test"] = s["test"]
         if sid in TALK: st.update(TALK[sid])
         st["main"] = 0  # clips are ordered with the lesson's main video first
-        st["tips"] = s.get("tips") or [x for x in ["今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。", "看影片時注意：" + st["clips"][st["main"]]["focus"] if st["clips"] else None,
-                                       f"最後有 20 題檢核測驗，涵蓋第 {s['test'][0]} 到 {s['test'][-1]} 課，70 分以上過關。" if s.get("test") else None] if x]
+        # the cover's short lines: the words to learn, one line about the main film (with the film icon), the checkpoint test
+        tips = [("check", "今天要記住 " + str(len(st["w"])) + " 個單字，測驗答錯的會自動排回複習。"), ("clip", teaser(st["clips"][st["main"]]["focus"]) if st["clips"] else ""),
+                ("check", f"最後有 20 題檢核測驗，涵蓋第 {s['test'][0]} 到 {s['test'][-1]} 課，70 分以上過關。" if s.get("test") else "")]
+        st["tips"] = [t for _, t in tips if t]; st["tipi"] = [i for i, t in tips if t]
         out.append(st)
     ids = [s["id"] for s in out]; fn = f"stages-{min(ids):03d}-{max(ids):03d}.json"
     json.dump(out, open(os.path.join(ROOT, "data", fn), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -88,7 +122,7 @@ CREDITS = os.path.join(ROOT, "data/photo-credits.json")
 if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], credit_name(v["by"]), v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
-CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
   "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
@@ -114,7 +148,8 @@ UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","
   "Planes, Trains, Everything.","Courtney's Craziness","vagabrothers","Dr. Tracey Marks","Harvard Business Review","Aeilea Media",
   "Tom the Taxi Driver","HiHo Kids","World Friends","Speak Confident English","Oxford English Now",
   "Oxford Online English","LinguaTV.com",
-  "British Council LearnEnglish Teens","Learn English with EnglishClass101.com","Breathe English Education")
+  "British Council LearnEnglish Teens","Learn English with EnglishClass101.com","Breathe English Education",
+  "Learn English with Cambridge","english-at-home.com","Test-English")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:

@@ -513,7 +513,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 54;
+const APP_VER = 55;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -1027,7 +1027,7 @@ async function lessonView(app, id, want) {
       h("div", { class: "col", style: "gap:8px" },
         h("div", { class: "cover-en" }, s.te),
         h("div", { class: "cover-meta" }, h("span", { class: "pill lv" }, s.lv), themePill(s.theme), h("span", { class: "pill" }, ic("clock", 14), `約 ${mins} 分鐘`), h("span", { class: "pill" }, ic("aa", 14), `${s.w.length} 個單字`))),
-      h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map(t => h("div", { class: "tip" }, ic("check", 15), h("div", null, nb(t))))),
+      h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map((t, i) => h("div", { class: "tip" }, ic((s.tipi || [])[i] || "check", 15), h("div", null, nb(t))))),
       hasClip ? null : note("這一課的真人影片還在逐支確認畫面，確認好會自動加進來，不用另外更新。今天先練單字、句型和對話。", "clip"),
       h("section", { class: "sec" }, h("div", { class: "sec-h" }, h("h2", null, "今天的流程"), h("span", { class: "mono muted" }, `${plan.length} 步 · 約 ${mins} 分鐘`)),
         h("div", { class: "list cues" }, plan.map(([k, t, icn, min], i) => h("button", { type: "button", class: ok.has(i) ? "ok" : "", onclick: () => go(i) }, h("span", { class: "cue-n" }, ok.has(i) ? ic("check", 14) : pad(i + 1)), ic(icn, 20),
