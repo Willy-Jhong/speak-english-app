@@ -1074,6 +1074,7 @@ const STEP = {
     if (!s.clips || !s.clips.length) { b.append(h("div", { class: "card col" }, h("div", { class: "li-t" }, "這一課的真人影片還在準備"), h("div", { class: "muted" }, "影片要逐支確認畫面後才會放進來，確認好會自動出現在這裡，不需要你另外更新。先繼續後面的步驟就可以。"))); ok(); return; }
     const main = s.clips[s.main || 0], more = s.clips.filter((c, i) => i !== (s.main || 0));
     const done = new Set(S.vtask && S.vtask[s.id] || []), need = ["w1", "w2"];
+    const long = (main.end || 0) - (main.start || 0) > 360;   // a film over six minutes is watched through once; the slow second pass takes one part of it, so the step stays near its place in the hour
     const check = () => { S.vtask = S.vtask || {}; S.vtask[s.id] = [...done]; save(); paintTasks(); if (need.every(k => done.has(k))) ok(); };
     const cp = clipPlayer([main], () => { done.add("w1"); check(); }, 1); reg(cp.stop);
     const tasks = h("div", { class: "tasks" });
@@ -1090,11 +1091,11 @@ const STEP = {
       paintAdded();
       fill(tasks, 
         task("w1", "第一次：開著英文字幕看完，先抓大意。", done.has("w1") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w1"); check(); } }, "我看完了")),
-        task("w2", "第二次：按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
+        task("w2", long ? "第二次：這支比較長，不用整支重看。挑一段兩三分鐘的對話，按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。" : "第二次：按「慢速 0.75×」再看，聽到認得的句子就暫停，跟著說一遍。", done.has("w2") ? null : h("button", { class: "btn sm", style: "align-self:flex-start", onclick: () => { done.add("w2"); check(); } }, "完成")),
         task("w3", "記下 3 個影片裡聽到、但還不熟的單字，會排進你的複習。", h("div", { class: "col", style: "gap:8px" }, en, zh, h("div", { class: "row" }, addBtn), added)));
     }
     paintTasks();
-    b.append(cp, h("div", { class: "small muted" }, "字幕會自動開啟英文。第一次先享受劇情，第二次專心聽關鍵句，第三次用慢速跟著說。"), h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
+    b.append(cp, h("div", { class: "small muted" }, "字幕會自動開啟英文。" + (long ? "先完整看一次抓大意，再挑一小段用慢速跟著說。" : "第一次先享受劇情，第二次用慢速專心聽關鍵句、跟著說。")), h("div", { class: "card col", style: "gap:14px" }, h("div", { class: "eyebrow" }, "看影片的三個任務"), tasks));
     if (more.length) {
       const holder = h("div", { class: "brief-in" });
       b.append(h("details", { class: "brief" }, h("summary", null, bubIc("film"), h("span", null, `延伸影片（選看，${more.length} 部）`), h("span", { class: "chev" }, ic("right", 18))), holder));
