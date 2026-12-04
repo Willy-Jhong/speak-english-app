@@ -340,7 +340,12 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
       const title = await p.locator('.step-h h2').innerText();
       if (title !== name) { check(`lesson ${id}: step order`, false, title + ' / ' + name); return names; }
       if (name === '單字預習') { for (let i = 0; i < st.w.length; i++) { await main().click(); await p.waitForTimeout(50); } await quiz(st.w.length); }
-      else if (name === '看影片') { await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80); }
+      else if (name === '看影片') {
+        /* what the two viewing tasks ask for goes by the length of the main film: twice through, once through and one part again, or the first ten minutes */
+        const mc = st.clips[st.main || 0], len = (mc.end || 0) - (mc.start || 0), t1 = await p.locator('.task').nth(0).innerText(), t2 = await p.locator('.task').nth(1).innerText();
+        check(`lesson ${id} video: the tasks fit a film of ${Math.floor(len / 60)}:${String(len % 60).padStart(2, '0')}`, t1.includes('前 10 分鐘') === (len > 900) && t2.includes('不用整支重看') === (len > 360), t1.replace(/\s+/g, ' ') + ' | ' + t2.replace(/\s+/g, ' '));
+        await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80);
+      }
       else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(st.ph.length); }
       else if (name === '句型') { await main().click(); await p.waitForTimeout(150); await quiz(st.g.q.length); }
       else if (name === '句型快練') {
@@ -368,13 +373,17 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     check(`lesson ${id}: finished with every step done`, await p.evaluate(([id, n]) => !!S.done[id] && S.done[id].steps === n && S.done[id].of === n && S.stage >= id + 1, [id, names.length]), await p.evaluate(id => JSON.stringify(S.done[id]), id));
     return names;
   };
-  await p.evaluate(() => { S.stage = 21; save(); });
-  await go('home');
-  check('home: a lesson without a video says so', (await p.locator('.hero .frame .tag').first().innerText()) === '真人影片準備中' && (await p.locator('.today-h h1').innerText()) === '今天上這一課' && (await p.locator('.cue-cap').innerText()).includes('48'), await p.locator('.cue-cap').innerText());
-  await shot('home_novideo', true);
-  await go('stage-21');
-  check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));
-  await shot('cover_novideo', true);
+  /* the first lesson that has no film yet, whichever it is now; once every lesson has one there is nothing to show */
+  const bare = await p.evaluate(() => (INDEX.stages.find(s => !s.v) || { id: 0 }).id);
+  if (bare) {
+    await p.evaluate(id => { S.stage = id; save(); }, bare);
+    await go('home');
+    check(`home: a lesson without a video says so (lesson ${bare})`, (await p.locator('.hero .frame .tag').first().innerText()) === '真人影片準備中' && (await p.locator('.today-h h1').innerText()) === '今天上這一課' && (await p.locator('.cue-cap').innerText()).includes('48'), await p.locator('.cue-cap').innerText());
+    await shot('home_novideo', true);
+    await go('stage-' + bare);
+    check('cover without a video: tag, notice and no video step', (await p.locator('.frame.solo .tag').first().innerText()) === '真人影片準備中' && await p.locator('.lbody .notice').count() === 1 && !(await p.$$eval('.cues button .li-t', bs => bs.map(x => x.textContent))).includes('看影片'));
+    await shot('cover_novideo', true);
+  }
   // the newest batch of 20 lessons: its first lesson and its checkpoint lesson
   const built = fs.readdirSync(path.join(__dirname, '..', '..', 'data')).filter(f => /^stages-\d+-\d+\.json$/.test(f)).reduce((a, f) => a + JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', f), 'utf8')).length, 0);
   const first = built - 19, last = built, planned = id => p.evaluate(id => INDEX.stages[id - 1].n, id);
