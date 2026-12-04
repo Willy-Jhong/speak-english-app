@@ -12,7 +12,7 @@ RAW = """
 2|-tyLUDONB1g|1:15|Friends|Joey uses free coffee to pick up women|影集《六人行》片段：Joey 在咖啡店拿免費咖啡去搭訕。
 2|vvz8SPg6CEw|3:44|TBS|Friends - Joey tries to hide his new job as a waiter|影集《六人行》片段：Joey 付不出咖啡錢，店員 Gunther 問他要不要來店裡工作。聽 If you want, you can work here.
 3|uUMPULuwdLI|7:32|Learn English with Bob the Canadian|How to order food at a restaurant|加拿大口音：老師 Bob 到四家不同的餐廳，各教一句點餐時好用的英文。
-3|TSQ770iqDgY|3:40|Movieclips|Julie & Julia - I Love to Eat|電影片段：丈夫問 Julia 真正喜歡做什麼，她提到想學做帽子、打橋牌。聽 What is it that you really like to do?
+3|TSQ770iqDgY|3:40|Movieclips|Julie & Julia - I Love to Eat|電影片段：女主角不知道在國外要做什麼，身邊的人問她真正喜歡做什麼，她提到 hat making lessons 和 bridge lessons。聽 What is it that you really like to do?
 3|oAY6lKuG_qs|1:44|Easy Languages|Brits reveal their favourite food|英國街訪：路人說自己最愛吃的食物。
 4|HyQPUuGVXwM|2:35|STARZPLAY|Pretty Woman - Big Mistake, Huge!|電影名場面：前一天被店員趕出去，隔天她提著大包小包回來找那位店員。聽 Can I help you? 和 How much is this?
 4|2ib3_TBZGkU|7:08|Learn English with Bob the Canadian|Let's learn English at the shopping mall|加拿大口音：老師 Bob 帶你逛購物中心，邊走邊教英文。
@@ -70,7 +70,7 @@ for line in [l for l in RAW.strip().split("\n") if l.strip()]:
     if len(p) > 7 and p[7]: c["cat"] = p[7]
     out.setdefault(sid, []).append(c)
 # 主影片（每課第一支）優先放短的實際對話，長的教學片放後面
-FIRST = {"8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
+FIRST = {"173": "Dh5sPiuaO9Y", "188": "IjbTiRbeNpM", "178": "ONs9FCY74p0", "182": "eIho2S0ZahI", "8": "0W6PymVdXVw", "17": "b2f2Kqt_KcE", "20": "G2xWg2ckKHI", "55": "AsR-WnELodI", "60": "6L-zHNdy288",
          "78": "0VWJp4w9z-Q", "94": "3FP-RbqWB_s", "95": "5xiYuZJU4n4", "108": "_I0N-w7QEHc"}
 for _k, _y in FIRST.items():
     if _k in out: out[_k].sort(key=lambda c: c["yt"] != _y)

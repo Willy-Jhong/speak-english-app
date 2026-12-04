@@ -81,7 +81,7 @@
 "start": 0,
 "title": "Julie & Julia - I Love to Eat",
 "ch": "Movieclips",
-"focus": "電影片段：丈夫問 Julia 真正喜歡做什麼，她提到想學做帽子、打橋牌。聽 What is it that you really like to do?",
+"focus": "電影片段：女主角不知道在國外要做什麼，身邊的人問她真正喜歡做什麼，她提到 hat making lessons 和 bridge lessons。聽 What is it that you really like to do?",
 "end": 220
 },
 {
@@ -664,7 +664,7 @@
 "start": 0,
 "title": "Monica deep cleaned Joey's apartment",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Monica 花了兩天整理 Joey 的公寓，Joey 卻看不太出差別。聽 it looks the same。",
+"focus": "影集《六人行》片段：Monica 花了兩天整理 Joey 的公寓，朋友們卻看不太出差別。聽 it looks the same。",
 "end": 62
 }
 ],
@@ -1018,7 +1018,7 @@
 "start": 0,
 "title": "Julie & Julia - A Quick Learner",
 "ch": "Movieclips",
-"focus": "電影片段：烹飪課第一堂學煮蛋，Julia 想學更進階的，老師提到另一個專業班。聽 today we will begin by learning to boil eggs。",
+"focus": "電影片段：烹飪課第一堂學煮蛋，女主角想學 something a little more advanced，老師提到另一個給 professional 的班。聽 today we will begin by learning to boil eggs。",
 "end": 185
 },
 {
@@ -1305,7 +1305,7 @@
 "start": 0,
 "title": "Joey's London hat",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Joey 在倫敦買了觀光客的帽子，Chandler 覺得很丟臉。聽 they're all tourists。",
+"focus": "影集《六人行》片段：Joey 在倫敦買了觀光客的帽子，朋友覺得很丟臉（don't you think you've embarrassed me enough for one day）。聽 they're all tourists。",
 "end": 67
 }
 ],
@@ -1458,7 +1458,7 @@
 "start": 0,
 "title": "Chandler pretends to watch football",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Chandler 假裝在看球賽，好逃掉幫忙。聽 I'm just pretending to watch the game.",
+"focus": "影集《六人行》片段：劇中一個角色假裝在看球賽，好逃掉幫忙。聽 I'm just pretending to watch the game.",
 "end": 44
 },
 {
@@ -1587,6 +1587,14 @@
 "ch": "Movieclips",
 "focus": "電影片段：太空船的二氧化碳濾網出了問題，地面團隊要用船上現有的東西做出能用的濾網。聽 put a square peg in a round hole。",
 "end": 75
+},
+{
+"yt": "V7pf3oT2_dE",
+"start": 0,
+"title": "5 steps to fix any problem at work (Anne Morriss)",
+"ch": "TED",
+"focus": "TED 演講。講者從 move fast and break things 這句話講起，說最好的領導者會 move fast and fix things，接著用「想像的一週」介紹每天一步、快速解決問題的方法。",
+"end": 713
 }
 ],
 "110": [
@@ -2312,6 +2320,237 @@
 "end": 480
 }
 ],
+"174": [
+{
+"yt": "8GQZuzIdeQQ",
+"start": 0,
+"title": "How to make hard choices (Ruth Chang)",
+"ch": "TED",
+"focus": "TED 演講。講者是哲學家，先請聽眾想一個自己將面對的困難選擇，也談到自己大學畢業時 couldn't decide between two careers, philosophy and law，說明困難的選擇不是因為我們笨，而是兩個選項 neither is better than the other overall，最後說 hard choices are not a curse but a godsend。",
+"end": 882
+}
+],
+"167": [
+{
+"yt": "UxLRv0FEndM",
+"start": 0,
+"title": "Why we laugh (Sophie Scott)",
+"ch": "TED",
+"focus": "英國口音：TED 演講。神經科學家講者從六歲時看到爸媽笑到躺在地上講起，播放各種真人笑聲，說明笑聲 much more like an animal call than it is like speech，也談我們為什麼會跟著別人笑。",
+"end": 1029,
+"acc": "UK"
+}
+],
+"183": [
+{
+"yt": "ptTnCHa-3pI",
+"start": 0,
+"title": "Yes, and: the power of improv in everyday life (Rebecca Wahls, TEDxCMU)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者介紹即興表演的第一條規則 yes and，例如別人說 let's go to the movies，你可以接 yes and let's buy popcorn，談怎麼把這個接話方式用在日常對話裡。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 666
+}
+],
+"156": [
+{
+"yt": "bwcyXcOpWVs",
+"start": 0,
+"title": "The secret ingredients of great hospitality (Will Guidara)",
+"ch": "TED",
+"focus": "TED 演講。講者曾經營紐約餐廳 Eleven Madison Park 將近十年，說一桌客人聊到在紐約還沒吃到 hot dog，他就跑出去買了一份熱狗送上桌，由此談 unreasonable hospitality：把普通的交易變成難忘的體驗。",
+"end": 834
+}
+],
+"195": [
+{
+"yt": "oD50pUZFEbo",
+"start": 0,
+"title": "How art transforms brokenness into beauty (Lily Yeh)",
+"ch": "TED",
+"focus": "TED 演講。講者 born in China and grew up in Taiwan，後來到美國學藝術、當教授。她受舞蹈家 Arthur Hall 邀請，在北費城一塊廢棄空地上和社區的孩子一起創作，談藝術怎麼讓破碎的地方變美。",
+"end": 796
+}
+],
+"196": [
+{
+"yt": "bfGQpe6FQcw",
+"start": 0,
+"title": "The keys to a great conversation (Celeste Headlee)",
+"ch": "TED",
+"focus": "TED 短講。以訪談為業的講者整理 10 basic rules，例如 Use open-ended questions：與其問 Were you terrified?，不如問 What was that like?、How did that feel?，最重要的一條是 Listen。",
+"end": 193
+}
+],
+"155": [
+{
+"yt": "jM5MIRDCL-8",
+"start": 0,
+"title": "Why overtourism could ruin your next vacation (Suresh Subudhi)",
+"ch": "TED",
+"focus": "TED 演講。講者說自己在羅馬的 Trevi Fountain 和東京賞櫻時都被人潮淹沒，當地居民說 he doesn't bring his family anymore for a picnic under the sakura，由此談過度觀光，以及旅客可以怎麼做。",
+"end": 697
+}
+],
+"67": [
+{
+"yt": "SjFMlQ7Cj18",
+"start": 0,
+"title": "Returning a faulty product (Meet the Changs, ep 2)",
+"ch": "SBS On Demand",
+"focus": "澳洲口音：SBS 的英文教學短劇。家裡剛買的冰箱壞了，一家人打給客服、上網找 chat bot，學到 proof of purchase（購買證明，例如 receipt），以及店家可以給 a repair, refund or a replacement，爸爸的英文還在學（fridge no work、receipt 唸不好），家人幫他改成完整的句子 It is faulty and stopped working. Can I exchange it?，學改過的那一句就好。最後他們說 I would like a replacement please。澳洲口音指的是主持人和鄰居。",
+"end": 375,
+"acc": "AU",
+"cat": "tv"
+}
+],
+"128": [
+{
+"yt": "k4Vw9JjnmmQ",
+"start": 0,
+"title": "How buying travel insurance backfired for a B.C. couple who made a claim",
+"ch": "CBC News: The National",
+"focus": "CBC 新聞報導。一對夫妻在 Florida 度假時太太腎臟感染住院，帳單超過 200,000 美元，旅遊保險有理賠，但保險公司事後從她的 extended health plan 收回近一半，夫妻說他們 didn't understand 這一點。提醒買保險前要看清楚保單細節。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 125
+}
+],
+"164": [
+{
+"yt": "lhmKCkZusMo",
+"start": 0,
+"title": "Young Sheldon: first day of high school",
+"ch": "TBS",
+"focus": "美國口音：影集《Young Sheldon》片段。天才小男孩第一天上高中，媽媽在車上想和他聊天，到了學校勸他拿掉領結（Look around, honey. None of the other kids are wearing one），他則說 perhaps I'll start a fad。",
+"end": 169,
+"acc": "US",
+"cat": "tv"
+}
+],
+"138": [
+{
+"yt": "vfbNzpd6cIw",
+"start": 0,
+"title": "What makes a good game? (Eric Zimmerman)",
+"ch": "TED",
+"focus": "TED 演講。講者是遊戲設計師，I make video games. I make tabletop games，從「買桌遊其實是買規則」講起，說明好遊戲怎麼用規則讓玩家投入，video game 也是一樣。",
+"end": 741
+},
+{
+"yt": "oGEa-b4sn2Q",
+"start": 0,
+"title": "Talking about games (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊喜歡和不喜歡玩的遊戲，例如 board games or card games，還聊到作弊（cheat）。這支聊的是桌遊、紙牌和問答遊戲，沒有講到電玩，不過說自己喜歡玩什麼、和誰玩的句子一樣用得上。",
+"end": 339,
+"acc": "UK"
+}
+],
+"182": [
+{
+"yt": "eIho2S0ZahI",
+"start": 0,
+"title": "How to speak so that people want to listen (Julian Treasure)",
+"ch": "TED",
+"focus": "英國口音：TED 演講。講者先列出讓人不想聽的 seven deadly sins of speaking（gossip、judging、negativity、complaining 等），再用 HAIL 四個字母（honesty、authenticity、integrity、love）說明怎麼讓話有力量，最後示範聲音的音域、速度和停頓。講者提到 complaining 是 the national art of the U.K.。",
+"end": 599,
+"acc": "UK"
+},
+{
+"yt": "fXVoT7VMCpM",
+"start": 0,
+"title": "How to give a presentation in English",
+"ch": "Learn English with Rebecca · engVid",
+"focus": "老師 Rebecca 以企業講師的經驗教怎麼把英文簡報講得更好，包括緊張時不要用聲音代替字、顧及 audience 熟不熟悉你用的說法。",
+"end": 691
+}
+],
+"178": [
+{
+"yt": "ONs9FCY74p0",
+"start": 0,
+"title": "Can we cure genetic diseases by rewriting DNA? (David R. Liu)",
+"ch": "TED",
+"focus": "TED 演講。講者從 three billion letters of DNA 講起，說明一個字母的改變（point mutations）就可能造成遺傳疾病，再介紹他的團隊開發的 base editing，能直接把一個鹼基對換成另一個，也提到要 thoughtfully, safely and ethically 地使用。",
+"end": 973
+},
+{
+"yt": "IW22_OnpS5Y",
+"start": 0,
+"title": "Learn medical vocabulary in English",
+"ch": "Adam’s English Lessons · engVid",
+"focus": "加拿大口音：老師 Adam 把醫療用字分成 injuries、illnesses、diseases 三類來教，也講到 remedy 和治療。",
+"end": 428,
+"acc": "CA"
+}
+],
+"152": [
+{
+"yt": "YnuQwMp0oxU",
+"start": 0,
+"title": "Think like a lawyer (Adam Lange, TEDxGrinnellCollege)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者是律師，說別人問他法律問題時，最可能正確的答案常常是 I don't know，因為各州法律不同、又一直在改。他介紹法學院教的 IRAC（Issue, Rule, Analysis, Conclusion），以及看兩邊論點、用類比比較案例等思考方式。後半段談律師要當 a zealous advocate（全力替當事人爭取），講到他在紐約家事法庭替父母辯護的工作，當事人常面對成癮、貧窮、家暴等處境；也說自己在地鐵上第一次恐慌發作（panic attack），後來去接受治療，最後勸大家也要 be a zealous advocate for yourself。後半段的題材比較沉重。",
+"end": 774
+}
+],
+"168": [
+{
+"yt": "srh0mdmmQoo",
+"start": 0,
+"title": "Why audio storytelling is an integral part of humanity (Amanda Cupido, TEDxTorontoMetU)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者是多倫多一家廣播電台的節目總監，請聽眾閉上眼睛想像一片花田，說明聲音故事為什麼讓人投入，從 golden age of radio 談到自己小時候錄下 a mix tape of conversations. Basically, a podcast，再談 podcast 主持人和聽眾之間的信任感。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 1100
+}
+],
+"173": [
+{
+"yt": "Dh5sPiuaO9Y",
+"start": 0,
+"title": "Hunting for Peru's lost civilizations -- with satellites (Sarah Parcak)",
+"ch": "TED",
+"focus": "TED 演講。考古學家講者從 1911 年 Hiram Bingham 發現 Machu Picchu 的故事講起，說明她要用衛星影像找出秘魯還沒被發現的古代遺址，也談到遺址被盜挖（looting）的問題，最後說 Make sure to hold on to your alpacas.。",
+"end": 420
+},
+{
+"yt": "KHimUkNBDiQ",
+"start": 0,
+"title": "What are your favourite famous sites? (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊英國的地標，從 Royal Albert Hall 聊到 Big Ben，練習介紹一個有名的地方。",
+"end": 419,
+"acc": "UK"
+}
+],
+"166": [
+{
+"yt": "vK2t27FNJmU",
+"start": 0,
+"title": "Sarah Parcak: space archeologist (The Late Show)",
+"ch": "The Late Show with Stephen Colbert",
+"focus": "脫口秀訪談。主持人 Stephen 訪問用衛星找古蹟的考古學家 Sarah Parcak，她說自己的工作像 Indiana Jones 和 Google Earth 的結合，展示衛星影像裡看出的羅馬南邊的古代圓形劇場（amphitheater）和埃及古城 Tanis，主持人一路追問、開玩笑，可以學訪談怎麼接話。字幕是電視台的即時字幕，有些地方會出錯，以聽為主。",
+"end": 465,
+"cat": "talk"
+}
+],
+"188": [
+{
+"yt": "IjbTiRbeNpM",
+"start": 0,
+"title": "How AI can bring on a second Industrial Revolution (Kevin Kelly)",
+"ch": "TED",
+"focus": "TED 演講。講者說科技有可以預測的大方向，例如 telephones were inevitable, but the iPhone was not，接著談他認為未來 20 年最重要的趨勢：讓東西越來越聰明的 cognifying，也就是 AI，以及它會怎麼改變工作。",
+"end": 825
+},
+{
+"yt": "0anZBvnj6LM",
+"start": 0,
+"title": "Future in English: how to talk about the future",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Martin 教談未來的各種說法，從今晚的計畫到 Who will win the next World Cup? 這種預測。",
+"end": 927,
+"acc": "UK"
+}
+],
 "42": [
 {
 "yt": "vFToTZHlS_A",
@@ -2381,17 +2620,6 @@
 "acc": "UK"
 }
 ],
-"138": [
-{
-"yt": "oGEa-b4sn2Q",
-"start": 0,
-"title": "Talking about games (Real Easy English)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人聊喜歡和不喜歡玩的遊戲，例如 board games or card games，還聊到作弊（cheat）。這支聊的是桌遊、紙牌和問答遊戲，沒有講到電玩，不過說自己喜歡玩什麼、和誰玩的句子一樣用得上。",
-"end": 339,
-"acc": "UK"
-}
-],
 "144": [
 {
 "yt": "jTkYnT22G84",
@@ -2432,17 +2660,6 @@
 "ch": "Oxford Online English",
 "focus": "英國口音：老師 Kasia 用兩段工作對話示範 24 個商務常用的片語動詞，例如 sort out 就是找出解決辦法。",
 "end": 739,
-"acc": "UK"
-}
-],
-"173": [
-{
-"yt": "KHimUkNBDiQ",
-"start": 0,
-"title": "What are your favourite famous sites? (Real Easy English)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人聊英國的地標，從 Royal Albert Hall 聊到 Big Ben，練習介紹一個有名的地方。",
-"end": 419,
 "acc": "UK"
 }
 ],
@@ -2487,17 +2704,6 @@
 "ch": "Oxford Online English",
 "focus": "英國口音：老師 Mike 教怎麼清楚地介紹自己的工作：Where do you work? What do you have to do in your job? 這類問題怎麼回答。",
 "end": 630,
-"acc": "UK"
-}
-],
-"188": [
-{
-"yt": "0anZBvnj6LM",
-"start": 0,
-"title": "Future in English: how to talk about the future",
-"ch": "Oxford Online English",
-"focus": "英國口音：老師 Martin 教談未來的各種說法，從今晚的計畫到 Who will win the next World Cup? 這種預測。",
-"end": 927,
 "acc": "UK"
 }
 ],
@@ -2574,27 +2780,6 @@
 "acc": "UK"
 }
 ],
-"178": [
-{
-"yt": "IW22_OnpS5Y",
-"start": 0,
-"title": "Learn medical vocabulary in English",
-"ch": "Adam’s English Lessons · engVid",
-"focus": "加拿大口音：老師 Adam 把醫療用字分成 injuries、illnesses、diseases 三類來教，也講到 remedy 和治療。",
-"end": 428,
-"acc": "CA"
-}
-],
-"182": [
-{
-"yt": "fXVoT7VMCpM",
-"start": 0,
-"title": "How to give a presentation in English",
-"ch": "Learn English with Rebecca · engVid",
-"focus": "老師 Rebecca 以企業講師的經驗教怎麼把英文簡報講得更好，包括緊張時不要用聲音代替字、顧及 audience 熟不熟悉你用的說法。",
-"end": 691
-}
-],
 "192": [
 {
 "yt": "h2jBsmGKwLs",
@@ -2612,9 +2797,8 @@
 "start": 0,
 "title": "How surveillance tech erodes your privacy (Jen Golbeck)",
 "ch": "TED",
-"focus": "美國口音：TED 演講，講者從全美超過 100,000 台自動車牌辨識攝影機講起，談數據、隱私（privacy）和監控。這是一場說服式的演講，內容是講者自己的主張，可以聽她怎麼舉例、怎麼說服聽眾。",
-"end": 659,
-"acc": "US"
+"focus": "TED 演講，講者從全美超過 100,000 台自動車牌辨識攝影機講起，談數據、隱私（privacy）和監控。這是一場說服式的演講，內容是講者自己的主張，可以聽她怎麼舉例、怎麼說服聽眾。",
+"end": 659
 }
 ],
 "194": [
@@ -2658,6 +2842,120 @@
 "focus": "加拿大口音：老師 Bob 問三個關於學英文的問題，例如 What is the hardest thing that you've ever had to do while learning English? 和 What do you do to stay motivated? 正好用來練習說自己的學習故事。",
 "end": 264,
 "acc": "CA"
+}
+],
+"165": [
+{
+"yt": "VaT7IYQgyqo",
+"start": 0,
+"title": "Sherlock and John's first meeting (A Study in Pink)",
+"ch": "Sherlock",
+"focus": "英國口音：BBC 影集《Sherlock》片段。John Watson 和老朋友在公園聊近況，接著第一次見到 Sherlock；Sherlock 一見面就問 Afghanistan or Iraq?，從細節推測出對方的過去，可以練習用推測語氣說出他過去發生了什麼事。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 251,
+"acc": "UK",
+"cat": "tv"
+}
+],
+"169": [
+{
+"yt": "qFCYXyb_g_Y",
+"start": 0,
+"title": "The secret behind my grandmother's famous cake recipe (The Moth)",
+"ch": "The Moth",
+"focus": "美國口音：The Moth 的現場說故事。講者從小時候外婆的廚房講起，為了學做菜回去拜師，最後發現外婆的蛋糕其實用的是 box mix，結尾再講出外婆用鞋盒（shoebox）裝炸雞和蛋糕的真正原因。開頭、轉折、結尾都很清楚。引用外婆的話是美國南方的口語說法（例如 what kind of cake you want?、it ain't going well），聽得懂就好，不用照著寫。",
+"end": 760,
+"acc": "US"
+}
+],
+"146": [
+{
+"yt": "PImDVT8fb-I",
+"start": 0,
+"title": "The truth about human population decline (Jennifer D. Sciubba)",
+"ch": "TED",
+"focus": "TED 演講。講者說明世界上有些地方的人口 already, or will soon be, shrinking，談低生育率、population aging 會帶來什麼影響。",
+"end": 634
+}
+],
+"147": [
+{
+"yt": "IHrGK3Mu5K4",
+"start": 0,
+"title": "How to build in space — for life on Earth (Ariel Ekblaw)",
+"ch": "TED",
+"focus": "TED 演講。講者從教授問她「為什麼要花這麼多錢探索太空」講起，舉 International Space Station 帶來的技術為例，談未來在太空建造的可能。",
+"end": 642
+}
+],
+"148": [
+{
+"yt": "JnfBXjWm7hc",
+"start": 0,
+"title": "Try something new for 30 days (Matt Cutts)",
+"ch": "TED",
+"focus": "TED 短講。講者每次 try something new for 30 days，發現小而能持續（small, sustainable）的改變最容易變成習慣。",
+"end": 207
+}
+],
+"175": [
+{
+"yt": "8KkKuTCFvzI",
+"start": 0,
+"title": "What makes a good life? Lessons from the longest study on happiness (Robert Waldinger)",
+"ch": "TED",
+"focus": "TED 演講。一項追蹤 75 years 的研究得出結論：Good relationships keep us happier and healthier.",
+"end": 767
+}
+],
+"187": [
+{
+"yt": "HzAtOyw6ACw",
+"start": 0,
+"title": "What reading slowly taught me about writing (Jacqueline Woodson)",
+"ch": "TED",
+"focus": "TED 演講。作家從小時候 I read slowly 講起，談慢慢讀一本書帶給她的體會，以及這怎麼影響她的寫作。這支談的是閱讀和寫作，不是書評，但可以學怎麼深入談一本書。",
+"end": 655
+}
+],
+"189": [
+{
+"yt": "YMyofREc5Jk",
+"start": 0,
+"title": "Cross cultural communication (Pellegrino Riccardi, TEDxBergen)",
+"ch": "TEDx Talks",
+"focus": "英國口音：TEDx 演講。講者在挪威生活，有義大利和英國背景（他自己說有 English accent），用許多親身例子談不同文化的溝通方式和 perception。他會拿各國的刻板印象開玩笑，重點是提醒大家別急著往壞處想。",
+"end": 1197,
+"acc": "UK"
+}
+],
+"131": [
+{
+"yt": "cJfKqKEyw1o",
+"start": 0,
+"title": "AI is coming for your job. Now what? (Vlad Tenev)",
+"ch": "TED",
+"focus": "TED 演講。講者請聽眾回想 20 歲時對工作的想像，接著冷靜分析一個問題：如果 the vast majority of today's jobs are gone，我們該怎麼辦。",
+"end": 928
+}
+],
+"136": [
+{
+"yt": "3aYWvujaT6M",
+"start": 0,
+"title": "Falling in love is the easy part (Mandy Len Catron)",
+"ch": "TED",
+"focus": "TED 演講。講者在 New York Times 的 Modern Love 專欄寫了自己試做 36 questions 心理學實驗的經驗，接著談一段關係裡真正難的是什麼。",
+"end": 834
+}
+],
+"158": [
+{
+"yt": "hJP5GqnTrNo",
+"start": 0,
+"title": "How AI could save (not destroy) education (Sal Khan)",
+"ch": "TED",
+"focus": "TED 演講。講者回應「學生會用 AI 來 cheat」的擔心，示範讓每個學生都有一位 AI 的 personal tutor 可以怎麼上課。",
+"end": 937
 }
 ]
 }
