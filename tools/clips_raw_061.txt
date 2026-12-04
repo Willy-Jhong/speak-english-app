@@ -1,35 +1,21 @@
-61|6Bzmb8uFQz4|5:05|BBC Learning English|What's your dream job? (Real Easy English)|英國口音：路人說自己的夢想工作和未來的計畫。注意 I'd like to… 和 I hope to…。
-61|E1I0hAxGFXw|2:37|Movieclips|The Notebook - What Do You Want?|電影《手札情緣》片段：「你到底想要什麼？」聽怎麼問別人的願望和打算。
-62|BNq17ed4Bc8|11:28|Easy English|English conversations about jobs and work (Easy English 210)|英國街訪：路人聊自己的工作、每天做什麼。
-62|rNIPKcFU548|2:54|JoBlo Movie Clips|Office Space - Typical Day|電影《上班一條蟲》片段：主角描述上班族典型的一天。|MIX|movie
-63|T2Tvf2tS0HE|4:21|The Office|The Office - Is Oscar Really Sick?|美國影集《我們的辦公室》片段：同事請病假，大家議論紛紛。聽請假和代班相關的說法。||tv
-63|qoCx2vC6cEo|5:03|Peacock|The Office - Dwight Investigates Oscar's Sick Day|美國影集《我們的辦公室》片段：請病假的同事被找上門。||tv
-64|u-bWIkGa0QA|2:40|Movieclips|Lethal Weapon 4 - Laughing at the Dentist's|電影《致命武器 4》片段：在牙醫診所看牙的爆笑場面。聽牙醫和病人的對話。
-64|402xHwQGVsE|2:41|Movieclips|Coneheads - At the Dentist's|喜劇電影片段：看牙醫時的問答。
-65|XDSiEX5jwbs|4:46|TBS|Friends - Chandler and Monica decide to move in together|影集《六人行》片段：討論要不要搬到一起住。聽搬家安排的說法。
-65|H3YesThIu6w|4:56|TBS|Friends - Monica and Rachel fight over moving|影集《六人行》片段：室友要搬走，兩人吵起來。
-66|R7-hD4EW4Tw|7:41|Learn English with Bob the Canadian|Let's learn English at the library|加拿大口音：老師 Bob 帶你到圖書館，學辦證、填表、借還書的說法。
-67|T_6wZj_w5gg|1:24|Kim's Convenience|Why won't this smoke alarm stop beeping?|加拿大影集《金氏便利》片段：煙霧警報器一直響，大家想辦法處理。聽東西壞掉時的說法。|CA|tv
-68|7WvW2KZm8S0|10:09|Easy English|Brits reveal their favourite food (Easy English 82)|英國街訪：路人說最愛吃什麼、平常怎麼吃。
-68|Y48ATz0pGT8|10:55|Easy English|What do Brits eat for breakfast? (Easy English 117)|英國街訪：早餐吃什麼？聽飲食習慣的說法。
-68|J_03EXyhYS8|9:25|BBC|Why can't we stop eating certain foods?|英國紀錄片段：為什麼有些食物就是停不下來？學飲食相關單字。|UK
-69|8vuzfcVel6I|7:41|Learn English with Bob the Canadian|Let's learn English at the gym|加拿大口音：老師 Bob 到健身房，學運動器材和健身的說法。
-70|zZNO2OQttYw|5:29|Easy Languages|The meaning of life (Easy English 28)|英國街訪：路人聊人生最重要的事。檢核：暫停後說說你的計畫和目標。
-71|UZb2NOHPA2A|2:16|Movieclips|The Pursuit of Happyness - Basketball and Dreams|電影《當幸福來敲門》片段：爸爸給兒子的建議。聽 Don't ever let somebody tell you… 這種鼓勵的說法。
-71|ZYNqY3dqB_0|1:04|Friends|Chandler is bad at advice|影集《六人行》片段：朋友有煩惱，Chandler 卻不太會安慰人。
-72|RZOspni9GWc|1:36|Easy Languages|How did you meet your best friend? (Easy English 83)|英國街訪：路人說怎麼認識最好的朋友。
-72|n-_1CYpjyIo|4:01|TBS|Friends - Phoebe asks how Joey and Mike know each other|影集《六人行》片段：「你們怎麼認識的？」聽介紹朋友的說法。
+61|6Bzmb8uFQz4|5:05|BBC Learning English|What's your dream job? (Real Easy English)|英國口音：BBC Real Easy English 兩位主持人聊夢想的工作。
+62|BNq17ed4Bc8|11:28|Easy English|English conversations about jobs and work (Easy English 210)|英國街訪：路人聊自己的工作。
+63|T2Tvf2tS0HE|4:21|The Office|The Office - Is Oscar Really Sick?|美國影集《我們的辦公室》片段：Oscar 請病假，主管 Michael 和 Dwight 打電話去問。聽 out sick、under the weather、came down with the flu。|US|tv
+65|H3YesThIu6w|4:56|TBS|Friends - Monica and Rachel fight over moving|影集《六人行》片段：Rachel 要搬走了卻完全沒打包，Monica 只好找大家一起幫忙。聽 You're not packed!
+66|R7-hD4EW4Tw|7:41|Learn English with Bob the Canadian|Let's learn English at the library|加拿大口音：老師 Bob 帶你到圖書館教英文。
+67|T_6wZj_w5gg|1:24|Kim's Convenience|Why won't this smoke alarm stop beeping?|加拿大影集《金氏便利》片段：換了新的偵測器還是一直嗶嗶叫，最後發現是一氧化碳偵測器的電池該換了。聽 It's the battery.|CA|tv
+68|7WvW2KZm8S0|10:09|Easy English|Brits reveal their favourite food (Easy English 82)|英國街訪：路人說自己最愛吃的食物。
+68|Y48ATz0pGT8|10:55|Easy English|What do Brits eat for breakfast? (Easy English 117)|英國街訪：問路人早餐吃什麼。
+68|J_03EXyhYS8|9:25|BBC|Why can't we stop eating certain foods?|英國 BBC 紀錄片段：醫生 Chris van Tulleken 談為什麼有些食物讓人停不下來。|UK
+69|8vuzfcVel6I|7:41|Learn English with Bob the Canadian|Let's learn English at the gym|加拿大口音：老師 Bob 到健身房教英文。
+70|zZNO2OQttYw|5:29|Easy Languages|The meaning of life (Easy English 28)|英國街訪：問路人人生的意義是什麼。檢核：暫停後說說你的想法。
+71|UZb2NOHPA2A|2:16|Movieclips|The Pursuit of Happyness - Basketball and Dreams|電影片段：爸爸先潑兒子冷水，接著改口鼓勵他。聽 Don't ever let somebody tell you you can't do something 和 You got a dream, you gotta protect it.
+71|ZYNqY3dqB_0|1:04|Friends|Chandler is bad at advice|影集《六人行》片段：朋友吵架後很煩惱，Chandler 卻不太會安慰人。聽 I'm not great at the advice.
 73|GjRZaAwNmd4|1:08|ABC Education|What is your favourite food?|澳洲街訪：路人介紹自己最愛的食物。想想你會怎麼介紹台灣小吃。
-74|dThvyim4tbU|5:00|TBS|Friends - Joey and Chandler go on a road trip|影集《六人行》片段：兩人出發去旅行，討論路線和行程。
-74|kUcVQnzLNbY|1:17|Friends|Monica's airport checklist|影集《六人行》片段：出發前確認機票和證件。
-75|AnzdgqpBtZI|5:16|Peacock|Modern Family - Claire FaceTimes the family|美國影集《摩登家庭》片段：全家用視訊和社群聯絡。聽網路和手機的說法。||tv
-76|iZ6bamP8wZk|5:30|The Office|The Office - Dwight vs. the Computer|美國影集《我們的辦公室》片段：跟電腦系統比賽賣東西。聽電腦相關的說法。||tv
-76|8GxqvnQyaxs|1:46|The Office|The Office - The Password|美國影集《我們的辦公室》片段：忘了密碼怎麼辦。||tv
-77|OWxrV0-ObCY|4:21|TBS|Friends - Joey tells the backpacking across Western Europe story|影集《六人行》片段：Joey 從頭到尾說一個故事。注意他怎麼交代背景、再講經過。
-77|c9xMC7lx7sY|4:57|TBS|Friends - What happened to Ross at Disneyland?|影集《六人行》片段：朋友追問發生什麼事。聽說故事和追問的說法。
-78|JZjuW6Fjjzg|12:11|Oxford Online English|Saying sorry in English|英國口音真人對話：不同程度的道歉怎麼說、怎麼回應別人的道歉。|UK
-78|0VWJp4w9z-Q|0:49|Friends|Chandler tries apologizing to Joey|影集《六人行》片段：向好朋友道歉。
-79|YVijbzh48kk|12:28|Easy English|Conversations in British pubs (Easy English 225)|英國酒吧裡的真實對話：點飲料、聊天。
-79|ecmVV_Iajac|9:38|Easy English|Do not do this in an English pub (Easy English 103)|英國街訪：在酒吧點飲料的規矩。
-80|UsvNXyblKz8|11:24|Easy English|Conversations with retired people: life advice (Easy English 226)|英國街訪：長輩給的人生建議。檢核：暫停後說說你會給朋友什麼建議。
-80|ePUNaOW8EZQ|10:42|Easy English|Conversations with couples (Easy English 241)|英國街訪：情侶聊怎麼認識、怎麼相處。檢核：你聽得懂幾成？
+74|dThvyim4tbU|5:00|TBS|Friends - Joey and Chandler go on a road trip|影集《六人行》片段：Joey 接到電影主角的角色，和 Chandler 開車出發，路上玩快問快答卻吵了起來。聽 big break。
+75|AnzdgqpBtZI|5:16|Peacock|Modern Family - Claire FaceTimes the family|美國影集《摩登家庭》片段：女兒的 Facebook 感情狀態突然改了，爸媽急著弄清楚發生什麼事。聽 Facebook status。|US|tv
+78|JZjuW6Fjjzg|12:11|Oxford Online English|Saying sorry in English|英國口音真人對話：不同程度的道歉怎麼說。|UK
+78|0VWJp4w9z-Q|0:49|Friends|Chandler tries apologizing to Joey|影集《六人行》片段：Chandler 惹 Joey 生氣後，打電話道歉被掛斷，只好另想辦法。聽 I just thought I'd try and apologize over the phone.
+79|YVijbzh48kk|12:28|Easy English|Conversations in British pubs (Easy English 225)|英國酒吧裡的真實對話。
+80|UsvNXyblKz8|11:24|Easy English|Conversations with retired people: life advice (Easy English 226)|英國街訪：退休長輩給的人生建議。檢核：暫停後說說你會給朋友什麼建議。
+80|ePUNaOW8EZQ|10:42|Easy English|Conversations with couples (Easy English 241)|英國街訪：跟情侶聊天。檢核：你聽得懂幾成？
