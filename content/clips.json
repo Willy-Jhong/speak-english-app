@@ -1220,6 +1220,14 @@
 "ch": "ABC Education",
 "focus": "澳洲街訪：路人介紹自己最愛的食物。想想你會怎麼介紹台灣小吃。",
 "end": 68
+},
+{
+"yt": "cVnfI_-GGEM",
+"start": 0,
+"title": "What are foreigners doing in Taipei? (Street interview)",
+"ch": "Jay Chen",
+"focus": "台北街頭訪問。來自烏克蘭、法國、土庫曼等地的人用英文聊在台灣的生活：覺得台灣人 very friendly、喜歡夜市，也說到語言不通和租房子的困難。受訪者大多不是以英文為母語。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 494
 }
 ],
 "74": [
@@ -1458,7 +1466,7 @@
 "start": 0,
 "title": "Chandler pretends to watch football",
 "ch": "Friends",
-"focus": "影集《六人行》片段：Chandler 假裝在看球賽，好逃掉幫忙。聽 I'm just pretending to watch the game.",
+"focus": "影集《六人行》片段：劇中一個角色假裝在看球賽，好逃掉幫忙。聽 I'm just pretending to watch the game.",
 "end": 44
 },
 {
@@ -1587,6 +1595,14 @@
 "ch": "Movieclips",
 "focus": "電影片段：太空船的二氧化碳濾網出了問題，地面團隊要用船上現有的東西做出能用的濾網。聽 put a square peg in a round hole。",
 "end": 75
+},
+{
+"yt": "V7pf3oT2_dE",
+"start": 0,
+"title": "5 steps to fix any problem at work (Anne Morriss)",
+"ch": "TED",
+"focus": "TED 演講。講者從 move fast and break things 這句話講起，說最好的領導者會 move fast and fix things，接著用「想像的一週」介紹每天一步、快速解決問題的方法。",
+"end": 713
 }
 ],
 "110": [
@@ -2312,6 +2328,130 @@
 "end": 480
 }
 ],
+"174": [
+{
+"yt": "8GQZuzIdeQQ",
+"start": 0,
+"title": "How to make hard choices (Ruth Chang)",
+"ch": "TED",
+"focus": "TED 演講。講者是哲學家，從自己大學畢業時 couldn't decide between two careers, philosophy and law 講起，說明困難的選擇不是因為我們笨，而是兩個選項 neither is better than the other overall，最後說 hard choices are not a curse but a godsend。",
+"end": 882
+}
+],
+"167": [
+{
+"yt": "UxLRv0FEndM",
+"start": 0,
+"title": "Why we laugh (Sophie Scott)",
+"ch": "TED",
+"focus": "英國口音：TED 演講。神經科學家講者從六歲時看到爸媽笑到躺在地上講起，播放各種真人笑聲，說明笑聲 much more like an animal call than it is like speech，也談我們為什麼會跟著別人笑。",
+"end": 1029,
+"acc": "UK"
+}
+],
+"183": [
+{
+"yt": "ptTnCHa-3pI",
+"start": 0,
+"title": "Yes, and: the power of improv in everyday life (Rebecca Wahls, TEDxCMU)",
+"ch": "TEDx Talks",
+"focus": "TEDx 演講。講者介紹即興表演的第一條規則 yes and，例如別人說 let's go to the movies，你可以接 yes and let's buy popcorn，談怎麼把這個接話方式用在日常對話裡。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 666
+}
+],
+"156": [
+{
+"yt": "bwcyXcOpWVs",
+"start": 0,
+"title": "The secret ingredients of great hospitality (Will Guidara)",
+"ch": "TED",
+"focus": "TED 演講。講者經營紐約餐廳 Eleven Madison Park，說一桌客人聊到在紐約還沒吃到 hot dog，他就跑出去買了一份熱狗送上桌，由此談 unreasonable hospitality：把普通的交易變成難忘的體驗。",
+"end": 834
+}
+],
+"195": [
+{
+"yt": "oD50pUZFEbo",
+"start": 0,
+"title": "How art transforms brokenness into beauty (Lily Yeh)",
+"ch": "TED",
+"focus": "TED 演講。講者 born in China and grew up in Taiwan，後來到美國學藝術、當教授。她受舞蹈家 Arthur Hall 邀請，在北費城一塊廢棄空地上和社區的孩子一起創作，談藝術怎麼讓破碎的地方變美。",
+"end": 796
+}
+],
+"196": [
+{
+"yt": "bfGQpe6FQcw",
+"start": 0,
+"title": "The keys to a great conversation (Celeste Headlee)",
+"ch": "TED",
+"focus": "TED 短講。以訪談為業的講者整理 10 basic rules，例如 Use open-ended questions：與其問 Were you terrified?，不如問 What was that like?、How did that feel?，最重要的一條是 Listen。",
+"end": 193
+}
+],
+"155": [
+{
+"yt": "jM5MIRDCL-8",
+"start": 0,
+"title": "Why overtourism could ruin your next vacation (Suresh Subudhi)",
+"ch": "TED",
+"focus": "TED 演講。講者說自己在羅馬的 Trevi Fountain 和東京賞櫻時都被人潮淹沒，當地居民說 he doesn't bring his family anymore for a picnic under the sakura，由此談過度觀光，以及旅客可以怎麼做。",
+"end": 697
+}
+],
+"67": [
+{
+"yt": "SjFMlQ7Cj18",
+"start": 0,
+"title": "Returning a faulty product (Meet the Changs, ep 2)",
+"ch": "SBS On Demand",
+"focus": "澳洲口音：SBS 的英文教學短劇。家裡剛買的冰箱壞了，一家人打給客服、上網找 chat bot，學到 proof of purchase（購買證明，例如 receipt），以及店家可以給 a repair, refund or a replacement，最後他們說 I would like a replacement please。",
+"end": 375,
+"acc": "AU",
+"cat": "tv"
+}
+],
+"128": [
+{
+"yt": "k4Vw9JjnmmQ",
+"start": 0,
+"title": "How buying travel insurance backfired for a B.C. couple who made a claim",
+"ch": "CBC News: The National",
+"focus": "CBC 新聞報導。一對夫妻在 Florida 度假時太太腎臟感染住院，帳單超過 200,000 美元，旅遊保險有理賠，但保險公司事後從她的 extended health plan 收回近一半，夫妻說他們 didn't understand 這一點。提醒買保險前要看清楚保單細節。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 125
+}
+],
+"164": [
+{
+"yt": "lhmKCkZusMo",
+"start": 0,
+"title": "Young Sheldon: first day of high school",
+"ch": "TBS",
+"focus": "美國口音：影集《Young Sheldon》片段。天才小男孩第一天上高中，媽媽在車上和他聊天，勸他拿掉領結（how about we lose the bowtie?），他則說 perhaps I'll start a fad。媽媽講話帶一點美國南方口音。",
+"end": 169,
+"acc": "US",
+"cat": "tv"
+}
+],
+"138": [
+{
+"yt": "vfbNzpd6cIw",
+"start": 0,
+"title": "What makes a good game? (Eric Zimmerman)",
+"ch": "TED",
+"focus": "TED 演講。講者是遊戲設計師，I make video games. I make tabletop games，從「買桌遊其實是買規則」講起，說明好遊戲怎麼用規則讓玩家投入，video game 也是一樣。",
+"end": 741
+},
+{
+"yt": "oGEa-b4sn2Q",
+"start": 0,
+"title": "Talking about games (Real Easy English)",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 兩位主持人聊喜歡和不喜歡玩的遊戲，例如 board games or card games，還聊到作弊（cheat）。這支聊的是桌遊、紙牌和問答遊戲，沒有講到電玩，不過說自己喜歡玩什麼、和誰玩的句子一樣用得上。",
+"end": 339,
+"acc": "UK"
+}
+],
 "42": [
 {
 "yt": "vFToTZHlS_A",
@@ -2378,17 +2518,6 @@
 "ch": "Oxford Online English",
 "focus": "英國口音：老師 Lori 示範買新手機的對話，說出最在意的功能，例如 the number one priority is good battery life，也問手機有什麼功能。",
 "end": 932,
-"acc": "UK"
-}
-],
-"138": [
-{
-"yt": "oGEa-b4sn2Q",
-"start": 0,
-"title": "Talking about games (Real Easy English)",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人聊喜歡和不喜歡玩的遊戲，例如 board games or card games，還聊到作弊（cheat）。這支聊的是桌遊、紙牌和問答遊戲，沒有講到電玩，不過說自己喜歡玩什麼、和誰玩的句子一樣用得上。",
-"end": 339,
 "acc": "UK"
 }
 ],
