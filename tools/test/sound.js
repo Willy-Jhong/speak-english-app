@@ -79,12 +79,14 @@ section('film frames that play', async () => {
   // the main button still opens the lesson where the learner stopped, not on the video
   await t.go('home'); await t.p.locator('.hero .btn.primary').click(); await t.p.waitForTimeout(600);
   check('home: the main button still goes to the first open step', (await t.p.locator('.step-h h2').innerText()) !== '看影片', await t.p.locator('.step-h h2').innerText());
-  // a lesson without a video keeps a picture: nothing to press, no play mark
-  await t.p.evaluate(() => { const m = INDEX.stages.find(s => s.file && !s.v); S.stage = m.id; delete S.done[m.id]; delete S.prog[m.id]; save(); window.__nv = m.id; });
-  await t.go('home');
-  check('home without a video: the frame is a picture', await t.p.locator('.hero .frame').count() === 1 && await t.p.locator('.hero button.frame').count() === 0 && await t.p.locator('.frame-play').count() === 0);
-  await t.go('stage-' + await t.p.evaluate(() => window.__nv));
-  check('cover without a video: the frame is a picture', await t.p.locator('.lbody .frame').count() === 1 && await t.p.locator('.lbody button.frame').count() === 0 && await t.p.locator('.frame-play').count() === 0);
+  // a lesson without a video keeps a picture: nothing to press, no play mark. Once every lesson has a film there is none to show.
+  const nv = await t.p.evaluate(() => { const m = INDEX.stages.find(s => s.file && !s.v); if (!m) return 0; S.stage = m.id; delete S.done[m.id]; delete S.prog[m.id]; save(); return m.id; });
+  if (nv) {
+    await t.go('home');
+    check('home without a video: the frame is a picture', await t.p.locator('.hero .frame').count() === 1 && await t.p.locator('.hero button.frame').count() === 0 && await t.p.locator('.frame-play').count() === 0);
+    await t.go('stage-' + nv);
+    check('cover without a video: the frame is a picture', await t.p.locator('.lbody .frame').count() === 1 && await t.p.locator('.lbody button.frame').count() === 0 && await t.p.locator('.frame-play').count() === 0);
+  } else console.log('     every lesson has a film: the frame without one is not shown anywhere');
   await t.done('frames');
 });
 
