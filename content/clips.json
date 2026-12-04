@@ -1121,9 +1121,9 @@
 "start": 0,
 "title": "A day in the life of a DOC ranger on Kapiti Island",
 "ch": "Department of Conservation",
-"focus": "紐西蘭保育部（DOC）的影片：卡皮蒂島（Kapiti Island）的保育員 Leon 介紹一天的工作，例如餵鳥、修剪步道、檢查捕鼠陷阱，最後提醒遊客 Take all your rubbish with you。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
+"focus": "紐西蘭保育部（DOC）的影片：卡皮蒂島（Kapiti Island）的保育員 Leon 介紹一天的工作，例如餵鳥、修剪步道、檢查捕鼠陷阱，最後提醒遊客 Take all your rubbish with you。語速偏快，聽大意就好。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
 "end": 132,
-"cat": "talk"
+"cat": "vlog"
 }
 ],
 "63": [
@@ -1225,10 +1225,10 @@
 "start": 0,
 "title": "An adventure in Fife with Ross and Dex the dog (BBC The Social)",
 "ch": "BBC Scotland",
-"focus": "蘇格蘭口音：Ross 說自己在法夫（Fife）出生長大，封城期間開始帶狗 Dex 爬家附近的山，他說運動對心理健康很有幫助，也鼓勵大家 explore your local area。",
+"focus": "蘇格蘭口音：Ross 說自己在法夫（Fife）出生長大，封城期間開始帶狗 Dex 爬家附近的山，他說運動對心理健康很有幫助，也鼓勵大家 explore your local area。他講得很快、地名多，聽大意就好。",
 "end": 140,
 "acc": "SC",
-"cat": "talk"
+"cat": "vlog"
 }
 ],
 "70": [
@@ -2117,6 +2117,7 @@
 "ch": "Steve Kaufmann - lingosteve",
 "focus": "講者 Steve Kaufmann 分享他怎麼在工作之餘每天擠出 60 到 90 分鐘學語言：早上腦袋最清醒時聽，晚上複習和閱讀，白天的零碎時間再補一點。他也提到自己開發的學習 App。",
 "end": 399,
+"acc": "CA",
 "cat": "talk"
 }
 ],
@@ -2539,7 +2540,7 @@
 "start": 0,
 "title": "When is it OK to complain? (Real Easy English)",
 "ch": "BBC Learning English",
-"focus": "英國口音：BBC Real Easy English 兩位主持人 Neil 和 Georgie 聊抱怨：訂好的住宿評價突然變差時怎麼寫信、外送一直遲到時打電話要求折扣（discount），也教 make a complaint 和 entitled to。",
+"focus": "英國口音：BBC Real Easy English 兩位主持人 Neil 和 Georgie 聊抱怨：訂好的住宿評價突然變差時怎麼寫信、訂的每週食物箱連兩週晚送到時，打電話要求折扣（discount），也教 make a complaint 和 entitled to。",
 "end": 361
 }
 ],
@@ -2709,6 +2710,7 @@
 "ch": "Steve Kaufmann - lingosteve",
 "focus": "講者 Steve Kaufmann 談怎麼提升外語聽力：先大量重複聽、習慣語言的聲音，再搭配閱讀；他也講了在聖彼得堡買火車票聽不懂售票員的經驗。影片是幾段談話剪在一起，其中一段和第 135 課的影片內容重複。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
 "end": 713,
+"acc": "CA",
 "cat": "talk"
 },
 {
@@ -2757,10 +2759,10 @@
 "start": 0,
 "title": "Struggling to learn a new language? Hear from the man who knows 20",
 "ch": "CBC British Columbia",
-"focus": "加拿大口音：加拿大公共電視 CBC 的訪談，受訪的是第 135 課那位講者，他說自己在蒙特婁講英文的家庭長大，後來學了 20 種語言。他認為學語言最重要的是大量 input，也說只靠 Duolingo 這類 App 很難流利。他有推薦自己的學習 App。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
+"focus": "加拿大口音：加拿大公共廣播公司 CBC 的訪談，受訪的是 Steve Kaufmann（第 135、140 課影片的講者）。他說自己在蒙特婁長大、講英文，後來學了 20 種語言。他認為學語言最重要的是大量 input；談到 Duolingo，他說 it's a good place to get started，但只靠連續天數這種動力 that's not going to get you to fluency。他有推薦自己的學習 App。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
 "end": 521,
 "acc": "CA",
-"cat": "news"
+"cat": "talk"
 },
 {
 "yt": "o_XVt5rdpFY",
@@ -2777,7 +2779,7 @@
 "start": 0,
 "title": "20 English idioms to sound like a native speaker",
 "ch": "English with Lucy",
-"focus": "英國口音：老師 Lucy 一次教 20 個慣用語，每個都附例句，例如 a piece of cake 就是很簡單、the ball is in your court 就是輪到你做決定。開頭有一段她推薦有聲書服務的廣告；it takes two to tango 的例句提到外遇（affair）。她最後說的 spare of the moment，標準說法是 spur of the moment。",
+"focus": "英國口音：老師 Lucy 一次教 20 個慣用語，每個都附例句，例如 a piece of cake 就是很簡單、the ball is in your court 就是輪到你做決定。開頭有一段她推薦有聲書服務的廣告；it takes two to tango 的例句提到外遇（affair）。影片最後字幕寫 spare of the moment，這個慣用語的正確說法是 spur of the moment（一時興起）。",
 "end": 620,
 "acc": "UK"
 },
@@ -2814,7 +2816,7 @@
 "start": 0,
 "title": "7 in 10 young adults considering leaving Ireland",
 "ch": "RTÉ News",
-"focus": "愛爾蘭口音：愛爾蘭公共電視 RTÉ 的新聞。一項調查說愛爾蘭快七成的年輕人考慮出國，主要原因是住房短缺和生活費太高；記者在 University College Cork 訪問學生，有人說畢業後想去澳洲教書。調查數字和團體的訴求是新聞報導的內容。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
+"focus": "愛爾蘭口音：愛爾蘭公共廣播電視台 RTÉ 的新聞。一項調查說愛爾蘭快七成的年輕人考慮出國，主要原因是住房短缺和生活費太高；記者在 University College Cork 訪問學生，有人說畢業後想去澳洲教書。調查數字和團體的訴求是新聞報導的內容。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
 "end": 140,
 "acc": "IE",
 "cat": "news"
