@@ -49,6 +49,7 @@
 "ch": "American English With Brent",
 "focus": "美國咖啡店點咖啡：英文老師 Brent 到緬因州的 Blue Jay Coffee，請店員 Jenna 幫忙。Jenna 說最暢銷的是 cold brew 和拿鐵，Americano 是濃縮咖啡加水。Brent 點了熱的薑餅拿鐵（gingerbread latte），選 16 oz 和杏仁奶。片中也提到不熟悉 oz 的話可以問 Do you mind if I see the cups first? 最後 Brent 說明在美國給小費的習慣。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
 "end": 428,
+"acc": "US",
 "cat": "lesson"
 },
 {
@@ -167,13 +168,12 @@
 ],
 "7": [
 {
-"yt": "fLwFYj_qg2w",
+"yt": "Fxi4uYmCrPo",
 "start": 0,
-"title": "The CORRECT Way To Hail a London Taxi!",
-"ch": "Tom the Taxi Driver",
-"focus": "倫敦招計程車：計程車司機 Tom 示範怎麼招車。先找車多又方便停車的地方；車頂的燈亮著代表是空車；不要在斑馬線前的鋸齒線（zigzags）旁招車，那裡停車是違法的；手要舉高，跟司機有眼神接觸。上車前最好先在車窗邊跟司機說要去哪裡。最後他說在倫敦市中心，直接在路上招車通常比用 App 快。中間有一段他自己電子報的宣傳。語速偏快，聽大意就好。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
-"end": 536,
-"cat": "lesson"
+"title": "Talking about public transport",
+"ch": "BBC Learning English",
+"focus": "英國口音：BBC Real Easy English 的 Neil 和 Georgie 聊每天怎麼上班。Georgie 走路到車站再搭 the Tube（倫敦地鐵），中間換一次車；Neil 住得離車站比較遠，要先搭公車。兩人覺得地鐵班次多、很方便，但尖峰時間很擠（crowded、packed）；公車常因為修路而誤點。其中一位還說搭過從布拉格到莫斯科的火車，坐了大約三天。最後複習 reliable、unreliable、frequent、delayed。",
+"end": 338
 },
 {
 "yt": "pBCF257vq-I",
@@ -193,20 +193,21 @@
 "end": 162
 },
 {
-"yt": "Fxi4uYmCrPo",
-"start": 0,
-"title": "Talking about public transport",
-"ch": "BBC Learning English",
-"focus": "英國口音：BBC 節目聊大眾運輸。",
-"end": 338
-},
-{
 "yt": "hUapoBLmu3s",
 "start": 0,
 "title": "Travel English: Using transportation",
 "ch": "Speak English With Vanessa",
 "focus": "美國口音：搭乘交通工具時好用的英文。",
 "end": 433
+},
+{
+"yt": "fLwFYj_qg2w",
+"start": 0,
+"title": "The CORRECT Way To Hail a London Taxi!",
+"ch": "Tom the Taxi Driver",
+"focus": "倫敦招計程車：計程車司機 Tom 示範怎麼招車。先找車多又方便停車的地方；車頂的燈亮著代表是空車；不要在斑馬線前的鋸齒線（zigzags）旁招車，那裡停車是違法的；手要舉高，跟司機有眼神接觸。上車前最好先在車窗邊跟司機說要去哪裡。最後他說在倫敦市中心，直接在路上招車通常比用 App 快。中間有一段他自己電子報的宣傳。語速偏快，聽大意就好。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 536,
+"cat": "lesson"
 }
 ],
 "8": [
@@ -662,13 +663,13 @@
 ],
 "28": [
 {
-"yt": "_3wfipPVwS4",
+"yt": "eKbdUv4nj_8",
 "start": 0,
-"title": "Retailers turn to tech to make returns more sustainable",
-"ch": "CBS Mornings",
-"focus": "網購退貨去哪裡了？CBS 晨間新聞報導：網路購物的退貨率大約 25%，實體店大約 8%，很多退貨最後進了垃圾掩埋場。報導介紹一家幫零售商處理退貨的公司，在倉庫重新檢查商品後再賣出去；還有一種退貨服務，顧客不用紙箱，只要拿 QR code 到收件點就能退。這是 2021 年的報導，以上是報導當時的內容。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
-"end": 319,
-"cat": "news"
+"title": "Talking about online shopping",
+"ch": "Oxford Online English",
+"focus": "英國口音：老師 Rich 示範兩人聊網購經驗，好的和不好的都有；其中一段是東西出問題後公司 sent me a refund。",
+"end": 1232,
+"acc": "UK"
 },
 {
 "yt": "E9sJp2bISxk",
@@ -679,13 +680,13 @@
 "end": 120
 },
 {
-"yt": "eKbdUv4nj_8",
+"yt": "_3wfipPVwS4",
 "start": 0,
-"title": "Talking about online shopping",
-"ch": "Oxford Online English",
-"focus": "英國口音：老師 Rich 示範兩人聊網購經驗，好的和不好的都有；其中一段是東西出問題後公司 sent me a refund。",
-"end": 1232,
-"acc": "UK"
+"title": "Retailers turn to tech to make returns more sustainable",
+"ch": "CBS Mornings",
+"focus": "網購退貨去哪裡了？CBS 晨間新聞報導：網路購物的退貨率大約 25%，實體店大約 8%，很多退貨最後進了垃圾掩埋場。報導介紹一家幫零售商處理退貨的公司，在倉庫重新檢查商品後再賣出去；還有一種退貨服務，顧客不用紙箱，只要拿 QR code 到收件點就能退。這是 2021 年的報導，以上是報導當時的內容。語速偏快、用字偏難，聽大意就好。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
+"end": 319,
+"cat": "news"
 }
 ],
 "29": [
@@ -962,7 +963,7 @@
 "start": 0,
 "title": "How to Bargain in Latin America — Cusco Travel Shopping Challenge",
 "ch": "vagabrothers",
-"focus": "秘魯庫斯科市集購物挑戰：兩兄弟各帶 150 soles（大約 50 美元），花一個小時比賽誰買到最酷的紀念品。Alex 買了可以變成毛帽的圍巾、給女朋友的耳環、手工刺繡的領帶和一幅水彩畫；另一位去手工藝市集，買了一件小斗篷、印著駱馬圖案的羊駝毛毛衣和馬丘比丘的小酒杯。最後他們提醒 don't just accept the first price，但要有禮貌，也不要殺價殺得太狠。片中有幾句西班牙文。",
+"focus": "秘魯庫斯科市集購物挑戰：兩兄弟各帶 150 soles（大約 50 美元），花一個小時比賽誰買到最酷的紀念品。Alex 買了可以變成毛帽的圍巾、給女朋友的耳環、手工刺繡的領帶和一幅水彩畫；另一位去手工藝市集，買了一件小斗篷、印著駱馬圖案的羊駝毛毛衣和馬丘比丘的小酒杯。最後他們提醒 don't just accept the first price，但要有禮貌，也不要殺價殺得太狠。片中有幾句西班牙文。片子比較長，聽大意就好。",
 "end": 785,
 "cat": "vlog"
 },
@@ -1377,20 +1378,11 @@
 ],
 "78": [
 {
-"yt": "qf_nkS09blo",
-"start": 0,
-"title": "How To Apologize Effectively - 4 Steps",
-"ch": "Dr. Tracey Marks",
-"focus": "怎麼好好道歉：精神科醫師 Tracey Marks 說道歉不只是說 I'm sorry，可以分成四步：承認自己的責任、說明哪裡出了錯、表達懊悔、提出彌補。她提醒不要說 I'm sorry you were hurt 這種把責任推給對方的話，彌補時可以直接問 How can I make this right? 片中有人示範好的和不好的道歉說法。",
-"end": 419,
-"cat": "lesson"
-},
-{
 "yt": "JZjuW6Fjjzg",
 "start": 0,
 "title": "Saying sorry in English",
 "ch": "Oxford Online English",
-"focus": "英國口音真人對話：不同程度的道歉怎麼說。",
+"focus": "英國口音真人對話：Oxford Online English 的老師 Oli 用一段段短劇示範不同程度的道歉。I apologise 和 Please accept my apologies 比較正式，常用在工作場合；公司寄來的信常用 We regret to inform you that…。日常最常說 I'm sorry；撒了別人一身咖啡時說 Please let me pay for the shirt. 提出賠償；加上 really、very 語氣更強。I'm sorry 也能用來客氣地表達不同意或表示同情。撞壞別人的車時可以說 It's my fault. 承擔責任。Excuse me 和 I beg your pardon 是比較正式、老派的道歉說法；發現自己錯怪別人時可以說 I owe you an apology。最後示範錯過會議時怎麼說：I sincerely apologise. It won't happen again.",
 "end": 731,
 "acc": "UK"
 },
@@ -1401,6 +1393,15 @@
 "ch": "Friends",
 "focus": "影集《六人行》片段：Chandler 惹 Joey 生氣後，打電話道歉被掛斷，只好另想辦法。聽 I just thought I'd try and apologize over the phone.",
 "end": 49
+},
+{
+"yt": "qf_nkS09blo",
+"start": 0,
+"title": "How To Apologize Effectively - 4 Steps",
+"ch": "Dr. Tracey Marks",
+"focus": "怎麼好好道歉：精神科醫師 Tracey Marks 說道歉不只是說 I'm sorry，可以分成四步：承認自己的責任、說明哪裡出了錯、表達懊悔、提出彌補。她提醒不要說 I'm sorry you were hurt 這種把責任推給對方的話，彌補時可以直接問 How can I make this right? 片中有人示範好的和不好的道歉說法。用字偏難，聽大意就好。",
+"end": 419,
+"cat": "lesson"
 }
 ],
 "79": [
@@ -1502,7 +1503,7 @@
 "start": 0,
 "title": "Who decides if you sleep well: you or your watch?",
 "ch": "BBC Global",
-"focus": "睡眠追蹤會讓人更焦慮嗎？BBC 訪問研究睡眠的心理學家 Kelly Glazer Baron。她在 2017 年提出 orthosomnia 這個詞，指有些人太在意手錶上的睡眠分數，其實睡得很正常卻開始焦慮。她說淺睡占一晚的一半以上是正常的，也說 you can have a difficult night and still perform well。最後主持人說，「沒有完美的一晚」這個想法讓人覺得很輕鬆。語速偏快，聽大意就好。",
+"focus": "睡眠追蹤會讓人更焦慮嗎？BBC 的 Katty Kay 訪問研究睡眠的心理學家 Kelly Glazer Baron。她和同事在 2017 年提出 orthosomnia 這個詞，指有些人太在意手錶上的睡眠分數，其實睡得很正常卻開始焦慮。她說淺睡占一晚的一半以上是正常的，也說 you can have a difficult night and still perform well。最後主持人說，「沒有完美的一晚」這個想法讓人覺得很輕鬆。語速偏快，聽大意就好。",
 "end": 524,
 "cat": "talk"
 },
@@ -1565,13 +1566,13 @@
 ],
 "91": [
 {
-"yt": "HikFC0R-9GA",
+"yt": "hO98Bjn87KM",
 "start": 0,
-"title": "How to Ask for a Raise — Christine vs. Work",
-"ch": "Harvard Business Review",
-"focus": "怎麼開口要求加薪：主持人 Christine Liu 說自己從來沒要求過加薪，於是請教職涯教練 Kimberly Cummings。重點是先查清楚行情、說明自己的貢獻、開一個範圍（把真正想要的數字放在最低）、說完就停下來等對方回覆。最後 Christine 實際演練一次，Kimberly 建議她少用 I actually 這種說法。中間有兩段贊助商廣告，可以跳過。語速偏快，聽大意就好。",
-"end": 749,
-"cat": "talk"
+"title": "How to ask for a favour in English",
+"ch": "British Council",
+"focus": "英國口音：同事之間開口請對方幫忙的短劇，聽 Would you be able to work on it this afternoon? 這類客氣的請求和對方的回應。",
+"end": 252,
+"acc": "UK"
 },
 {
 "yt": "Ok5QOJMYNFI",
@@ -1582,13 +1583,13 @@
 "end": 75
 },
 {
-"yt": "hO98Bjn87KM",
+"yt": "HikFC0R-9GA",
 "start": 0,
-"title": "How to ask for a favour in English",
-"ch": "British Council",
-"focus": "英國口音：同事之間開口請對方幫忙的短劇，聽 Would you be able to work on it this afternoon? 這類客氣的請求和對方的回應。",
-"end": 252,
-"acc": "UK"
+"title": "How to Ask for a Raise — Christine vs. Work",
+"ch": "Harvard Business Review",
+"focus": "怎麼開口要求加薪：主持人 Christine Liu 說自己從來沒要求過加薪，於是請教職涯教練 Kimberly Cummings。重點是先查清楚行情、說明自己的貢獻、開一個範圍（把真正想要的數字放在最低）、說完就停下來等對方回覆。最後 Christine 實際演練一次，Kimberly 建議她少用 I actually 這種說法。中間有兩段贊助商廣告，可以跳過。語速偏快，聽大意就好。",
+"end": 749,
+"cat": "talk"
 }
 ],
 "92": [
@@ -2884,6 +2885,7 @@
 "ch": "The Repair Shop",
 "focus": "節目 The Repair Shop：Judi Dench 帶來一只懷錶，是她 1972 年送給先生 Michael Williams 的禮物。先生在 2001 年過世，錶也早就不走了。修錶師 Steve 檢查後發現零件沒有壞，只是很髒；他把零件放進清洗機、把錶殼擦亮，再一個一個裝回去，最後錶又開始走了。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主。",
 "end": 376,
+"acc": "UK",
 "cat": "tv"
 },
 {
@@ -3716,9 +3718,9 @@
 "start": 0,
 "title": "Kids Describe Their Dream Job to an Illustrator",
 "ch": "HiHo Kids",
-"focus": "孩子們的夢想職業：插畫家 Koji 請孩子說長大想做什麼，再把他們畫出來。有人想當 Pokemon Trainer、護士、木匠、饒舌歌手和畫家，還說了工作時穿什麼、帶什麼工具、想不想結婚。片中有人說 Knowing what you want is very important. 用片中的問題 What do you want to be when you grow up? 說說你的夢想。語速偏快，聽大意就好。",
+"focus": "孩子們的夢想職業：插畫家 Koji 請孩子說長大想做什麼，再把他們畫出來。有人想當 Pokemon Trainer、護士、木匠、饒舌歌手和畫家，還說了工作時穿什麼、帶什麼工具、想不想結婚。孩子問 Koji 有什麼建議，他說 Knowing what you want is very important，接下來就是專心、下功夫。用片中的問題 What do you want to be when you grow up? 說說你的夢想。語速偏快，聽大意就好。",
 "end": 378,
-"cat": "street"
+"cat": "talk"
 },
 {
 "yt": "OSeuRUouSDo",
