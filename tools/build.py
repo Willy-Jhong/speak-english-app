@@ -89,11 +89,12 @@ if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], credit_n
 elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
-  "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU"}
+  "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
   "NASA":"talk","NASA Johnson":"talk","Nobel Prize":"talk","Steve Kaufmann - lingosteve":"talk","PBS NewsHour":"news","60 Minutes":"news","DW News":"news","WRAL":"news","Quartz":"news","Forbes":"talk","Girl Gone London":"talk","CBS Sunday Morning":"news","What Would You Do?":"street",
   "Big Think":"talk","Big Think+":"talk","Big Think Clips":"talk","Stanford Graduate School of Business":"talk","Talks at Google":"talk","Google Zeitgeist":"talk","BBC Global":"talk","Erin Meyer":"talk",
-  "Global News":"news","ABC News In-depth":"news","The British Museum":"talk","Jetting Julia":"vlog","Ash Potter":"street","walking stories":"street","Suman Mpm":"street"}
+  "Global News":"news","ABC News In-depth":"news","The British Museum":"talk","Jetting Julia":"vlog","Ash Potter":"street","walking stories":"street","Suman Mpm":"street",
+  "ABC News (Australia)":"news","BBC News":"news","PepsiCo":"talk","Katie Couric":"talk","Brut India":"talk","PINKVILLA":"talk","Eater":"vlog"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 # teachers whose own pages and films do not say where they are from, and channels whose speakers and guests come from many places
 # (TED, TEDx, The Moth, talk shows), and public bodies and broadcasters whose films do not say where each speaker is from:
@@ -101,7 +102,8 @@ PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San
 UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","TED","TEDx Talks","The Moth","The Late Show with Stephen Colbert",
   "Department of Conservation","BBC Scotland","Steve Kaufmann - lingosteve","NASA","NASA Johnson","English Language Partners New Zealand","Nobel Prize",
   "Stanford Graduate School of Business","Big Think","Big Think+","Big Think Clips","Talks at Google","DW News","BBC Global","Google Zeitgeist","Erin Meyer","Quartz","Forbes","Girl Gone London",
-  "Indeed","Jetting Julia","The British Museum","Electric Teeth","walking stories","Ash Potter","Suman Mpm")
+  "Indeed","Jetting Julia","The British Museum","Electric Teeth","walking stories","Ash Potter","Suman Mpm",
+  "PepsiCo","Katie Couric","Brut India","PINKVILLA","Eater")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
