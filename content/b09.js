@@ -631,7 +631,7 @@ Amazing. But I guess it's still in the early stages.|太厲害了。不過我猜
 sp:`轉述一則你看過的醫學新聞：是什麼新療法、進行到哪個階段、可能幫助誰。|I read that a new treatment for chronic pain is being tested right now. It's in a clinical trial with about five hundred patients. Half of them get the real drug, and half get a placebo. Patients only need one dose a month. It's still in the early stages, but the first results look good.
 說說你怎麼照顧自己的健康，包括檢查和科技產品。|My family has a history of heart disease. It runs in the family, so I get a health screening every year. The earlier, the better. I also wear a watch that tracks my sleep and heart rate. And I try to exercise, because prevention is better than cure.`},
 
-{id:179, goal:"能聽懂英式和澳式英文裡和美式不同的常用字，遇到聽不懂的口音時知道怎麼確認，並認識 have got 的用法。",
+{id:179, goal:"能聽懂英式英文裡和美式不同的常用字，遇到聽不懂的說法時知道怎麼確認，並認識 have got 的用法。",
 w:`dialect|n.|方言|My grandparents speak a local dialect at home.|我的爺爺奶奶在家說當地的方言。
 flat|n.|（英式）公寓|She rents a small flat in London.|她在倫敦租了一間小公寓。
 lift|n.|（英式）電梯|The lift is out of order, so take the stairs.|電梯故障了，所以走樓梯吧。
@@ -639,16 +639,16 @@ queue|n./v.|（英式）排隊的隊伍；排隊|There was a long queue outside 
 rubbish|n.|（英式）垃圾；胡說|Can you take the rubbish out?|你可以把垃圾拿出去嗎？
 petrol|n.|（英式）汽油|We need to stop for petrol.|我們得停下來加油。
 fortnight|n.|（英式）兩個星期|I'll be away on holiday for a fortnight.|我會去度假兩個星期。
-reckon|v.|（英式、澳式口語）覺得；認為|I reckon it will rain this afternoon.|我覺得今天下午會下雨。
-mate|n.|（英式、澳式口語）朋友；老兄|Well done, mate. That was a great game.|幹得好，老兄。那場比賽打得真精彩。
+reckon|v.|（英式口語）覺得；認為|I reckon it will rain this afternoon.|我覺得今天下午會下雨。
+mate|n.|（英式口語）朋友；老兄|Well done, mate. That was a great game.|幹得好，老兄。那場比賽打得真精彩。
 loo|n.|（英式口語）廁所|Excuse me, could you tell me where the loo is?|不好意思，可以告訴我廁所在哪裡嗎？
-brekkie|n.|（澳式口語）早餐|Let's grab some brekkie at the café on the corner.|我們去轉角那家咖啡店吃個早餐吧。
-arvo|n.|（澳式口語）下午|I'm free this arvo, so let's go to the beach.|我今天下午有空，所以我們去海邊吧。`,
+pub|n.|（英式）酒吧；酒館|Let's meet at the pub after work.|我們下班後在酒吧見吧。
+football|n.|（英式）足球|He plays football with his mates every Saturday.|他每個星期六都跟朋友踢足球。`,
 ph:`No worries.|沒關係；不客氣。|You can pay me back later. No worries.
 Fancy a cup of tea?|想喝杯茶嗎？（英式說法）|You look tired. Fancy a cup of tea?
-How are you going?|你好嗎？（澳式問候）|Hey, mate. How are you going?
-Good on you.|做得好；真有你的。|You passed the test? Good on you.`,
-g:{t:"英式和美式的說法差異：have got / Have you got...? / at the weekend", p:"英式 I've got = 美式 I have｜Have you got...? = Do you have...?｜I haven't got = I don't have｜at the weekend = on the weekend", e:"英式和澳式英文有幾個文法習慣和美式不同，聽懂就好，不需要改變自己的說法。最常見的是 have got：英國人說 I've got a car.、Have you got a pen?、I haven't got time.，意思就是美式的 I have a car.、Do you have a pen?、I don't have time.。美國人口語也會說 I've got，但問句和否定句通常用 Do you have...? 和 I don't have。這裡的 got 沒有「得到」的意思，而且只用在現在式，講過去要用 had。介系詞也有差異：英式說 at the weekend、in hospital，美式說 on the weekend、in the hospital。英式也常用 shall 提議：Shall we go?。兩種說法都正確，重點是同一段話裡保持一致。",
+You all right?|你好嗎？（英式的打招呼，不是問你怎麼了）|Morning, Sam. You all right?
+That's brilliant.|太棒了。（英式口語）|You passed the test? That's brilliant.`,
+g:{t:"英式和美式的說法差異：have got / Have you got...? / at the weekend", p:"英式 I've got = 美式 I have｜Have you got...? = Do you have...?｜I haven't got = I don't have｜at the weekend = on the weekend", e:"英式英文有幾個文法習慣和美式不同，聽懂就好，不需要改變自己的說法。最常見的是 have got：英國人說 I've got a car.、Have you got a pen?、I haven't got time.，意思就是美式的 I have a car.、Do you have a pen?、I don't have time.。美國人口語也會說 I've got，但問句和否定句通常用 Do you have...? 和 I don't have。這裡的 got 沒有「得到」的意思，而且只用在現在式，講過去要用 had。介系詞也有差異：英式說 at the weekend、in hospital，美式說 on the weekend、in the hospital。英式也常用 shall 提議：Shall we go?。兩種說法都正確，重點是同一段話裡保持一致。",
 x:`[I've got] two sisters and a brother.|我有兩個姊妹和一個兄弟。
 [Have you got] a minute?|你有空一下嗎？
 I [haven't got] any cash on me.|我身上沒有現金。`,
@@ -664,9 +664,9 @@ Ten? I reckon we need more people.|十個？我覺得我們需要更多人。
 Good idea. Shall we have a cup of tea first?|好主意。我們要不要先喝杯茶？
 Yes, please. I haven't had one all day.|好啊，拜託了。我一整天都還沒喝到茶。`,
 sp:`你剛搬到倫敦，用幾個英式的說法跟朋友介紹你的新住處。|I've just moved into a small flat in London. It's on the fifth floor, and the lift is very slow. I've got a nice view of the park, though. The rubbish goes out on Mondays. There's always a queue at the bakery downstairs, so I reckon the bread is good.
-說說你覺得哪一種英文口音最好懂、哪一種最難，並舉例說明。|I find American English the easiest, because I watch a lot of American shows. British English is harder for me. People say flat, not apartment, and lift, not elevator. Australian English is the hardest, because they shorten a lot of words. When I don't understand, I just ask people to say it again.`},
+說說你覺得英式和美式英文哪一種比較好懂，並舉例說明。|I find American English easier, because I watch a lot of American shows. British English is harder for me. People say flat, not apartment, and lift, not elevator. They also say football, not soccer. When I don't understand, I just ask people to say it again.`},
 
-{id:180, goal:"檢核 171–179 課：媒體、全球化、歷史、道德兩難、抽象話題、訪談、網路安全、醫學新知和各地口音，確認你能深入討論一個話題。",
+{id:180, goal:"檢核 171–179 課：媒體、全球化、歷史、道德兩難、抽象話題、訪談、網路安全、醫學新知和英式英文，確認你能深入討論一個話題。",
 w:`nuance|n.|細微的差別|It takes time to hear the nuances of a language.|要聽出一種語言細微的差別需要時間。
 spontaneous|adj.|即興的；自然而然的|The best conversations are spontaneous.|最棒的對話都是即興的。
 improvise|v.|即興發揮；臨場應變|I forgot my notes, so I had to improvise.|我忘了帶筆記，所以只好臨場發揮。
