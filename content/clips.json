@@ -2637,7 +2637,7 @@
 "start": 0,
 "title": "Breakthrough gene editing treatment helps child born with rare disorder",
 "ch": "PBS NewsHour",
-"focus": "美國公共電視 PBS NewsHour 的新聞：一個患罕見遺傳疾病的嬰兒，接受世界第一個為他量身打造的基因編輯治療（CRISPR），父母說當時只能在肝臟移植和從沒人用過的藥之間選。接著主播訪問曾在美國食品藥物管理局（FDA）負責基因治療的醫師，談這種療法能不能推廣、會不會降低費用，以及研究經費的影響。",
+"focus": "美國公共電視 PBS NewsHour 的新聞：一個患罕見遺傳疾病的嬰兒，接受世界第一個為他量身打造的基因編輯治療（CRISPR），父母說當時只能在肝臟移植和從沒人用過的藥之間選。接著主播訪問曾在美國食品藥物管理局（FDA）負責基因治療的醫師，談這種療法能不能推廣、會不會降低費用，以及研究經費的影響。這支的英文字幕有些地方打錯，以聽為主",
 "end": 434,
 "cat": "news"
 },
@@ -2761,6 +2761,14 @@
 ],
 "150": [
 {
+"yt": "MEDgtjpycYg",
+"start": 0,
+"title": "How to speak up for yourself (Adam Galinsky)",
+"ch": "TED",
+"focus": "TED 演講。研究談判的講者說自己當新手爸爸時該開口卻沒開口，又曾幫雙胞胎兄弟提出一個 perfectly insulting 的還價，結果對方撤回合約。他用 range of acceptable behavior 和 power 說明什麼時候、怎麼替自己說話，適合複習職場溝通和談判。",
+"end": 909
+},
+{
 "yt": "MXFpOWDAhvM",
 "start": 0,
 "title": "Margaret Neale: Negotiation: Getting what you want",
@@ -2768,14 +2776,6 @@
 "focus": "史丹佛商學院的談判課：講者 Margaret Neale 說談判不是對抗，而是一起解決問題；她說 The goal of a negotiation is not to get a deal. The goal of a negotiation is to get a good deal，並教四個步驟 assess、prepare、ask、package。她舉自己和院長談教學時數、在百貨公司請店員幫忙降價買鞋的例子。中段談女性談判時面對的困難和研究結果，是講者引用的研究和她的看法；後半段是幾位學生和業界人士分享自己談薪水、談升遷的經驗。",
 "end": 1475,
 "cat": "talk"
-},
-{
-"yt": "MEDgtjpycYg",
-"start": 0,
-"title": "How to speak up for yourself (Adam Galinsky)",
-"ch": "TED",
-"focus": "TED 演講。研究談判的講者說自己當新手爸爸時該開口卻沒開口，又曾幫雙胞胎兄弟提出一個 perfectly insulting 的還價，結果對方撤回合約。他用 range of acceptable behavior 和 power 說明什麼時候、怎麼替自己說話，適合複習職場溝通和談判。",
-"end": 909
 }
 ],
 "160": [
@@ -2798,15 +2798,6 @@
 }
 ],
 "190": [
-{
-"yt": "Fsr4yrSAIAQ",
-"start": 0,
-"title": "Matt Abrahams: How to make your communication memorable",
-"ch": "Stanford Graduate School of Business",
-"focus": "史丹佛商學院講師 Matt Abrahams 的工作坊，教怎麼讓自己記得要說的話、也讓聽眾記住：先照顧飲食、運動和睡眠，再訂目標（聽眾要知道什麼、感覺什麼、做什麼），用 problem solution benefit、what, so what, now what 這些結構組織內容。他示範把彈簧玩具 slinky 推銷成「大象鼻子保暖套」，請現場觀眾兩人一組練習；也教聲音要有變化、例證要多樣，他說 bullets kill，投影片不要只有條列。適合複習演講、說服和即興回答。",
-"end": 3165,
-"cat": "talk"
-},
 {
 "yt": "D9Ihs241zeg",
 "start": 0,
@@ -2972,25 +2963,6 @@
 "end": 937
 }
 ],
-"175": [
-{
-"yt": "eZOQWqnSsUM",
-"start": 0,
-"title": "Robert Waldinger: What makes life good",
-"ch": "Talks at Google",
-"focus": "Talks at Google 的線上訪談：主持人訪問哈佛成人發展研究的主持人 Robert Waldinger。他說這項研究從 1938 年開始追蹤 724 位男性一輩子，最重要的發現是 the quality of your relationships with other people was hugely important，好的人際關係讓人更快樂也更健康；他也說 Happiness doesn't mean being happy all the time。後半段回答觀眾提問，提到酗酒是研究對象婚姻破裂的一大因素。",
-"end": 2575,
-"cat": "talk"
-},
-{
-"yt": "8KkKuTCFvzI",
-"start": 0,
-"title": "What makes a good life? Lessons from the longest study on happiness (Robert Waldinger)",
-"ch": "TED",
-"focus": "TED 演講。一項追蹤 75 years 的研究得出結論：Good relationships keep us happier and healthier.",
-"end": 767
-}
-],
 "146": [
 {
 "yt": "L_F_ZpqQxII",
@@ -3016,7 +2988,7 @@
 "start": 0,
 "title": "College graduates begin their job search in a world being transformed by AI",
 "ch": "PBS NewsHour",
-"focus": "美國公共電視 PBS NewsHour 的訪談：今年的大學畢業生找工作很辛苦，有些畢業典禮講者提到 AI 時被台下噓。《紐約時報》記者 Jodi Kantor 說現在求職流程大多交給 AI、很孤單，建議年輕人別太相信「學什麼一定有前途」的說法，要找到自己的 craft（專長），再和社會的 need（需求）配在一起。這些是受訪者的看法。",
+"focus": "美國公共電視 PBS NewsHour 的訪談：今年的大學畢業生找工作很辛苦，有些畢業典禮講者提到 AI 時被台下噓。《紐約時報》記者 Jodi Kantor 說現在求職流程大多交給 AI、很孤單，建議年輕人別太相信「學什麼一定有前途」的說法，要找到自己的 craft（專長），再和社會的 need（需求）配在一起。這些是受訪者的看法。這支的英文字幕有些地方打錯，以聽為主",
 "end": 546,
 "cat": "news"
 },
@@ -3035,7 +3007,7 @@
 "start": 0,
 "title": "How to set (and stick to) life-changing habits (Charles Duhigg)",
 "ch": "Google Zeitgeist",
-"focus": "作家 Charles Duhigg 在台上解釋習慣怎麼形成：MIT 的老鼠走迷宮實驗發現，習慣養成後大腦幾乎不用思考；每個習慣都有 cue（提示）、routine（行為）和 reward（獎勵）。他舉德國的研究：運動完吃一小塊巧克力的人，養成運動習慣的比例高出一倍。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
+"focus": "作家 Charles Duhigg 在台上解釋習慣怎麼形成：MIT 的老鼠走迷宮實驗發現，習慣養成後大腦幾乎不用思考；每個習慣都有 cue（提示）、routine（行為）和 reward（獎勵）。他舉德國的研究：運動完吃一小塊巧克力的人，後來習慣性運動的量是其他人的兩倍。語速很快。這支只有自動產生的英文字幕，有些地方會出錯，以聽為主",
 "end": 305,
 "cat": "talk"
 },
@@ -3330,6 +3302,16 @@
 "focus": "美國口音：The Moth 的現場說故事。講者從小時候外婆的廚房講起，為了學做菜回去拜師，最後發現外婆的蛋糕其實用的是 box mix，結尾再講出外婆用鞋盒（shoebox）裝炸雞和蛋糕的真正原因。開頭、轉折、結尾都很清楚。引用外婆的話是美國南方的口語說法（例如 what kind of cake you want?、it ain't going well），聽得懂就好，不用照著寫。",
 "end": 760,
 "acc": "US"
+}
+],
+"175": [
+{
+"yt": "8KkKuTCFvzI",
+"start": 0,
+"title": "What makes a good life? Lessons from the longest study on happiness (Robert Waldinger)",
+"ch": "TED",
+"focus": "TED 演講。一項追蹤 75 years 的研究得出結論：Good relationships keep us happier and healthier.",
+"end": 767
 }
 ],
 "187": [
