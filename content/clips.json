@@ -2682,5 +2682,71 @@
 "end": 760,
 "acc": "US"
 }
+],
+"146": [
+{
+"yt": "PImDVT8fb-I",
+"start": 0,
+"title": "The truth about human population decline (Jennifer D. Sciubba)",
+"ch": "TED",
+"focus": "美國口音：TED 演講。講者說明世界上有些地方的人口 already, or will soon be, shrinking，談低生育率、population aging 會帶來什麼影響。",
+"end": 634,
+"acc": "US"
+}
+],
+"147": [
+{
+"yt": "IHrGK3Mu5K4",
+"start": 0,
+"title": "How to build in space — for life on Earth (Ariel Ekblaw)",
+"ch": "TED",
+"focus": "美國口音：TED 演講。講者從教授問她「為什麼要花這麼多錢探索太空」講起，舉 International Space Station 帶來的技術為例，談未來在太空建造的可能。",
+"end": 642,
+"acc": "US"
+}
+],
+"148": [
+{
+"yt": "JnfBXjWm7hc",
+"start": 0,
+"title": "Try something new for 30 days (Matt Cutts)",
+"ch": "TED",
+"focus": "美國口音：TED 短講。講者每次 try something new for 30 days，發現小而能持續（small, sustainable）的改變最容易變成習慣。",
+"end": 207,
+"acc": "US"
+}
+],
+"175": [
+{
+"yt": "8KkKuTCFvzI",
+"start": 0,
+"title": "What makes a good life? Lessons from the longest study on happiness (Robert Waldinger)",
+"ch": "TED",
+"focus": "美國口音：TED 演講。一項追蹤 75 years 的研究得出結論：Good relationships keep us happier and healthier.",
+"end": 767,
+"acc": "US"
+}
+],
+"187": [
+{
+"yt": "HzAtOyw6ACw",
+"start": 0,
+"title": "What reading slowly taught me about writing (Jacqueline Woodson)",
+"ch": "TED",
+"focus": "美國口音：TED 演講。作家從小時候 I read slowly 講起，談慢慢讀一本書帶給她的體會，以及這怎麼影響她的寫作。這支談的是閱讀和寫作，不是書評，但可以學怎麼深入談一本書。",
+"end": 655,
+"acc": "US"
+}
+],
+"189": [
+{
+"yt": "YMyofREc5Jk",
+"start": 0,
+"title": "Cross cultural communication (Pellegrino Riccardi, TEDxBergen)",
+"ch": "TEDx Talks",
+"focus": "英國口音：TEDx 演講。講者是在挪威生活、有義大利和英國背景的講者（他自己說有 English accent），用許多親身例子談不同文化的溝通方式和 perception。",
+"end": 1197,
+"acc": "UK"
+}
 ]
 }
