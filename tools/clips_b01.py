@@ -26,7 +26,9 @@ RAW = """
 7|OcoatqJqmX0|2:42|Movieclips|Taxi (2004) - Singing & Driving Scene|電影片段：計程車司機和乘客在車上的互動，輕鬆聽語氣和節奏。
 7|JHqs20DmNLc|1:23|Movieclips|Planes, Trains and Automobiles - I Knew I Knew You|電影片段：在機場認出對方就是搶走他計程車的人。聽 cab 這個字，就是口語說的計程車。
 7|Fxi4uYmCrPo|5:38|BBC Learning English|Talking about public transport|英國口音：聊公車、地鐵等大眾運輸，學搭車相關單字。
-8|wieg1g87EtA|3:51|Movieclips|The Terminal - Tom Hanks leaves the airport|電影《航站情緣》片段：湯姆漢克斯飾演受困機場的外國旅客。他的角色英文不流利、帶外國口音，學機場人員的說法就好。|MIX
+8|43xsHPFMMOU|10:29|Learn English with Bob the Canadian|Let's learn English at the airport|加拿大口音：老師 Bob 帶你走一趟機場：報到、托運行李、安檢、找登機門。
+8|EqFFgltjVbg|1:59|Movieclips|Argo - Confirm the Tickets|電影《亞果出任務》片段：在機場櫃台報到、確認機票，氣氛很緊張。聽地勤人員會問的問題。|MIX
+8|0W6PymVdXVw|5:41|BBC Learning English|I enjoy flying but airports are stressful (Real Easy English)|英國口音：路人聊搭飛機和機場的經驗。
 9|wyqfYJX23lg|2:41|LinguaTV.com|Checking into a hotel|真人演出的飯店入住對話：報上訂房姓名、辦手續、拿鑰匙。注意櫃台人員會問的問題。
 9|h_bUcNjmuSk|2:42|Movieclips|Home Alone 2 - Merry Christmas, You Filthy Animal (Plaza Hotel)|電影《小鬼當家 2》片段：Kevin 一個人住進紐約大飯店，把飯店人員整得團團轉。
 9|kq9Q9-U0vrc|4:27|Saturday Night Live|Hotel Check In - SNL|喜劇短劇：一場很誇張的飯店入住。聽櫃台人員的常用句。
@@ -62,8 +64,11 @@ RAW = """
 20|G2xWg2ckKHI|3:34|Easy Languages|Easy English 8 - What are you doing today?|英國街訪：聊今天要做什麼。
 20|OlyYE6USuO0|5:34|Easy Languages|Easy English 29 - Talking about the future|英國街訪：聊未來的計畫，練習 I'm going to… 和 I'd like to…。
 """
+import glob
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "clips_raw_*.txt"))):
+    RAW += "\n" + open(_f, encoding="utf-8").read().strip()
 out, seen = {}, set()
-for line in RAW.strip().split("\n"):
+for line in [l for l in RAW.strip().split("\n") if l.strip()]:
     p = line.split("|"); assert 6 <= len(p) <= 8, line
     sid, yt, ln, ch, title, focus = p[:6]
     assert len(yt) == 11 and yt not in seen, yt; seen.add(yt)
@@ -72,6 +77,6 @@ for line in RAW.strip().split("\n"):
     if len(p) > 6 and p[6]: c["acc"] = p[6]
     if len(p) > 7 and p[7]: c["cat"] = p[7]
     out.setdefault(sid, []).append(c)
-assert all(1 <= int(k) <= 20 for k in out)
+assert all(1 <= int(k) <= 200 for k in out)
 json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "content", "clips.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print(sum(len(v) for v in out.values()), "clips in", len(out), "lessons; none yet:", [k for k in range(1, 21) if str(k) not in out])
+print(sum(len(v) for v in out.values()), "clips in", len(out), "lessons; none yet:", [k for k in range(1, 201) if str(k) not in out])
