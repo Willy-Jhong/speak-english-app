@@ -282,7 +282,12 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('vtest: result saved', await p.evaluate(() => S.vt.length) === 3);
   await go('lib');
   const nAll = parseInt(await p.locator('#app .view > .eyebrow').innerText());
+  /* the chips of a row run past the right edge of the screen: a picked chip is brought into view, in whichever direction it lies */
+  const chipSeen = () => p.evaluate(() => { const row = document.querySelector('.steps.filter'), on = row.querySelector('button.on'), a = on.getBoundingClientRect(), b = row.getBoundingClientRect(); return [on.textContent, a.left >= b.left - 0.5 && a.right <= b.right + 0.5]; });
+  await p.locator('.steps.filter').first().locator('button').last().click(); await p.waitForTimeout(150);
+  const chipR = await chipSeen(); check('lib: a chip picked at the far right stays in view', chipR[1], chipR[0]);
   await p.locator('.steps.filter button', { hasText: '英式' }).click(); await p.waitForTimeout(150);
+  const chipL = await chipSeen(); check('lib: a chip picked back on the left stays in view', chipL[0] === '英式' && chipL[1], chipL[0]);
   const nUK = parseInt(await p.locator('#app .view > .eyebrow').innerText()); check('lib: accent filter narrows', nUK > 0 && nUK < nAll, nUK + ' of ' + nAll);
   await p.locator('.libcard').first().click(); await p.waitForTimeout(300); await shot('lib_play');
   check('lib: player opens', await p.locator('.video').count() === 1);

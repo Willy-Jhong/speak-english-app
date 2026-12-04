@@ -1704,7 +1704,15 @@ async function libView(app) {
   }
   function paint() {
     countEl.textContent = `共 ${LIB.length} 支真人影片，你看過 ${seen()} 支。全部是 YouTube 上官方或創作者本人公開的影片。選口音可以專門聽美式、英式、澳洲等不同說法。`;
+    /* each row of chips scrolls sideways and is rebuilt on every paint: keep it where the learner left it, then bring the picked chip fully into view */
+    const kept = [...filters.children].map(r => r.lastChild.scrollLeft);
+    for (const k of ["acc", "cat", "lv"]) if (f[k] && !LIB.some(c => c[k] === f[k])) f[k] = "";   // a remembered choice that no film has any more
     fill(filters, chipRow("acc", ACC, "口音"), chipRow("cat", CAT, "類型"), chipRow("lv", LVL, "難度"));
+    [...filters.children].forEach((r, i) => {
+      const row = r.lastChild, on = row.querySelector("button.on"); row.scrollLeft = kept[i] || 0; if (!on) return;
+      const a = on.getBoundingClientRect(), b = row.getBoundingClientRect();
+      if (a.left < b.left) row.scrollLeft -= b.left - a.left + 16; else if (a.right > b.right) row.scrollLeft += a.right - b.right + 16;
+    });
     const items = LIB.filter(c => (!f.acc || c.acc === f.acc) && (!f.cat || c.cat === f.cat) && (!f.lv || c.lv === f.lv));
     resEl.textContent = `${items.length} CLIPS`;
     fill(grid, ...items.slice(0, shown).map(c => h("button", { class: "libcard", type: "button", onclick: () => play(c) },
