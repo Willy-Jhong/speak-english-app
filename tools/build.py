@@ -90,8 +90,10 @@ elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","Learn English with Cambridge":"UK","english-at-home.com":"UK","LinguaTV.com":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Test-English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA"}
-CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street"}
+CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
+# teachers whose own pages and films do not say where they are from: their films carry no accent unless a film's own line names one
+UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid")
 MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
@@ -101,7 +103,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data/stages-*.json"))):
         lvl = {"Pre-A1":"A1","A1":"A1","A1+":"A2","A2":"A2","A2+":"A2","B1":"B1","B1+":"B1","B2":"B2","B2+":"B2","C1":"C1"}[st["lv"]]
         for c in st["clips"]:
             ch = c["ch"]
-            acc = c.get("acc") or CH_ACC.get(ch) or ("MIX" if ch in MIXED else "US")
+            acc = c.get("acc") or CH_ACC.get(ch) or ("" if ch in UNSURE else "MIX" if ch in MIXED else "US")
             cat = c.get("cat") or CH_CAT.get(ch) or ("accent" if ch in PRON else "lesson")
             lib.append({**c, "acc": acc, "cat": cat, "lv": lvl, "stage": st["id"]})
 extra = os.path.join(ROOT, "content/library_extra.json")
