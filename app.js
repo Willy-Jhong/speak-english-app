@@ -103,6 +103,15 @@ function ic(name, size = 20) {
 }
 function svgEl(tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; }
 const bubIc = (name, kind) => h("span", { class: "bub-ic" + (kind ? " " + kind : "") }, ic(name, 20));
+/* A film's hint in up to three parts: what to watch for, a correction ("注意："), and the task ("練習：" or "檢核：").
+   A label only counts at the start of a sentence, so "教五個練習：" in the middle of one stays where it is. */
+function hintParts(f) {
+  const cut = (s, re) => { const m = re.exec(s); if (!m) return [s, null]; const i = m.index + m[0].length - m[1].length; return [s.slice(0, i).trim(), [m[2], s.slice(i + m[1].length).trim()]]; };
+  const START = "(?:^|[。.?!）」…]\\s?)";
+  let [body, task] = cut(f, new RegExp(START + "((練習|檢核)：)")), note;
+  [body, note] = cut(body, new RegExp(START + "((注意(?:[兩三四五]處)?)[：，])"));
+  return [body && ["看點", body], note, task].filter(Boolean);
+}
 const note = (text, icon = "info") => h("div", { class: "notice" }, ic(icon, 18), h("div", null, text));
 
 /* The head word of a card is set large and never breaks inside a word. When its longest word does not fit beside the
@@ -569,7 +578,7 @@ function clipPlayer(clips, onWatched, need = 3) {
   const paintInfo = () => {
     const c = clips[cur];
     fill(info, h("div", { class: "row", style: "gap:8px" }, h("span", { class: "eyebrow" }, (clips.length > 1 ? `CLIP ${cur + 1}/${clips.length} · ` : "") + c.ch), accPill(c.acc)), h("div", { class: "ptitle" }, c.title),
-      c.focus ? h("div", { class: "focus-note" }, ic("ear", 18), h("div", null, h("strong", null, "看點　"), c.focus)) : null,
+      c.focus ? h("div", { class: "focus-note" }, ic("ear", 18), h("div", null, hintParts(c.focus).map(([l, t]) => h("div", { class: "fp" + (l === "看點" ? "" : l[0] === "注" ? " fp-note" : " fp-task") }, h("strong", null, l + "　"), t)))) : null,
       h("div", { class: "small muted" }, "影片點了沒反應？", ytLink(c)));
   };
   function select(i) {

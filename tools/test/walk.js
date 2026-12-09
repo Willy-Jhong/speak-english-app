@@ -349,6 +349,9 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
         /* what the two viewing tasks ask for goes by the length of the main film: twice through, once through and one part again, or the first ten minutes */
         const mc = st.clips[st.main || 0], len = (mc.end || 0) - (mc.start || 0), t1 = await p.locator('.task').nth(0).innerText(), t2 = await p.locator('.task').nth(1).innerText();
         check(`lesson ${id} video: the tasks fit a film of ${Math.floor(len / 60)}:${String(len % 60).padStart(2, '0')}`, t1.includes('前 10 分鐘') === (len > 900) && t2.includes('不用整支重看') === (len > 360), t1.replace(/\s+/g, ' ') + ' | ' + t2.replace(/\s+/g, ' '));
+        /* the hint beside the film comes in parts, and the main film's last part is the task */
+        const fl = await p.$eval('.focus-note', n => [...n.querySelectorAll('.fp strong')].map(x => x.textContent.trim()));   // the first one is the main film's
+        check(`lesson ${id} video: the hint ends on its task`, fl[0] === '看點' && fl[fl.length - 1] === (id % 10 ? '練習' : '檢核'), fl.join('/'));
         await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80);
       }
       else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(st.ph.length); }

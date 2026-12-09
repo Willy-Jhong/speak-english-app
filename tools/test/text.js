@@ -115,6 +115,24 @@ if (require.main === module) {
   { const s3 = scoreSpeech("I haven't had a checkup.", "I haven't had a check"); if (s3.score === 100) { bad++; console.log('FAIL half a compound must not count'); } }
   { const s2 = scoreSpeech("I used it every day.", "I use it every day"); if (s2.score === 100) { bad++; console.log('FAIL used/use without "to" must still differ'); } }
   eq(kwCheck("where is gate 12", "gate,twelve/where").map(x => x.ok), [true, true], 'kw gate 12');
+  /* the hint beside a film is shown in parts (what to watch for, a correction, the task): no text may be lost,
+     a label only counts at the start of a sentence, and every lesson's main film ends on its task */
+  {
+    const hp = new Function(src.slice(src.indexOf('function hintParts('), src.indexOf('const note = ')) + '; return hintParts;')();
+    const root = require('path').join(__dirname, '../..'), read = f => JSON.parse(fs.readFileSync(require('path').join(root, f), 'utf8'));
+    const lib = read('data/library.json'), mainOf = {}; read('data/index.json').stages.forEach(s => { mainOf[s.id] = s.v; });
+    const bare = s => s.replace(/[\s：，]/g, '');
+    for (const c of lib) {
+      const ps = hp(c.focus), labels = ps.map(x => x[0]);
+      if (bare(ps.map(([l, t]) => (l === '看點' ? '' : l) + t).join('')) !== bare(c.focus)) { bad++; console.log('FAIL hint parts lose text: lesson', c.stage, c.yt); }
+      if (labels[0] !== '看點' || labels.some(l => !/^(看點|注意([兩三四五]處)?|練習|檢核)$/.test(l))) { bad++; console.log('FAIL hint part labels: lesson', c.stage, c.yt, labels.join('/')); }
+      if (mainOf[c.stage] === c.yt && labels[labels.length - 1] !== (c.stage % 10 ? '練習' : '檢核')) { bad++; console.log('FAIL the main film of lesson ' + c.stage + ' does not end on its task: ' + labels.join('/')); }
+    }
+    eq(hp('老師教五個練習：silence 和 RASA。'), [['看點', '老師教五個練習：silence 和 RASA。']], 'a label inside a sentence is not a part');
+    eq(hp('先看 A。注意兩處：B 不對。練習：暫停後說 C。'), [['看點', '先看 A。'], ['注意兩處', 'B 不對。'], ['練習', '暫停後說 C。']], 'a hint in three parts');
+    eq(hp('Say Sounds good. 注意，有一個字不對：X。'), [['看點', 'Say Sounds good.'], ['注意', '有一個字不對：X。']], 'a correction after an English sentence');
+    eq(hp('先聽一遍。檢核：暫停後回答 Why do you want this job? 再說一個例子。'), [['看點', '先聽一遍。'], ['檢核', '暫停後回答 Why do you want this job? 再說一個例子。']], 'a checkpoint task');
+  }
   console.log(bad ? bad + ' FAILED' : 'all text checks passed');
   process.exit(bad ? 1 : 0);
 }

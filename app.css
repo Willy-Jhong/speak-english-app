@@ -394,6 +394,9 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 .ytl{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--fg);white-space:nowrap}
 .ptitle{font-weight:700;font-size:16.5px;line-height:1.35}
 .focus-note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--mark-soft);font-size:14.5px;line-height:1.55}
+.focus-note>div{min-width:0}
+.focus-note .fp+.fp{margin-top:9px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.focus-note .fp-task strong{color:var(--signal-deep)}
 .seg-ctl{display:inline-flex;padding:3px;border-radius:12px;background:var(--surface-2);gap:2px}
 .seg-ctl button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:36px}
 .seg-ctl button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(13,20,32,.12)}
