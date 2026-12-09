@@ -2291,7 +2291,7 @@
 "start": 0,
 "title": "The 3-part routine that helped me learn 20+ languages",
 "ch": "Steve Kaufmann - lingosteve",
-"focus": "講者 Steve Kaufmann 分享他怎麼在工作之餘每天擠出 60 到 90 分鐘學語言：早上腦袋最清醒時聽，晚上複習和閱讀，白天的零碎時間再補一點。他也提到自己開發的學習 App。",
+"focus": "講者 Steve Kaufmann 學了六十年的語言，常聽人說 I don't have time for language learning，所以分享自己怎麼在上班之餘，每天擠出 60 到 90 分鐘。他把一天分成三段：早上腦袋最清醒，適合聽，聽不太懂也沒關係，慢跑、做早餐、通勤時都可以聽；晚上比較累，適合複習單字、慢慢讀早上聽過的內容；白天等人、坐車的零碎時間再補一點。他說睡前學的東西比較容易記住，期待晚上要用到這個語言也會讓人更專心；這兩點他自己都加了 apparently（聽說），是轉述的說法，不是定論。他的結論是 if you're motivated to do it, you will find the time。片中說的 page mode、sentence mode 是他自己那個學習 App 的功能，可以略過。",
 "end": 399,
 "acc": "CA",
 "cat": "talk"
@@ -3252,7 +3252,7 @@
 "start": 0,
 "title": "Everything about living in space",
 "ch": "NASA Johnson",
-"focus": "NASA 太空人 Reid Wiseman 在休士頓詹森太空中心的訓練設施裡，快問快答回答在太空生活的各種問題，例如太空站有多大、有沒有 Wi-Fi。",
+"focus": "NASA 太空人 Reid Wiseman 在休士頓詹森太空中心的訓練設施裡快問快答，回答在太空站生活的大小事。太空站大約是 the size of a five-bedroom house；他受訓大約五年，在太空待了 165 天。生活方面：有 Wi-Fi 但沒有地球上的好、每週可以和家人通話一次、沒有床，睡覺要把自己固定在牆上、每天運動兩次，大約兩個半小時、衣服穿髒了就丟掉、尿處理過後會變回飲用水。太空漫步一次大約六個半小時，穿上太空衣要 45 分鐘左右。問答很短、接得很快，適合練習聽問句，例如 How do you shower?、How often do you get to talk to your family?、What did you do in your free time? 片中的溫度和重量用的是華氏和磅（太空站裡的 72 度大約是攝氏 22 度）；他說的停留天數紀錄是拍片當時的，後來都被打破了。",
 "end": 326,
 "cat": "talk"
 },
@@ -3261,7 +3261,7 @@
 "start": 0,
 "title": "How to build in space — for life on Earth (Ariel Ekblaw)",
 "ch": "TED",
-"focus": "TED 演講。講者從教授問她「為什麼要花這麼多錢探索太空」講起，舉 International Space Station 帶來的技術為例，談未來在太空建造的可能。",
+"focus": "TED 演講。講者 Ariel Ekblaw 從教授問她的一句話講起：Why in the world do we spend so much money on space exploration，地球上明明還有那麼多問題。她的回答是，太空計畫帶來很多地球上用得到的技術，而且應該在軌道上蓋更多設施。國際太空站是太空人一塊一塊用手組起來的，花了 15 年，現在又舊又擠，預定 2030、2031 年退役。她的團隊做的是會自己組裝的太空建築 Tesserae：把一片片帶磁鐵的模組送上去，讓它們自己吸在一起，她說就像 space Legos with magnets，已經在太空測試過兩次。蓋好之後可以在無重力的環境製藥、做生技研究，或在軌道上架太陽能板，把電傳回地球。結尾她說 let's put space to work for Earth。注意：她說把東西送上太空的費用已經降到每公斤 200 美元以下，這是 SpaceX 的 Starship 預期的價錢，演講當時還沒有做到；太空站退役的年份也是當時的計畫。這是一場爭取支持的演講，內容是講者的主張。用字偏難，聽大意就好。",
 "end": 642
 }
 ],
@@ -3320,7 +3320,7 @@
 "start": 0,
 "title": "How AI could save (not destroy) education (Sal Khan)",
 "ch": "TED",
-"focus": "TED 演講。講者回應「學生會用 AI 來 cheat」的擔心，示範讓每個學生都有一位 AI 的 personal tutor 可以怎麼上課。",
+"focus": "TED 演講（2023 年）。Khan Academy 的創辦人 Sal Khan 回應「學生會用 AI 來 cheat（作弊）」的擔心，主張 AI 可以給每個學生一位 personal tutor（個人家教）、給每位老師一位 teaching assistant（助教）。他先引用教育學者 Benjamin Bloom 1984 年的研究：一對一家教可以讓學生進步兩個標準差，把 average student 變成 exceptional student，難的是怎麼讓每個人都請得起家教。接著示範他們的 AI 家教 Khanmigo：學生要答案時它不直接給，而是反問 What do you think is the next step for solving the problem? 學生算錯時，它請學生說明自己的想法；它還能扮成小說《大亨小傳》的主角 Jay Gatsby 和學生聊書、陪學生辯論、和學生輪流寫故事。老師可以用它備課、寫教案。最後他說，因為害怕就停下來並不會比較安全，應該訂好 guardrails（防護措施），努力把 AI 用在好的地方。片中展示的功能是 2023 年的事，有些當時還是試作品。用字偏難、語速快，聽大意就好。",
 "end": 937
 }
 ],
@@ -3339,7 +3339,7 @@
 "start": 0,
 "title": "The truth about human population decline (Jennifer D. Sciubba)",
 "ch": "TED",
-"focus": "TED 演講。講者說明世界上有些地方的人口 already, or will soon be, shrinking，談低生育率、population aging 會帶來什麼影響。",
+"focus": "TED 演講（2023 年）。講者 Jennifer Sciubba 用星光來比喻：我們看到的星星可能早就不在了，世界人口也一樣，總數還在增加，成長率卻從 1960 年代就一直往下掉，有些地方的人口 already, or will soon be, shrinking。她舉了很多數字：照目前的生育率，到本世紀末中國的人口會剩不到一半，南韓會少 63%，日本和波蘭少一半。接著她描述三種可能的世界：把頭埋在沙裡、照舊過日子的世界；因為害怕而限制生育自由和移民的世界；還有她主張的 resilient world（有韌性的世界），也就是吸引各國人才、大家工作得久一點、把錢花在健康上。她也說南韓 16 年來花了 2,100 億美元鼓勵生育，生育率還是一再創新低。可以學 low fertility（低生育率）、population aging（人口老化）、depopulation（人口減少）這幾個詞。片中的數字是 2023 年的估計，以後的推估會跟著資料變。語速偏快、用字偏難，聽大意就好。",
 "end": 634
 }
 ],
@@ -3358,7 +3358,7 @@
 "start": 0,
 "title": "AI is coming for your job. Now what? (Vlad Tenev)",
 "ch": "TED",
-"focus": "TED 演講。講者請聽眾回想 20 歲時對工作的想像，接著冷靜分析一個問題：如果 the vast majority of today's jobs are gone，我們該怎麼辦。",
+"focus": "TED 演講。講者 Vlad Tenev 經營一家金融服務平台，先請聽眾回想 20 歲時對工作的想像，再說到今天的年輕人擔心 AI 會搶走工作。他問：如果 the vast majority of today's jobs are gone，我們該怎麼辦？他的答法是回頭看歷史：舊石器時代的獵人、新石器時代的陶工、後來的鐵匠，這些工作幾乎都不在了，連很多英文姓氏都是家裡早就不做的行業（Potter、Butcher、Smith；fletcher 是做箭的人），可是每一次都冒出更多新工作。他相信 AI 時代也一樣，還會出現一個人就能撐起來的大公司；他舉 1997 年電腦下西洋棋贏了世界冠軍，現在下棋的人反而更多。他勸年輕人不要因為別人的預測，就放棄自己很想做的事。這些是講者自己的看法：新工作會不會真的比消失的多，沒有人能保證。注意：他說 iPhone 和 App Store 都是 2008 年推出的，其實 iPhone 是 2007 年上市，2008 年推出的是 App Store。聽大意就好。",
 "end": 928
 }
 ],
@@ -3377,7 +3377,7 @@
 "start": 0,
 "title": "Try something new for 30 days (Matt Cutts)",
 "ch": "TED",
-"focus": "TED 短講。講者每次 try something new for 30 days，發現小而能持續（small, sustainable）的改變最容易變成習慣。",
+"focus": "TED 短講，只有 3 分多鐘。講者 Matt Cutts 覺得生活一成不變（stuck in a rut），決定每次 try something new for 30 days：每天拍一張照片、騎腳踏車上班、30 天寫完一本五萬字的小說（每天寫 1,667 個字）。他說了三個心得：日子變得比較難忘；挑戰做得越多越有自信，後來還去爬了非洲最高的吉力馬札羅山；只要真的想要，什麼事都能撐 30 天。他也發現 small, sustainable changes（小而能持續的改變）最容易留下來，太激烈的挑戰反而不持久，例如戒糖 30 天之後的第 31 天。最後他問 What are you waiting for? 開頭說的 the great American philosopher, Morgan Spurlock 是玩笑話：Spurlock 是紀錄片導演，拍過連續 30 天只吃速食的片子。內容清楚、句子不長，可以整支跟著聽。",
 "end": 207
 }
 ],
@@ -3396,7 +3396,7 @@
 "start": 0,
 "title": "What makes a good life? Lessons from the longest study on happiness (Robert Waldinger)",
 "ch": "TED",
-"focus": "TED 演講。一項追蹤 75 years 的研究得出結論：Good relationships keep us happier and healthier.",
+"focus": "TED 演講（2015 年）。講者 Robert Waldinger 是哈佛成人發展研究的第四任主持人。這項研究從 1938 年起追蹤 724 位男性的一生，一組是哈佛的大學生，一組是波士頓最窮地區的男孩，每兩年問一次他們的工作、家庭和健康。追蹤 75 年得到的結論是 Good relationships keep us happier and healthier. 他說了三點：第一，和家人、朋友、社區有連結的人比較快樂、比較健康，也活得比較久，而 loneliness kills（寂寞會要人命）；第二，重要的不是朋友有幾個，而是 the quality of your close relationships；第三，好的關係也保護大腦，覺得有難時有人可以依靠的人，記憶力退化得比較慢。50 歲時對人際關係最滿意的人，到 80 歲時最健康。最後他引用馬克吐溫的話，說 The good life is built with good relationships. 片中說還有大約 60 位受試者在世，是 2015 年的情形。語速不快，用字偏難。",
 "end": 767
 }
 ],
@@ -3435,7 +3435,7 @@
 "start": 0,
 "title": "What reading slowly taught me about writing (Jacqueline Woodson)",
 "ch": "TED",
-"focus": "TED 演講。作家從小時候 I read slowly 講起，談慢慢讀一本書帶給她的體會，以及這怎麼影響她的寫作。這支談的是閱讀和寫作，不是書評，但可以學怎麼深入談一本書。",
+"focus": "TED 演講。作家 Jacqueline Woodson 從王爾德 1888 年的童話 The Selfish Giant（自私的巨人）講起：巨人築起高牆不讓孩子進花園，花園就一直是冬天。她在紐約布魯克林長大，兄弟姊妹看書很快，只有她 I read slowly，用手指一個字一個字指著讀，同一個故事一讀再讀，每次都讀出新的東西。她說故事是人類最早用來連結彼此的方式；她的祖先曾經被禁止讀書寫字，還是用說的、唱的、縫進被子的方式把故事傳下來。所以科技越來越快，她照樣慢慢讀，為的是尊重作者，也是 to pay homage to my ancestors（向祖先致敬）。這支談的是閱讀和寫作，不是書評，但可以學怎麼深入談一個故事。句子長、用字講究，聽大意就好。",
 "end": 655
 }
 ],
@@ -3454,7 +3454,7 @@
 "start": 0,
 "title": "How surveillance tech erodes your privacy (Jen Golbeck)",
 "ch": "TED",
-"focus": "TED 演講，講者從全美超過 100,000 台自動車牌辨識攝影機講起，談數據、隱私（privacy）和監控。這是一場說服式的演講，內容是講者自己的主張，可以聽她怎麼舉例、怎麼說服聽眾。",
+"focus": "TED 演講（2026 年，談的是美國的情形）。講者 Jen Golbeck 從全美超過 100,000 台自動車牌辨識攝影機講起：它們不只記車牌，還記車款、顏色、凹痕和保險桿上的貼紙，以及你在什麼時間經過哪裡。她用同一個句型連問三次，例如 could they use that network to monitor your movements? 再回答 They can, and they have. 接著談汽車、手機、網站怎麼蒐集資料，賣給 data brokers（資料仲介），政府不用搜索票就能向民間公司買到。她把這種現象叫做 data colonialism（資料殖民），認為它和民主不相容，並呼籲聽眾：不要為了方便就裝上會監視自己的設備、去參加地方的公聽會、要求國會議員修法。這是一場說服式的演講，例子和判斷都是講者的主張；提到的公司、法案和事件是演講當時美國的事。可以學她怎麼用重複的句型和三個一組的例子加強語氣。字幕有幾處聽寫錯誤，以聽為主。",
 "end": 659
 }
 ],
@@ -3634,7 +3634,7 @@
 "start": 0,
 "title": "Falling in love is the easy part (Mandy Len Catron)",
 "ch": "TED",
-"focus": "TED 演講。講者在 New York Times 的 Modern Love 專欄寫了自己試做 36 questions 心理學實驗的經驗，接著談一段關係裡真正難的是什麼。",
+"focus": "TED 演講（2015 年）。講者 Mandy Len Catron 在 New York Times 的 Modern Love 專欄寫了一篇文章，談她試做一項心理學實驗的經驗：兩個人輪流問對方 36 個越來越私人的問題，再不說話互看四分鐘，結果她和對方真的相愛了。文章一個月內有八百多萬人看，之後每個人都問她同一句話：Are you still together? 她說這套問題是心理學家 Arthur Aron 在 1997 年發表的，原本的目的不是讓人談戀愛，而是讓陌生人很快變得親近。她覺得大家問錯了問題：重要的不是有沒有捷徑，而是 How do you stay in love when things get difficult 這一類更難回答的問題。她的結論是 Falling in love is the easy part，要一直相愛，得一次又一次做選擇。片中唸了幾題，例如 When did you last cry in front of another person? 可以拿來練習回答。語速適中，用字不算難。",
 "end": 834
 }
 ],
