@@ -513,7 +513,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 55;
+const APP_VER = 56;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -1693,7 +1693,7 @@ async function libView(app) {
   if (!LIB) { try { LIB = await (await fetch("data/library.json?a=" + (INDEX.app || 0), { cache: "no-cache" })).json(); } catch (e) { app.append(h("div", { class: "view" }, note("影片庫載入失敗，請檢查網路。", "alert"))); return; } }
   S.lib = S.lib || {}; const f = S.libF || (S.libF = { acc: "", cat: "", lv: "" });
   const view = h("div", { class: "view" }, h("div", { class: "col", style: "gap:6px" }, h("div", { class: "eyebrow" }, "CLIP LIBRARY"), h("h1", null, "影片庫"))), top = h("div"), grid = h("div", { class: "libgrid" }), more = h("div"), countEl = h("div", { class: "small muted" }), resEl = h("div", { class: "eyebrow" });
-  const seen = () => Object.keys(S.lib).length;
+  const seen = () => LIB.filter(c => S.lib[c.yt]).length;   // only films still in the library: a film that was taken out no longer counts
   const chipRow = (key, map, label) => h("div", { class: "col", style: "gap:4px" }, h("div", { class: "eyebrow" }, label), h("div", { class: "steps filter" }, h("button", { class: f[key] ? "" : "on", type: "button", onclick: () => { f[key] = ""; save(); paint(); } }, "全部"), ...Object.entries(map).filter(([k]) => LIB.some(c => c[key] === k)).map(([k, v]) => h("button", { class: f[key] === k ? "on" : "", type: "button", onclick: () => { f[key] = k; save(); paint(); } }, v))));
   const filters = h("div", { class: "col", style: "gap:8px" });
   let shown = 20;
