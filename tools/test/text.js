@@ -127,6 +127,8 @@ if (require.main === module) {
       if (bare(ps.map(([l, t]) => (l === '看點' ? '' : l) + t).join('')) !== bare(c.focus)) { bad++; console.log('FAIL hint parts lose text: lesson', c.stage, c.yt); }
       if (labels[0] !== '看點' || labels.some(l => !/^(看點|注意([兩三四五]處)?|練習|檢核)$/.test(l))) { bad++; console.log('FAIL hint part labels: lesson', c.stage, c.yt, labels.join('/')); }
       if (mainOf[c.stage] === c.yt && labels[labels.length - 1] !== (c.stage % 10 ? '練習' : '檢核')) { bad++; console.log('FAIL the main film of lesson ' + c.stage + ' does not end on its task: ' + labels.join('/')); }
+      const task = ps.find(x => x[0] === '練習' || x[0] === '檢核');   // corrections and viewing advice come before the task, never after it
+      if (task && /(^|[。.?!）」…]\s?)注意([兩三四五]處)?[：，]|可以略過|可以跳過|以聽為主|聽大意就好|分兩次看|在課文裡/.test(task[1])) { bad++; console.log('FAIL something other than the task comes after the task: lesson', c.stage, c.yt); }
     }
     eq(hp('老師教五個練習：silence 和 RASA。'), [['看點', '老師教五個練習：silence 和 RASA。']], 'a label inside a sentence is not a part');
     eq(hp('先看 A。注意兩處：B 不對。練習：暫停後說 C。'), [['看點', '先看 A。'], ['注意兩處', 'B 不對。'], ['練習', '暫停後說 C。']], 'a hint in three parts');
