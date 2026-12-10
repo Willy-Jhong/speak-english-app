@@ -80,7 +80,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
         TALK[x["id"]] = {"dr": dr, "rp": {"who": x["rp"]["who"], "sc": x["rp"]["sc"], "t": t}}
 # The accent label on a film's card, in the lesson and in the library: the one the film's own line names, else its channel's default, else none.
 # A channel has a default only when the channel itself settles the accent: a national broadcaster's or a public teaching body's own programmes
-# (CBS and PBS are American, the BBC, Good Morning Britain, 5 News, The Repair Shop and the British Council are British, CBC is Canadian),
+# (CBS and PBS are American, the BBC, Good Morning Britain, 5 News, Channel 4 News, The Repair Shop and the British Council are British, CBC is Canadian),
 # a teacher's own channel where the teacher says where they are from (Bob the Canadian, Vanessa), street interviews filmed in one country
 # (Easy English in England), and American television (Friends, TBS, National Geographic's Brain Games).
 # Channels that carry film clips and trailers (Movieclips, Paramount Movies, HBO, STARZPLAY, Rotten Tomatoes Coming Soon) have no default:
@@ -95,7 +95,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
   "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","CBS New York":"US","CBS Philadelphia":"US","Speak English With Vanessa":"US",
-  "Friends":"US","TBS":"US","National Geographic":"US","5 News":"UK"}
+  "Friends":"US","TBS":"US","National Geographic":"US","5 News":"UK","Channel 4 News":"UK"}
 def accent(c): return c.get("acc") or CH_ACC.get(c["ch"]) or ""
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     raw = loadjs(f)
@@ -148,7 +148,7 @@ CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clip
   "ABC News (Australia)":"news","BBC News":"news","PepsiCo":"talk","Katie Couric":"talk","Brut India":"talk","PINKVILLA":"talk","Eater":"vlog",
   "Planes, Trains, Everything.":"vlog","Courtney's Craziness":"talk","vagabrothers":"vlog","Good Morning Britain":"talk","Harvard Business Review":"talk","The Beesleys":"vlog","Aeilea Media":"talk",
   "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news","CBS Philadelphia":"news",
-  "Rick Steves' Europe":"talk","REI":"talk","5 News":"news"}
+  "Rick Steves' Europe":"talk","REI":"talk","5 News":"news","Channel 4 News":"news"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 lib = []
 for st in stages:
