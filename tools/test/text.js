@@ -116,7 +116,8 @@ if (require.main === module) {
   { const s2 = scoreSpeech("I used it every day.", "I use it every day"); if (s2.score === 100) { bad++; console.log('FAIL used/use without "to" must still differ'); } }
   eq(kwCheck("where is gate 12", "gate,twelve/where").map(x => x.ok), [true, true], 'kw gate 12');
   /* the hint beside a film is shown in parts (what to watch for, a correction, the task): no text may be lost,
-     a label only counts at the start of a sentence, and every lesson's main film ends on its task */
+     a label only counts at the start of a sentence, and every lesson's main film ends on its task;
+     and a film's accent label is one the app can name */
   {
     const hp = new Function(src.slice(src.indexOf('function hintParts('), src.indexOf('const note = ')) + '; return hintParts;')();
     const root = require('path').join(__dirname, '../..'), read = f => JSON.parse(fs.readFileSync(require('path').join(root, f), 'utf8'));
@@ -127,6 +128,7 @@ if (require.main === module) {
       if (bare(ps.map(([l, t]) => (l === '看點' ? '' : l) + t).join('')) !== bare(c.focus)) { bad++; console.log('FAIL hint parts lose text: lesson', c.stage, c.yt); }
       if (labels[0] !== '看點' || labels.some(l => !/^(看點|注意([兩三四五]處)?|練習|檢核)$/.test(l))) { bad++; console.log('FAIL hint part labels: lesson', c.stage, c.yt, labels.join('/')); }
       if (mainOf[c.stage] === c.yt && labels[labels.length - 1] !== (c.stage % 10 ? '練習' : '檢核')) { bad++; console.log('FAIL the main film of lesson ' + c.stage + ' does not end on its task: ' + labels.join('/')); }
+      if (!['', 'US', 'UK', 'CA', 'MIX'].includes(c.acc || '')) { bad++; console.log('FAIL an accent the course no longer carries: lesson', c.stage, c.yt, c.acc); }   // British, American, Canadian, or both British and American
       const task = ps.find(x => x[0] === '練習' || x[0] === '檢核');   // corrections and viewing advice come before the task, never after it
       if (task && /(^|[。.?!）」…]\s?)注意([兩三四五]處)?[：，]|可以略過|可以跳過|以聽為主|聽大意就好|分兩次看|在課文裡/.test(task[1])) { bad++; console.log('FAIL something other than the task comes after the task: lesson', c.stage, c.yt); }
     }
