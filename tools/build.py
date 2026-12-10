@@ -92,7 +92,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 # and tools/test/text.js fails on any other label, so a film from one of these channels cannot slip in unnoticed.
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
-  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US",
+  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","CBS New York":"US","Speak English With Vanessa":"US",
   "Friends":"US","TBS":"US","National Geographic":"US"}
 def accent(c): return c.get("acc") or CH_ACC.get(c["ch"]) or ""
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
