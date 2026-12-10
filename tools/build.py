@@ -145,7 +145,8 @@ CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clip
   "Global News":"news","ABC News In-depth":"news","The British Museum":"talk","Jetting Julia":"vlog","Ash Potter":"street","walking stories":"street","Suman Mpm":"street",
   "ABC News (Australia)":"news","BBC News":"news","PepsiCo":"talk","Katie Couric":"talk","Brut India":"talk","PINKVILLA":"talk","Eater":"vlog",
   "Planes, Trains, Everything.":"vlog","Courtney's Craziness":"talk","vagabrothers":"vlog","Good Morning Britain":"talk","Harvard Business Review":"talk","The Beesleys":"vlog","Aeilea Media":"talk",
-  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news"}
+  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news",
+  "Rick Steves' Europe":"talk"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 lib = []
 for st in stages:
