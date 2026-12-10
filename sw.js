@@ -1,5 +1,5 @@
 // v7: always fetch app files fresh (no HTTP cache); cache only as offline fallback.
-const C = "speak-v68";
+const C = "speak-v69";
 self.addEventListener("install", e => { self.skipWaiting(); });
 // word pictures keep a cache of their own: a picture's file name changes whenever the picture does, so a stored one is never out of date.
 // It survives app updates, and holds the PICS most recently added so that a phone is not filled up.
