@@ -119,7 +119,7 @@ That's a fair point. I'd like to hear other views, too.|說你也是，我們問
 dr:[{f:"I ___, and so does my sister.", z:"我___，我姊姊也是。", s:`love spicy food|愛吃辣
 work on weekends|週末要上班
 get up early|很早起
-enjoy long walks|喜歡散步很久
+enjoy long walks|喜歡長時間散步
 drink too much coffee|咖啡喝太多`},
 {f:"I don't ___, and neither does he.", z:"我不___，他也一樣。", s:`eat meat|吃肉
 like crowds|喜歡人擠人

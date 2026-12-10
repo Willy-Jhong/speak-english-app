@@ -90,7 +90,7 @@ the city museum|市立博物館
 this hotel|這間飯店
 the night market|夜市`},
 {f:"Is it ___?", z:"它___嗎？", s:`far from here|離這裡遠
-within walking distance|走得到
+within walking distance|走路可以到
 on this street|在這條街上
 next to the bank|在銀行旁邊
 across from the park|在公園對面`}],
@@ -204,7 +204,7 @@ allergies|過敏
 mosquito bites|蚊蟲咬傷`},
 {f:"How often should I ___?", z:"我應該多久___一次？", s:`take it|吃
 use this cream|擦這個藥膏
-change the bandage|換紗布
+change the bandage|換繃帶
 take these pills|吃這些藥丸
 use the spray|用這個噴劑`}],
 rp:{who:"藥師", sc:"你在國外的藥局，想買感冒藥。", t:`Hi, what can I do for you?|問有沒有治感冒的藥|Do you have something for a cold?|something/medicine,cold
@@ -317,7 +317,7 @@ go next week|下週再去
 meet in the afternoon|下午見面`},
 {f:"Why don't we ___?", z:"我們何不___？", s:`try that new café|試試那家新咖啡店
 meet a bit later|晚一點見
-split the bill|各付各的
+split the bill|平分帳單
 take a taxi|搭計程車
 go on Sunday instead|改成星期天去`}],
 rp:{who:"你的朋友 Jake", sc:"你感冒了，打電話給朋友改約。", t:`Hey! Are we still on for dinner tomorrow?|說不好意思，你感冒了|I'm so sorry, but I have a bad cold.|sorry,cold/sick
