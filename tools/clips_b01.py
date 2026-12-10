@@ -73,7 +73,7 @@ FIRST.update({"3": "uUMPULuwdLI", "4": "HyQPUuGVXwM", "5": "2mnL9jPVzsk", "6": "
 for _k, _y in FIRST.items():
     if _k in out: out[_k].sort(key=lambda c: c["yt"] != _y)
 # Full order for lessons where the second clip matters too (main clip stays first).
-ORDER = {"70": ["u-dN8kEVqfc", "zi2vvA9tK9U", "zZNO2OQttYw"], "12": ["WGexQrTXDtE", "tVhyq-PD8lk", "HN1GYybCAdk", "IoSLM2s3i0Q", "Pr9ruvxA3K4"]}
+ORDER = {"70": ["u-dN8kEVqfc", "zi2vvA9tK9U", "zZNO2OQttYw"], "12": ["WGexQrTXDtE", "tVhyq-PD8lk", "HN1GYybCAdk", "IoSLM2s3i0Q", "Pr9ruvxA3K4"], "58": ["b8BQbguFbGk", "1vUTq-Pd4Vs", "CK4OrYTsf-Q", "IHptcFmn6bg"], "63": ["yW-YeEc_ULg", "DW_G5c7zXhM", "T2Tvf2tS0HE", "RV4hPjmZVyA"]}
 for _k, _l in ORDER.items():
     if _k in out: out[_k].sort(key=lambda c: _l.index(c["yt"]) if c["yt"] in _l else len(_l))
 assert all(1 <= int(k) <= 200 for k in out)
