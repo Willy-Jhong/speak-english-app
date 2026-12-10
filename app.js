@@ -522,7 +522,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 94;
+const APP_VER = 95;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -1486,7 +1486,7 @@ function wordsView(app) {
       h("div", { class: "vocab" }, h("div", null, h("div", { class: "big-num" }, vs.known), h("div", { class: "small muted" }, "個已熟記")), h("div", null, spark(hist.vals, "最近 30 天熟記單字數"), h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", { class: "mono" }, hist.days[0].slice(5).replace("-", "/")), h("span", null, "最近 30 天")))),
       h("div", { class: "col", style: "gap:5px" }, h("div", { class: "row small muted", style: "justify-content:space-between" }, h("span", null, `${meta.lv} 階段目標：熟記 ${target} 字`), h("span", { class: "mono" }, `${Math.round(clamp(vs.known / target * 100, 0, 100))}%`)), h("div", { class: "bar good" }, h("i", { style: `width:${clamp(vs.known / target * 100, 0, 100)}%` }))),
       memBar(),
-      h("div", { class: "small muted" }, "「已熟記」是指隔了 4 天以上再複習還記得，也就是上面的熟記加上牢記。新字要經過幾次複習才會算進去。階段目標是你上過的課，加上這一級其餘課程的單字總數。")),
+      h("div", { class: "small muted" }, "「已熟記」是指隔了 4 天以上再複習還記得，也就是上面的熟記加上牢記。在「加強常錯字」練到離開清單的字也算。新字要經過幾次複習才會算進去。階段目標是你上過的課，加上這一級其餘課程的單字總數。")),
     h("div", { class: "list" },
       navRow("#review", "clock", due ? "warn" : "good", due ? "複習到期單字" : "今天的複習已完成", due ? "不複習就會開始忘記" : "明天再回來", due ? h("span", { class: "pill sig" }, due) : null),
       navRow("#weak", "alert", vs.weak ? "warn" : "", "加強常錯字", vs.weak ? "答錯 2 次以上的字" : "目前沒有常錯的字", vs.weak ? h("span", { class: "pill sig" }, vs.weak) : null),
