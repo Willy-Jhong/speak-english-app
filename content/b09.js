@@ -436,7 +436,7 @@ era|n.|時代；年代|It was the end of an era.|那是一個時代的結束。
 ruins|n.|遺跡；廢墟|We walked through the ruins of an old temple.|我們走過一座古老寺廟的遺跡。`,
 ph:`History repeats itself.|歷史會重演。|Prices are rising again. History repeats itself.
 The rest is history.|接下來的事大家都知道了。|They met in a tiny bookstore, and the rest is history.
-It stood the test of time.|它經得起時間的考驗。|The bridge is very old, but it stood the test of time.
+It stood the test of time.|它經得起時間的考驗。|The old bridge survived two wars. It stood the test of time.
 Back in the day, ...|想當年……|Back in the day, this street was full of markets.`,
 g:{t:"過去常常：would + 原形動詞", p:"主詞 + would + 原形動詞（過去反覆做的動作）｜Every summer, we would...｜和 used to 的差別：狀態只能用 used to", e:"第 75 課學過 used to。講過去的回憶或歷史故事時，還有另一個說法：would + 原形動詞，表示過去「反覆、習慣性」做的動作：Every summer, we would visit my grandmother.（每年夏天我們都會去看奶奶。）說故事時通常先用 used to 或一個時間開頭，接下來就用 would 一句一句講下去。重要的差別：would 只能講重複的動作，不能講狀態。可以說 I used to live in Tainan. 或 I used to have long hair.，但不能說 I would live in Tainan.。另外，這裡的 would 和假設無關，看到前後文在講過去的習慣就知道了。",
 x:`Every summer, we [would visit] my grandmother by the sea.|每年夏天，我們都會去海邊看奶奶。

@@ -649,7 +649,7 @@ ph:`What do you have on tap?|你們有哪些生啤酒？|What do you have on tap
 I'll have the same.|我要一樣的。|That looks good. I'll have the same.
 Can we get another round?|可以再來一輪嗎？|Excuse me, can we get another round?
 This round is on me.|這一輪我請。|Put your wallet away. This round is on me.`,
-g:{t:"再一個、另一個、一樣的：another / the other / the same", p:"another + 單數名詞（再一個）｜the other + 名詞（兩個之中的另一個）｜the same（一樣的）｜something different（不一樣的）", e:"再來一杯是 another one；兩種裡面的「另外那一種」是 the other one；跟剛才或跟別人一樣是 the same。another 後面只能接單數名詞。",
+g:{t:"再一個、另一個、一樣的：another / the other / the same", p:"another + 單數名詞（再一個）｜the other + 名詞（兩個之中的另一個）｜the same（一樣的）｜something different（不一樣的）", e:"再來一杯是 another one；兩種裡面的「另外那一種」是 the other one；跟剛才或跟別人一樣是 the same。another 後面接單數名詞（another beer）；加了數字才接複數（another two beers，再兩杯啤酒）。",
 x:`Can I have [another] glass of water?|可以再給我一杯水嗎？
 I don't like this one. Can I try [the other] one?|我不喜歡這一個，可以試另外那個嗎？
 I'll have [the same] as her.|我要跟她一樣的。`,

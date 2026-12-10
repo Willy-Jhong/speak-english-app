@@ -556,7 +556,7 @@ sh:`Hey, how's it going?|嘿，最近怎樣？
 Not bad. It's so humid today, isn't it?|還不錯。今天好潮濕喔，對吧？
 I know! And the traffic was crazy this morning.|對啊！而且今天早上交通好誇張。
 By the way, how's your new project?|對了，你的新專案怎麼樣？
-Busy, but good. Anyway, I'd better go.|很忙但還好。總之我得走了。
+Busy, but good. Anyway, I'd better go.|很忙但還不錯。總之我得走了。
 OK, let's catch up soon. Take care!|好，改天再聊，保重！`,
 sp:`在電梯遇到外國同事，用天氣開啟閒聊，再問他最近怎樣。|Hi! It's really hot today, isn't it? How's it going? What have you been up to lately?
 聊了一下後禮貌結束對話。|Anyway, I'd better get going. Nice talking to you. Let's catch up soon!`},

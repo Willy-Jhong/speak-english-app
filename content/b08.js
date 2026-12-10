@@ -331,7 +331,7 @@ insight|n.|洞察；深入的見解|The survey gave us useful insights.|這份�
 input|n.|意見；提供的想法|I'd like your input on this.|我想聽聽你對這件事的意見。`,
 ph:`Let me walk you through it.|我一步一步說明給你聽。|It looks complicated, but let me walk you through it.
 Let's circle back to that.|這個我們晚點再回來談。|Good question. Let's circle back to that after the break.
-Let's not reinvent the wheel.|我們不要重新發明輪子。|There's already a template. Let's not reinvent the wheel.
+Let's not reinvent the wheel.|我們不要重新發明輪子（有現成的就別重做）。|There's already a template. Let's not reinvent the wheel.
 Let's get the ball rolling.|我們開始動起來吧。|We've talked enough. Let's get the ball rolling.`,
 g:{t:"強調句：It is / was ... that ...", p:"It is / was + 要強調的部分 + that + 句子其他部分｜It was + 人 + who / that...｜It wasn't until + 時間 + that...", e:"想把句子裡的某一個部分特別點出來，可以用 It is / was ... that ... 把它框起來。原句 Price matters most. 變成 It's price that matters most.（最重要的就是價格），重點落在 price。可以強調人、時間、地點、原因：It was Amy who found the mistake.、It was in May that sales dropped.。常用的還有 It wasn't until... that...（直到……才……）：It wasn't until Friday that we got the answer.。之前學過的 What I need is... 也是強調，兩種可以交替使用。",
 x:`[It's the timing that] worries me.|讓我擔心的是時機。
@@ -547,7 +547,7 @@ Coming right up.|馬上來。|Two iced teas? Coming right up.`,
 g:{t:"用分詞說明名詞：the dishes served here / people waiting in line", p:"名詞 + 動詞-ing（主動：正在做的）｜名詞 + 過去分詞（被動：被……的）｜等於省略了 who is / that are", e:"要說明是「哪一個」名詞，除了用 who / that 子句，還可以直接在名詞後面接分詞，句子更精簡。主動的用動詞-ing：the people waiting outside = the people who are waiting outside（在外面等的人）。被動的用過去分詞：the dishes served here = the dishes that are served here（這裡供應的菜）。判斷方法：名詞是「自己做」這個動作就用 -ing，是「被做」就用過去分詞。",
 x:`The people [waiting outside] have a reservation.|在外面等的那些人有訂位。
 All the vegetables [used here] are local.|這裡用的蔬菜都是本地的。
-The woman [taking orders] is the owner.|在點餐的那位女士是老闆。`,
+The woman [taking orders] is the owner.|正在幫客人點餐的那位女士是老闆。`,
 q:`The fish ___ in this restaurant comes from the local market.|served|serving|serve|魚是「被供應」的，用過去分詞 served。
 The customers ___ by the window asked for the bill.|sitting|sit|sits|客人自己坐著，是主動，用 sitting。
 Most of the bread ___ here is baked in the morning.|sold|selling|sells|麵包是「被賣」的，用過去分詞 sold。
