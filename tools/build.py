@@ -83,8 +83,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 # (CBS and PBS are American, the BBC, Good Morning Britain, The Repair Shop and the British Council are British, CBC is Canadian),
 # a teacher's own channel where the teacher says where they are from (Bob the Canadian, Vanessa), street interviews filmed in one country
 # (Easy English in England), and American television (Friends, TBS, National Geographic's Brain Games).
-# Movieclips, Paramount Movies, HBO, STARZPLAY and Rotten Tomatoes Coming Soon are listed because every clip the course takes from them
-# is an American film with American leads; a clip from another country's film names its accent on its own line.
+# Channels that carry film clips and trailers (Movieclips, Paramount Movies, HBO, STARZPLAY, Rotten Tomatoes Coming Soon) have no default:
+# they carry British films as well as American ones, so every clip from them names its accent on its own line.
 # Every other channel has no default: where a channel is based says nothing about who speaks in a film, so the label comes from the film's own line
 # and only with a source (the speaker's own words, the film's page, a biography). No source, no label.
 # MIX means British and American speakers in one film; it is only ever written on a film's own line.
@@ -93,7 +93,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
   "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US",
-  "Friends":"US","TBS":"US","National Geographic":"US","Movieclips":"US","Paramount Movies":"US","HBO":"US","STARZPLAY":"US","Rotten Tomatoes Coming Soon":"US"}
+  "Friends":"US","TBS":"US","National Geographic":"US"}
 def accent(c): return c.get("acc") or CH_ACC.get(c["ch"]) or ""
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     raw = loadjs(f)
