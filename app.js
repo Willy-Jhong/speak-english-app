@@ -522,7 +522,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 65;
+const APP_VER = 66;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -533,10 +533,11 @@ async function stageData(id) {
 }
 const released = () => INDEX.stages.filter(s => s.file).length;
 const lessonNo = id => "LESSON " + String(id).padStart(3, "0");
-const ACC = { US: "美式", UK: "英式", AU: "澳洲", NZ: "紐西蘭", CA: "加拿大", IE: "愛爾蘭", SC: "蘇格蘭", IN: "印度", MIX: "多種口音" };
+/* the course keeps British, American and Canadian accents; MIX is a film with both British and American speakers */
+const ACC = { US: "美式", UK: "英式", CA: "加拿大", MIX: "英式和美式" };
 const CAT = { movie: "電影", tv: "影集", talk: "演講與訪談", news: "新聞報導", street: "街訪", accent: "口音課", lesson: "真人教學", vlog: "生活紀錄" };
 const LVL = { A1: "入門・初級", A2: "基礎", B1: "中級", B2: "中高級", C1: "高級" };
-const accPill = a => a ? h("span", { class: "pill" }, h("span", { class: "mono" }, a === "MIX" ? "MIX" : a), ACC[a] || "") : null;
+const accPill = a => a ? h("span", { class: "pill" }, h("span", { class: "mono" }, a), ACC[a] || "") : null;
 
 /* ========== video stills & player ========== */
 /* a still from the video: try the wide HD frame first, fall back to the small one, vanish if neither loads */
@@ -1726,7 +1727,7 @@ async function libView(app) {
     resEl.textContent = `${items.length} CLIPS`;
     fill(grid, ...items.slice(0, shown).map(c => h("button", { class: "libcard", type: "button", onclick: () => play(c) },
       h("div", { class: "lthumb" }, thumb(c.yt), c.end ? h("span", { class: "n" }, mmss(c.end - (c.start || 0))) : null, S.lib[c.yt] ? h("span", { class: "seen" }, ic("check", 13)) : null),
-      h("div", { class: "t" }, c.title), h("div", { class: "c" }, [c.acc === "MIX" ? "多種口音" : ACC[c.acc], CAT[c.cat], c.ch].filter(Boolean).join("・")))));
+      h("div", { class: "t" }, c.title), h("div", { class: "c" }, [ACC[c.acc], CAT[c.cat], c.ch].filter(Boolean).join("・")))));
     fill(more, items.length > shown ? h("button", { class: "btn", style: "width:100%", type: "button", onclick: () => { shown += 20; paint(); } }, `再顯示 20 支（還有 ${items.length - shown} 支）`) : null);
   }
   view.firstChild.append(countEl); view.append(top, filters, resEl, grid, more); app.append(view); paint();

@@ -286,7 +286,7 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   const chipSeen = () => p.evaluate(() => { const row = document.querySelector('.steps.filter'), on = row.querySelector('button.on'), a = on.getBoundingClientRect(), b = row.getBoundingClientRect(); return [on.textContent, a.left >= b.left - 0.5 && a.right <= b.right + 0.5]; });
   await p.locator('.steps.filter').first().locator('button').last().click(); await p.waitForTimeout(150);
   const chipR = await chipSeen(); check('lib: a chip picked at the far right stays in view', chipR[1], chipR[0]);
-  await p.locator('.steps.filter button', { hasText: '英式' }).click(); await p.waitForTimeout(150);
+  await p.locator('.steps.filter button', { hasText: /^英式$/ }).click();   // the whole label: 英式和美式 is another chip await p.waitForTimeout(150);
   const chipL = await chipSeen(); check('lib: a chip picked back on the left stays in view', chipL[0] === '英式' && chipL[1], chipL[0]);
   const nUK = parseInt(await p.locator('#app .view > .eyebrow').innerText()); check('lib: accent filter narrows', nUK > 0 && nUK < nAll, nUK + ' of ' + nAll);
   await p.locator('.libcard').first().click(); await p.waitForTimeout(300); await shot('lib_play');

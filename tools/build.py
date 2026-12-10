@@ -78,13 +78,30 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
         t = rows(x["rp"]["t"], 4, w+" rp")
         for r in t: assert r[3], w
         TALK[x["id"]] = {"dr": dr, "rp": {"who": x["rp"]["who"], "sc": x["rp"]["sc"], "t": t}}
+# The accent label on a film's card, in the lesson and in the library: the one the film's own line names, else its channel's default, else none.
+# A channel has a default only when the channel itself settles the accent: a national broadcaster's or a public teaching body's own programmes
+# (CBS and PBS are American, the BBC, Good Morning Britain, The Repair Shop and the British Council are British, CBC is Canadian),
+# a teacher's own channel where the teacher says where they are from (Bob the Canadian, Vanessa), street interviews filmed in one country
+# (Easy English in England), and American television (Friends, TBS, National Geographic's Brain Games).
+# Movieclips, Paramount Movies, HBO, STARZPLAY and Rotten Tomatoes Coming Soon are listed because every clip the course takes from them
+# is an American film with American leads; a clip from another country's film names its accent on its own line.
+# Every other channel has no default: where a channel is based says nothing about who speaks in a film, so the label comes from the film's own line
+# and only with a source (the speaker's own words, the film's page, a biography). No source, no label.
+# MIX means British and American speakers in one film; it is only ever written on a film's own line.
+# The Australian and Irish channels stay in the table on purpose: the course keeps British, American and Canadian accents only,
+# and tools/test/text.js fails on any other label, so a film from one of these channels cannot slip in unnoticed.
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+  "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
+  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US",
+  "Friends":"US","TBS":"US","National Geographic":"US","Movieclips":"US","Paramount Movies":"US","HBO":"US","STARZPLAY":"US","Rotten Tomatoes Coming Soon":"US"}
+def accent(c): return c.get("acc") or CH_ACC.get(c["ch"]) or ""
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
     raw = loadjs(f)
     out = []
     for s in raw:
         sid = s["id"]; meta = stages[sid-1]; w = f"stage {sid}"
         st = {**meta, "goal": s["goal"],
-              "clips": clips.get(str(sid), []),
+              "clips": [{**c, "acc": accent(c)} if accent(c) else c for c in clips.get(str(sid), [])],
               "w": rows(s["w"], 5, w+" w"), "ph": rows(s["ph"], 3, w+" ph"),
               "g": {"t": s["g"]["t"], "p": s["g"]["p"], "e": s["g"]["e"], "x": rows(s["g"]["x"], 2, w+" gx"), "q": rows(s["g"]["q"], 5, w+" gq")},
               "sh": rows(s["sh"], 2, w+" sh"), "sp": rows(s["sp"], 2, w+" sp")}
@@ -122,9 +139,6 @@ CREDITS = os.path.join(ROOT, "data/photo-credits.json")
 if photos: json.dump(sorted(([int(k.split(":")[0]), k.split(":", 1)[1], credit_name(v["by"]), v["lic"], v.get("src", "")] for k, v in photos.items()), key=lambda r: (r[0], r[1].lower())), open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 elif os.path.exists(CREDITS): os.remove(CREDITS)
 # clip library: every stage clip + content/library_extra.json (verified extra clips)
-CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Woodward English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
-  "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
-  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","Speak English With Vanessa":"US"}
 CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clips":"movie","STARZPLAY":"movie","National Geographic":"street","Movieclips":"movie","Paramount Movies":"movie","HBO":"movie","Rotten Tomatoes Coming Soon":"movie","StudiocanalUK":"movie","Easy Languages":"street","Easy English":"street","Real English":"street","TED":"talk","TEDx Talks":"talk","The Moth":"talk","The Late Show with Stephen Colbert":"talk","CBC News: The National":"news","RTÉ News":"news",
   "NASA":"talk","NASA Johnson":"talk","Nobel Prize":"talk","Steve Kaufmann - lingosteve":"talk","PBS NewsHour":"news","60 Minutes":"news","DW News":"news","WRAL":"news","Quartz":"news","Forbes":"talk","Girl Gone London":"talk","CBS Sunday Morning":"news","What Would You Do?":"street",
   "Big Think":"talk","Big Think+":"talk","Big Think Clips":"talk","Stanford Graduate School of Business":"talk","Talks at Google":"talk","Google Zeitgeist":"talk","BBC Global":"talk","Erin Meyer":"talk",
@@ -133,24 +147,6 @@ CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clip
   "Planes, Trains, Everything.":"vlog","Courtney's Craziness":"talk","vagabrothers":"vlog","Good Morning Britain":"talk","Harvard Business Review":"talk","The Beesleys":"vlog","Aeilea Media":"talk",
   "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
-# teachers whose own pages and films do not say where they are from, and channels whose speakers and guests come from many places
-# (TED, TEDx, The Moth, talk shows), and public bodies and broadcasters whose films do not say where each speaker is from:
-# their films carry no accent unless a film's own line names one
-# (Oxford Online English is a school in England whose presenters include British and American teachers: a film is labelled only when its own line names an accent;
-#  LinguaTV.com's hotel film is set in New York and its page names no accent)
-# (the home programmes of national broadcasters keep a default: CBS and PBS are American, BBC News, Good Morning Britain and The Repair Shop are British;
-#  a film whose main speakers are from elsewhere names its own accent on its line)
-UNSURE = ("Learn English with Rebecca · engVid","English with Emma · engVid","TED","TEDx Talks","The Moth","The Late Show with Stephen Colbert",
-  "Department of Conservation","BBC Scotland","Steve Kaufmann - lingosteve","NASA","NASA Johnson","English Language Partners New Zealand","Nobel Prize",
-  "Stanford Graduate School of Business","Big Think","Big Think+","Big Think Clips","Talks at Google","DW News","BBC Global","Google Zeitgeist","Erin Meyer","Quartz","Forbes","Girl Gone London",
-  "Indeed","Jetting Julia","The British Museum","Electric Teeth","walking stories","Ash Potter","Suman Mpm",
-  "PepsiCo","Katie Couric","Brut India","PINKVILLA","Eater",
-  "Planes, Trains, Everything.","Courtney's Craziness","vagabrothers","Dr. Tracey Marks","Harvard Business Review","Aeilea Media",
-  "Tom the Taxi Driver","HiHo Kids","World Friends","Speak Confident English","Oxford English Now",
-  "Oxford Online English","LinguaTV.com",
-  "British Council LearnEnglish Teens","Learn English with EnglishClass101.com","Breathe English Education",
-  "Learn English with Cambridge","english-at-home.com","Test-English")
-MIXED = ("Learn English by Pocket Passport","Going English","Real English","7ESL","Shaw English Online","English Together","lingoni ENGLISH","Simple English Videos","HELP English","English Speaking 360","English with Patrick")
 lib = []
 for st in stages:
     if not st.get("file"): continue
@@ -159,9 +155,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data/stages-*.json"))):
         lvl = {"Pre-A1":"A1","A1":"A1","A1+":"A2","A2":"A2","A2+":"A2","B1":"B1","B1+":"B1","B2":"B2","B2+":"B2","C1":"C1"}[st["lv"]]
         for c in st["clips"]:
             ch = c["ch"]
-            acc = c.get("acc") or CH_ACC.get(ch) or ("" if ch in UNSURE else "MIX" if ch in MIXED else "US")
             cat = c.get("cat") or CH_CAT.get(ch) or ("accent" if ch in PRON else "lesson")
-            lib.append({**c, "acc": acc, "cat": cat, "lv": lvl, "stage": st["id"]})
+            lib.append({**c, "acc": accent(c), "cat": cat, "lv": lvl, "stage": st["id"]})
 extra = os.path.join(ROOT, "content/library_extra.json")
 if os.path.exists(extra): lib += json.load(open(extra, encoding="utf-8"))
 ids = [c["yt"] for c in lib]; assert len(ids) == len(set(ids)), "duplicate clip ids"
