@@ -94,7 +94,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 # some characters play newcomers and nobody has checked the actors' backgrounds, so these films carry no label.
 CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
-  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","CBS New York":"US","Speak English With Vanessa":"US",
+  "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","CBS New York":"US","CBS Philadelphia":"US","Speak English With Vanessa":"US",
   "Friends":"US","TBS":"US","National Geographic":"US"}
 def accent(c): return c.get("acc") or CH_ACC.get(c["ch"]) or ""
 for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
@@ -147,7 +147,7 @@ CH_CAT = {"Friends":"tv","TBS":"tv","Saturday Night Live":"tv","JoBlo Movie Clip
   "Global News":"news","ABC News In-depth":"news","The British Museum":"talk","Jetting Julia":"vlog","Ash Potter":"street","walking stories":"street","Suman Mpm":"street",
   "ABC News (Australia)":"news","BBC News":"news","PepsiCo":"talk","Katie Couric":"talk","Brut India":"talk","PINKVILLA":"talk","Eater":"vlog",
   "Planes, Trains, Everything.":"vlog","Courtney's Craziness":"talk","vagabrothers":"vlog","Good Morning Britain":"talk","Harvard Business Review":"talk","The Beesleys":"vlog","Aeilea Media":"talk",
-  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news",
+  "CBS Mornings":"news","The Repair Shop":"tv","HiHo Kids":"talk","World Friends":"talk","CBS News":"news","CBS Chicago":"news","CBS Philadelphia":"news",
   "Rick Steves' Europe":"talk","REI":"talk"}
 PRON = ("Rachel's English","Accent's Way English with Hadar","Tarle Speech","San Diego Voice and Accent","English Coach Nicole","ElementalEnglish","Pronunciation with Emma")
 lib = []
