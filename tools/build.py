@@ -90,7 +90,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/t[0-9]*.js"))):
 # MIX means British and American speakers in one film; it is only ever written on a film's own line.
 # The Australian and Irish channels stay in the table on purpose: the course keeps British, American and Canadian accents only,
 # and tools/test/text.js fails on any other label, so a film from one of these channels cannot slip in unnoticed.
-CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","LINC Videos - English in Vancouver":"CA","ISSofBC ELL":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
+# LINC Videos and ISSofBC ELL (teaching dramas made in Vancouver for newcomers' English classes) lost their Canadian default in v76:
+# some characters play newcomers and nobody has checked the actors' backgrounds, so these films carry no label.
+CH_ACC = {"SBS On Demand":"AU","ABC Education":"AU","British Council":"UK","BBC":"UK","Learn English with Bob the Canadian":"CA","BBC Learning English":"UK","Easy Languages":"UK","Easy English":"UK","Learn Easy English":"UK","Pronunciation with Emma":"UK","StudiocanalUK":"UK",
   "Learn English with Bob the Canadian":"CA","Ellii":"CA","CBC News: The National":"CA","CBC British Columbia":"CA","RTÉ News":"IE","Professora Aisling":"IE","PBS NewsHour":"US","60 Minutes":"US","WRAL":"US","CBS Sunday Morning":"US","What Would You Do?":"US","Global News":"CA","ABC News In-depth":"AU","ABC News (Australia)":"AU","BBC News":"UK",
   "American English With Brent":"US","The Beesleys":"UK","CBS Mornings":"US","Good Morning Britain":"UK","The Repair Shop":"UK","CBS News":"US","CBS Chicago":"US","CBS New York":"US","Speak English With Vanessa":"US",
   "Friends":"US","TBS":"US","National Geographic":"US"}
