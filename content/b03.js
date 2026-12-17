@@ -420,7 +420,7 @@ No, it's not as expensive. The food is more affordable.|沒有，沒有那麼貴
 Which one is better for a weekend trip?|週末去玩的話，哪一個比較好？
 They're about the same, but I prefer Kyoto.|差不多，但是我比較喜歡京都。`,
 sp:`比較你住的城市和另一個你去過的城市：哪個比較熱鬧、哪個比較安全、你比較喜歡哪個。|My city is not as modern as Tokyo, but it's more peaceful. The food is as good as in Tokyo, and it's more affordable. Both are safe, but I prefer my city.
-朋友在兩間公寓之間猶豫：一間比較寬敞但比較遠，一間比較近但比較貴。給他建議。|The first one is more spacious, but it's not as close to the station. The second one is more comfortable, but it's not as affordable. I think the first one is better for you.`},
+朋友在兩間公寓之間猶豫：一間比較寬敞但比較遠，一間比較舒服但比較貴。給他建議。|The first one is more spacious, but it's not as close to the station. The second one is more comfortable, but it's not as affordable. I think the first one is better for you.`},
 
 {id:53, goal:"能客氣地向陌生人開口：請他幫忙看東西、拍照、問哪裡有洗手間，並好好道謝。",
 w:`stranger|n.|陌生人|It's hard to talk to strangers.|跟陌生人說話很難。
