@@ -1,7 +1,7 @@
 // End-to-end walk: first run, placement, whole lessons through the dock (with a video, without one, and a checkpoint),
 // reviews, every lesson's every step, and a consistency check of the lesson content.
 // usage: node walk.js [dark] [sr] [noshots] [full=61-80 | full=1-20,87-94,101] [nosweep]
-const { open, seed, voice, SP } = require('./harness.js');
+const { open, seed, voice, cards, SP } = require('./harness.js');
 const fs = require('fs'), path = require('path');
 const OUT = SP + 'shots/'; fs.mkdirSync(OUT, { recursive: true });
 const args = process.argv.slice(2), dark = args.includes('dark'), sr = args.includes('sr'), noshots = args.includes('noshots');
@@ -66,19 +66,8 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     else { await typeIn(text); await p.waitForTimeout(120); }
   };
   const data = id => p.evaluate(id => stageData(id), id);
-  const answer = async (st, how = 'right') => {     // answer the question on screen; returns true when the right option could be identified
-    const stem = await p.locator('.q .stem').innerText();
-    let ans = null;
-    for (const w of st.w) { if (stem === `「${w[0]}」是什麼意思？`) ans = w[2]; if (stem === `「${w[2]}」的英文是？`) ans = w[0]; }
-    for (const ph of st.ph) if (stem === `想說「${ph[1]}」，英文怎麼說？`) ans = ph[0];
-    for (const q of st.g.q) if (stem === q[0]) ans = q[1];
-    const opts = p.locator('.opt');
-    if (ans && how === 'right') await p.locator(`.opt[data-v=${JSON.stringify(ans)}]`).first().click();
-    else if (ans) { const n = await opts.count(); for (let k = 0; k < n; k++) { if ((await opts.nth(k).getAttribute('data-v')) !== ans) { await opts.nth(k).click(); break; } } }
-    else await opts.first().click();
-    await p.waitForTimeout(80);
-    return !!ans;
-  };
+  const { kindOf, answer } = cards(p);     // answers the card on screen, whichever kind it is: four options, pairs, a still with a gap, tiles
+  const spokenFrom = async n => { await p.waitForFunction(n => window.__spoken.length > n, n, { timeout: 3000 }).catch(() => { }); return p.evaluate(n => window.__spoken.slice(n), n); };
 
   /* ---------- first run ---------- */
   await go('home');
@@ -124,17 +113,55 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('words: back returns to word 1', (await p.locator('.flash .wno').first().innerText()).includes('01'));
   for (let i = 0; i < st.w.length - 1; i++) { await main().click(); await p.waitForTimeout(60); }
   check('words: last word offers quiz', (await mainText()).startsWith('做小測驗'), await mainText());
-  await main().click(); await p.waitForTimeout(200);
+  await main().click(); await p.waitForTimeout(250);
   check('quiz: next disabled before answering', await main().isDisabled());
+  /* the quiz: the twelve words on two boards of six pairs, then six of them once more, each in another way */
+  const board = () => p.evaluate(() => {
+    const ts = [...document.querySelectorAll('.q .match > .mt')], txt = e => e.textContent.replace(/\s+/g, ' ').trim(), heads = [...document.querySelectorAll('.qhead > span')].map(txt), pairs = [];
+    ts.filter(e => e.matches('.en')).forEach(e => { pairs[+e.dataset.i] = [txt(e), txt(ts.find(z => z.matches('.zh') && z.dataset.i === e.dataset.i))]; });
+    return { no: heads[0], right: heads[heads.length - 1], pairs, cols: ts.every((e, k) => e.matches(k % 2 ? '.zh' : '.en')), beside: ts.filter((e, k) => k % 2 === 0 && ts[k + 1].dataset.i === e.dataset.i).length };
+  });
+  const isWord = ([en, zh]) => st.w.some(w => w[0] === en && w[2] === zh);
+  const b1 = await board();
+  check('quiz: the first board has six of the lesson\'s words with their meanings, and no meaning stands beside its own word', b1.no === 'Q 01–06 / 18' && b1.right === '答對 0' && b1.cols && b1.pairs.length === 6 && b1.pairs.every(isWord) && b1.beside === 0, JSON.stringify(b1));
   await shot('quiz0');
-  let known = 0;
-  for (let i = 0; i < st.w.length; i++) {
-    if (await answer(st, i === 1 ? 'wrong' : 'right')) known++;
-    if (i === 0) await shot('quiz_right'); if (i === 1) await shot('quiz_wrong');
-    check('quiz: next enabled after answering #' + (i + 1), !(await main().isDisabled()));
+  // a wrong pair: both tiles are refused and put back, the word is read out, and the miss counts once against the word
+  const sp1 = await p.evaluate(() => window.__spoken.length);
+  await p.locator('.q .mt.en[data-i="0"]').click();
+  const picked = await p.locator('.q .mt.en.on').count(), refused = await p.evaluate(() => { document.querySelector('.q .mt.zh[data-i="1"]').click(); return document.querySelectorAll('.q .mt.no').length; });
+  const said1 = await spokenFrom(sp1); await p.waitForTimeout(560);
+  check('quiz: a wrong pair is refused and put back, and the word is read out', picked === 1 && refused === 2 && await p.locator('.q .mt.no, .q .mt.on, .q .mt[disabled]').count() === 0 && said1.includes(b1.pairs[0][0]), `${picked} picked, ${refused} refused, said ${said1.join('/')}`);
+  await answer(st);
+  check('quiz: the board says which word was mismatched', (await p.locator('.q .fb.bad strong').innerText()) === '配錯過 1 個字' && (await p.locator('.q .fb.bad').innerText()).includes(b1.pairs[0][0] + '。等一下會再考一次') && await p.locator('.q .mt.ok[disabled]').count() === 12 && !(await main().isDisabled()), (await p.locator('.q .fb').innerText()).replace(/\s+/g, ' '));
+  await shot('quiz_board');
+  await main().click(); await p.waitForTimeout(150);
+  const b2 = await board();
+  check('quiz: the second board has the other six words', b2.no === 'Q 07–12 / 18' && b2.right === '答對 5' && b2.pairs.length === 6 && b2.pairs.every(isWord) && b2.beside === 0 && new Set([...b1.pairs, ...b2.pairs].map(x => x[0])).size === 12, JSON.stringify(b2));
+  await answer(st);
+  check('quiz: a board without a miss says so', (await p.locator('.q .fb.good strong').innerText()) === '6 組都一次配對' && !(await main().isDisabled()));
+  await main().click(); await p.waitForTimeout(150);
+  const kinds = [], asked = [];
+  for (let i = 0; i < 6; i++) {
+    const kind = await kindOf(), how = i === 1 || i === 2 ? 'wrong' : 'right'; let c0 = null; kinds.push(kind);
+    if (kind === 'cloze') {
+      await p.waitForFunction(() => { const im = document.querySelector('.q .cz img'); return im && im.complete && im.naturalWidth > 0; }, null, { timeout: 4000 }).catch(() => { });
+      c0 = await p.evaluate(() => { const im = document.querySelector('.q .cz img'), g = [...document.querySelectorAll('.q .cz .gap')]; return { img: im.complete && im.naturalWidth > 0, gaps: g.length, empty: g.every(x => !x.textContent && !x.classList.contains('in')), zh: document.querySelector('.q .cz .sub-zh').textContent, opts: document.querySelectorAll('.q .opt').length }; });
+    }
+    const ans = await answer(st, how), w = st.w.find(w => w[0] === ans) || []; asked.push(ans);
+    const fb = await p.evaluate(() => { const f = document.querySelector('.q .fb'), s = f.querySelector('strong'); return { cls: f.className, head: s.textContent, more: s.nextElementSibling ? s.nextElementSibling.textContent : '' }; });
+    if (kind === 'cloze') {
+      const c1 = await p.evaluate(() => ({ line: document.querySelector('.q .cz .sub-en').textContent, filled: [...document.querySelectorAll('.q .cz .gap')].every(x => x.textContent && x.classList.contains('in')) }));
+      check(`quiz: a still with a gap, answered ${how} (#${13 + i})`, c0.img && c0.gaps >= 1 && c0.empty && c0.zh === w[4] && c0.opts === 4 && c1.filled && c1.line === await p.evaluate(t => plain(t), w[3])
+        && (how === 'right' ? fb.cls === 'fb good' && fb.head === '答對了' && fb.more === `${w[0]}　${w[2]}` : fb.cls === 'fb bad' && fb.head === '正確答案：' + w[0] && fb.more === w[2]), JSON.stringify([c0, c1, fb]));
+    } else check(`quiz: four options, answered ${how} (#${13 + i})`, how === 'right' ? fb.cls === 'fb good' && fb.head === '答對了' : fb.cls === 'fb bad' && fb.head === '正確答案：' + ans, JSON.stringify(fb));
+    if (i < 3) await shot(['quiz_right', 'quiz_wrong', 'quiz_still_wrong'][i]);
+    check('quiz: next enabled after answering #' + (13 + i), !(await main().isDisabled()));
     await main().click(); await p.waitForTimeout(90);
   }
+  check('quiz: after the boards come a still, a word by ear, a still, a word from its meaning, a still and a word by ear, six different words, the mismatched one among the first two',
+    kinds.join() === 'cloze,mc,cloze,mc,cloze,mc' && asked.every(Boolean) && new Set(asked).size === 6 && asked.slice(0, 2).includes(b1.pairs[0][0]), kinds.join() + ' | ' + asked.join() + ' | mismatched ' + b1.pairs[0][0]);
   await p.waitForTimeout(300); await shot('quiz_end');
+  check('quiz: 15 of 18 points, kept as the score of this lesson\'s word quiz', (await p.locator('.result').innerText()).includes('答對 15 / 18') && await p.evaluate(() => S.qs[1].words) === 83, await p.evaluate(() => JSON.stringify(S.qs)));
   check('words: step done, dock says next step', (await mainText()).startsWith('下一步') && !(await main().isDisabled()), await mainText());
   check('words: added to word book', await p.evaluate(() => Object.keys(S.words).length) === st.w.length);
   await main().click(); await p.waitForTimeout(400);
@@ -151,8 +178,31 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('phrases: dock says next phrase', (await mainText()).startsWith('下一個片語') || (await mainText()).startsWith('做小測驗'), await mainText());
   await say(st.ph[0][2]); await shot('phrase');
   for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(80); }
-  for (let i = 0; i < st.ph.length; i++) { await answer(st); await main().click(); await p.waitForTimeout(90); }
-  check('phrases: done', (await mainText()).startsWith('下一步') && !(await main().isDisabled()), await mainText());
+  let spB = 0;
+  for (let i = 0; i < st.ph.length; i++) { await answer(st); spB = await p.evaluate(() => window.__spoken.length); await main().click(); await p.waitForTimeout(90); }
+  /* then two sentences of the lesson to put back in order by ear */
+  const lessonLines = await p.evaluate(s => [...s.ph.map(x => x[2]), ...s.ph.map(x => x[0]), ...s.sh.map(x => x[0])].map(plain), st);
+  const tilesNow = () => p.evaluate(() => { const ts = [...document.querySelectorAll('.q .tiles .tile')]; return { order: ts.map(t => +t.dataset.k), words: ts.slice().sort((a, b) => a.dataset.k - b.dataset.k).map(t => t.textContent), off: ts.filter(t => t.disabled).length, slot: document.querySelectorAll('.q .slot .tile.in').length }; });
+  for (let k = 0; k < 2; k++) {
+    const heard = (await spokenFrom(spB)).pop(), t0 = await tilesNow();
+    check(`phrases: sentence ${k + 1} to rebuild is one of the lesson's, is read out, and its words are tiles out of order`, await kindOf() === 'build' && lessonLines.includes(heard) && t0.words.join(' ') === await p.evaluate(t => tileWords(t).join(' '), heard || '')
+      && t0.order.some((x, i) => x !== i) && t0.off === 0 && t0.slot === 0 && await main().isDisabled(), heard + ' | ' + JSON.stringify(t0));
+    if (k === 0) {
+      await shot('build0');
+      await p.locator('.q .tiles .tile[data-k="0"]').click(); const one = await tilesNow(); await p.locator('.q .slot .tile.in').click(); const none = await tilesNow();
+      check('phrases: a tile that was put down can be taken back', one.slot === 1 && one.off === 1 && none.slot === 0 && none.off === 0, JSON.stringify([one, none]));
+      const sp = await p.evaluate(() => window.__spoken.length);
+      for (let j = t0.words.length - 1; j >= 0; j--) await p.locator(`.q .tiles .tile[data-k="${j}"]`).click();
+      const again = await spokenFrom(sp); await p.waitForTimeout(150); const t1 = await tilesNow();
+      check('phrases: a wrong order clears the line and the sentence is read again', t1.off === 0 && t1.slot === 0 && again.includes(heard) && await main().isDisabled(), JSON.stringify(t1) + ' | ' + again.join('/'));
+    }
+    await answer(st);
+    check(`phrases: sentence ${k + 1} put in order`, (await p.locator('.q .build.all.done').innerText()) === heard && (await p.locator('.q .fb.good strong').innerText()) === (k ? '一次就排對' : '第 2 次排對了') && await p.locator('.q .tiles').isHidden() && !(await main().isDisabled()), (await p.locator('.q .fb').innerText()).replace(/\s+/g, ' '));
+    if (k === 0) await shot('build1');
+    spB = await p.evaluate(() => window.__spoken.length); await main().click(); await p.waitForTimeout(90);
+  }
+  await p.waitForTimeout(250);
+  check('phrases: done, with the quiz scored on its four phrases and two sentences', (await mainText()).startsWith('下一步') && !(await main().isDisabled()) && (await p.locator('.result').innerText()).includes('答對 6 / 6') && await p.evaluate(() => S.qs[1].phrases) === 100, await mainText());
   await main().click(); await p.waitForTimeout(300);
   // grammar
   check('grammar: dock offers practice', (await mainText()).startsWith('做練習題'), await mainText());
@@ -210,10 +260,17 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await main().click(); await p.waitForTimeout(700);
   await shot('finish', true);
   check('finish: lesson recorded', await p.evaluate(() => !!S.done[1] && S.stage === 2 && S.done[1].steps === 9), await p.evaluate(() => JSON.stringify(S.done[1]) + ' stage=' + S.stage));
+  check('finish: three stars for every step done and 94 points on average in its quizzes', await p.evaluate(() => S.done[1].stars === 3 && quizAvg(1) === 94 && S.qs[1].grammar === 100) && await p.locator('.result .stars span.on').count() === 3
+    && (await p.locator('.result .strip.fin .num').allInnerTexts()).slice(0, 2).join() === '9/9,94', await p.evaluate(() => JSON.stringify([S.done[1], S.qs[1]])) + ' ' + (await p.locator('.result .strip.fin').innerText()).replace(/\s+/g, ' '));
+  const prizes1 = (await p.locator('.result .prize').allInnerTexts()).join(' | ');
+  check('finish: the first awards are named on the card', prizes1.includes('完成的課 1 課') && prizes1.includes('三星課 1 課') && await p.evaluate(() => S.aw.lessons === 1 && S.aw.stars === 1), prizes1);
   check('finish: dock is gone', await p.locator('.stepnav .btn').count() === 0);
   check('finish: up next card', await p.locator('.upnext').count() === 1);
   await go('home'); await shot('home_after', true);
   check('home: next lesson is 2', (await p.locator('.slate').innerText()).includes('002'));
+  await p.waitForSelector('.upnext.extra', { timeout: 4000 }).catch(() => { });
+  check('home: with twelve words learned the day\'s challenge joins today\'s plan, and an extra film from lesson 1 is on show', await p.locator('.plan-today > a[href="#play-daily"]').count() === 1 && await p.locator('.upnext.extra').count() === 1 && (await p.locator('.upnext.extra .eyebrow').innerText()) === '第 1 課的延伸影片'
+    && await p.locator('.list a[href="#play"]').count() === 1 && await p.locator('.list a[href="#awards"]').count() === 1, (await p.locator('.plan-today').innerText()).replace(/\s+/g, ' '));
   check('home: today\'s plan is ticked off and the day is marked', await p.evaluate(() => S.plan.hit[today()] === 1) && (await p.locator('.plan-today > .ok').first().innerText()).includes('第 1 課') && (await p.locator('.today-h h1').innerText()) === '今天的課完成了',
     (await p.locator('.plan-today').innerText()).replace(/\s+/g, ' ') + ' | ' + await p.locator('.today-h h1').innerText());
   /* a finished lesson reopens on its cover; a half-done one resumes where it stopped */
@@ -377,12 +434,19 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
     // the checkpoint test asks about earlier lessons, so the answer key needs their words, phrases and questions too
     const key = { w: [...st.w], ph: [...st.ph], g: { q: [...st.g.q] } };
     for (const t of st.test || []) { const x = await data(t); key.w.push(...x.w); key.ph.push(...x.ph); key.g.q.push(...x.g.q); }
-    const quiz = async n => { for (let i = 0; i < n; i++) { await answer(key); await main().click(); await p.waitForTimeout(80); } await p.waitForTimeout(250); };
+    /* a quiz is answered until no card is left; an answer that cannot be told from the lesson is a fault of the test or of the card */
+    const quiz = async () => {
+      for (let n = 0; n < 60 && await p.locator('.q').count(); n++) {
+        if (await answer(key) == null) check(`lesson ${id}: the answer of every card can be told`, false, (await p.locator('.q .stem').innerText()) + ' / ' + (await p.$$eval('.q .opt', bs => bs.map(x => x.dataset.v))).join(' | '));
+        await main().click(); await p.waitForTimeout(80);
+      }
+      await p.waitForTimeout(250);
+    };
     await main().click(); await p.waitForTimeout(350);
     for (const name of names) {
       const title = await p.locator('.step-h h2').innerText();
       if (title !== name) { check(`lesson ${id}: step order`, false, title + ' / ' + name); return names; }
-      if (name === '單字預習') { for (let i = 0; i < st.w.length; i++) { await main().click(); await p.waitForTimeout(50); } await quiz(st.w.length); }
+      if (name === '單字預習') { for (let i = 0; i < st.w.length; i++) { await main().click(); await p.waitForTimeout(50); } await quiz(); }
       else if (name === '看影片') {
         /* what the two viewing tasks ask for goes by the length of the main film: twice through, once through and one part again, or the first ten minutes */
         const mc = st.clips[st.main || 0], len = (mc.end || 0) - (mc.start || 0), t1 = await p.locator('.task').nth(0).innerText(), t2 = await p.locator('.task').nth(1).innerText();
@@ -392,8 +456,8 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
         check(`lesson ${id} video: the hint ends on its task`, fl[0] === '看點' && fl[fl.length - 1] === (id % 10 ? '練習' : '檢核'), fl.join('/'));
         await p.click('text=我看完了'); await p.waitForTimeout(80); await p.locator('.task .btn:has-text("完成")').click(); await p.waitForTimeout(80);
       }
-      else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(st.ph.length); }
-      else if (name === '句型') { await main().click(); await p.waitForTimeout(150); await quiz(st.g.q.length); }
+      else if (name === '片語') { for (let i = 0; i < st.ph.length; i++) { await main().click(); await p.waitForTimeout(60); } await quiz(); }
+      else if (name === '句型') { await main().click(); await p.waitForTimeout(150); await quiz(); }
       else if (name === '句型快練') {
         const items = st.dr.flatMap(d => d.s.map(([fill, zh]) => ({ fill, full: d.f.replace('___', fill), zfull: d.z.replace('___', zh) })));
         for (let k = 0; k < items.length; k++) {
@@ -409,14 +473,14 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
       else if (name === '情境對話') { for (let k = 0; k < st.rp.t.length; k++) { await say(st.rp.t[k][2]); await p.waitForTimeout(750); } await p.waitForTimeout(300); if (!(await p.locator('.result:has-text("對話完成")').count())) check(`lesson ${id} talk: every model answer accepted`, false); }
       else if (name === '口說任務') { for (let k = 0; k < st.sp.length; k++) { if (sr) { await p.evaluate(t => window.__say = t, st.sp[k][1]); await p.locator('.mic').nth(k).click(); await p.waitForTimeout(420); } else { await typeIn(st.sp[k][1], k); await p.waitForTimeout(100); } } }
       else if (name === '複習舊單字') { for (let k = 0; k < 40 && await p.locator('text=看答案').count(); k++) { await p.click('text=看答案'); await p.waitForTimeout(40); await p.locator('.btn', { hasText: /^記得$/ }).click(); await p.waitForTimeout(60); } }
-      else if (name === '檢核測驗') { await p.waitForSelector('.q .stem'); await quiz(20); check(`lesson ${id}: checkpoint passed`, await p.evaluate(id => (S.testScore || {})[id] >= 70, id), await p.evaluate(id => String((S.testScore || {})[id]), id)); }
+      else if (name === '檢核測驗') { await p.waitForSelector('.q .stem'); await quiz(); check(`lesson ${id}: checkpoint passed`, await p.evaluate(id => (S.testScore || {})[id] >= 70, id), await p.evaluate(id => String((S.testScore || {})[id]), id)); }
       else { check(`lesson ${id}: unexpected step`, false, name); return names; }
       await junk(`lesson ${id} ${name}`);
       if (await main().isDisabled()) { check(`lesson ${id}: "${name}" completes`, false, await mainText()); return names; }
       await main().click(); await p.waitForTimeout(350);
     }
     await p.waitForTimeout(400);
-    check(`lesson ${id}: finished with every step done`, await p.evaluate(([id, n]) => !!S.done[id] && S.done[id].steps === n && S.done[id].of === n && S.stage >= id + 1, [id, names.length]), await p.evaluate(id => JSON.stringify(S.done[id]), id));
+    check(`lesson ${id}: finished with every step done, three stars and full marks in its quizzes`, await p.evaluate(([id, n]) => !!S.done[id] && S.done[id].steps === n && S.done[id].of === n && S.done[id].stars === 3 && quizAvg(id) === 100 && S.stage >= id + 1, [id, names.length]), await p.evaluate(id => JSON.stringify([S.done[id], S.qs && S.qs[id]]), id));
     return names;
   };
   /* the first lesson that has no film yet, whichever it is now; once every lesson has one there is nothing to show */

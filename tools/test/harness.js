@@ -81,4 +81,48 @@ function seed() {
   for (let off = -40; off <= 0; off++) { const m = [0, 62, 45, 70, 20, 64, 0, 38, 66, 61, 15, 72, 55, 60][(off + 60) % 14]; if (m) { S.mins[day(off)] = off === 0 ? 24 : m; S.log[day(off)] = { q: [18 + off % 5, 24], sp: 9 + (off + 60) % 6, nw: 12, st: m > 50 ? [((off + 60) % 5) + 1] : [] }; } S.vhist[day(off)] = Math.max(0, Math.round((off + 40) * .4)); }
   localStorage.setItem('speakapp.v2', JSON.stringify(S));
 }
-module.exports = { open, seed, voice, SP, UA };
+// The cards of a quiz or a game, as a test answers them. answer(key, how) answers the card on screen from the lesson content in
+// key ({ w, ph, g: { q } }, any part may be left out), 'right' or 'wrong'. Pairs and tiles in a line allow another try, so a wrong
+// answer there is a wrong first try that is then put right; letters to spell get two slips, which is one more than is forgiven.
+// It returns the answer it gave (true for pairs and tiles), or null when the right option could not be told from the key and the
+// first one was pressed. A word asked by ear is told from what the card's play button asks the stand-in voice to say.
+function cards(p) {
+  const kindOf = () => p.evaluate(() => { const q = document.querySelector('.q'); return !q ? '' : q.querySelector('.match') ? 'match' : q.querySelector('.cz') ? 'cloze' : q.querySelector('.spell') ? 'spell' : q.querySelector('.build.all') ? 'build' : 'mc'; });
+  const tap = sel => p.locator(sel).click();
+  const answer = async (key, how = 'right') => {
+    const kind = await kindOf(), W = key.w || [], PH = key.ph || [], GQ = (key.g && key.g.q) || [];
+    if (kind === 'match') {      // a word and its meaning carry the same number
+      const n = await p.locator('.q .mt.en').count();
+      if (how === 'wrong') { await tap('.q .mt.en[data-i="0"]'); await tap('.q .mt.zh[data-i="1"]'); await p.waitForTimeout(560); }
+      for (let i = 0; i < n; i++) { await tap(`.q .mt.en[data-i="${i}"]`); await tap(`.q .mt.zh[data-i="${i}"]`); }
+      await p.waitForTimeout(80); return true;
+    }
+    if (kind === 'build' || kind === 'spell') {      // the tiles are numbered in the order of the answer
+      const n = await p.locator('.q .tiles .tile').count();
+      if (how === 'wrong' && kind === 'build') { for (let k = n - 1; k >= 0; k--) await tap(`.q .tiles .tile[data-k="${k}"]`); await p.waitForTimeout(700); }
+      if (how === 'wrong' && kind === 'spell') {
+        const k = await p.evaluate(() => { const ts = [...document.querySelectorAll('.q .tiles .tile')], first = ts.find(t => t.dataset.k === '0').textContent, o = ts.find(t => t.textContent !== first); return o ? o.dataset.k : ''; });
+        if (k) { await tap(`.q .tiles .tile[data-k="${k}"]`); await tap(`.q .tiles .tile[data-k="${k}"]`); }
+      }
+      for (let k = 0; k < n; k++) await tap(`.q .tiles .tile[data-k="${k}"]`);
+      await p.waitForTimeout(80); return true;
+    }
+    const opts = await p.$$eval('.q .opt', bs => bs.map(b => b.dataset.v)), cands = [];
+    if (kind === 'cloze') { const zh = await p.$eval('.q .cz .sub-zh', e => e.textContent); for (const w of W) if (w[4] === zh) cands.push(w[0]); }
+    else {
+      const stem = await p.locator('.q .stem').innerText();
+      if (stem === '聽聽看，是哪個單字？') {
+        const n = await p.evaluate(() => { const n = window.__spoken.length; document.querySelector('.q [aria-label="播放發音"]').click(); return n; });
+        try { await p.waitForFunction(n => window.__spoken.length > n, n, { timeout: 3000 }); cands.push(await p.evaluate(n => window.__spoken[n], n)); } catch (e) { }
+      }
+      for (const w of W) { if (stem === `「${w[0]}」是什麼意思？`) cands.push(w[2]); if (stem === `「${w[2]}」的英文是？`) cands.push(w[0]); }
+      for (const ph of PH) if (stem === `想說「${ph[1]}」，英文怎麼說？`) cands.push(ph[0]);
+      for (const q of GQ) if (stem === q[0]) cands.push(q[1]);
+    }
+    const ans = cands.find(c => opts.includes(c)), at = ans == null ? 0 : how === 'right' ? opts.indexOf(ans) : opts.findIndex(v => v !== ans);
+    await p.locator('.q .opt').nth(at).click(); await p.waitForTimeout(80);
+    return ans == null ? null : ans;
+  };
+  return { kindOf, answer };
+}
+module.exports = { open, seed, voice, cards, SP, UA };

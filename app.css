@@ -470,7 +470,7 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 .fb.bad{background:var(--bad-soft)}.fb.bad .ic{color:var(--bad)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;color:var(--muted)}
 .combo{display:inline-flex;align-items:center;gap:4px;color:var(--signal-deep);font-weight:700}
-.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 16px}
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 16px;text-wrap:balance}
 .result-big{font-family:var(--f-display);font-size:60px;font-weight:700;line-height:.95;font-variant-numeric:tabular-nums}
 
 /* speaking */
@@ -604,4 +604,71 @@ details.brief .brief-in{padding:0 14px 14px;display:flex;flex-direction:column;g
 .sel.wide{width:100%}
 .pl-prev{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface-2)}
 .pl-prev>.ic{flex:none;margin-top:2px}
-@media (prefers-reduced-motion:reduce){.view,.pop,.shake,.bub,.fb,.reveal,.toast,.scorebox,.stars span.on{animation:none}.mic.on::after,.rec-cap.on::before{animation:none}.bar i,.segs i{transition:none}}
+/* ---------- more ways to answer: pairs to match, a still with a gap, tiles in order, letters to spell ---------- */
+/* a board of pairs: the words down the left as keys, their meanings down the right. Picked is ink, matched is green and out of play */
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mt{display:grid;place-items:center;min-height:54px;min-width:0;padding:7px 9px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);text-align:center;font-size:15px;font-weight:600;line-height:1.3;transition:transform .12s,background .15s,border-color .15s,color .15s}
+.mt.en{border-color:var(--fg);box-shadow:0 3px 0 var(--line);font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.08;letter-spacing:.01em}
+.mt:active{transform:scale(.97)}
+.mt.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.mt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--fg)}
+.mt.ok{background:var(--good-soft);border-color:transparent;box-shadow:none;color:var(--good)}
+.mt[disabled]{pointer-events:none}
+.fitw{display:block;max-width:100%;min-width:0}
+/* the still of a word with the word taken out of its line: the gap is the language to notice, so it is drawn in marker yellow */
+.q .frame{border-radius:14px}
+.gap{display:inline-block;min-width:3.4em;height:1.02em;vertical-align:-.14em;margin-inline:1px;border-radius:5px;background:rgba(255,255,255,.2);box-shadow:inset 0 -2.5px 0 var(--mark)}
+.gap.in{min-width:0;height:auto;vertical-align:baseline;margin:0;border-radius:0;background:none;box-shadow:none;color:var(--mark);animation:pop .3s ease}
+/* a whole sentence put back in order: the slot is the line */
+.build.all{padding:10px}
+.build.all .slot{flex:1 1 100%;min-height:50px;padding:6px 8px}
+.build.all.done{padding:14px;color:var(--good)}
+/* letters to spell: a cell for each letter of the word, the letters as keys underneath */
+.spell{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,40px);gap:4px;justify-content:center}
+.sp-c{display:grid;place-items:center;height:50px;min-width:0;border-radius:9px;background:var(--mark-soft);box-shadow:inset 0 -2.5px 0 var(--mark);font-family:var(--f-display);font-weight:700;font-size:27px;line-height:1}
+.sp-c.in{background:var(--fg);color:var(--bg);box-shadow:none}
+.sp-c.ok{background:var(--good-soft);color:var(--good);box-shadow:none}
+.sp-c.told{background:var(--bad-soft);color:var(--bad);box-shadow:none}
+.tiles.sp{justify-content:center}
+.tiles.sp .tile{min-width:46px;padding:6px 0;font-family:var(--f-display);font-size:24px;line-height:1}
+/* ---------- stars, awards, games ---------- */
+.stars.sm{gap:1px}
+.stars.sm span.on{animation:none}
+.pill .stars span{color:color-mix(in srgb,var(--muted) 30%,transparent)}
+.pill .stars span.on,.lstate .stars span.on{color:var(--mark)}
+.lstate{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.strip.three{grid-template-columns:repeat(3,1fr)}
+.strip.fin{width:100%;background:var(--surface-2);border:0}
+/* a step of an award just reached: a dark slip, the mark on it in the yellow of the stars */
+.prize{display:flex;gap:9px;align-items:center;justify-content:center;width:100%;padding:10px 14px;border-radius:13px;background:var(--ink);color:var(--on-ink);font-size:14.5px;line-height:1.4}
+.prize .ic{color:var(--mark)}
+.prize.many{flex-direction:column;align-items:stretch;gap:7px;padding:12px 14px}
+.prize-h{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;opacity:.82}
+.prize-l{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 16px}
+.prize-l b{white-space:nowrap}
+.bar.ink i{background:var(--fg)}
+.bub-ic.ink{background:var(--fg);color:var(--bg)}
+.pill.best{margin-top:5px;font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.03em}
+.list>.locked .li-t{color:var(--muted)}
+.list>.locked .bub-ic{opacity:.55}
+.speed-h{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.speed-h>div{display:flex;align-items:baseline;gap:6px}
+.speed-h>div+div{justify-content:flex-end}
+.speed-h .num{font-size:46px;line-height:.9}
+.speed-h .small{color:var(--muted)}
+.missed{display:flex;flex-direction:column;gap:5px;width:100%;padding:12px 14px;border-radius:14px;background:var(--surface-2);text-align:left}
+.missed>div:not(.eyebrow){display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:14.5px;line-height:1.4}
+.missed b{font-family:var(--f-display);font-size:19px;letter-spacing:.01em}
+.missed span{color:var(--muted);text-align:right}
+.awards{display:grid;gap:10px}
+@media (min-width:600px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aw{display:flex;flex-direction:column;gap:10px;min-width:0}
+.aw-sum{gap:14px}
+.aw-v{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.05}
+.aw-v .num{font-size:29px}
+.aw-v .small{font-size:12px;color:var(--muted)}
+.aw-steps{display:flex;flex-wrap:wrap;gap:5px}
+.aw-steps span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:7px;background:var(--surface-2);font-family:var(--f-mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.aw-steps span.on{background:var(--fg);color:var(--bg)}
+.upnext.extra .lt{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.view,.pop,.shake,.bub,.fb,.reveal,.toast,.scorebox,.stars span.on,.gap.in{animation:none}.mic.on::after,.rec-cap.on::before{animation:none}.bar i,.segs i{transition:none}}

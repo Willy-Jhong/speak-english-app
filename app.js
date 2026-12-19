@@ -96,6 +96,11 @@ const ICONS = {
   list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>',
   photo: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.700"/><path d="M3.500 17l5-4.500 3.500 3 3-2.500 5.500 4.500"/>',
   flag: '<path d="M5.500 21V4"/><path d="M5.500 4.500h12l-2.500 4 2.500 4h-12"/>',
+  cards: '<rect x="3.500" y="7" width="10.500" height="13" rx="2"/><path d="M10 7V5a1 1 0 0 1 1-1h8.500a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H14"/>',
+  tiles: '<rect x="2.500" y="10" width="5.500" height="6.500" rx="1.500"/><rect x="9.250" y="6.500" width="5.500" height="6.500" rx="1.500"/><rect x="16" y="10" width="5.500" height="6.500" rx="1.500"/><path d="M4 20h16"/>',
+  timer: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500"/><path d="M9.500 3h5M12 3v3M18 7.500l1.500-1.500"/>',
+  abc: '<rect x="3" y="6.500" width="8" height="11" rx="2"/><rect x="13" y="6.500" width="8" height="11" rx="2"/><path d="M5.400 14.500 7 9.700l1.600 4.800M5.900 13h2.200"/><path d="M15.500 14.500h3"/>',
+  award: '<circle cx="12" cy="9" r="5.500"/><circle cx="12" cy="9" r="2"/><path d="M8.300 13.200 7 21l5-2.700 5 2.700-1.300-7.800"/>',
   out: '<path d="M13.500 4.500h6v6"/><path d="M19.500 4.500 11 13"/><path d="M17.500 14v4.500a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1H10"/>'
 };
 function ic(name, size = 20) {
@@ -164,7 +169,7 @@ function fitPlay(f) {
   requestAnimationFrame(f._fit);
   return f;
 }
-const refitWords = () => document.querySelectorAll(".word,.wcard-w,.frame.tap").forEach(el => el._fit && el._fit());
+const refitWords = () => document.querySelectorAll(".word,.wcard-w,.fitw,.frame.tap").forEach(el => el._fit && el._fit());
 window.addEventListener("resize", refitWords);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refitWords);
 
@@ -528,7 +533,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 113;
+const APP_VER = 114;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -633,13 +638,14 @@ function route() {
   const want = wantStep; wantStep = "";
   let v = (location.hash || "#home").slice(1); const app = $("#app"); app.replaceChildren();
   if (v === "home" && firstRun()) v = "welcome";
-  const m = v.match(/^stage-(\d+)$/);
-  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", plan: "home", me: "", credits: "", sound: "" }[v] ?? v);
-  document.body.classList.toggle("focus", !!m || v === "placement" || v === "welcome");
+  const m = v.match(/^stage-(\d+)$/), game = v.match(/^play-([a-z]+)$/);
+  const tabOf = m ? "map" : game ? "words" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", play: "words", placement: "home", welcome: "home", plan: "home", awards: "report", me: "", credits: "", sound: "" }[v] ?? v);
+  document.body.classList.toggle("focus", !!m || !!game || v === "placement" || v === "welcome");
   fill($("#nav"), ...TABS.map(([k, icn, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, ic(icn, 22), h("span", null, t))));
   paintChrome();
   if (m) return lessonView(app, +m[1], want);
-  ({ sound: soundView, home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, plan: planView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
+  if (game) return gameView(app, game[1]);
+  ({ play: playView, awards: awardsView, sound: soundView, home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, plan: planView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -832,6 +838,8 @@ function homeView(app) {
   const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = vocabTarget(meta);
   const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0, ahead = doneToday && !steps && !done;
+  /* a step of an award reached somewhere no card says so (a run of days, a word that settled in a review) is told here, once */
+  const won = awardsNew(); if (won.length) setTimeout(() => toast(won.length > 1 ? `拿到 ${won.length} 個新獎項` : "新獎項：" + prizeText(won[0])), 500);
   /* the study plan: today's share of the course, and whether any of it is still open */
   const sc = planSched(), shared = sc.day.it.length > 0, shareOpen = shareLeft(sc.day.it), goal = sc.p.min;
   const hero = h("section", { class: "hero" },
@@ -871,9 +879,11 @@ function homeView(app) {
         h("button", { class: "btn ghost sm", type: "button", style: "align-self:flex-start", onclick: done }, "先不用，用 Alex 就好"));
     })() : null,
     coachCard(coach(sc)),
+    extraSec(),
     nextStrip(meta.id, sc),
     h("section", { class: "sec" }, secH("學習旅程", "#report", "學習紀錄"), passCard(),
-      h("div", { class: "strip" }, stripCell("#report", streak(), "連續天數", "flame", "warn"), stripCell("#map", Object.keys(S.done).length, "完成課數", "check", "good"), stripCell("#review", dueWords().length, "待複習", "clock"), stripCell("#weak", vs.weak, "常錯字", "alert"))),
+      h("div", { class: "strip" }, stripCell("#report", streak(), "連續天數", "flame", "warn"), stripCell("#map", Object.keys(S.done).length, "完成課數", "check", "good"), stripCell("#review", dueWords().length, "待複習", "clock"), stripCell("#weak", vs.weak, "常錯字", "alert")),
+      h("div", { class: "list" }, navRow("#play", "cards", "", "單字遊戲", "配對、劇照填空、聽寫排字、快答、拼字"), navRow("#awards", "award", "", "獎項", awardLine()))),
     h("section", { class: "sec" }, secH("我的單字量", "#words", "單字本"),
       h("a", { class: "card col", href: "#words", style: "gap:12px" },
         h("div", { class: "vocab" }, h("div", { class: "big-num" }, vs.known), spark(hist.vals, "最近 30 天熟記單字數")),
@@ -899,7 +909,7 @@ function mapView(app) {
   const fact = (v, t) => h("div", null, h("span", { class: "num" }, (v || 0).toLocaleString()), h("span", { class: "small" }, t));
   const row = s => {
     const soon = !s.file, lock = s.id > S.stage || soon, part = !isDone(s.id) && (S.prog[s.id] || []).length;
-    const state = isDone(s.id) ? h("span", { class: "state done" }, ic("check", 16)) : soon ? h("span", { class: "pill" }, "製作中") : lock ? h("span", { class: "state" }, ic("lock", 16)) : h("span", { class: "state go" }, ic("play", 14));
+    const state = isDone(s.id) ? h("span", { class: "lstate" }, h("span", { class: "state done" }, ic("check", 16)), starRow(starsOf(s.id), 11)) : soon ? h("span", { class: "pill" }, "製作中") : lock ? h("span", { class: "state" }, ic("lock", 16)) : h("span", { class: "state go" }, ic("play", 14));
     const text = h("div", { style: "min-width:0" }, h("div", { class: "lt" }, s.t),
       h("div", { class: "ls" }, s.theme ? [ic(THEME_IC[s.theme] || "bookmark", 13), h("b", null, s.theme)] : null, h("span", null, part ? `已完成 ${part} 步` : s.te)),
       s.g ? h("div", { class: "lg" }, h("b", null, "句型"), h("span", null, nb(s.g))) : null);
@@ -942,28 +952,32 @@ function quizCard(q, onAnswer) {
     [...opts.children].forEach(b => { b.disabled = true; if (b.dataset.v === q.ans) b.classList.add("right"); }); if (!ok) e.currentTarget.classList.add("wrong");
     exp.hidden = false; exp.className = "fb " + (ok ? "good" : "bad"); fill(exp, ic(ok ? "check" : "x", 20), h("div", null, h("strong", null, ok ? "答對了" : "正確答案：" + q.ans), q.explain ? h("div", null, nb(q.explain)) : null));
     if (ok) { FX.good(); anim(e.currentTarget, "pop"); } else { FX.bad(); anim(e.currentTarget, "shake"); }
-    rec(q.skill, ok); if (q.wkey) wordHit(q.wkey, ok); const L = dayLog(); L.q[1]++; if (ok) L.q[0]++; save(); onAnswer(ok);
+    noteAnswer(q, ok); save(); onAnswer(ok);
   } }, h("span", { class: "k" }, "ABCDEF"[k]), h("span", null, v))));
-  if (q.audio) setTimeout(() => Speech.say(q.audio), 200);
-  return h("div", { class: "q" }, h("div", { class: "row nw" }, q.audio ? sayBtn(q.audio) : null, q.audio ? slowBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
+  const card = h("div", { class: "q" }, h("div", { class: "row nw" }, q.audio ? sayBtn(q.audio) : null, q.audio ? slowBtn(q.audio) : null, h("div", { class: "stem" }, q.stem)), opts, exp);
+  if (q.audio) setTimeout(() => { if (card.isConnected) Speech.say(q.audio); }, 200);   // a card that was answered and left at once says nothing over the next one
+  return card;
 }
+/* a run of cards. A card is worth q.n points (a board of pairs has one per pair, a question one); an entry of qs that is a function
+   is only made into its card when its turn comes, so it can depend on the answers before it. onDone(points won, points in all). */
 function quizRun(qs, onDone, dock) {
-  let i = 0, c = 0, combo = 0; const root = h("div", { class: "col", style: "gap:12px" });
+  let i = 0, at = 0, c = 0, combo = 0; const root = h("div", { class: "col", style: "gap:12px" }), tot = qs.reduce((a, q) => a + (q.n || 1), 0);
   const comboEl = () => combo >= 2 ? [ic("flame", 14), `連對 ${combo}`] : [];
   const show = () => {
-    const label = i === qs.length - 1 ? "看結果" : "下一題", step = () => { i++; i < qs.length ? show() : end(); };
+    const q = qs[i] = typeof qs[i] === "function" ? qs[i]() : qs[i], n = q.n || 1;
+    const label = i === qs.length - 1 ? "看結果" : "下一題", step = () => { i++; at += n; i < qs.length ? show() : end(); };
     const next = dock ? null : h("button", { class: "btn primary", disabled: true, onclick: step }, label, ic("arrow", 18));
     const ready = off => dock ? dock.set({ label, off, next: step }) : (next.disabled = off);
     const cb = h("span", { class: "combo" }, comboEl());
-    fill(root, h("div", { class: "qhead" }, h("span", null, `Q ${pad(i + 1)} / ${pad(qs.length)}`), cb, h("span", null, `答對 ${c}`)), h("div", { class: "bar" }, h("i", { style: `width:${i / qs.length * 100}%` })),
-      h("div", { class: "card" }, quizCard(qs[i], ok => { if (ok) { c++; combo++; } else combo = 0; fill(cb, ...comboEl()); if (combo >= 2) anim(cb, "pop"); ready(false); })), next ? h("div", { class: "navbar" }, h("span"), next) : null);
+    fill(root, h("div", { class: "qhead" }, h("span", null, `Q ${pad(at + 1)}${n > 1 ? "–" + pad(at + n) : ""} / ${pad(tot)}`), cb, h("span", null, `答對 ${c}`)), h("div", { class: "bar" }, h("i", { style: `width:${at / tot * 100}%` })),
+      h("div", { class: "card" }, QCARD[q.kind || "mc"](q, won => { won = +won; c += won; combo = won === n ? combo + n : 0; fill(cb, ...comboEl()); if (combo >= 2) anim(cb, "pop"); ready(false); })), next ? h("div", { class: "navbar" }, h("span"), next) : null);
     ready(true); if (dock && i) dock.top(root);
   };
   const end = () => {
-    const p = Math.round(100 * c / qs.length);
-    fill(root, h("div", { class: "card result pop" }, ring(c / qs.length, p, "分", p >= 80 ? "var(--good)" : p >= 60 ? "var(--signal)" : "var(--bad)", 128), h("div", { class: "muted" }, `答對 ${c} / ${qs.length}`), h("div", { class: "li-t" }, p >= 90 ? "太強了！" : p >= 80 ? "很棒！" : p >= 60 ? "不錯，答錯的再看一次說明" : "多練幾次就會進步")));
+    const p = Math.round(100 * c / tot), soft = qs.some(q => q.soft);   // a game has no explanation to go back to
+    fill(root, h("div", { class: "card result pop" }, ring(c / tot, p, "分", p >= 80 ? "var(--good)" : p >= 60 ? "var(--signal)" : "var(--bad)", 128), h("div", { class: "muted" }, `答對 ${c} / ${tot}`), h("div", { class: "li-t" }, p >= 90 ? "太強了！" : p >= 80 ? "很棒！" : p >= 60 ? (soft ? "不錯，再玩一次會更熟" : "不錯，答錯的再看一次說明") : soft ? "多玩幾次就會進步" : "多練幾次就會進步")));
     if (dock) { dock.set(null); dock.top(root); }
-    if (p >= 80) { FX.win(); confetti(); } onDone(c, qs.length);
+    if (p >= 80) { FX.win(); confetti(); } onDone(c, tot);
   };
   show(); return root;
 }
@@ -980,11 +994,163 @@ const wql = (s, w, pool, wkey) => ({ wkey, skill: "listen", stem: "聽聽看，�
 const gq = q => ({ skill: "grammar", stem: q[0], ans: q[1], opts: shuffle([q[1], q[2], q[3]]), explain: q[4] });
 const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文怎麼說？`, ans: p[0], opts: shuffle([p[0], ...pick(pool.filter(x => x[0] !== p[0]), 3).map(x => x[0])]) });
 
+/* ========== more ways to answer than four choices: pairs to match, a still with a gap, tiles to put in order, letters to spell ========== */
+/* ---------- what the new cards are made from (tools/test/quiz.js builds these too) ---------- */
+/* the words of a sentence as tiles: marks at either end are dropped, and a piece with no letter or digit in it (a dash between two speakers) is left out */
+const tileWords = s => plain(s).split(/\s+/).map(t => t.replace(/^["“”‘'(\[]+|[.,!?;:"“”’')\]…]+$/g, "")).filter(t => /[A-Za-z0-9]/.test(t));
+/* a sentence that can be rebuilt from tiles after hearing it: three to ten words, with no gap in it for the learner's own words */
+const buildable = s => { const n = tileWords(s).length; return n >= 3 && n <= 10 && !/\.\.\.|…|___/.test(s); };
+/* a still with a gap is only made for a word that stands in its example exactly as it is listed, so the option that fills the gap is the head word itself */
+const clozeRe = head => new RegExp("(^|[^A-Za-z-])(" + head.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z]|-[A-Za-z])", "gi");   // not as one half of a hyphenated word
+const clozable = w => !!w[5] && clozeRe(w[0]).test(plain(w[3]));
+const clozeQ = (w, pool, wkey, o) => Object.assign({ kind: "cloze", skill: "vocab", w, wkey, ans: w[0], opts: shuffle([w[0], ...wrongOpts(w, pool).map(x => x[0])]) }, o);
+/* words on boards of `size` pairs. Two words whose meanings overlap, or that sound alike, never share a board: either could be taken
+   for the other. Returns [the boards, the words that found no place on one]. */
+const pairClash = (a, b) => a[0] === b[0] || a[2] === b[2] || zclash(a[2], b[2]) || alike(a[0], b[0]);
+function matchBoards(ws, size = 6) {
+  const boards = Array.from({ length: Math.max(1, Math.ceil(ws.length / size)) }, () => []), rest = [];
+  const deg = w => ws.filter(x => x !== w && pairClash(x, w)).length;
+  shuffle(ws).sort((a, b) => deg(b) - deg(a)).forEach(w => {
+    const free = boards.filter(b => b.length < size && !b.some(x => pairClash(x, w))).sort((a, b) => a.length - b.length)[0];
+    if (free) free.push(w); else rest.push(w);
+  });
+  return [boards.filter(b => b.length >= 3).map(b => shuffle(b)), rest.concat(...boards.filter(b => b.length < 3))];
+}
+/* the sentences of a lesson that can be rebuilt from tiles, the ones nearest to its phrases first: the examples of the phrases,
+   the phrases themselves, the lines of the dialogue. zh: what is shown with the answer. */
+function buildLines(s) {
+  const out = [], seen = new Set(), add = (text, zh) => { const k = tileWords(text).join(" ").toLowerCase(); if (buildable(text) && !seen.has(k)) { seen.add(k); out.push({ text, zh }); } };
+  shuffle(s.ph).forEach(p => add(p[2], p[2] === p[0] ? p[1] : `${p[0]}　${p[1]}`)); shuffle(s.ph).forEach(p => add(p[0], p[1])); shuffle(s.sh).forEach(l => add(l[0], l[1]));
+  return out;
+}
+/* an order that is never the one it started from */
+const shuffleNot = a => { for (let n = 0; n < 8; n++) { const s = shuffle(a); if (s.some((x, i) => x !== a[i])) return s; } return a.slice().reverse(); };
+/* an order in which nothing keeps its place */
+const derange = a => { for (let n = 0; n < 60; n++) { const s = shuffle(a); if (s.every((x, i) => x !== a[i])) return s; } return a.slice(1).concat(a.slice(0, 1)); };
+
+/* ---------- the cards ---------- */
+/* Each kind of card is built by QCARD[kind](q, done). done(n) is called once, with how many of the card's q.n points were won
+   (a single question has one). q.soft marks a game: there a miss only brings the word back in today's review, and a hit changes nothing. */
+const softMiss = key => { const v = S.words[key]; if (v && v.due > today()) v.due = today(); };
+function noteAnswer(q, ok, key = q.wkey) {
+  if (!q.free) rec(q.skill, ok);
+  if (key) { if (!q.soft) wordHit(key, ok); else if (!ok) softMiss(key); }
+  const L = dayLog(); L.q[1]++; if (ok) L.q[0]++;
+}
+const fbBox = () => h("div", { hidden: true });
+const fbShow = (el, ok, title, ...more) => { el.hidden = false; el.className = "fb " + (ok ? "good" : "bad"); fill(el, ic(ok ? "check" : "x", 20), h("div", null, h("strong", null, title), more)); };
+/* pairs to match: the words on the left, their meanings on the right, each side in an order of its own. A word says itself when it is picked.
+   A wrong pair counts once against the word, however often it is mismatched. */
+function matchCard(q, done) {
+  const P = q.pairs, miss = new Set(), L = [], Z = [], fb = fbBox(), grid = h("div", { class: "match" }); let a = -1, b = -1, open = P.length, busy = false;
+  const end = () => {
+    P.forEach((p, i) => noteAnswer(q, !miss.has(i), p.wkey)); save();
+    const bad = [...miss].map(i => P[i].en);
+    fbShow(fb, !bad.length, bad.length ? `配錯過 ${bad.length} 個字` : `${P.length} 組都一次配對`, bad.length ? h("div", null, bad.join("、") + (q.soft ? "。已排進今天的複習。" : "。等一下會再考一次。")) : null);
+    done(P.length - miss.size);
+  };
+  const settle = () => {
+    if (a < 0 || b < 0) return;
+    const x = a, y = b, els = [L[x], Z[y]]; a = b = -1;
+    if (x === y) { els.forEach(el => { el.classList.remove("on"); el.classList.add("ok"); el.disabled = true; anim(el, "pop"); }); FX.good(); if (!--open) end(); return; }
+    if (!miss.has(x)) { miss.add(x); if (q.onMiss) q.onMiss(P[x]); }
+    FX.bad(); busy = true; els.forEach(el => { el.classList.add("no"); anim(el, "shake"); });
+    setTimeout(() => { els.forEach(el => el.classList.remove("on", "no", "shake")); busy = false; }, 460);
+  };
+  const tile = (i, en) => h("button", { class: "mt " + (en ? "en" : "zh"), type: "button", "data-i": i, onclick: e => {
+    if (busy) return;
+    const side = en ? L : Z, cur = en ? a : b;
+    if (cur >= 0) side[cur].classList.remove("on");
+    if (cur === i) { if (en) a = -1; else b = -1; return; }
+    if (en) { a = i; Speech.say(P[i].en, { tap: true }); } else b = i;
+    e.currentTarget.classList.add("on"); settle();
+  } }, en ? fitSmall(h("span", { class: "fitw" }, P[i].en), 2) : h("span", null, P[i].zh));
+  P.forEach((_, i) => { L[i] = tile(i, true); Z[i] = tile(i, false); });
+  const lo = shuffle(P.map((_, i) => i)), ro = derange(lo);   // no meaning stands beside its own word
+  lo.forEach((i, k) => grid.append(L[i], Z[ro[k]]));
+  return h("div", { class: "q" }, h("div", { class: "stem" }, "把英文和中文配成一對"), grid, fb);
+}
+/* a still with a gap: the photograph of a word, its example line as the subtitle with the word taken out, the Chinese line as the clue */
+function clozeLine(en, head) {
+  const s = plain(en), re = clozeRe(head), out = [], gaps = []; let last = 0, m;
+  while ((m = re.exec(s))) { const at = m.index + m[1].length, g = h("span", { class: "gap" }); g._w = m[2]; out.push(s.slice(last, at), g); gaps.push(g); last = at + m[2].length; }
+  out.push(s.slice(last));
+  return [h("div", { class: "sub-en" }, out), gaps];
+}
+function clozeCard(q, done) {
+  const w = q.w, ph = w[5], [line, gaps] = clozeLine(w[3], w[0]), fb = fbBox(), opts = h("div", { class: "opts" }); let over = false;
+  q.opts.forEach((v, k) => opts.append(h("button", { class: "opt", type: "button", "data-v": v, onclick: e => {
+    if (over) return; over = true; const ok = v === q.ans, el = e.currentTarget;
+    [...opts.children].forEach(b => { b.disabled = true; if (b.dataset.v === q.ans) b.classList.add("right"); }); if (!ok) el.classList.add("wrong");
+    gaps.forEach(g => { g.textContent = g._w; g.classList.add("in"); });
+    fbShow(fb, ok, ok ? "答對了" : "正確答案：" + q.ans, h("div", null, ok ? `${w[0]}　${w[2]}` : w[2]));
+    if (ok) { FX.good(); anim(el, "pop"); } else { FX.bad(); anim(el, "shake"); }
+    Speech.say(plain(w[3])); noteAnswer(q, ok); save(); done(ok);
+  } }, h("span", { class: "k" }, "ABCD"[k]), h("span", null, v))));
+  return h("div", { class: "q" }, h("div", { class: "stem" }, "空格裡是哪個字？"),
+    h("div", { class: "col", style: "gap:5px" },
+      h("div", { class: "frame wshot cz" }, h("img", { src: "img/w/" + ph.f, alt: "", decoding: "async", style: ph.at ? "object-position:" + ph.at : null }),
+        h("div", { class: "frame-top" }, h("span", { class: "tag mono" }, "劇照填空"), h("span", { class: "tag mono" }, w[1])), h("div", { class: "subs" }, line, h("div", { class: "sub-zh" }, w[4]))),
+      photoCredit(ph)),
+    opts, fb);
+}
+/* tiles to put in order: a sentence is read out, and its words are put back in the order they were heard.
+   A wrong order clears the line and reads the sentence again; after the third the sentence is shown. */
+function buildCard(q, done) {
+  const words = tileWords(q.text), want = words.join(" "), picked = [], tileEl = [], fb = fbBox(); let tries = 0, over = false;
+  const slot = h("div", { class: "slot" }), tiles = h("div", { class: "tiles" }), line = h("div", { class: "build all" }, slot);
+  const paintSlot = () => fill(slot, picked.length ? picked.map(k => h("button", { class: "tile in", type: "button", onclick: () => { if (over) return; picked.splice(picked.indexOf(k), 1); tileEl[k].disabled = false; paintSlot(); } }, words[k])) : h("span", { class: "muted small" }, "照聽到的順序點下面的字"));
+  const end = ok => {
+    over = true; tiles.hidden = true; if (ok) { line.classList.add("done"); fill(line, plain(q.text)); } else line.hidden = true;
+    fbShow(fb, ok, ok ? (tries ? `第 ${tries + 1} 次排對了` : "一次就排對") : "正確的句子", ok ? null : h("div", null, plain(q.text)), q.zh ? q.zh.split("　").map(t => h("div", { class: "muted" }, t)) : null);
+    noteAnswer(q, ok); save(); done(ok);
+  };
+  shuffleNot(words.map((_, k) => k)).forEach(k => tiles.append(tileEl[k] = h("button", { class: "tile", type: "button", "data-k": k, onclick: e => {
+    if (over) return; picked.push(k); e.currentTarget.disabled = true; paintSlot();
+    if (picked.length < words.length) return;
+    if (picked.map(x => words[x]).join(" ") === want) { FX.good(); anim(line, "pop"); return end(true); }
+    tries++; FX.bad(); anim(line, "shake"); over = true;
+    setTimeout(() => { over = false; if (tries >= 3) return end(false); picked.length = 0; tileEl.forEach(t => t.disabled = false); paintSlot(); if (line.isConnected) Speech.say(q.text); }, 520);
+  } }, words[k])));
+  paintSlot(); setTimeout(() => { if (line.isConnected) Speech.say(q.text); }, 250);
+  return h("div", { class: "q" }, h("div", { class: "row nw" }, sayBtn(q.text), slowBtn(q.text), h("div", { class: "stem" }, "聽一句，把字排回去")), line, tiles, fb);
+}
+/* letters to spell: the meaning is shown and the word is read out; its letters are tapped in order. A wrong letter stays where it is
+   and counts as a slip: one is forgiven, the third shows the word. */
+function spellCard(q, done) {
+  const word = q.w[0], letters = [...word], cells = letters.map(() => h("span", { class: "sp-c" })), tiles = h("div", { class: "tiles sp" }), fb = fbBox(); let at = 0, slips = 0, over = false;
+  const end = ok => {
+    over = true; tiles.hidden = true; cells.forEach((c, i) => { c.textContent = letters[i]; c.classList.add(ok ? "ok" : "told"); });
+    const good = ok && slips <= 1;
+    fbShow(fb, good, ok ? (slips ? `拼出來了，中間點錯 ${slips} 次` : "一次就拼對") : "正確的拼法：" + word, h("div", null, `${word}　${q.w[2]}`));
+    Speech.say(word); noteAnswer(q, good); save(); done(good);
+  };
+  shuffleNot(letters.map((_, k) => k)).forEach(k => tiles.append(h("button", { class: "tile", type: "button", "data-k": k, onclick: e => {
+    if (over) return; const el = e.currentTarget;
+    if (letters[k] !== letters[at]) { slips++; FX.bad(); anim(el, "shake"); if (slips >= 3) end(false); return; }
+    el.disabled = true; cells[at].textContent = letters[at]; cells[at].classList.add("in"); at++;
+    if (at === letters.length) { FX.good(); end(true); }
+  } }, letters[k])));
+  setTimeout(() => { if (tiles.isConnected) Speech.say(word); }, 250);
+  return h("div", { class: "q" }, h("div", { class: "row nw" }, sayBtn(word), slowBtn(word), h("div", { class: "stem" }, q.w[2])), h("div", { class: "spell" }, cells), tiles, fb);
+}
+const QCARD = { mc: quizCard, match: matchCard, cloze: clozeCard, build: buildCard, spell: spellCard };
+
 /* ========== lesson (focus mode: one step on screen at a time) ========== */
 /* [key, name, icon, minutes] : the minutes add up to the 60-minute daily plan */
 const STEPS = [["words", "單字預習", "aa", 10], ["video", "看影片", "clip", 12], ["phrases", "片語", "quote", 5], ["grammar", "句型", "pattern", 6], ["drill", "句型快練", "bolt", 6], ["shadow", "跟讀", "repeat", 6], ["talk", "情境對話", "chat", 6], ["speak", "口說任務", "wave", 5], ["srs", "複習舊單字", "layers", 4]];
 const TEST_STEP = ["test", "檢核測驗", "clipboard", 10], ALL_STEPS = [...STEPS, TEST_STEP];
-const starRow = n => h("div", { class: "stars", role: "img", "aria-label": `${n} 顆星` }, [0, 1, 2].map(k => h("span", { class: k < n ? "on" : "" }, ic("star", 38))));
+const starRow = (n, size = 38) => h("div", { class: "stars" + (size < 30 ? " sm" : ""), role: "img", "aria-label": `${n} 顆星` }, [0, 1, 2].map(k => h("span", { class: k < n ? "on" : "" }, ic("star", size))));
+/* the best score of each quiz of a lesson, out of 100: { lesson: { words, phrases, grammar } } */
+function quizScore(id, k, r, t) { const q = (S.qs || (S.qs = {}))[id] || (S.qs[id] = {}); q[k] = Math.max(q[k] || 0, Math.round(100 * r / t)); save(); }
+const quizAvg = id => { const v = Object.values(S.qs && S.qs[id] || {}); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+/* the stars of a finished lesson: three for every step done and 85 points or more on average in its quizzes,
+   two for no more than two steps skipped and 65 points, one otherwise. A lesson finished before the quizzes were scored is judged by its steps. */
+function lessonStars(id, steps, of) {
+  const avg = quizAvg(id), byStep = steps >= of ? 3 : steps >= of - 2 ? 2 : 1, byQuiz = avg == null || avg >= 85 ? 3 : avg >= 65 ? 2 : 1;
+  return Math.min(byStep, byQuiz);
+}
+const starsOf = id => { const d = S.done[id]; return !d ? 0 : d.stars || (d.steps >= d.of ? 3 : d.steps >= d.of - 2 ? 2 : 1); };
 async function lessonView(app, id, want) {
   const meta = INDEX.stages.find(s => s.id === id);
   if (!meta || !meta.file || id > S.stage) {
@@ -1046,7 +1212,7 @@ async function lessonView(app, id, want) {
       lessonFrame(meta, { solo: true, yt: c ? c.yt : null, ch: c && c.ch, dur: c && c.end ? c.end - (c.start || 0) : null, line, play: hasClip ? () => go(plan.findIndex(p => p[0] === "video")) : null }),
       h("div", { class: "col", style: "gap:8px" },
         h("div", { class: "cover-en" }, s.te),
-        h("div", { class: "cover-meta" }, h("span", { class: "pill lv" }, s.lv), themePill(s.theme), h("span", { class: "pill" }, ic("clock", 14), `約 ${mins} 分鐘`), h("span", { class: "pill" }, ic("aa", 14), `${s.w.length} 個單字`))),
+        h("div", { class: "cover-meta" }, h("span", { class: "pill lv" }, s.lv), themePill(s.theme), h("span", { class: "pill" }, ic("clock", 14), `約 ${mins} 分鐘`), h("span", { class: "pill" }, ic("aa", 14), `${s.w.length} 個單字`), S.done[id] ? h("span", { class: "pill" }, starRow(starsOf(id), 13)) : null)),
       h("div", { class: "col", style: "gap:8px" }, h("div", { class: "eyebrow" }, "這一課的目標"), h("div", { class: "goal-t" }, s.goal), (s.tips || []).map((t, i) => h("div", { class: "tip" }, ic((s.tipi || [])[i] || "check", 15), h("div", null, nb(t))))),
       hasClip ? null : note("這一課的真人影片還在逐支確認畫面，確認好會自動加進來，不用另外更新。今天先練單字、句型和對話。", "clip"),
       h("section", { class: "sec" }, h("div", { class: "sec-h" }, h("h2", null, "今天的流程"), h("span", { class: "mono muted" }, `${plan.length} 步 · 約 ${mins} 分鐘`)),
@@ -1069,14 +1235,19 @@ async function lessonView(app, id, want) {
   const finish = () => {
     if (s.test && !S.done[id] && !(S.testScore && S.testScore[id] >= 70)) { toast("檢核測驗需要 70 分以上才能過關"); return; }
     const missing = plan.filter((p, i) => !ok.has(i)).map(p => p[1]);
-    S.done[id] = { date: today(), steps: ok.size, of: plan.length };
+    const avg = quizAvg(id), stars = Math.max(lessonStars(id, ok.size, plan.length), starsOf(id));   // a lesson done again keeps its best, also one finished before lessons had stars
+    S.done[id] = { date: today(), steps: ok.size, of: plan.length, stars };
     const L = dayLog(); if (!L.st.includes(id)) L.st.push(id);
     if (S.stage === id) S.stage = id + 1; save(); planTick();
-    const stars = ok.size >= plan.length ? 3 : ok.size >= plan.length - 2 ? 2 : 1; confetti(); FX.win();
+    const fact = (v, t) => h("div", null, h("span", { class: "num" }, v), h("span", { class: "small" }, t)), prizes = awardsNew();
+    confetti(); FX.win();
     leaveStep(); over = true; cur = -1; paint(); paintNav();
     const nextMeta = INDEX.stages.find(x => x.id === id + 1);
     fill(body, h("div", { class: "card result pop" }, starRow(stars), h("div", { class: "eyebrow" }, lessonNo(id) + " · COMPLETE"), h("h2", null, `第 ${id} 課完成！`),
       h("div", { class: "muted" }, `今天學了 ${Math.floor(S.mins[today()] || 0)} 分鐘，新增 ${L.nw} 個單字。`),
+      h("div", { class: "strip three fin" }, fact(`${ok.size}/${plan.length}`, "完成步驟"), fact(avg == null ? "–" : avg, "小測驗平均"), fact(L.sp, "今天開口次數")),
+      stars < 3 ? h("div", { class: "small muted" }, "三顆星：每個步驟都做完，小測驗平均 85 分以上。這一課再練一次可以補星。") : null,
+      prizeBox(prizes),
       missing.length ? note(`你跳過了：${missing.join("、")}。有空回來補，教練提醒會一直記著。`, "bookmark") : null,
       id === INDEX.stages.length ? note(INDEX.stages.some(x => !S.done[x.id]) ? `這是最後一課。前面還有 ${INDEX.stages.filter(x => !S.done[x.id]).length} 課沒上過，可以到課程地圖補上。之後每天複習單字，保持開口的習慣。` : `這是最後一課，你完成了全部 ${id} 課。之後每天複習單字、挑一課重練，保持開口的習慣。`, "check") : null,
       h("div", { class: "col", style: "width:100%" }, h("a", { class: "btn primary big", href: "#home" }, "回首頁"), h("a", { class: "btn big", href: "#review" }, "去複習單字"))),
@@ -1147,13 +1318,20 @@ const STEP = {
       if (ws[i + 1] && ws[i + 1][5]) new Image().src = "img/w/" + ws[i + 1][5].f;
       setTimeout(() => Speech.say(w[0]), 150);
     };
+    /* the quiz: every word once on a board of pairs, then six of them once more, each in another way (a still with a gap, by ear,
+       from the Chinese); the words that were mismatched on the boards come first */
     const quiz = () => {
       ws.forEach(w => addWord(s.id + ":" + w[0], w[0], w[2], w[3], "stage:" + s.id)); save();
-      const kq = (f, w) => f(s, w, ws, s.id + ":" + w[0]);
-      const n = ws.length, a = Math.ceil(n / 3), c = Math.ceil(2 * n / 3);
-      const qs = shuffle([...ws.slice(0, a).map(w => kq(wq, w)), ...ws.slice(a, c).map(w => kq(wqr, w)), ...ws.slice(c).map(w => kq(wql, w))]);
+      const key = w => s.id + ":" + w[0], kq = (f, w) => f(s, w, ws, key(w)), [boards, rest] = matchBoards(ws), missed = [];
+      const cards = boards.map(b => ({ kind: "match", skill: "vocab", n: b.length, pairs: b.map(w => ({ en: w[0], zh: w[2], wkey: key(w), w })), onMiss: p => missed.push(p.w) }));
+      const WAYS = ["cloze", "ear", "cloze", "back", "cloze", "ear"].slice(0, Math.min(6, ws.length)); let line = null;
+      const again = way => () => {
+        if (!line) line = [...new Set([...missed, ...shuffle(ws)])];
+        const at = way === "cloze" ? line.findIndex(clozable) : 0, w = line.splice(Math.max(0, at), 1)[0];
+        return way === "cloze" && at >= 0 ? clozeQ(w, ws, key(w)) : kq(way === "ear" ? wql : wqr, w);
+      };
       toast(`${ws.length} 個單字已加入單字本`);
-      fill(area, quizRun(qs, (r, t) => { ok(); if (r < t) area.append(note(`答錯的 ${t - r} 個字已標記，今天的「複習」會再出現。`, "bookmark")); }, dock));
+      fill(area, quizRun([...cards, ...rest.map(w => kq(wq, w)), ...WAYS.map(again)], (r, t) => { quizScore(s.id, "words", r, t); ok(); if (r < t) area.append(note("答錯的字已標記，今天的「複習」會再出現。", "bookmark")); }, dock));
     };
     card();
   },
@@ -1168,7 +1346,8 @@ const STEP = {
       dock.set({ label: i < ps.length - 1 ? "下一個片語" : "做小測驗", next: () => { i++; i < ps.length ? card() : quiz(); dock.top(area); }, prev: i ? () => { i--; card(); dock.top(area); } : null });
       setTimeout(() => Speech.say(p[0]), 150);
     };
-    const quiz = () => fill(area, quizRun(ps.map(p => pq(p, ps.length >= 4 ? ps : ps.concat(INDEX.fillerPhrases || []))), () => ok(), dock));
+    /* the quiz: each phrase from its meaning, then two sentences to put back together by ear */
+    const quiz = () => fill(area, quizRun([...ps.map(p => pq(p, ps.length >= 4 ? ps : ps.concat(INDEX.fillerPhrases || []))), ...buildLines(s).slice(0, 2).map(l => Object.assign({ kind: "build", skill: "listen" }, l))], (r, t) => { quizScore(s.id, "phrases", r, t); ok(); }, dock));
     card();
   },
   grammar(b, s, ok, reg, dock) {
@@ -1180,7 +1359,7 @@ const STEP = {
     };
     const quiz = () => {
       fill(b, h("details", { class: "brief" }, h("summary", null, bubIc("pattern", "mark"), h("span", null, nb(g.t)), h("span", { class: "chev" }, ic("right", 18))), h("div", { class: "brief-in" }, formula(), h("div", null, nb(g.e)))),
-        quizRun(shuffle(g.q.map(gq)), () => ok(), dock));
+        quizRun(shuffle(g.q.map(gq)), (r, t) => { quizScore(s.id, "grammar", r, t); ok(); }, dock));
       dock.top(b);
     };
     explain();
@@ -1381,7 +1560,7 @@ const PLACE = [
    ["choose", "", "「It's not my cup of tea.」意思是？", "這不是我喜歡的類型。", "這不是我的茶。", "我不想喝茶。"],
    ["choose", "", "「nevertheless」最接近？", "儘管如此", "從來沒有", "無論如何都不"]]
 ];
-const focusPage = (eyebrow, title, body) => h("div", { class: "lesson" }, h("div", { class: "lbar" }, h("div", { class: "lbar-row" }, h("a", { class: "icon-btn plain", href: "#home", "aria-label": "離開" }, ic("x", 22)), h("div", { class: "lbar-t" }, h("div", { class: "eyebrow" }, eyebrow), h("div", { class: "lbar-title" }, title)))), h("div", { class: "lbody" }, body));
+const focusPage = (eyebrow, title, body, back = "#home") => h("div", { class: "lesson" }, h("div", { class: "lbar" }, h("div", { class: "lbar-row" }, h("a", { class: "icon-btn plain", href: back, "aria-label": "離開" }, ic("x", 22)), h("div", { class: "lbar-t" }, h("div", { class: "eyebrow" }, eyebrow), h("div", { class: "lbar-title" }, title)))), h("div", { class: "lbody" }, body));
 function placementView(app) {
   let band = 0, qi = 0, right = 0, passed = 0; const root = h("div", { class: "col", style: "gap:14px" }), bar = h("div", { class: "bar" }, h("i", { style: "width:0%" }));
   const total = PLACE.length * 5, answered = () => band * 5 + qi;
@@ -1500,6 +1679,7 @@ function wordsView(app) {
     h("div", { class: "list" },
       navRow("#review", "clock", due ? "warn" : "good", due ? "複習到期單字" : "今天的複習已完成", due ? "不複習就會開始忘記" : "明天再回來", due ? h("span", { class: "pill sig" }, due) : null),
       navRow("#weak", "alert", vs.weak ? "warn" : "", "加強常錯字", vs.weak ? "答錯 2 次以上的字" : "目前沒有常錯的字", vs.weak ? h("span", { class: "pill sig" }, vs.weak) : null),
+      navRow("#play", "cards", "", "單字遊戲", gameReady() ? "配對、劇照填空、聽寫排字、快答、拼字" : "上完第 1 課的單字預習就能玩"),
       navRow("#vtest", "aa", "", "單字量測驗", last ? `上次 ${last.d}：約 ${last.est.toLocaleString()} 字` : "估計你認識多少英文單字，約 8 分鐘"),
       navRow("#wordlist", "book", "", "我的單字本", `${vs.all} 個字・${vs.learning} 個學習中`)),
     recentSec,
@@ -1548,6 +1728,227 @@ function vtestView(app) {
       h("div", { class: "small muted" }, "這是用 35 個字抽樣估計的，誤差可能有幾百字到一千字。建議每個月測一次看趨勢。"), h("a", { class: "btn primary", href: "#words" }, "回單字頁")));
   };
   app.append(h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "單字量測驗"), h("div", { class: "small muted" }, "從很常用到很少見的字各抽幾個，選出中文意思。約 8 分鐘。")), root)); show();
+}
+
+/* ========== play: games on the words and sentences the learner has met ========== */
+/* numbers from a seed, so that the challenge of a day is the same however often it is opened */
+const seeded = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const shuffleBy = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayNo = ds => +ds.replace(/-/g, "");
+let SPEED_SECS = 60;   // the length of the quick round
+const GAME_MIN = 12;   // lesson words in the word book before the games open: one lesson's worth
+const learnedIds = () => [...new Set(Object.keys(S.words).map(k => parseInt(k)).filter(n => n > 0))].sort((a, b) => a - b);
+const gameReady = () => Object.keys(S.words).filter(k => parseInt(k) > 0).length >= GAME_MIN;
+/* [key, name, icon, what the learner does, what is kept as the best] */
+const GAMES = [
+  ["match", "配對", "cards", "十二個單字分兩盤，把英文和中文配起來，看多快配完"],
+  ["cloze", "劇照填空", "photo", "看照片和中文字幕，選出例句裡少掉的字"],
+  ["build", "聽寫排字", "tiles", "聽一句話，把字照順序排回去"],
+  ["speed", "60 秒快答", "timer", "一分鐘內答越多越好，答錯不扣分"],
+  ["spell", "拼字", "abc", "聽發音、看中文，把字母照順序點出來"]
+];
+const gameBest = k => { const g = S.game && S.game[k]; return !g || g.best == null ? "" : k === "match" ? "最佳 " + mmss(g.best) : k === "speed" ? `最佳 ${g.best} 題` : `最佳 ${g.best} / ${g.of}`; };
+/* days in a row with the daily challenge done, up to today (or yesterday, while today's is still open) */
+function dailyRun() { const D = S.daily || {}; let n = 0, d = today(); if (!D[d]) d = addDays(d, -1); while (D[d]) { n++; d = addDays(d, -1); } return n; }
+/* what the games draw on: the learner's own lesson words with their rows (example, photograph, the other words of the lesson as wrong
+   options), and the sentences they have met. The twenty lessons learned last and six older ones chosen by rnd, so that few lesson files are fetched. */
+async function gamePool(rnd = Math.random) {
+  const ids = learnedIds().reverse(), use = [...ids.slice(0, 20), ...shuffleBy(ids.slice(20), rnd).slice(0, 6)].sort((a, b) => a - b), words = [], lines = [], seen = new Set();
+  const line = (text, zh) => { const k = tileWords(text).join(" ").toLowerCase(); if (buildable(text) && !seen.has(k)) { seen.add(k); lines.push({ text, zh }); } };
+  for (const id of use) {
+    const s = await stageData(id); if (!s) continue;
+    s.w.forEach(w => { const key = id + ":" + w[0]; if (S.words[key]) words.push({ id, w, key, pool: s.w }); });
+    const did = k => !!S.done[id] || (S.prog[id] || []).includes(k);
+    if (did("phrases")) s.ph.forEach(p => line(p[2], p[2] === p[0] ? p[1] : `${p[0]}　${p[1]}`));
+    if (did("shadow")) s.sh.forEach(l => line(l[0], l[1]));
+  }
+  return { words, lines };
+}
+/* the cards of each game. A game is soft: a miss only brings the word back in today's review. */
+const boardQ = xs => ({ kind: "match", skill: "vocab", soft: 1, n: xs.length, pairs: xs.map(x => ({ en: x.w[0], zh: x.w[2], wkey: x.key })) });
+function boardsOf(xs, size = 6) { const by = new Map(xs.map(x => [x.w, x])); return matchBoards(xs.map(x => x.w), size)[0].map(b => boardQ(b.map(w => by.get(w)))); }
+const spellable = x => /^[a-z]{3,10}$/.test(x.w[0]);
+const GAME_CARDS = {
+  match: P => boardsOf(shuffle(P.words).slice(0, 12)),
+  cloze: P => shuffle(P.words.filter(x => clozable(x.w))).slice(0, 8).map(x => clozeQ(x.w, x.pool, x.key, { soft: 1 })),
+  build: P => shuffle(P.lines).slice(0, 5).map(l => Object.assign({ kind: "build", skill: "listen", soft: 1 }, l)),
+  spell: P => shuffle(P.words.filter(spellable)).slice(0, 8).map(x => ({ kind: "spell", skill: "vocab", soft: 1, w: x.w, wkey: x.key })),
+  /* the daily challenge: a board of six, four stills, two sentences (letters to spell where the learner has met no sentence yet); the same all day */
+  daily: P => {
+    const rnd = seeded(dayNo(today())), ws = shuffleBy(P.words, rnd), board = boardsOf(ws.slice(0, 6)), onBoard = new Set(board.flatMap(b => b.pairs.map(p => p.wkey)));
+    const rest = ws.filter(x => !onBoard.has(x.key)), stills = rest.filter(x => clozable(x.w)).slice(0, 4), lines = shuffleBy(P.lines, rnd).slice(0, 2);
+    const spell = lines.length ? [] : rest.filter(x => spellable(x) && !stills.includes(x)).slice(0, 2);
+    return [...board, ...stills.map(x => clozeQ(x.w, x.pool, x.key, { soft: 1 })), ...lines.map(l => Object.assign({ kind: "build", skill: "listen", soft: 1 }, l)), ...spell.map(x => ({ kind: "spell", skill: "vocab", soft: 1, w: x.w, wkey: x.key }))];
+  }
+};
+/* the quick round: one question after another until the clock runs out. Words both ways, no voice, a wrong answer costs only the time it takes to see the right one. */
+function speedRound(root, P, onEnd) {
+  let left = SPEED_SECS, right = 0, asked = 0, last = null, over = false, t0 = Date.now(); const missed = new Map();
+  const clock = h("span", { class: "num" }, String(SPEED_SECS)), score = h("span", { class: "num" }, "0"), bar = h("div", { class: "bar ink" }, h("i", { style: "width:100%" })), card = h("div", { class: "card" });
+  const tick = setInterval(() => {
+    left = Math.max(0, SPEED_SECS - (Date.now() - t0) / 1000); clock.textContent = String(Math.ceil(left)); bar.firstChild.style.width = left / SPEED_SECS * 100 + "%";
+    if (left <= 0) end();
+  }, 100);
+  const end = () => { if (over) return; over = true; clearInterval(tick); onEnd(right, asked, [...missed.values()]); };
+  const ask = () => {
+    if (over) return;
+    let x; do x = P.words[Math.floor(Math.random() * P.words.length)]; while (x === last && P.words.length > 1); last = x;
+    const q = (asked % 2 ? wqr : wq)(null, x.w, x.pool, x.key), opts = h("div", { class: "opts" }); let done = false;
+    q.opts.forEach((v, k) => opts.append(h("button", { class: "opt", type: "button", "data-v": v, onclick: e => {
+      if (done || over) return; done = true; asked++; const ok = v === q.ans;
+      [...opts.children].forEach(b => { b.disabled = true; if (b.dataset.v === q.ans) b.classList.add("right"); }); if (!ok) e.currentTarget.classList.add("wrong");
+      if (ok) { right++; score.textContent = String(right); FX.good(); } else { FX.bad(); missed.set(x.key, x); softMiss(x.key); }
+      const L = dayLog(); L.q[1]++; if (ok) L.q[0]++; save();
+      setTimeout(ask, ok ? 260 : 900);
+    } }, h("span", { class: "k" }, "ABCD"[k]), h("span", null, v))));
+    fill(card, h("div", { class: "q" }, h("div", { class: "stem" }, q.stem), opts));
+  };
+  fill(root, h("div", { class: "speed-h" }, h("div", null, clock, h("span", { class: "small" }, "秒")), h("div", null, score, h("span", { class: "small" }, "題答對"))), bar, card);
+  ask(); return () => { over = true; clearInterval(tick); };
+}
+async function gameView(app, key) {
+  const def = key === "daily" ? ["daily", "每日挑戰", "bolt", "配對、劇照填空、聽寫排字，三關約 3 分鐘"] : GAMES.find(g => g[0] === key);
+  if (!def || !gameReady()) { location.hash = "play"; return; }
+  const root = h("div", { class: "col", style: "gap:14px" }), nav = h("div", { class: "stepnav" }), page = focusPage(key === "daily" ? "DAILY CHALLENGE" : "PLAY", def[1], root, "#play");
+  page.append(nav); app.append(page); fill(root, h("div", { class: "card" }, "載入中…"));
+  /* the dock of a lesson: the one button that moves on stays at the foot of the screen */
+  const dock = { set(o) { fill(nav, o && o.next ? h("button", { class: "btn primary", type: "button", "data-inner": "", disabled: o.off || null, onclick: o.next }, o.label, ic("arrow", 18)) : null); }, top() { window.scrollTo(0, 0); } };
+  let P; try { P = await gamePool(key === "daily" ? seeded(dayNo(today())) : Math.random); } catch (e) { P = null; }
+  if (!root.isConnected) return;
+  if (!P || !P.words.length) return fill(root, note("單字資料載入失敗，請檢查網路後再試一次。", "alert"), h("a", { class: "btn", href: "#play" }, "回遊戲"));
+  studying = true;
+  const G = S.game || (S.game = {}), g = G[key] || (G[key] = { n: 0 });
+  const again = main => h("button", { class: "btn big" + (main ? " primary" : ""), type: "button", "data-again": "", onclick: start }, ic("refresh", 18), "再玩一次");
+  const after = (...top) => [...top, prizeBox(awardsNew()),
+    h("div", { class: "col", style: "width:100%;gap:8px" }, key === "daily" ? [h("a", { class: "btn primary big", href: "#home" }, "回首頁"), again(false)] : [again(true), h("a", { class: "btn big", href: "#play" }, "換一個遊戲")])];
+  function start() {
+    window.scrollTo(0, 0);
+    if (key === "speed") {
+      const stop = speedRound(root, P, (right, asked, missed) => {
+        g.n++; const best = right > (g.best || 0); if (best) g.best = right; save(); if (right >= 10) { FX.win(); confetti(); }
+        fill(root, h("div", { class: "card result pop" }, h("div", { class: "eyebrow" }, "TIME'S UP"), h("div", { class: "result-big" }, right), h("div", { class: "li-t" }, `${SPEED_SECS} 秒答對 ${right} 題`),
+          h("div", { class: "muted" }, best && g.n > 1 ? "新的最佳紀錄！" : `最佳紀錄 ${g.best || 0} 題・共答 ${asked} 題`),
+          missed.length ? h("div", { class: "missed" }, h("div", { class: "eyebrow" }, "答錯的字，已排進今天的複習"), missed.map(x => h("div", null, h("b", null, x.w[0]), h("span", null, x.w[2])))) : null,
+          after()));
+      });
+      leave.push(stop); return;
+    }
+    const cards = GAME_CARDS[key](P);
+    if (!cards.length) return fill(root, note(key === "build" ? "上完一課的片語或跟讀之後，這裡就有句子可以排。" : "學過的單字裡還沒有適合這個遊戲的字，多上一課再來。", "lock"), h("a", { class: "btn", href: "#play" }, "換一個遊戲"));
+    const t0 = Date.now(), run = quizRun(cards, (c, n) => {
+      const secs = Math.round((Date.now() - t0) / 1000); g.n++; let line;
+      if (key === "match") { const clean = c === n && n >= 12, best = clean && (g.best == null || secs < g.best); if (best) g.best = secs; line = `用時 ${mmss(secs)}` + (best && g.n > 1 ? "・新的最佳紀錄！" : g.best != null ? `・最佳 ${mmss(g.best)}` : "") + (clean ? "" : "・全部一次配對才算紀錄"); }
+      else if (key === "daily") { const D = S.daily || (S.daily = {}), was = D[today()]; if (!was || c > was[0]) D[today()] = [c, n]; line = `連續 ${dailyRun()} 天完成每日挑戰`; }
+      else { const best = g.best == null || g.of !== n || c > g.best; if (best) { g.best = c; g.of = n; } line = best && g.n > 1 ? "新的最佳紀錄！" : `最佳 ${g.best} / ${g.of}`; }
+      save();
+      run.querySelector(".result").append(...after(h("div", { class: "li-s" }, line)).flat(9).filter(Boolean));
+    }, dock);
+    fill(root, run);
+  }
+  if (key === "daily" && (S.daily || {})[today()]) {
+    const d = S.daily[today()];
+    return fill(root, h("div", { class: "card result" }, bubIc("check", "good"), h("div", { class: "li-t" }, "今天的挑戰完成了"), h("div", { class: "muted" }, `答對 ${d[0]} / ${d[1]}・連續 ${dailyRun()} 天`),
+      h("div", { class: "col", style: "width:100%;gap:8px" }, h("a", { class: "btn primary big", href: "#play" }, "玩別的遊戲"), h("button", { class: "btn big", type: "button", "data-again": "", onclick: start }, ic("refresh", 18), "同一組再玩一次"))));
+  }
+  /* a game against the clock waits for the learner to say go */
+  if (key === "speed" || key === "match") return fill(root, h("div", { class: "card result" }, bubIc(def[2], "ink"), h("div", { class: "li-t" }, def[3] + "。"), gameBest(key) ? h("span", { class: "pill" }, gameBest(key)) : null,
+    h("button", { class: "btn primary big", type: "button", "data-go": "", onclick: start }, ic("play", 16), "開始")));
+  start();
+}
+function playView(app) {
+  const ready = gameReady(), d = (S.daily || {})[today()], run = dailyRun();
+  const row = ([k, t, icn, sub]) => { const best = gameBest(k), inner = [bubIc(icn), h("div", { class: "grow" }, h("div", { class: "li-t" }, t), h("div", { class: "li-s" }, sub), best ? h("span", { class: "pill best" }, best) : null)];
+    return ready ? h("a", { href: "#play-" + k }, inner, h("span", { class: "chev" }, ic("right", 18))) : h("div", { class: "locked" }, inner, h("span", { class: "state" }, ic("lock", 16))); };
+  app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "PLAY"), h("h1", null, "單字遊戲")),
+    !ready ? note("上完第 1 課的單字預習，單字本裡有 12 個字，遊戲就會開放。", "lock")
+      : d ? h("a", { class: "card row nw", href: "#play-daily" }, bubIc("check", "good"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "今天的每日挑戰完成了"), h("div", { class: "li-s" }, `答對 ${d[0]} / ${d[1]}・連續 ${run} 天`)), h("span", { class: "chev" }, ic("right", 18)))
+      : h("a", { class: "callout", href: "#play-daily" }, bubIc("bolt"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "每日挑戰"), h("div", { class: "li-s", style: "color:inherit;opacity:.75" }, "配對、劇照填空、聽寫排字・約 3 分鐘" + (run ? `・已經連續 ${run} 天` : ""))), ic("right", 18)),
+    h("section", { class: "sec" }, secH("五種玩法"), h("div", { class: "list games" }, GAMES.map(row)),
+      h("div", { class: "small muted" }, "題目都出自你學過的單字和句子。答錯的字會排進今天的複習，答對不會改變原本的複習時間。")),
+    h("div", { class: "list" }, navRow("#awards", "award", "", "獎項", awardLine()), navRow("#review", "clock", "", "複習到期單字", dueWords().length ? `${dueWords().length} 個單字到期` : "今天沒有到期的單字"))));
+}
+
+/* ========== awards: what the learner has kept up, in steps ========== */
+const logSum = k => Object.values(S.log).reduce((a, l) => a + (l[k] || 0), 0);
+/* the longest run of days with five minutes or more; a rest day of the plan neither counts nor breaks it */
+function bestStreak() {
+  const days = Object.keys(S.mins).filter(d => S.mins[d] >= 5).sort(); let best = 0, run = 0, prev = null;
+  for (const d of days) {
+    let gap = false; if (prev) for (let x = addDays(prev, 1), n = 0; x < d && n < 400; x = addDays(x, 1), n++) if (!restDay(x)) { gap = true; break; }
+    run = prev && !gap ? run + 1 : 1; best = Math.max(best, run); prev = d;
+  }
+  return best;
+}
+/* films watched: the main film of each lesson whose first viewing is ticked, and every film opened in the library */
+const filmsSeen = () => new Set([...INDEX.stages.filter(m => m.v && (S.vtask && S.vtask[m.id] || []).includes("w1")).map(m => m.v), ...Object.keys(S.lib || {})]).size;
+/* [key, icon, name, unit, the steps, the count so far, what counts] */
+const AWARDS = [
+  ["streak", "flame", "連續學習", "天", [3, 7, 14, 30, 60, 100, 200], bestStreak, "連續幾天，每天學 5 分鐘以上。計劃裡的休息日不算中斷。"],
+  ["lessons", "clipboard", "完成的課", "課", [1, 10, 20, 50, 100, 150, 200], () => Object.keys(S.done).length, "上完的課數。"],
+  ["words", "aa", "熟記的單字", "個", [10, 50, 100, 300, 600, 1200, 2400], () => vocabStats().known, "隔 4 天以上複習還記得的單字。"],
+  ["stars", "star", "三星課", "課", [1, 5, 20, 50, 100, 200], () => Object.keys(S.done).filter(id => starsOf(id) >= 3).length, "每個步驟都做完，小測驗平均 85 分以上的課。"],
+  ["films", "film", "看過的影片", "支", [1, 10, 30, 60, 120, 300], filmsSeen, "課裡的主影片，加上影片庫裡看過的影片。"],
+  ["speak", "mic", "開口次數", "次", [10, 50, 200, 500, 1000, 3000], () => logSum("sp"), "跟讀、對話、口說任務，每說一次算一次。"],
+  ["plan", "calendar", "照計劃完成", "天", [3, 7, 30, 60, 100, 200], () => Object.keys(planOf().hit).length, "把當天計劃的份上完的天數。"],
+  ["daily", "bolt", "每日挑戰", "天", [1, 7, 30, 100], () => Object.keys(S.daily || {}).length, "完成每日挑戰的天數。"],
+  ["speed", "timer", "60 秒快答", "題", [10, 15, 20, 25, 30], () => (S.game && S.game.speed || {}).best || 0, "一分鐘內答對的題數，算最好的一次。"]
+];
+const awardState = () => AWARDS.map(([k, icn, t, unit, steps, count, what]) => { const v = count(), tier = steps.filter(x => v >= x).length; return { k, icn, t, unit, steps, v, tier, next: steps[tier] || null, what }; });
+/* the steps reached since the learner was last told. They are told once: on the card of a finished lesson or game, or by a note on the home page.
+   A learner who comes to this version with a history is not told about every step at once: what they have counts as told. */
+function awardsNew() {
+  const st = awardState();
+  if (!S.aw) { S.aw = Object.fromEntries(st.map(a => [a.k, a.tier])); save(); return []; }
+  const out = st.filter(a => a.tier > (S.aw[a.k] || 0)); out.forEach(a => { S.aw[a.k] = a.tier; }); if (out.length) save();
+  return out;
+}
+const prizeText = a => `${a.t} ${a.steps[a.tier - 1]} ${a.unit}`;
+/* what a card says about the steps just reached: one is a line, several share one slip, so that the card's own button stays the heaviest thing on it */
+const prizeBox = list => !list.length ? null : list.length === 1 ? h("div", { class: "prize" }, ic("award", 18), h("span", null, "新獎項　", h("b", null, prizeText(list[0]))))
+  : h("div", { class: "prize many" }, h("div", { class: "prize-h" }, ic("award", 18), h("span", null, `新獎項 ${list.length} 個`)), h("div", { class: "prize-l" }, list.map(a => h("b", null, prizeText(a)))));
+function awardLine() {
+  const st = awardState(), got = st.reduce((a, x) => a + x.tier, 0), near = st.filter(a => a.next).sort((a, b) => (a.next - a.v) / a.next - (b.next - b.v) / b.next)[0];
+  return `已得 ${got} 個` + (near ? `・下一個：${near.t} ${near.next} ${near.unit}` : "");
+}
+function awardsView(app) {
+  const st = awardState(), got = st.reduce((a, x) => a + x.tier, 0), all = st.reduce((a, x) => a + x.steps.length, 0);
+  awardsNew();   // looking at this page counts as being told
+  app.append(h("div", { class: "view" }, backLink("#report", "紀錄"), h("div", null, h("div", { class: "eyebrow" }, "AWARDS"), h("h1", null, "獎項")),
+    h("div", { class: "card row nw aw-sum" }, h("div", { class: "big-num" }, got), h("div", null, h("div", { class: "li-t" }, `個獎項`), h("div", { class: "li-s" }, `全部 ${all} 個。每一項做到下一個數字，就多一個。`))),
+    h("div", { class: "awards" }, st.map(a => {
+      const prev = a.tier ? a.steps[a.tier - 1] : 0, p = a.next ? clamp((a.v - prev) / (a.next - prev), 0, 1) : 1;
+      return h("div", { class: "card aw" + (a.tier ? " got" : "") },
+        h("div", { class: "row nw", style: "align-items:flex-start" }, bubIc(a.icn, a.tier ? "ink" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, a.t), h("div", { class: "li-s" }, a.what)),
+          h("div", { class: "aw-v" }, h("span", { class: "num" }, a.v.toLocaleString()), h("span", { class: "small" }, a.unit))),
+        h("div", { class: "aw-steps", role: "img", "aria-label": `${a.steps.length} 個裡拿到 ${a.tier} 個` }, a.steps.map((x, i) => h("span", { class: i < a.tier ? "on" : "" }, i < a.tier ? ic("check", 11) : null, x.toLocaleString()))),
+        a.next ? [h("div", { class: "bar ink" }, h("i", { style: `width:${p * 100}%` })), h("div", { class: "small muted" }, `再 ${(a.next - a.v).toLocaleString()} ${a.unit}拿到下一個`)] : h("div", { class: "small muted" }, "這一項的獎都拿到了"));
+    }))));
+}
+
+/* ========== today's extra film: one a day from the lessons already finished, beyond their main films ========== */
+let libPlay = "";   // the film the library opens on (set by a press on today's extra)
+async function extraPick() {
+  const t = today(); S.lib = S.lib || {};
+  if (S.extra && S.extra.d === t) return S.extra.c ? S.extra : null;
+  const ids = Object.keys(S.done).map(Number).filter(id => (INDEX.stages[id - 1] || {}).file).sort((a, b) => b - a), rnd = seeded(dayNo(t)); let found = null;
+  for (const id of [...shuffleBy(ids.slice(0, 20), rnd), ...shuffleBy(ids.slice(20), rnd)].slice(0, 6)) {
+    const s = await stageData(id); if (!s || !s.clips) continue;
+    const c = s.clips.find((c, i) => i !== (s.main || 0) && !S.lib[c.yt]);
+    if (c) { found = { d: t, id, c: { yt: c.yt, title: c.title, ch: c.ch, len: c.end ? c.end - (c.start || 0) : 0, acc: c.acc || "" } }; break; }
+  }
+  S.extra = found || { d: t }; save(); return found;
+}
+function extraSec() {
+  const sec = h("section", { class: "sec", hidden: true });
+  if (Object.keys(S.done).length) extraPick().then(x => {
+    if (!x || !sec.isConnected) return;
+    const c = x.c, seen = !!(S.lib || {})[c.yt];
+    fill(sec, secH("今日加映", "#lib", "影片庫"), h("a", { class: "upnext extra", href: "#lib", onclick: () => { libPlay = c.yt; } }, still(c.yt, c.len ? mmss(c.len) : null),
+      h("div", { style: "min-width:0" }, h("div", { class: "eyebrow" }, `第 ${x.id} 課的延伸影片`), h("div", { class: "lt" }, c.title), h("div", { class: "ls" }, h("span", null, [ACC[c.acc], c.ch].filter(Boolean).join("・")))),
+      seen ? h("span", { class: "state done" }, ic("check", 16)) : h("span", { class: "chev" }, ic("right", 18))));
+    sec.hidden = false;
+  }).catch(() => { });
+  return sec;
 }
 
 /* ========== study plan ========== */
@@ -1692,6 +2093,9 @@ function todayPlan(sc) {
   if (Object.keys(S.words).length) rows.push(due
     ? h("a", { href: "#review" }, planMark(rows, ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "複習到期單字"), h("div", { class: "li-s" }, `${due} 個單字・約 ${Math.max(3, Math.ceil(due / 4))} 分鐘`)), h("span", { class: "chev" }, ic("right", 16)))
     : h("div", { class: "ok" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "複習到期單字"), h("div", { class: "li-s" }, "今天沒有到期的單字"))));
+  if (gameReady()) { const d = (S.daily || {})[today()]; rows.push(d
+    ? h("a", { class: "ok", href: "#play" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "每日挑戰"), h("div", { class: "li-s" }, `完成・答對 ${d[0]} / ${d[1]}`)), h("span", { class: "chev" }, ic("right", 16)))
+    : h("a", { href: "#play-daily" }, planMark(rows, ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "每日挑戰"), h("div", { class: "li-s" }, "配對、劇照填空、聽寫排字・約 3 分鐘")), h("span", { class: "chev" }, ic("right", 16)))); }
   const cap = paceText(p) + (sc.eta ? `・預計 ${dateZh(sc.eta)}${goalDone(p)}` : sc.open.length ? "" : "・已經" + goalDone(p));
   return h("section", { class: "sec" }, secH("今日計劃", "#plan", p.auto ? "訂我的計劃" : "調整計劃"), h("div", { class: "list plan-today" }, rows),
     h("div", { class: "plan-cap" }, h("span", null, cap), drift > 0 ? h("span", { class: "pill sig" }, `晚 ${drift} 天`) : drift < 0 ? h("span", { class: "pill good" }, `超前 ${-drift} 天`) : null));
@@ -1797,7 +2201,7 @@ function reportView(app) {
   const totalMin = Math.round(Object.values(S.mins).reduce((a, b) => a + b, 0)), studied = Object.values(S.mins).filter(m => m >= 5).length;
   app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "PROGRESS"), h("h1", null, "學習紀錄")),
     passCard(),
-    h("div", { class: "list" }, navRow("#plan", "calendar", "", "學習計劃", paceText(sc.p) + (sc.eta ? `・預計 ${dateZh(sc.eta)}上完` : "・計劃裡的課都上完了"))),
+    h("div", { class: "list" }, navRow("#plan", "calendar", "", "學習計劃", paceText(sc.p) + (sc.eta ? `・預計 ${dateZh(sc.eta)}上完` : "・計劃裡的課都上完了")), navRow("#awards", "award", "", "獎項", awardLine())),
     h("div", { class: "stats" }, stat(streak(), "連續天數", "flame", "warn"), stat(studied, "學習天數", "calendar"), stat(totalMin, "累計分鐘", "clock"), stat(Object.keys(S.done).length, "完成課數", "check", "good")),
     h("section", { class: "sec" }, secH("五項能力"), h("div", { class: "card col", style: "gap:12px" },
       radar([["單字", pct("vocab")], ["文法", pct("grammar")], ["片語", pct("phrase")], ["聽力", pct("listen")], ["口說", pct("speak")]]),
@@ -1961,6 +2365,7 @@ async function libView(app) {
     fill(more, items.length > shown ? h("button", { class: "btn", style: "width:100%", type: "button", onclick: () => { shown += 20; paint(); } }, `再顯示 20 支（還有 ${items.length - shown} 支）`) : null);
   }
   view.firstChild.append(countEl); view.append(top, filters, resEl, grid, more); app.append(view); paint();
+  if (libPlay) { const c = LIB.find(x => x.yt === libPlay); libPlay = ""; if (c) play(c); }
 }
 
 /* ========== auto update: if the server has a newer app, drop old caches & reload once ========== */
@@ -1989,6 +2394,7 @@ document.addEventListener("visibilitychange", async () => {
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) { }
   const bm = $("#brandmark"); if (bm) bm.replaceWith(brandMark()); const gear = $("#gear"); if (gear) fill(gear, ic("sliders", 22));
   try { await loadIndex(); if (await selfUpdate()) return; } catch (e) { fill($("#app"), h("div", { class: "card", style: "margin-top:16px" }, "課程資料載入失敗，請檢查網路後重新整理。")); return; }
+  if (!S.aw) awardsNew();   // what the learner has when the awards first open counts as told; from here on each new step is named once
   route();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => { });
 })();
