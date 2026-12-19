@@ -90,6 +90,8 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('home hero has subtitle', (await p.locator('.sub-en').innerText()).length > 3);
   await p.waitForSelector('.wcard');
   check('home: the lesson\'s words, this week, coming lessons, level pass, skills and themes are all there', await p.locator('.wcard').count() === 12 && await p.locator('.week-bars .wb').count() === 7 && await p.locator('.ncard').count() === 6 && await p.locator('.pass').count() === 1 && await p.locator('.eq-c').count() === 5 && await p.locator('.tcard').count() >= 10);
+  check('home: today\'s plan is the whole of lesson 1, and lesson 2 falls on tomorrow', await p.locator('.plan-today > *').count() === 1 && (await p.locator('.plan-today > a[href="#stage-1"]').innerText()).includes('整課 9 步') && (await p.locator('.plan-cap').innerText()).includes('每天 60 分鐘')
+    && (await p.locator('.ncard .when').first().innerText()).startsWith('明天') && (await p.locator('.rings .ring-in .small').first().innerText()).includes('60'), (await p.locator('.plan-today').innerText()).replace(/\s+/g, ' ') + ' | ' + await p.locator('.ncard .when').first().innerText());
   // a lesson whose words have photographs shows them as a row of stills; one without keeps the text cards
   const pics1 = await p.evaluate(async () => (await stageData(1)).w.filter(w => w[5]).length);
   await p.waitForTimeout(400);
@@ -212,6 +214,8 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   check('finish: up next card', await p.locator('.upnext').count() === 1);
   await go('home'); await shot('home_after', true);
   check('home: next lesson is 2', (await p.locator('.slate').innerText()).includes('002'));
+  check('home: today\'s plan is ticked off and the day is marked', await p.evaluate(() => S.plan.hit[today()] === 1) && (await p.locator('.plan-today > .ok').first().innerText()).includes('第 1 課') && (await p.locator('.today-h h1').innerText()) === '今天的課完成了',
+    (await p.locator('.plan-today').innerText()).replace(/\s+/g, ' ') + ' | ' + await p.locator('.today-h h1').innerText());
   /* a finished lesson reopens on its cover; a half-done one resumes where it stopped */
   await go('stage-1'); check('finished lesson reopens on cover', await p.locator('.cues button.ok').count() === 9 && (await mainText()).includes('從頭再練一次'), await mainText());
   /* a film added after the lesson was finished: the coach points at it, the lesson opens on the film, and the reminder goes once it is watched */
@@ -327,7 +331,41 @@ const check = (name, cond, extra = '') => { if (!cond) fails.push(name + ' ' + e
   await p.evaluate(k => localStorage.setItem('speakapp.v2', k), kept); await p.reload(); await p.waitForTimeout(500);
   await go('wordlist'); await p.fill('input[type=text]', 'latte'); await p.waitForTimeout(100);
   check('wordlist: search works', await p.locator('.list > *').count() === 1);
+  /* ---------- study plan ---------- */
+  const keptPlan = await p.evaluate(() => localStorage.getItem('speakapp.v2'));
+  await go('plan');
+  check('plan: the week has seven days, every level has its date, and the pace is the default', await p.locator('.plan-list').first().locator('.pl-row').count() === 7 && await p.locator('.plan-list').nth(1).locator('.pl-row').count() === 10
+    && await p.locator('.plan-list').nth(1).locator('.pl-when').count() === 10 && (await p.locator('.plan-pass').innerText()).includes('每天 60 分鐘') && await p.locator('.pl-row.now').count() === 2, (await p.locator('.plan-pass').innerText()).replace(/\s+/g, ' '));
+  await shot('plan_default', true);
+  // five days a week with today among them, 30 minutes, to the end of this level; the two days off are the next two, so the rest of this week shows them unless today is Sunday
+  const dow = await p.evaluate(() => dowOf(today())), offA = (dow + 1) % 7, offB = (dow + 2) % 7, restAhead = [offA, offB].filter(i => i > dow).length;
+  await p.locator('.pl-dow').nth(offA).click(); await p.locator('.pl-dow').nth(offB).click(); await p.locator('.pl-min button[data-min="30"]').click(); await p.locator('select.sel').selectOption({ index: 0 }); await p.waitForTimeout(150);
+  check('plan: the finish date follows the choices before they are saved', (await p.locator('.pl-prev').innerText()).includes('每週 5 天・每天 30 分鐘') && (await p.locator('.pl-prev').innerText()).includes('一課分兩天上') && await p.evaluate(() => S.plan.auto === 1 && S.plan.min === 60), (await p.locator('.pl-prev').innerText()).replace(/\s+/g, ' '));
+  await shot('plan_form', true);
+  await p.locator('[data-save]').click(); await p.waitForTimeout(400);
+  check('plan: saved with its days, minutes, goal and finish date', await p.evaluate(([a, b]) => !S.plan.auto && S.plan.min === 30 && S.plan.goal === 20 && S.plan.days.filter(Boolean).length === 5 && !S.plan.days[a] && !S.plan.days[b] && S.plan.eta === planSched().eta && planDrift(planSched()) === 0, [offA, offB]), await p.evaluate(() => JSON.stringify(S.plan).slice(0, 200)));
+  check('plan: the page shows the new plan, and only the levels up to the goal', (await p.locator('.plan-pass').innerText()).includes('每週 5 天・每天 30 分鐘') && (await p.locator('.plan-pass').innerText()).includes('到第 20 課') && await p.locator('.plan-list').nth(1).locator('.pl-row').count() === 1
+    && (await p.locator('.plan-list').first().locator('.pl-row.now').innerText()).includes('句型到複習舊單字') && await p.locator('.plan-list').first().locator('.pl-row', { hasText: '休息日' }).count() === restAhead, restAhead + ' rest days ahead this week: ' + (await p.locator('.plan-list').first().innerText()).replace(/\s+/g, ' '));
+  await shot('plan_saved', true);
+  for (let i = 0; i < 7; i++) if (i !== offA && i !== offB) await p.locator('.pl-dow').nth(i).click();
+  check('plan: a week keeps at least one study day', await p.locator('.pl-dow.on').count() === 1);
+  await go('home');
+  check('home: today\'s plan is the rest of the lesson, at the new pace', (await p.locator('.plan-today > a[href="#stage-6"]').innerText()).includes('句型到複習舊單字') && (await p.locator('.plan-cap').innerText()).includes('每週 5 天・每天 30 分鐘') && (await p.locator('.rings .ring-in .small').first().innerText()).includes('30'),
+    (await p.locator('.plan-today').innerText()).replace(/\s+/g, ' '));
+  await shot('home_plan', true);
+  // a day late: the plan page offers to move the date, and the coach says so from two days on
+  await p.evaluate(() => { S.plan.eta = addDays(S.plan.eta, -4); save(); route(); }); await p.waitForTimeout(300);   // already on the home page, so it is painted again by hand
+  check('home: a plan that is running late is pointed out', await p.locator('a.coach[href="#plan"]', { hasText: '進度比計劃晚' }).count() === 1 && await p.locator('.plan-cap .pill').count() === 1, (await p.locator('.plan-cap').innerText()).replace(/\s+/g, ' '));
+  await go('plan'); await shot('plan_late', true);
+  await p.locator('.btn', { hasText: '完成日改成' }).click(); await p.waitForTimeout(200);
+  check('plan: the finish date can be moved to the one the plan gives now', await p.evaluate(() => planDrift(planSched()) === 0) && await p.locator('.btn', { hasText: '完成日改成' }).count() === 0);
+  // a day the plan leaves free
+  await p.evaluate(() => { const d = dowOf(today()); S.plan.days = S.plan.days.map((x, i) => i === d ? 0 : 1); S.plan.pat = [[addDays(today(), -30), S.plan.days]]; delete S.plan.day; save(); }); await go('home');
+  check('home: a rest day says so, and a rest day does not break the run of days', (await p.locator('.today-h h1').innerText()) === '今天是休息日' && (await p.locator('.plan-today').innerText()).includes('今天是休息日') && await p.evaluate(() => restDay(today()) && streak() >= 1), await p.locator('.today-h h1').innerText());
+  await shot('home_rest', true);
+  await p.evaluate(k => localStorage.setItem('speakapp.v2', k), keptPlan); await p.reload(); await p.waitForTimeout(500);
   await go('report'); check('report: log shows a week', await p.locator('.logrow').count() === 7);
+  check('report: the plan is one tap away, and the chart shows its minutes a day', await p.locator('.list a[href="#plan"]').count() === 1 && (await p.locator('.bars14 .goal').innerText()).includes('60'));
   await p.locator('text=再看更早的紀錄').click(); await p.waitForTimeout(100); check('report: more days on request', await p.locator('.logrow').count() > 7);
 
   /* ---------- a lesson whose video is not ready yet, and a checkpoint lesson, start to finish ---------- */

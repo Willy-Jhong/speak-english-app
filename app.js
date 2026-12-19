@@ -95,6 +95,7 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>',
   photo: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.700"/><path d="M3.500 17l5-4.500 3.500 3 3-2.500 5.500 4.500"/>',
+  flag: '<path d="M5.500 21V4"/><path d="M5.500 4.500h12l-2.500 4 2.500 4h-12"/>',
   out: '<path d="M13.500 4.500h6v6"/><path d="M19.500 4.500 11 13"/><path d="M17.500 14v4.500a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1H10"/>'
 };
 function ic(name, size = 20) {
@@ -197,7 +198,12 @@ function setName(v) {
   S.settings.name = v.replace(/(^|[ '-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); save(); return true;
 }
 setInterval(() => { if (studying && document.visibilityState === "visible") { const k = today(); S.mins[k] = (S.mins[k] || 0) + .25; save(); } }, 15000);
-function streak() { let n = 0, d = today(); if (!(S.mins[d] >= 5)) d = addDays(d, -1); while (S.mins[d] >= 5) { n++; d = addDays(d, -1); } return n; }
+/* days in a row with at least five minutes. A rest day of the learner's own study plan does not break the run, and does not count either. */
+function streak() {
+  let n = 0, d = today(); if (!(S.mins[d] >= 5)) d = addDays(d, -1);
+  for (let i = 0; i < 4000; i++) { if (S.mins[d] >= 5) n++; else if (!restDay(d)) break; d = addDays(d, -1); }
+  return n;
+}
 /* theme: auto follows the phone, or the learner picks light / dark */
 function applyTheme() {
   const t = S.settings.theme, root = document.documentElement;
@@ -522,7 +528,7 @@ function scoreView(target, heard) {
 }
 
 /* ========== data ========== */
-const APP_VER = 112;
+const APP_VER = 113;
 let INDEX = null; const BATCH = {};
 async function loadIndex() { INDEX = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json(); }
 async function stageData(id) {
@@ -628,12 +634,12 @@ function route() {
   let v = (location.hash || "#home").slice(1); const app = $("#app"); app.replaceChildren();
   if (v === "home" && firstRun()) v = "welcome";
   const m = v.match(/^stage-(\d+)$/);
-  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", me: "", credits: "", sound: "" }[v] ?? v);
+  const tabOf = m ? "map" : ({ review: "words", weak: "words", vtest: "words", wordlist: "words", placement: "home", welcome: "home", plan: "home", me: "", credits: "", sound: "" }[v] ?? v);
   document.body.classList.toggle("focus", !!m || v === "placement" || v === "welcome");
   fill($("#nav"), ...TABS.map(([k, icn, t]) => h("a", { href: "#" + k, "aria-current": tabOf === k ? "page" : null }, ic(icn, 22), h("span", null, t))));
   paintChrome();
   if (m) return lessonView(app, +m[1], want);
-  ({ sound: soundView, home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
+  ({ sound: soundView, home: homeView, map: mapView, words: wordsView, review: reviewView, weak: weakView, vtest: vtestView, wordlist: wordListView, lib: libView, report: reportView, plan: planView, me: meView, credits: creditsView, placement: placementView, welcome: welcomeView }[v] || homeView)(app);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -680,10 +686,12 @@ function welcomeView(app) {
 }
 
 /* ========== coach: what needs attention ========== */
-function coach() {
-  const out = [], t = today(), due = dueWords().length, weak = weakWords(), mins = Math.floor(S.mins[t] || 0);
-  const open = Object.keys(S.prog).map(Number).filter(id => S.prog[id].length && (!S.done[id] || S.prog[id].length < (S.done[id].of || 0))).sort((a, b) => a - b);
-  if (due) out.push(["warn", "clock", `${due} 個單字到了複習時間`, `不複習就會開始忘記。先花 ${Math.max(3, Math.ceil(due / 4))} 分鐘複習。`, "#review", "去複習"]);
+function coach(sc) {
+  const out = [], t = today(), weak = weakWords(), mins = Math.floor(S.mins[t] || 0), goal = sc.p.min, drift = planDrift(sc);
+  const mine = id => sc.day.it.some(([x, ks]) => x === id && ks.some(k => stepOpen(id, k)));   // on today's plan, just above this card
+  const open = Object.keys(S.prog).map(Number).filter(id => S.prog[id].length && (!S.done[id] || S.prog[id].length < (S.done[id].of || 0)) && !mine(id)).sort((a, b) => a - b);
+  /* the words that are due are on today's plan, just above this card */
+  if (drift >= 2) out.push(["warn", "calendar", `進度比計劃晚 ${drift} 天`, `照現在的節奏，${dateZh(sc.eta)}${goalDone(sc.p)}。`, "#plan", "看計劃"]);
   if (weak.length) out.push(["warn", "alert", `${weak.length} 個單字常常答錯`, `${weak.slice(0, 4).map(k => S.words[k].w).join("、")}${weak.length > 4 ? "…" : ""}。這些需要再多花一點時間。`, "#weak", "加強"]);
   open.slice(0, 2).forEach(id => { const st = INDEX.stages[id - 1]; out.push(["warn", "bookmark", `第 ${id} 課「${st.t}」`, S.done[id] ? `有跳過的步驟還沒補（完成 ${S.prog[id].length}/${S.done[id].of} 步）。` : `還沒上完，已完成 ${S.prog[id].length} 步。`, "#stage-" + id, "去補完"]); });
   /* a film that was added to a lesson after the learner had finished it: the video step is new to them and nothing else would say so.
@@ -691,13 +699,13 @@ function coach() {
   const late = INDEX.stages.filter(st => st.v && S.done[st.id] && (S.prog[st.id] || []).length && !S.prog[st.id].includes("video") && !open.includes(st.id)).map(st => st.id);
   if (late.length) out.push(["", "clip", late.length > 1 ? `${late.length} 課補上了真人影片` : `第 ${late[0]} 課補上了真人影片`, late.length > 1 ? `都是你上完之後才加進來的，先從第 ${late[0]} 課看起。` : "是你上完這一課之後才加進來的，回去看一下。", "#stage-" + late[0], "去看"]);
   const hasHistory = Object.keys(S.mins).some(d => d < t && S.mins[d] >= 5);
-  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5)) out.push(["warn", "calendar", "昨天沒有學習", mins >= 5 ? "連續天數中斷了，從今天重新開始累積。" : "連續天數中斷了。今天上一課，重新開始累積。", null]);
+  if (hasHistory && !(S.mins[addDays(t, -1)] >= 5) && !restDay(addDays(t, -1))) out.push(["warn", "calendar", "昨天沒有學習", mins >= 5 ? "連續天數中斷了，從今天重新開始累積。" : "連續天數中斷了。今天上一課，重新開始累積。", null]);
   const skills = [["vocab", "單字"], ["listen", "聽力"], ["grammar", "文法"], ["phrase", "片語"]].map(([k, n]) => [n, pct(k), S.skill[k][1]]).filter(x => x[2] >= 10 && x[1] < 70).sort((a, b) => a[1] - b[1]);
   if (skills.length) out.push(["", "target", `${skills[0][0]}正確率 ${skills[0][1]}%，目前最弱`, "做題目時放慢，答錯的題目看完說明再往下。", null]);
   const sp = S.skill.speak; if (sp[1] >= 8 && sp[0] / sp[1] < 65) out.push(["", "mic", `跟讀平均 ${Math.round(sp[0] / sp[1])} 分`, "先按 0.7× 慢速聽，再一句一句跟著說。", null]);
   const lastVt = S.vt[S.vt.length - 1];
   if (Object.keys(S.done).length >= 3 && (!lastVt || lastVt.d <= addDays(t, -30))) out.push(["", "aa", lastVt ? "該再測一次單字量了" : "測一次單字量", lastVt ? "距離上次測驗已經一個月，看看進步多少。" : "約 8 分鐘，了解你大約認識多少英文單字。", "#vtest", "去測驗"]);
-  if (mins > 0 && mins < 60) out.push(["", "clock", `今天已學 ${mins} 分鐘`, `離 1 小時還差 ${60 - mins} 分鐘。`, null]);
+  if (mins > 0 && mins < goal && shareLeft(sc.day.it)) out.push(["", "clock", `今天已學 ${mins} 分鐘`, `離今天的 ${goal} 分鐘還差 ${goal - mins} 分鐘。`, null]);
   return out;
 }
 function coachCard(items) {
@@ -762,23 +770,22 @@ function wordCard(id, w, still, theme) {
     fitSmall(h("span", { class: "wcard-w" }, w[0]), still ? 2 : 0), h("span", { class: "wcard-z" }, w[2]));
   return el;
 }
-/* this week, Monday first: one bar per day, full height at the 60-minute goal */
+/* this week, Monday first: one bar per day, full height at the plan's minutes a day */
 function weekBars() {
-  const dow = (new Date().getDay() + 6) % 7, vals = Array.from({ length: 7 }, (_, i) => Math.round(S.mins[addDays(today(), i - dow)] || 0));
+  const goal = goalMin(), dow = (new Date().getDay() + 6) % 7, vals = Array.from({ length: 7 }, (_, i) => Math.round(S.mins[addDays(today(), i - dow)] || 0));
   const n = vals.filter(v => v >= 5).length, sum = vals.reduce((a, b) => a + b, 0);
   return h("div", { class: "week" },
     h("div", { class: "week-h" }, h("span", { class: "li-t" }, "本週"), h("span", { class: "mono muted" }, `${n} 天 · ${sum} 分鐘`)),
     h("div", { class: "week-bars", role: "img", "aria-label": "本週一到週日每天學習的分鐘數：" + vals.join("、") },
-      vals.map((v, i) => h("div", { class: "wb" + (v ? " has" : "") + (i === dow ? " today" : "") }, h("i", { style: `height:${Math.max(4, Math.min(v, 60) / 60 * 44)}px` }), h("span", null, "一二三四五六日"[i])))));
+      vals.map((v, i) => h("div", { class: "wb" + (v ? " has" : "") + (i === dow ? " today" : "") }, h("i", { style: `height:${Math.max(4, Math.min(v, goal) / goal * 44)}px` }), h("span", null, "一二三四五六日"[i])))));
 }
-/* coming attractions: the next lessons, each with the day it falls on at one lesson a day */
-function nextStrip(fromId, dayOff) {
+/* coming attractions: the next lessons, each with the day the study plan starts it on (a lesson beyond the plan's goal has no day) */
+function nextStrip(fromId, sc) {
   const items = INDEX.stages.filter(s => s.id > fromId).slice(0, 6); if (!items.length) return null;
-  const when = n => { if (n === 1) return "明天"; if (n === 2) return "後天"; const d = new Date(); d.setDate(d.getDate() + n); return "週" + "日一二三四五六"[d.getDay()]; };
   return h("section", { class: "sec" }, secH("接下來的課", "#map", "全部課程"),
-    h("div", { class: "hscroll" }, items.map((s, i) => h("div", { class: "ncard" },
+    h("div", { class: "hscroll" }, items.map(s => h("div", { class: "ncard" },
       still(s.v, no3(s.id), s.theme),
-      h("div", { class: "when" }, when(dayOff + i + 1) + " · " + s.lv),
+      h("div", { class: "when" }, (sc.by[s.id] ? dayName(sc.by[s.id][0]) + " · " : "") + s.lv),
       h("div", { class: "lt" }, s.t),
       h("div", { class: "ls" }, ic(THEME_IC[s.theme] || "bookmark", 13), h("b", null, s.theme), h("span", null, s.file ? `約 ${s.min} 分鐘` : "製作中"))))));
 }
@@ -825,6 +832,8 @@ function homeView(app) {
   const ready = !!meta.file, mins = Math.floor(S.mins[today()] || 0), vs = vocabStats(), target = vocabTarget(meta);
   const est = S.vt.length ? S.vt[S.vt.length - 1].est : null, planN = meta.n || STEPS.length, steps = Math.min((S.prog[meta.id] || []).length, planN), done = isDone(meta.id);
   const d = new Date(), hist = vhist30(), doneToday = ((S.log[today()] || {}).st || []).length > 0, ahead = doneToday && !steps && !done;
+  /* the study plan: today's share of the course, and whether any of it is still open */
+  const sc = planSched(), shared = sc.day.it.length > 0, shareOpen = shareLeft(sc.day.it), goal = sc.p.min;
   const hero = h("section", { class: "hero" },
     lessonFrame(meta, allDone ? { tag: "課程完成" } : ready ? { play: () => watch(meta.id) } : { tag: "製作中" }),
     h("div", { class: "hero-body" },
@@ -832,7 +841,7 @@ function homeView(app) {
       h("h1", null, allDone ? (left ? "最後一課完成" : `全部 ${total} 課完成`) : meta.t), h("div", { class: "hero-en" }, allDone ? (left ? "Last lesson complete" : "Course complete") : meta.te),
       allDone ? [note(left ? `你已經上完最後一課，前面還有 ${left} 課沒上過。每天複習到期的單字，再到課程地圖補上沒上過的課，保持開口的習慣。` : `你已經上完全部 ${total} 課。接下來每天複習到期的單字，再挑一課重練口說任務，保持開口的習慣。`, "check"),
         h("a", { class: "btn primary big", href: "#review" }, ic("clock", 18), "複習單字"), h("a", { class: "btn big", href: "#map" }, left ? "補上沒上過的課" : "挑一課重練")]
-      : ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : ahead ? "先看下一課" : "開始今天的課"),
+      : ready ? [h("a", { class: "btn primary big", href: "#stage-" + meta.id }, ic("play", 18), done ? "再練一次" : steps ? "繼續上課" : ahead ? (shareOpen ? "接著上下一課" : "先看下一課") : "開始今天的課"),
         h("div", { class: "col", style: "gap:6px" }, h("div", { class: "cue" }, Array.from({ length: planN }, (_, i) => h("i", { class: i < steps ? "ok" : "" }))), h("div", { class: "cue-cap" }, h("span", null, `${steps} / ${planN} 步`), h("span", null, `約 ${meta.min || 60} 分鐘`))),
         inside(meta)]
         : [note(`第 ${meta.id} 課還在製作中。目前已開放第 1 到 ${released()} 課，都已為你解鎖，先挑需要的情境練習。`), h("a", { class: "btn primary big", href: "#map" }, "看已開放的課")]));
@@ -846,11 +855,11 @@ function homeView(app) {
   }).catch(() => { });
   app.append(h("div", { class: "view" },
     envNote(),
-    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, allDone ? (left ? "你上完最後一課了" : "你完成了全部課程") : !ready ? "新的課程製作中" : done || ahead ? "今天的課完成了" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
-    hero, wordsSec,
+    h("div", { class: "today-h" }, h("div", null, h("div", { class: "eyebrow" }, `${d.getMonth() + 1} 月 ${d.getDate()} 日 週${"日一二三四五六"[d.getDay()]}`), h("h1", null, allDone ? (left ? "你上完最後一課了" : "你完成了全部課程") : !ready ? "新的課程製作中" : done || ahead ? (shareOpen ? "今天還有一段要上" : "今天的課完成了") : shared && !shareOpen ? "今天的計劃完成了" : sc.day.rest ? "今天是休息日" : steps ? "接著上今天的課" : meta.v ? "今天看這一部" : "今天上這一課"))),
+    hero, wordsSec, todayPlan(sc),
     h("div", { class: "card today" },
       h("div", { class: "rings" },
-        h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(mins / 60, mins, "/ 60 分"), h("span", { class: "ring-cap" }, "今日時間")),
+        h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(mins / goal, mins, "/ " + goal + " 分"), h("span", { class: "ring-cap" }, "今日時間")),
         h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(steps / planN, steps, "/ " + planN + " 步", "var(--fg)"), h("span", { class: "ring-cap" }, "今天這課")),
         h("div", { class: "col", style: "align-items:center;gap:4px" }, ring(vs.known / target, vs.known, "/ " + target + " 字", "var(--good)"), h("span", { class: "ring-cap" }, "熟記單字"))),
       weekBars()),
@@ -861,8 +870,8 @@ function homeView(app) {
         h("div", { class: "typerow" }, nf.input, h("button", { class: "btn ink", type: "button", onclick: () => { if (nf.input.classList.contains("bad")) return; if (S.settings.name) toast(`之後課程會叫你 ${firstName()}`); done(); } }, "儲存")),
         h("button", { class: "btn ghost sm", type: "button", style: "align-self:flex-start", onclick: done }, "先不用，用 Alex 就好"));
     })() : null,
-    coachCard(coach()),
-    nextStrip(meta.id, ahead ? 1 : 0),
+    coachCard(coach(sc)),
+    nextStrip(meta.id, sc),
     h("section", { class: "sec" }, secH("學習旅程", "#report", "學習紀錄"), passCard(),
       h("div", { class: "strip" }, stripCell("#report", streak(), "連續天數", "flame", "warn"), stripCell("#map", Object.keys(S.done).length, "完成課數", "check", "good"), stripCell("#review", dueWords().length, "待複習", "clock"), stripCell("#weak", vs.weak, "常錯字", "alert"))),
     h("section", { class: "sec" }, secH("我的單字量", "#words", "單字本"),
@@ -974,6 +983,7 @@ const pq = (p, pool) => ({ skill: "phrase", stem: `想說「${p[1]}」，英文�
 /* ========== lesson (focus mode: one step on screen at a time) ========== */
 /* [key, name, icon, minutes] : the minutes add up to the 60-minute daily plan */
 const STEPS = [["words", "單字預習", "aa", 10], ["video", "看影片", "clip", 12], ["phrases", "片語", "quote", 5], ["grammar", "句型", "pattern", 6], ["drill", "句型快練", "bolt", 6], ["shadow", "跟讀", "repeat", 6], ["talk", "情境對話", "chat", 6], ["speak", "口說任務", "wave", 5], ["srs", "複習舊單字", "layers", 4]];
+const TEST_STEP = ["test", "檢核測驗", "clipboard", 10], ALL_STEPS = [...STEPS, TEST_STEP];
 const starRow = n => h("div", { class: "stars", role: "img", "aria-label": `${n} 顆星` }, [0, 1, 2].map(k => h("span", { class: k < n ? "on" : "" }, ic("star", 38))));
 async function lessonView(app, id, want) {
   const meta = INDEX.stages.find(s => s.id === id);
@@ -984,7 +994,7 @@ async function lessonView(app, id, want) {
   app.append(h("div", { class: "card", style: "margin-top:16px" }, "載入中…"));
   const s = await stageData(id); app.replaceChildren(); studying = true;
   const hasClip = !!(s.clips && s.clips.length);
-  const plan = STEPS.filter(([k]) => (k !== "video" || hasClip) && (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(["test", "檢核測驗", "clipboard", 10]);
+  const plan = STEPS.filter(([k]) => (k !== "video" || hasClip) && (k !== "drill" || s.dr) && (k !== "talk" || s.rp)); if (s.test) plan.push(TEST_STEP);
   const saved = new Set(S.prog[id] || []), mins = plan.reduce((a, p) => a + p[3], 0);
   const ok = new Set(plan.map(([k], i) => saved.has(k) ? i : -1).filter(i => i >= 0));
   const segs = h("div", { class: "segs" }), count = h("button", { class: "lcount", type: "button", "aria-label": "看這一課的流程", onclick: () => cover() }, ic("list", 16), h("span")), body = h("div", { class: "lbody" }), nav = h("div", { class: "stepnav" });
@@ -1018,7 +1028,7 @@ async function lessonView(app, id, want) {
   };
   const dock = { set(o) { inner = o || null; paintNav(); }, top(el) { const bar = $(".lbar"), y = el.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 10; if (y < 0) window.scrollBy(0, y); } };
   const mark = i => {
-    if (!ok.has(i)) { ok.add(i); S.prog[id] = [...new Set([...(S.prog[id] || []), plan[i][0]])]; save(); }
+    if (!ok.has(i)) { ok.add(i); S.prog[id] = [...new Set([...(S.prog[id] || []), plan[i][0]])]; save(); if (planTick()) toast("今天的計劃完成了"); }
     paint(); paintNav();
   };
   const leaveStep = () => { stopper && stopper(); stopper = null; Speech.stop(); Mic.stop(); inner = null; };
@@ -1061,7 +1071,7 @@ async function lessonView(app, id, want) {
     const missing = plan.filter((p, i) => !ok.has(i)).map(p => p[1]);
     S.done[id] = { date: today(), steps: ok.size, of: plan.length };
     const L = dayLog(); if (!L.st.includes(id)) L.st.push(id);
-    if (S.stage === id) S.stage = id + 1; save();
+    if (S.stage === id) S.stage = id + 1; save(); planTick();
     const stars = ok.size >= plan.length ? 3 : ok.size >= plan.length - 2 ? 2 : 1; confetti(); FX.win();
     leaveStep(); over = true; cur = -1; paint(); paintNav();
     const nextMeta = INDEX.stages.find(x => x.id === id + 1);
@@ -1398,7 +1408,7 @@ function placementView(app) {
       h("div", { class: "row", style: "align-items:flex-end;gap:14px" }, h("div", { class: "result-big" }, meta.lv), h("div", null, h("div", { class: "li-t" }, LV[meta.lv] || ""), h("div", { class: "li-s" }, `通過 ${passed} / ${PLACE.length} 關`))),
       h("div", null, `建議從 第 ${start} 課「${meta.t}」開始。`),
       !ready ? note(`第 ${start} 課的內容還在製作中，目前已開放第 1 到 ${released()} 課。先把前面的課全部解鎖，你可以挑需要的情境練習，新課完成後會從第 ${start} 課接著上。`) : null,
-      h("button", { class: "btn primary big", onclick: () => { S.stage = start; save(); location.hash = ready ? "stage-" + start : "map"; } }, ready ? `從第 ${start} 課開始` : "解鎖並看課程地圖"),
+      h("button", { class: "btn primary big", onclick: () => { S.stage = start; save(); planJump(); location.hash = ready ? "stage-" + start : "map"; } }, ready ? `從第 ${start} 課開始` : "解鎖並看課程地圖"),
       start > 1 ? h("button", { class: "btn", onclick: () => { S.stage = Math.max(1, S.stage); save(); location.hash = "home"; } }, "不用，我想照原本進度") : null,
       h("div", { class: "small muted" }, "之後可以在設定裡重新測驗，或手動選擇從哪一課開始。")));
   };
@@ -1540,6 +1550,224 @@ function vtestView(app) {
   app.append(h("div", { class: "view" }, backLink("#words", "單字"), h("div", { class: "col", style: "gap:6px" }, h("h1", null, "單字量測驗"), h("div", { class: "small muted" }, "從很常用到很少見的字各抽幾個，選出中文意思。約 8 分鐘。")), root)); show();
 }
 
+/* ========== study plan ========== */
+/* The plan says on which days of the week the learner studies, for how many minutes, and up to which lesson.
+   Every lesson is 60 units of course time, whatever its minutes, and a step keeps its place in it. Course time is cut into
+   study days of `min` units, counted from the anchor g0, and a step belongs to the day its middle falls in. So at 60 minutes
+   a day is one lesson and at 30 a lesson takes two days; a learner who stops half-way finishes that lesson on the next
+   study day and is back on whole lessons after it. Nothing is piled up after a missed day: the finish date moves instead. */
+const PLAN_MIN = [20, 30, 45, 60, 90], WD = "一二三四五六日";   // the week starts on Monday
+/* the steps of a lesson, from the index alone: bit i of p is step i of ALL_STEPS */
+const stepsOf = m => m.p != null ? ALL_STEPS.filter((s, i) => m.p >> i & 1) : m.n > STEPS.length ? ALL_STEPS : STEPS;
+const stepOf = k => ALL_STEPS.find(s => s[0] === k) || ["", "", "", 0];
+const dowOf = ds => { const [y, m, d] = ds.split("-").map(Number); return (new Date(y, m - 1, d).getDay() + 6) % 7; };
+const daysBetween = (a, b) => { const u = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(b) - u(a)) / 864e5); };
+/* the learner's plan. Until they set one it is the pace the course was built for: every day, 60 minutes, all lessons (auto: 1).
+   days: seven flags from Monday, min: minutes a day, goal: last lesson (0 = the whole course), set: the day it was chosen,
+   eta: the finish date it gave that day, g0: the anchor, pat: [[from, days]] every pattern of days so far, hit: { date: 1 } days whose share was done */
+function planOf() {
+  let p = S.plan;
+  if (!p || !Array.isArray(p.days) || p.days.length !== 7 || !p.days.some(Boolean) || !PLAN_MIN.includes(p.min))
+    p = S.plan = { auto: 1, days: [1, 1, 1, 1, 1, 1, 1], min: 60, goal: 0, set: today(), g0: 0, hit: p && p.hit || {} };
+  if (!p.hit) p.hit = {};
+  return p;
+}
+const goalMin = () => planOf().min;
+/* a day the learner's own plan left free, by the pattern of days in force on that day */
+function restDay(d) {
+  const p = S.plan; if (!p || p.auto || !Array.isArray(p.pat)) return false;
+  let days = null; for (const [from, ds] of p.pat) if (from <= d) days = ds;
+  return !!days && !days[dowOf(d)];
+}
+const planGoal = p => { const n = INDEX.stages.length; return p.goal > 0 && p.goal < n ? p.goal : n; };
+/* the steps still to do, from the lesson the learner is on up to the goal: { id, k, min, mid }, mid being the step's middle in course time */
+function planOpen(p) {
+  const out = [], goal = planGoal(p);
+  for (const m of INDEX.stages) {
+    if (m.id < S.stage || m.id > goal || !m.file || S.done[m.id]) continue;
+    const st = stepsOf(m), tot = st.reduce((a, s) => a + s[3], 0), did = S.prog[m.id] || []; let at = (m.id - 1) * 60;
+    for (const s of st) { const len = s[3] * 60 / tot; if (!did.includes(s[0])) out.push({ id: m.id, k: s[0], min: s[3], mid: at + len / 2 }); at += len; }
+  }
+  return out;
+}
+/* one study day's share of the open steps from index i on: [the index after it, where it ends in course time].
+   A share under three tenths of the daily minutes (the tail of a lesson) takes the next day's with it. */
+function planCut(open, i, p) {
+  const E = 1e-6, endOf = x => p.g0 + (Math.floor((x - p.g0) / p.min + E) + 1) * p.min;
+  let end = endOf(open[i].mid), j = i, mins = 0;
+  const take = () => { while (j < open.length && open[j].mid < end - E) mins += open[j++].min; };
+  take(); if (mins < p.min * .3 && j < open.length) { end = endOf(open[j].mid); take(); }
+  return [j, end];
+}
+const planItems = steps => { const out = []; steps.forEach(s => { const l = out[out.length - 1]; if (l && l[0] === s.id) l[1].push(s.k); else out.push([s.id, [s.k]]); }); return out; };
+const stepOpen = (id, k) => !S.done[id] && !(S.prog[id] || []).includes(k);
+/* today's share. It is fixed the first time the app is opened on a day, so it stays the same list while its steps are ticked off:
+   { d, it: [[lesson, [step keys]], ...], upto }, with rest: 1 on a day the plan leaves free. A share whose next open step is no
+   longer the next step of the course (the learner moved to another lesson in the settings or by the placement test) is worked out again. */
+function planDay(p = planOf()) {
+  const t = today(), open = planOpen(p);
+  if (p.day && p.day.d === t && Array.isArray(p.day.it)) {
+    let next = null; for (const [id, ks] of p.day.it) { const k = ks.find(k => stepOpen(id, k)); if (k) { next = [id, k]; break; } }
+    if (!next || (open.length && open[0].id === next[0] && open[0].k === next[1])) return p.day;
+  }
+  if (!p.days[dowOf(t)]) return p.day = { d: t, it: [], rest: 1 };
+  if (!open.length) return p.day = { d: t, it: [] };
+  const [j, upto] = planCut(open, 0, p);
+  return p.day = { d: t, it: planItems(open.slice(0, j)), upto };
+}
+const shareLeft = it => it.reduce((a, [id, ks]) => a + ks.filter(k => stepOpen(id, k)).length, 0);
+const shareSteps = it => it.reduce((a, [, ks]) => a + ks.length, 0);
+const shareMin = it => it.reduce((a, [, ks]) => a + ks.reduce((b, k) => b + stepOf(k)[3], 0), 0);
+/* a step was done: the day is marked the first time its share is complete. True when that happened just now. */
+function planTick() {
+  const p = planOf(), day = planDay(p);
+  if (!day.it.length || p.hit[day.d] || shareLeft(day.it)) return false;
+  p.hit[day.d] = 1; save(); return true;
+}
+/* the plan laid out from today on: today's share, every study day after it, the days each lesson starts and ends on, the finish date
+   (null when nothing is left to do) */
+function planSched(p = planOf()) {
+  const day = planDay(p), E = 1e-6, open = planOpen(p), rest = day.upto != null ? open.filter(s => s.mid >= day.upto - E) : open;
+  const days = [], by = {}, put = (it, d) => it.forEach(([id]) => { (by[id] || (by[id] = [d, d]))[1] = d; });
+  put(day.it, day.d);
+  for (let i = 0, d = day.d; i < rest.length;) {
+    do d = addDays(d, 1); while (!p.days[dowOf(d)]);
+    const [j] = planCut(rest, i, p), it = planItems(rest.slice(i, j)); put(it, d); days.push({ d, it }); i = j;
+  }
+  return { p, day, days, by, open, eta: days.length ? days[days.length - 1].d : shareLeft(day.it) ? day.d : null };
+}
+/* how far the finish date has moved since the learner set the plan, in days: later (+) or earlier (-); null when no date was promised */
+const planDrift = sc => sc.p.auto || !sc.p.eta || !sc.eta ? null : daysBetween(sc.p.eta, sc.eta);
+/* a plan with these choices, starting where the learner is now. A learner who has already done today's share, or studied
+   about that long today, starts it on the next study day. */
+function planDraft(days, min, goal) {
+  const old = planOf(), t = today(), first = INDEX.stages.find(m => m.id >= S.stage && m.file && !S.done[m.id]);
+  const met = !!old.hit[t] || (S.mins[t] || 0) >= min - 5, ds = days.map(x => x ? 1 : 0);
+  return { days: ds, min, goal: goal >= INDEX.stages.length ? 0 : goal, set: t, g0: ((first ? first.id : 1) - 1) * 60, hit: old.hit,
+    pat: [...(old.pat || []).filter(x => x[0] < t), [t, ds]].slice(-12), day: met ? { d: t, it: [] } : null };
+}
+function planSave(days, min, goal) { const p = S.plan = planDraft(days, min, goal); p.eta = planSched(p).eta; save(); }
+/* the finish date the learner was promised becomes the one the plan gives today */
+function planRebase() { const p = planOf(); p.eta = planSched(p).eta; save(); }
+/* the learner moved to another lesson by hand (placement test, settings). That is neither ahead of the plan nor behind it:
+   the study days are counted from the new lesson, a goal that now lies behind moves to the end of the level they are in,
+   and the promised date is the one the plan gives from there. A share that was already done today stays done. */
+function planJump() {
+  const p = S.plan; if (!p || p.auto) return;
+  const n = INDEX.stages.length, at = Math.min(S.stage, n), first = INDEX.stages.find(m => m.id >= S.stage && m.file && !S.done[m.id]);
+  if (p.goal && at > p.goal) { const L = INDEX.levels.find(x => at >= x.from && at <= x.to); p.goal = L && L.to < n ? L.to : 0; }
+  if (first) p.g0 = (first.id - 1) * 60;
+  if (p.day && Array.isArray(p.day.it) && !shareLeft(p.day.it)) delete p.day.upto;
+  p.eta = planSched(p).eta; save();
+}
+
+/* ---------- the plan in words ---------- */
+const md = ds => +ds.slice(5, 7) + "/" + +ds.slice(8);
+const dateZh = ds => { const [y, m, d] = ds.split("-").map(Number); return (y !== +today().slice(0, 4) ? y + " 年 " : "") + m + " 月 " + d + " 日"; };
+const dayName = ds => { const n = daysBetween(today(), ds); return n === 0 ? "今天" : n === 1 ? "明天" : n === 2 ? "後天" : n > 2 && n < 7 ? "週" + WD[dowOf(ds)] : md(ds); };
+const paceText = p => { const n = p.days.filter(Boolean).length; return (n === 7 ? "每天" : `每週 ${n} 天・每天`) + ` ${p.min} 分鐘`; };
+const goalText = p => { const g = planGoal(p), n = INDEX.stages.length, L = INDEX.levels.find(x => g >= x.from && g <= x.to); return g >= n ? `全部 ${n} 課` : `${L.lv} ${LV[L.lv] || ""}（到第 ${g} 課）`; };
+const goalDone = p => "上完" + (planGoal(p) >= INDEX.stages.length ? "" : " ") + goalText(p);
+/* which steps of a lesson a share holds: nothing for the whole lesson, the names of up to three steps, "the first 到 the last" for more */
+const stepNames = (id, ks) => { if (ks.length >= stepsOf(INDEX.stages[id - 1]).length) return ""; const n = ks.map(k => stepOf(k)[1]); return n.length <= 3 ? n.join("、") : n[0] + "到" + n[n.length - 1]; };
+const shareTitle = it => it.length === 1 ? `第 ${it[0][0]} 課　${INDEX.stages[it[0][0] - 1].t}` : `第 ${it.map(x => x[0]).join("、")} 課`;
+const shareSub = it => it.map(([id, ks]) => { const n = stepNames(id, ks); return it.length > 1 ? `第 ${id} 課${n ? "的" + n : "整課"}` : n || `整課 ${ks.length} 步`; }).join("，");
+
+/* ---------- the plan on screen ---------- */
+/* the mark of a row of today's plan: its number, as on the cue sheet of a lesson, a tick once it is done, a moon on a rest day */
+const planMark = (rows, kind) => h("span", { class: "cue-n" }, kind === "ok" ? ic("check", 14) : kind === "rest" ? ic("moon", 14) : pad(rows.length + 1));
+/* today's plan on the home page: the day's share of the course, then the words that are due */
+function todayPlan(sc) {
+  const { p, day } = sc, due = dueWords().length, drift = planDrift(sc), rows = [];
+  day.it.forEach(([id, ks]) => {
+    const m = INDEX.stages[id - 1], left = ks.filter(k => stepOpen(id, k)).length, lock = id > S.stage, names = stepNames(id, ks);
+    const sub = [names || `整課 ${ks.length} 步`, !left ? "完成" : left < ks.length ? `還剩 ${left} 步` : `約 ${shareMin([[id, ks]])} 分鐘`, lock && left ? `先上完第 ${S.stage} 課` : null].filter(Boolean).join("・");
+    rows.push(h(lock ? "div" : "a", { href: lock ? null : "#stage-" + id, class: left ? "" : "ok" }, planMark(rows, left ? "" : "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, `第 ${id} 課　${m.t}`), h("div", { class: "li-s" }, sub)), lock ? null : h("span", { class: "chev" }, ic("right", 16))));
+  });
+  if (day.rest) rows.push(h("div", null, planMark(rows, "rest"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "今天是休息日"), h("div", { class: "li-s" }, "計劃裡今天不排課。想多學一點，照上面的課往下上就可以。"))));
+  else if (!day.it.length) rows.push(sc.open.length
+    ? h("div", { class: "ok" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "今天的份已經上完"), h("div", { class: "li-s" }, "新的計劃從下一個上課日開始。")))
+    : planGoal(p) >= INDEX.stages.length ? h("div", { class: "ok" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "全部的課都上完了"), h("div", { class: "li-s" }, "每天複習到期的單字，保持開口的習慣。")))
+    : h("a", { class: "ok", href: "#plan" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "計劃裡的課都上完了"), h("div", { class: "li-s" }, "訂下一個目標，繼續往下上。")), h("span", { class: "chev" }, ic("right", 16))));
+  if (Object.keys(S.words).length) rows.push(due
+    ? h("a", { href: "#review" }, planMark(rows, ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "複習到期單字"), h("div", { class: "li-s" }, `${due} 個單字・約 ${Math.max(3, Math.ceil(due / 4))} 分鐘`)), h("span", { class: "chev" }, ic("right", 16)))
+    : h("div", { class: "ok" }, planMark(rows, "ok"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "複習到期單字"), h("div", { class: "li-s" }, "今天沒有到期的單字"))));
+  const cap = paceText(p) + (sc.eta ? `・預計 ${dateZh(sc.eta)}${goalDone(p)}` : sc.open.length ? "" : "・已經" + goalDone(p));
+  return h("section", { class: "sec" }, secH("今日計劃", "#plan", p.auto ? "訂我的計劃" : "調整計劃"), h("div", { class: "list plan-today" }, rows),
+    h("div", { class: "plan-cap" }, h("span", null, cap), drift > 0 ? h("span", { class: "pill sig" }, `晚 ${drift} 天`) : drift < 0 ? h("span", { class: "pill good" }, `超前 ${-drift} 天`) : null));
+}
+const PACE = { 20: "一課分三天上", 30: "一課分兩天上", 45: "四個上課日上完三課", 60: "一個上課日上一課", 90: "兩個上課日上完三課" };
+function planView(app) {
+  const root = h("div", { class: "view" }); app.append(root);
+  const p0 = planOf(); let fd = p0.days.slice(), fm = p0.min, fg = planGoal(p0);   // the choices being edited
+  const paint = () => {
+    const sc = planSched(), { p, day } = sc, t = day.d, total = INDEX.stages.length, goal = planGoal(p), drift = planDrift(sc);
+    const openIds = [...new Set(sc.open.map(s => s.id))], leftToday = shareLeft(day.it), daysLeft = sc.days.length + (leftToday ? 1 : 0);
+    const status = !sc.eta ? (goal >= total ? "全部的課都上完了。" : "下面可以訂下一個目標。") : p.auto ? "這是預設的節奏，下面可以改成適合你的。" : drift > 0 ? `比原訂的 ${dateZh(p.eta)}晚 ${drift} 天。` : drift < 0 ? `比原訂的 ${dateZh(p.eta)}早 ${-drift} 天。` : "照計劃進行。";
+    const pass = h("div", { class: "pass plan-pass" },
+      h("div", { class: "pass-main" },
+        h("div", { class: "eyebrow" }, "FINISH · " + (sc.eta ? "預計完成日" : "目標達成")),
+        sc.eta ? h("div", { class: "pass-lv" }, h("span", { class: "num" }, md(sc.eta)), h("div", { style: "min-width:0" }, h("b", null, `${sc.eta.slice(0, 4)} 年・週${WD[dowOf(sc.eta)]}`), h("span", null, `還有 ${openIds.length} 課`)))
+          : h("div", { class: "pass-lv" }, h("span", { class: "num" }, "100%"), h("div", { style: "min-width:0" }, h("b", null, "計劃完成"), h("span", null, `共 ${goal} 課`))),
+        h("div", { class: "plan-facts" }, h("div", null, ic("flag", 15), h("span", null, goalDone(p))), h("div", null, ic("clock", 15), h("span", null, paceText(p)))),
+        h("div", { class: "track-cap" }, status)),
+      h("div", { class: "pass-stub" }, h("span", { class: "eyebrow" }, "還有"), h("span", { class: "num" }, daysLeft), h("span", { class: "mono" }, "個上課日")));
+    const behind = drift > 0 ? h("div", { class: "card col" },
+      h("div", { class: "row nw", style: "align-items:flex-start" }, bubIc("calendar", "warn"), h("div", { class: "grow" }, h("div", { class: "li-t" }, `進度比計劃晚了 ${drift} 天`), h("div", { class: "li-s" }, "沒上到的課不會擠到後面的日子，只有完成日往後移。在上課日多上一兩步就能趕回來，也可以把完成日改成現在算出來的日期。"))),
+      h("button", { class: "btn", type: "button", style: "align-self:flex-start", onclick: () => { planRebase(); toast("完成日已更新"); paint(); } }, ic("refresh", 16), `完成日改成 ${dateZh(sc.eta)}`)) : null;
+    /* this week, Monday first: what was done, what today holds, what the days ahead hold */
+    const dow = dowOf(t), first = Object.keys(S.mins).sort()[0] || t, week = Array.from({ length: 7 }, (_, i) => {
+      const d = addDays(t, i - dow), m = Math.round(S.mins[d] || 0); let tt, sub = "", ok = false, cls = "";
+      if (d === t) {
+        cls = " now";
+        if (day.it.length) { tt = shareTitle(day.it); sub = shareSub(day.it) + "・" + (!leftToday ? "完成" : leftToday < shareSteps(day.it) ? `還剩 ${leftToday} 步` : `約 ${shareMin(day.it)} 分鐘`); ok = !leftToday; }
+        else if (day.rest) { tt = "休息日"; sub = m >= 5 ? `還是學了 ${m} 分鐘` : "今天不排課"; }
+        else { tt = sc.open.length ? "今天的份已經上完" : "計劃裡的課都上完了"; sub = m ? `學了 ${m} 分鐘` : ""; ok = true; }
+      } else if (d < t) {
+        if (p.hit[d]) { tt = "完成當天的計劃"; sub = `學了 ${m} 分鐘`; ok = true; }
+        else if (m >= 5) tt = `學了 ${m} 分鐘`;
+        else { tt = restDay(d) ? "休息日" : d < first ? "還沒開始" : "沒有上課"; cls = " off"; }
+      } else {
+        const f = sc.days.find(x => x.d === d);
+        if (f) { tt = shareTitle(f.it); sub = shareSub(f.it) + `・約 ${shareMin(f.it)} 分鐘`; }
+        else { tt = p.days[i] ? "沒有排課" : "休息日"; cls = " off"; }
+      }
+      return h("div", { class: "pl-row" + cls }, h("span", { class: "pl-d" }, WD[i]), h("div", { class: "grow" }, h("div", { class: "li-t" }, tt), sub ? h("div", { class: "li-s" }, sub) : null), ok ? h("span", { class: "state done" }, ic("check", 16)) : null);
+    });
+    /* each level up to the goal with the day its last lesson falls on */
+    const miles = INDEX.levels.filter(L => L.from <= goal).map(L => {
+      const to = Math.min(L.to, goal), mine = openIds.filter(id => id >= L.from && id <= to), doneN = INDEX.stages.filter(s => s.id >= L.from && s.id <= to && S.done[s.id]).length;
+      const end = mine.length && sc.by[mine[mine.length - 1]] ? sc.by[mine[mine.length - 1]][1] : null, cur = S.stage >= L.from && S.stage <= to;
+      return h("div", { class: "pl-row" + (cur ? " now" : "") + (mine.length ? "" : " off") }, h("span", { class: "pl-lv" }, L.lv),
+        h("div", { class: "grow" }, h("div", { class: "li-t" }, LV[L.lv] || L.lv), h("div", { class: "li-s" }, h("span", { class: "nb" }, `第 ${L.from} 到 ${to} 課`), "・", h("span", { class: "nb" }, mine.length ? `還有 ${mine.length} 課` : doneN ? "已經上完" : "已經跳過"))),
+        end ? h("span", { class: "pl-when" }, h("b", null, md(end)), h("span", null, (end.slice(0, 4) !== t.slice(0, 4) ? end.slice(0, 4) + "・" : "") + "週" + WD[dowOf(end)])) : mine.length ? null : h("span", { class: "state done" }, ic("check", 16)));
+    });
+    /* the form: days of the week, minutes a day, how far to go; the finish date follows every change */
+    const prevEl = h("div", { class: "pl-prev" });
+    const prev = () => { const q = planDraft(fd, fm, fg), e = planSched(q), n = e.days.length + (shareLeft(e.day.it) ? 1 : 0);
+      fill(prevEl, ic("calendar", 18), h("div", { class: "grow" }, e.eta ? [h("div", { class: "li-t" }, `預計 ${dateZh(e.eta)}上完`), h("div", { class: "li-s" }, `${paceText(q)}，${PACE[fm]}，還有 ${n} 個上課日。`)] : h("div", { class: "li-t" }, fg >= total ? "全部的課都上完了。" : "這個目標已經上完了，選遠一點的目標。"))); };
+    const dayBtns = [...WD].map((c, i) => h("button", { type: "button", class: "pl-dow" + (fd[i] ? " on" : ""), "aria-pressed": fd[i] ? "true" : "false", "aria-label": "週" + c, onclick: e => {
+      if (fd[i] && fd.filter(Boolean).length === 1) { toast("一週至少要有一天"); return; }
+      fd[i] = fd[i] ? 0 : 1; e.currentTarget.classList.toggle("on", !!fd[i]); e.currentTarget.setAttribute("aria-pressed", fd[i] ? "true" : "false"); prev(); } }, c));
+    const minBtns = PLAN_MIN.map(v => h("button", { type: "button", class: fm === v ? "on" : "", "data-min": v, onclick: e => { fm = v; minBtns.forEach(b => b.classList.toggle("on", b === e.currentTarget)); prev(); } }, String(v)));
+    const at = Math.min(S.stage, total), curLv = Math.max(0, INDEX.levels.findIndex(L => at >= L.from && at <= L.to));
+    const goalSel = h("select", { class: "sel wide", "aria-label": "目標" }, INDEX.levels.slice(curLv).map(L => h("option", { value: L.to, selected: fg === L.to || null }, L.to >= total ? `上完全部 ${total} 課` : `上完 ${L.lv} ${LV[L.lv] || ""}（到第 ${L.to} 課）`)));
+    goalSel.onchange = () => { fg = +goalSel.value; prev(); }; fg = +goalSel.value; prev();
+    fill(root, backLink("#home", "今日"), h("div", null, h("div", { class: "eyebrow" }, "STUDY PLAN"), h("h1", null, "學習計劃")),
+      pass, behind,
+      h("section", { class: "sec" }, secH("本週"), h("div", { class: "list plan-list" }, week)),
+      h("section", { class: "sec" }, secH("各級預計完成日"), h("div", { class: "list plan-list" }, miles)),
+      h("section", { class: "sec" }, secH(p.auto ? "訂我的計劃" : "調整計劃"), h("div", { class: "card col", style: "gap:16px" },
+        h("div", { class: "col", style: "gap:8px" }, h("div", { class: "li-t" }, "每週哪幾天上課"), h("div", { class: "pl-dows", role: "group", "aria-label": "每週哪幾天上課" }, dayBtns)),
+        h("div", { class: "col", style: "gap:8px" }, h("div", { class: "li-t" }, "每天幾分鐘"), h("div", { class: "seg-ctl pl-min", role: "group", "aria-label": "每天幾分鐘" }, minBtns)),
+        h("div", { class: "col", style: "gap:8px" }, h("div", { class: "li-t" }, "目標"), goalSel),
+        prevEl,
+        h("button", { class: "btn primary big", type: "button", "data-save": "", onclick: () => { planSave(fd, fm, fg); toast("計劃已儲存"); paint(); window.scrollTo(0, 0); } }, p.auto ? "用這個計劃" : "儲存計劃"),
+        h("div", { class: "small muted" }, "這個 APP 不會發通知提醒你。固定一個時間打開它，首頁的今日計劃會告訴你今天上到哪裡。"))));
+  };
+  paint();
+}
+
 /* ========== report ========== */
 /* one sentence on the weakest of the five skills, so the chart ends in something to do */
 function skillNote() {
@@ -1550,18 +1778,18 @@ function skillNote() {
   return h("div", { class: "row nw", style: "align-items:flex-start" }, bubIc("target", w[2] < 70 ? "warn" : "good"), h("div", null, h("div", { class: "li-t" }, w[2] < 70 ? `先加強${w[1]}：目前 ${w[2]}%` : `五項都在 70% 以上，最低是${w[1]} ${w[2]}%`), h("div", { class: "li-s" }, (w[2] < 70 ? tips[w[0]] : "保持每天一課的節奏。") + "數字是答題正確率與跟讀平均分數。")));
 }
 function reportView(app) {
-  const days = Array.from({ length: 14 }, (_, i) => addDays(today(), i - 13)), vals = days.map(d => Math.round(S.mins[d] || 0)), max = Math.max(60, ...vals), BH = 112;
+  const days = Array.from({ length: 14 }, (_, i) => addDays(today(), i - 13)), vals = days.map(d => Math.round(S.mins[d] || 0)), sc = planSched(), goal = sc.p.min, max = Math.max(goal, ...vals), BH = 112;
   const chart = h("div", { class: "bars14", role: "img", "aria-label": "最近 14 天每天學習分鐘數：" + vals.join("、") },
-    h("div", { class: "goal", style: `bottom:${14 + 60 / max * BH}px` }, h("span", null, "60 分")),
+    h("div", { class: "goal", style: `bottom:${14 + goal / max * BH}px` }, h("span", null, goal + " 分")),
     vals.map((v, i) => h("div", { class: "b" + (v ? " has" : "") + (i === 13 ? " today" : ""), title: `${days[i]}：${v} 分鐘` }, h("i", { style: `height:${Math.max(3, v / max * BH)}px` }), h("span", null, days[i].slice(8)))));
-  /* 12 weeks, Monday on top: each square is one day, darker = more minutes (4 steps up to the 60-minute goal) */
+  /* 12 weeks, Monday on top: each square is one day, darker = more minutes (4 steps up to the plan's minutes a day) */
   const dow = (new Date().getDay() + 6) % 7, startOff = -dow - 7 * 11;
-  const heat = h("div", { class: "heat", role: "img", "aria-label": "最近 12 週的學習日" }, Array.from({ length: 84 }, (_, i) => { const off = startOff + i, d = addDays(today(), off), m = S.mins[d] || 0; return h("i", { class: off > 0 ? "fut" : m >= 60 ? "l4" : m >= 40 ? "l3" : m >= 20 ? "l2" : m >= 1 ? "l1" : "", title: off > 0 ? "" : `${d}：${Math.round(m)} 分鐘` }); }));
+  const heat = h("div", { class: "heat", role: "img", "aria-label": "最近 12 週的學習日" }, Array.from({ length: 84 }, (_, i) => { const off = startOff + i, d = addDays(today(), off), m = S.mins[d] || 0; return h("i", { class: off > 0 ? "fut" : m >= goal ? "l4" : m >= goal * 2 / 3 ? "l3" : m >= goal / 3 ? "l2" : m >= 1 ? "l1" : "", title: off > 0 ? "" : `${d}：${Math.round(m)} 分鐘` }); }));
   const logDays = [...new Set([...Object.keys(S.log), ...Object.keys(S.mins)])].sort().reverse().slice(0, 90);
   const logList = h("div", { class: "list" }), logMore = h("div"); let logN = 7;
   const logRow = d => {
     const L = S.log[d] || { q: [0, 0], sp: 0, nw: 0, st: [] }, m = Math.round(S.mins[d] || 0);
-    return h("div", { class: "logrow" }, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "mono", style: "font-weight:700" }, d.replace(/-/g, "/")), h("span", { class: "pill " + (m >= 60 ? "good" : m >= 20 ? "" : "bad") }, m + " 分鐘")),
+    return h("div", { class: "logrow" }, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "mono", style: "font-weight:700" }, d.replace(/-/g, "/")), h("span", { class: "pill " + (m >= goal ? "good" : m >= goal / 3 ? "" : "bad") }, m + " 分鐘")),
       h("div", { class: "li-s" }, [L.st.length ? "完成第 " + L.st.join("、") + " 課" : "沒有完成整課", `新單字 ${L.nw}`, L.q[1] ? `答題正確率 ${Math.round(100 * L.q[0] / L.q[1])}%（${L.q[0]}/${L.q[1]}）` : null, L.sp ? `開口練習 ${L.sp} 次` : null].filter(Boolean).join("・")));
   };
   const paintLog = () => { fill(logList, ...logDays.slice(0, logN).map(logRow)); fill(logMore, ...(logDays.length > logN ? [h("button", { class: "btn", type: "button", style: "width:100%", onclick: () => { logN += 14; paintLog(); } }, `再看更早的紀錄（還有 ${logDays.length - logN} 天）`)] : [])); };
@@ -1569,11 +1797,12 @@ function reportView(app) {
   const totalMin = Math.round(Object.values(S.mins).reduce((a, b) => a + b, 0)), studied = Object.values(S.mins).filter(m => m >= 5).length;
   app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "PROGRESS"), h("h1", null, "學習紀錄")),
     passCard(),
+    h("div", { class: "list" }, navRow("#plan", "calendar", "", "學習計劃", paceText(sc.p) + (sc.eta ? `・預計 ${dateZh(sc.eta)}上完` : "・計劃裡的課都上完了"))),
     h("div", { class: "stats" }, stat(streak(), "連續天數", "flame", "warn"), stat(studied, "學習天數", "calendar"), stat(totalMin, "累計分鐘", "clock"), stat(Object.keys(S.done).length, "完成課數", "check", "good")),
     h("section", { class: "sec" }, secH("五項能力"), h("div", { class: "card col", style: "gap:12px" },
       radar([["單字", pct("vocab")], ["文法", pct("grammar")], ["片語", pct("phrase")], ["聽力", pct("listen")], ["口說", pct("speak")]]),
       skillNote())),
-    h("section", { class: "sec" }, secH("最近 14 天"), h("div", { class: "card col", style: "gap:14px" }, chart, h("div", { class: "small muted" }, "每天學習的分鐘數，虛線是每天 60 分鐘的目標。"))),
+    h("section", { class: "sec" }, secH("最近 14 天"), h("div", { class: "card col", style: "gap:14px" }, chart, h("div", { class: "small muted" }, `每天學習的分鐘數，虛線是計劃裡每天 ${goal} 分鐘的目標。`))),
     h("section", { class: "sec" }, secH("最近 12 週"), h("div", { class: "card col" }, heat, h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "small muted" }, "一格一天，由上到下是週一到週日"), h("span", { class: "legend" }, "少", h("i"), h("i", { style: "background:color-mix(in srgb,var(--signal) 28%,var(--surface-2))" }), h("i", { style: "background:color-mix(in srgb,var(--signal) 55%,var(--surface-2))" }), h("i", { style: "background:color-mix(in srgb,var(--signal) 80%,var(--surface-2))" }), h("i", { style: "background:var(--signal)" }), "多")))),
     h("section", { class: "sec" }, secH("每日學習日誌"), logDays.length ? [logList, logMore] : emptyCard("calendar", "還沒有紀錄", "開始上課後，每天的紀錄會出現在這裡。"))));
 }
@@ -1588,14 +1817,15 @@ function meView(app) {
   app.append(h("div", { class: "view" }, h("div", null, h("div", { class: "eyebrow" }, "SETTINGS"), h("h1", null, "設定")),
     h("section", { class: "sec" }, secH("外觀"), h("div", { class: "card col" }, h("div", { class: "seg-ctl", style: "align-self:flex-start", role: "group", "aria-label": "外觀" }, themeBtns), h("div", { class: "small muted" }, "深色適合晚上看影片，淺色適合白天閱讀。"))),
     h("section", { class: "sec" }, secH("學習"), h("div", { class: "list" },
+      h("a", { href: "#plan" }, bubIc("calendar"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "學習計劃"), h("div", { class: "li-s" }, paceText(planOf()) + "・" + goalDone(planOf()))), h("span", { class: "chev" }, ic("right", 16))),
       (() => { const nf = nameField(); return h("label", { style: "flex-wrap:wrap" }, bubIc("users"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "你的英文名字"), h("div", { class: "li-s" }, "課程裡的自我介紹會用這個名字")), h("div", { style: "flex-basis:100%" }, nf.input)); })(),
       h("label", null, bubIc("speaker"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "示範朗讀語速")), rate),
       h("label", null, bubIc("bolt"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "答題音效")), h("input", { type: "checkbox", class: "switch", role: "switch", "aria-label": "答題音效", checked: S.settings.sfx !== false || null, onchange: e => { S.settings.sfx = e.target.checked; save(); if (e.target.checked) FX.good(); } })),
       h("a", { href: "#sound" }, bubIc("mic", Speech.has && micMode() !== "type" ? "good" : ""), h("div", { class: "grow" }, h("div", { class: "li-t" }, "聲音與麥克風檢查"), h("div", { class: "li-s" }, [Speech.has ? "可以播放發音" : "不能播放發音", { listen: "有語音辨識", tape: "用錄音回放", type: "不能使用麥克風" }[micMode()]].join("・"))), h("span", { class: "chev" }, ic("right", 16))))),
     h("section", { class: "sec" }, secH("程度與進度"), h("div", { class: "card col", style: "gap:12px" },
       h("div", null, S.placed ? `上次程度測驗（${S.placed.d}）：通過 ${S.placed.passed} 關，建議從第 ${S.placed.start} 課開始。` : "還沒做過程度測驗。"), h("a", { class: "btn primary", href: "#placement", style: "align-self:flex-start" }, ic("compass", 18), S.placed ? "重新測驗" : "開始測驗"),
-      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && Math.min(S.stage, INDEX.stages.length) <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
-      h("div", { class: "small muted" }, "跳到已開放的某一課（會解鎖到你選的那一課）："), h("div", { class: "row" }, jump, h("button", { class: "btn", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); location.hash = "stage-" + jump.value; } }, "前往")))),
+      h("div", { class: "small muted" }, "或直接選程度："), h("div", { class: "row" }, INDEX.levels.map(L => h("button", { class: "btn sm" + (S.stage >= L.from && Math.min(S.stage, INDEX.stages.length) <= L.to ? " ink" : ""), onclick: () => { S.stage = L.from; save(); planJump(); toast(`已設定從第 ${L.from} 課開始`); route(); } }, `${L.lv} ${LV[L.lv] || ""}`))),
+      h("div", { class: "small muted" }, "跳到已開放的某一課（會解鎖到你選的那一課）："), h("div", { class: "row" }, jump, h("button", { class: "btn", onclick: () => { S.stage = Math.max(S.stage, +jump.value); save(); planJump(); location.hash = "stage-" + jump.value; } }, "前往")))),
     h("section", { class: "sec" }, secH("加到手機主畫面"), h("div", { class: "list" },
       h("div", null, bubIc("share"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "iPhone"), h("div", { class: "li-s" }, "用 Safari 開啟，點下方的分享按鈕，選「加入主畫面」。"))),
       h("div", null, bubIc("dots"), h("div", { class: "grow" }, h("div", { class: "li-t" }, "Android"), h("div", { class: "li-s" }, "用 Chrome 開啟，點右上角的選單，選「加到主畫面」或「安裝應用程式」。"))),

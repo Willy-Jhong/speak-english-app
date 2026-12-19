@@ -126,6 +126,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "content/b*.js"))):
         # (a lesson has no video step until its clips are verified; keep the minutes in step with STEPS in app.js)
         plan = [k for k in MINUTES if (k != "video" or st["clips"]) and (k != "drill" or st.get("dr")) and (k != "talk" or st.get("rp")) and (k != "test" or st.get("test"))]
         m["n"] = len(plan); m["min"] = sum(MINUTES[k] for k in plan)
+        # which steps the lesson has, for the study plan: bit i is step i in the order of MINUTES (the order of STEPS in app.js, then the test)
+        m["p"] = sum(1 << i for i, k in enumerate(MINUTES) if k in plan)
         if st["sh"]: m["k"] = st["sh"][0]
         # what the lesson holds, for the home screen and the course map: the grammar point and [words, phrases, role-play turns]
         m["g"] = st["g"]["t"]; m["c"] = [len(st["w"]), len(st["ph"]), len(st["rp"]["t"]) if st.get("rp") else 0]
